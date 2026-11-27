@@ -1,6 +1,7 @@
 # Database & Caching
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [SQL vs NoSQL](#sql-vs-nosql)
 2. [Indexes Deep Dive](#indexes-deep-dive)
 3. [Materialized Views & Advanced Views](#materialized-views--advanced-views)
@@ -11,6 +12,34 @@
 8. [Caching Strategies](#caching-strategies)
 9. [Redis Deep Dive](#redis-deep-dive)
 10. [Database Selection Guide](#database-selection-guide)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Database Caching Path](diagrams/database-caching-path.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| B-tree vs hash index? | B-tree supports equality and ordered range scans; hash indexes optimize equality lookups but do not preserve order. Most relational workloads therefore use B-tree-family indexes by default. | [PostgreSQL indexes](https://www.postgresql.org/docs/current/indexes-types.html) |
+| What is a covering index? | It contains all columns needed by a query so the database can answer from the index without visiting the table heap. It can reduce IO but increases write and storage cost. | [Index-only scans](https://www.postgresql.org/docs/current/indexes-index-only-scans.html) |
+| Explain isolation levels. | Isolation levels define which concurrency anomalies are possible, such as dirty reads, nonrepeatable reads, and phantoms. Stronger isolation improves correctness guarantees but can reduce concurrency or increase retries. | [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html) |
+| Optimistic vs pessimistic locking? | Pessimistic locking locks rows before update and fits high-contention critical sections; optimistic locking validates versions at commit time and works well when conflicts are rare. | [PostgreSQL explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) |
+| What is MVCC? | Multiversion concurrency control keeps multiple row versions so readers can use snapshots without blocking writers in the same way as naive locking. Cleanup such as vacuuming is required to remove dead versions. | [PostgreSQL MVCC](https://www.postgresql.org/docs/current/mvcc-intro.html) |
+| Cache-aside vs write-through? | Cache-aside populates on read misses and is simple but can be stale; write-through synchronously updates cache and database, improving consistency but adding write latency. | [AWS caching patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/caching.html) |
+| Redis Sentinel vs Cluster? | Sentinel provides high availability and failover for a primary-replica topology; Redis Cluster shards data across nodes for horizontal scaling. They solve different problems and can be compared only with topology in mind. | [Redis Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/), [Redis Cluster](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) |
+| When should you not add an index? | Avoid indexes on small tables, low-selectivity predicates, or write-heavy columns where read benefit does not pay for write amplification, storage, and maintenance. Verify with execution plans. | [PostgreSQL index documentation](https://www.postgresql.org/docs/current/indexes.html) |
 
 ---
 

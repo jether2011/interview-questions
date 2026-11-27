@@ -1,42 +1,78 @@
-# Project Intent: Senior Java Interview Preparation Guide
+# Project Intent: Interactive Interview Lab
 
 ## What
-A concise, dense interview reference for senior Java/backend developers targeting international positions. Content is organized by topic, written in English, with minimal code examples and Mermaid diagrams for architecture topics.
+
+A hybrid interview-preparation platform for senior backend engineers covering Java, Kotlin, Spring, microservices, distributed systems, system design, databases, messaging, blockchain, and modern AI engineering.
+
+The repository has three layers:
+
+1. **Canonical Markdown** — detailed study notes readable directly on GitHub.
+2. **Interview question banks** — common questions with concise answer previews and authoritative references.
+3. **Interactive study experiences** — a dependency-free static app plus Archify-generated visual artifacts.
 
 ## Why
-Interview preparation materials tend to be either too shallow (no depth) or too verbose (hard to skim before an interview). This project aims for the sweet spot: direct answers that demonstrate real understanding, not memorization.
+
+Dense Markdown is portable but not ideal for active rehearsal. Interactive study sites are engaging but often sacrifice depth or source transparency. This project combines both: canonical technical notes remain auditable, while the app supports repetition, progress tracking, visual reasoning, and answer rehearsal.
+
+The AI expansion exists because senior backend interviews increasingly include LLM systems, RAG, agentic workflows, AI cost control, production AI operations, and AI-assisted software delivery.
 
 ## Design Principles
-1. **Direct answers** — no filler, no hedging
-2. **Minimal code** — only what's needed to explain the concept
-3. **Comparison tables** — for "vs" questions
-4. **Mermaid diagrams** — for architecture, flow, and state topics
-5. **Interview-ready** — every Q maps to a real interview question
+
+1. **Accuracy over volume** — no hallucinated claims or unsupported references.
+2. **Answer previews first** — fast interview rehearsal before deep reading.
+3. **Canonical Markdown remains portable** — the app is an additional layer, not a lock-in mechanism.
+4. **Visual reasoning** — architecture topics use Mermaid in Markdown and validated Archify artifacts for interactive exploration.
+5. **Trade-off-driven answers** — senior explanations mention cost, latency, consistency, security, operations, and failure modes.
+6. **Original content only** — public course outlines may guide coverage, but explanations are original and reference-backed.
 
 ## Current Features
-- [Java Fundamentals](feature-java-fundamentals.md) — OOP, Collections, Exceptions, Streams
-- [Multithreading](feature-multithreading.md) — Synchronization, thread contention, 10k RPS, race conditions
-- [Spring Boot](feature-spring-boot.md) — DI, Bean lifecycle, @Transactional, JPA, OAuth2, Docker, EC2
-- [Microservices](feature-microservices.md) — Service Discovery, API Gateway, Saga, CQRS, resilience
-- [System Design](feature-system-design.md) — CAP, caching, sharding, RESTful API design
-- [Distributed Systems](feature-distributed-systems.md) — Consensus, fault tolerance, Hexagonal Architecture
-- [Docker & Kubernetes](feature-docker-kubernetes.md) — Containers, K8s architecture, HPA, probes
-- [Design Patterns](feature-design-patterns.md) — SOLID, GoF, enterprise patterns
-- [Database & Caching](feature-database-caching.md) — SQL/NoSQL, indexes, isolation, Redis
-- [Messaging & EDA](feature-messaging.md) — Kafka, delivery guarantees, Outbox pattern, EDA principles
-- [Solidity & Blockchain](feature-solidity-blockchain.md) — EVM transactions E2E, revert, testing, Solidity
-- [Kotlin Language](feature-kotlin-language.md) — Coroutines, null safety, Android, Java interop
 
-## Key Topics Added (2026-04-15)
-- How to manage transaction E2E on EVM Blockchain (Web3j + nonce + gas + receipt)
-- How to test API integration with Blockchain smart contracts (Testcontainers + Foundry)
-- What happens when a transaction is reverted
-- How to design a queryable RESTful API
-- What happens with Java thread contention
-- How to handle 10,000 requests in a Java microservice
-- How to avoid race conditions in distributed environments
+### Core Backend
+
+- [Java Fundamentals](feature-java-fundamentals.md)
+- [Multithreading](feature-multithreading.md)
+- [Kotlin Language](feature-kotlin-language.md)
+- [Spring Boot](feature-spring-boot.md)
+- [Microservices](feature-microservices.md)
+- [Distributed Systems](feature-distributed-systems.md)
+- [Docker & Kubernetes](feature-docker-kubernetes.md)
+- [Design Patterns](feature-design-patterns.md)
+- [Database & Caching](feature-database-caching.md)
+- [Messaging & EDA](feature-messaging.md)
+- [Solidity & Blockchain](feature-solidity-blockchain.md)
+
+### System Design
+
+- [System Design](feature-system-design.md)
+- Interactive System Design Lab with progressive architecture scenes for scaling, URL shortener, rate limiter, notification system, and chat system.
+
+### AI Engineering
+
+- [AI Engineering Track](feature-ai-engineering.md)
+- Five modules: AI engineering foundations, production AI systems, AI cost optimization, agentic engineering with Claude Code, and AI product engineering through a YouTube-like product case.
+
+### Interactive Platform
+
+- `app/index.html` — general topic study with question banks, hidden answer previews, references, deep-dive sections, search, progress, keyboard navigation, and Archify diagrams.
+- `app/system-design.html` — progressive visual system-design scenarios.
+- `diagrams/` — validated standalone Archify artifacts.
+- `tools/build_study_data.py` — regenerates the static app data catalog from canonical Markdown.
+- `tools/validate_study_platform.py` — validates links, data integrity, and required assets.
+
+## Source Integrity
+
+AI module coverage is organized from the public topic outlines of these ByteByteGo live courses:
+
+- AI Engineering Fundamentals
+- Build Production Grade AI Systems
+- AI Cost Optimization
+- Build with Claude Code
+- Rebuild YouTube with AI
+
+The written explanations are original study notes and cite primary documentation, papers, or authoritative references. They are not copied course material.
 
 ## Status
+
 - **Status**: Active
-- **Last updated**: 2026-04-15
-- **Format**: Markdown, English, Mermaid diagrams
+- **Last updated**: 2026-11-27
+- **Format**: Markdown, dependency-free static HTML/CSS/JS, Archify HTML artifacts

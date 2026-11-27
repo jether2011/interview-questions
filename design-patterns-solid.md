@@ -1,12 +1,41 @@
 # Design Patterns & SOLID
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [SOLID Principles](#solid-principles)
 2. [Creational Patterns](#creational-patterns)
 3. [Structural Patterns](#structural-patterns)
 4. [Behavioral Patterns](#behavioral-patterns)
 5. [Enterprise Patterns](#enterprise-patterns)
 6. [Pattern Selection Guide](#pattern-selection-guide)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Design Patterns Solid Map](diagrams/design-patterns-solid-map.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| What is the Single Responsibility Principle? | A class should have one reason to change, meaning one cohesive responsibility or actor. It reduces coupling and makes change impact easier to reason about. | [SOLID overview](https://en.wikipedia.org/wiki/SOLID) |
+| Open/Closed Principle in practice? | Behavior should be extended through new implementations or composition rather than repeated modification of stable code. Strategy and polymorphism are common mechanisms. | [Open/Closed Principle](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle) |
+| What does Liskov Substitution require? | Subtypes must preserve the behavioral expectations of the base type: preconditions cannot be strengthened, postconditions cannot be weakened, and invariants must hold. | [Liskov substitution paper](https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf) |
+| Interface Segregation vs Single Responsibility? | ISP focuses on narrow client-specific contracts so callers do not depend on unused methods; SRP focuses on cohesion and reasons to change. They reinforce each other but are not the same principle. | [SOLID overview](https://en.wikipedia.org/wiki/SOLID) |
+| Why prefer dependency inversion? | High-level policy should depend on abstractions rather than low-level details, enabling substitution, testing, and independent evolution. Dependency injection is one implementation mechanism. | [Dependency inversion principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle) |
+| Factory Method vs Abstract Factory? | Factory Method creates one object through a polymorphic creation hook; Abstract Factory creates families of related objects with consistent constraints. | [GoF patterns](https://refactoring.guru/design-patterns) |
+| Decorator vs Proxy vs Adapter? | Adapter changes an interface, decorator adds behavior while preserving the interface, and proxy controls access to another object. Their shapes are similar but intent differs. | [Structural patterns](https://refactoring.guru/design-patterns/structural-patterns) |
+| When use Strategy vs State? | Strategy selects interchangeable algorithms externally; State changes object behavior as internal state transitions. Both use composition, but ownership and trigger of variation differ. | [Behavioral patterns](https://refactoring.guru/design-patterns/behavioral-patterns) |
 
 ---
 

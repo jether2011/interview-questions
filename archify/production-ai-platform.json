@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "title": "Production AI Platform",
+    "output": "diagrams/production-ai-platform.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "sources",
+      "type": "external",
+      "label": "Enterprise Sources",
+      "sublabel": "docs, events, OLTP, data lake",
+      "explanation": "Production AI starts with governed data sources, ownership, retention policy, and permission metadata."
+    },
+    {
+      "id": "pipelines",
+      "type": "backend",
+      "label": "Data Pipelines",
+      "sublabel": "validation + lineage + versioning",
+      "explanation": "Pipelines enforce schema, quality gates, lineage, versioning, backfills, and training/serving parity."
+    },
+    {
+      "id": "features",
+      "type": "database",
+      "label": "Feature Store",
+      "sublabel": "offline + online features",
+      "explanation": "Feature stores reduce training/serving skew for traditional ML by reusing versioned feature definitions."
+    },
+    {
+      "id": "vectors",
+      "type": "database",
+      "label": "Vector Indexes",
+      "sublabel": "embeddings + ACL metadata",
+      "explanation": "Vector indexes power semantic retrieval. Metadata must carry tenant, ACL, freshness, source, and embedding model version."
+    },
+    {
+      "id": "experiments",
+      "type": "backend",
+      "label": "Experiment Tracking",
+      "sublabel": "metrics, configs, data digests",
+      "explanation": "Experiment tracking records code, data digest, environment, configuration, metrics, and evaluation evidence."
+    },
+    {
+      "id": "registry",
+      "type": "database",
+      "label": "Model + Prompt Registry",
+      "sublabel": "versions, stages, approvals",
+      "explanation": "Registries make models and prompts immutable release artifacts with ownership, review, stage, rollback, and audit history."
+    },
+    {
+      "id": "packaging",
+      "type": "backend",
+      "label": "Artifact Packaging",
+      "sublabel": "container + contracts + sha256",
+      "explanation": "Package inference code, dependencies, schemas, artifact metadata, and service contracts into reproducible deployable units."
+    },
+    {
+      "id": "serving",
+      "type": "backend",
+      "label": "Inference Services",
+      "sublabel": "batching, streaming, fallbacks",
+      "explanation": "Serving handles admission control, batching, streaming, model routing, retries, timeouts, fallback, and hardware utilization."
+    },
+    {
+      "id": "gateway",
+      "type": "security",
+      "label": "AI Gateway",
+      "sublabel": "auth, quotas, budgets, routing",
+      "explanation": "The gateway is the control plane for authentication, authorization, routing, budgets, cache policy, telemetry, and tenant attribution."
+    },
+    {
+      "id": "apps",
+      "type": "frontend",
+      "label": "Applications",
+      "sublabel": "chat, search, agents, APIs",
+      "explanation": "User-facing applications consume AI through controlled interfaces, not direct unmanaged model access."
+    },
+    {
+      "id": "observability",
+      "type": "cloud",
+      "label": "Observability + Evals",
+      "sublabel": "traces, metrics, quality gates",
+      "explanation": "Telemetry spans retrieval, prompts, models, tools, cost, latency, safety, and user outcomes."
+    },
+    {
+      "id": "release",
+      "type": "security",
+      "label": "Progressive Delivery",
+      "sublabel": "shadow, canary, rollback",
+      "explanation": "Release controllers use quality, safety, latency, and cost gates before increasing traffic."
+    },
+    {
+      "id": "humans",
+      "type": "external",
+      "label": "Human Review",
+      "sublabel": "approval for high-risk actions",
+      "explanation": "Human gates are required for high-impact, irreversible, regulated, or externally visible actions."
+    }
+  ],
+  "connections": [
+    {
+      "from": "sources",
+      "to": "pipelines",
+      "label": "ingest"
+    },
+    {
+      "from": "pipelines",
+      "to": "features",
+      "label": "versioned features"
+    },
+    {
+      "from": "pipelines",
+      "to": "vectors",
+      "label": "chunk + embed + ACL"
+    },
+    {
+      "from": "pipelines",
+      "to": "experiments",
+      "label": "training data digest",
+      "variant": "dashed"
+    },
+    {
+      "from": "experiments",
+      "to": "registry",
+      "label": "promote artifact"
+    },
+    {
+      "from": "registry",
+      "to": "packaging",
+      "label": "approved version"
+    },
+    {
+      "from": "packaging",
+      "to": "serving",
+      "label": "deployable image",
+      "variant": "emphasis"
+    },
+    {
+      "from": "vectors",
+      "to": "serving",
+      "label": "permissioned retrieval"
+    },
+    {
+      "from": "features",
+      "to": "serving",
+      "label": "online features"
+    },
+    {
+      "from": "serving",
+      "to": "gateway",
+      "label": "controlled response"
+    },
+    {
+      "from": "apps",
+      "to": "gateway",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gateway",
+      "to": "serving",
+      "label": "authorized call",
+      "variant": "security"
+    },
+    {
+      "from": "serving",
+      "to": "observability",
+      "label": "spans + cost + quality",
+      "variant": "dashed"
+    },
+    {
+      "from": "observability",
+      "to": "release",
+      "label": "gate metrics"
+    },
+    {
+      "from": "release",
+      "to": "serving",
+      "label": "shift or rollback traffic",
+      "variant": "security"
+    },
+    {
+      "from": "serving",
+      "to": "humans",
+      "label": "high-risk approval",
+      "variant": "security"
+    },
+    {
+      "from": "humans",
+      "to": "serving",
+      "label": "approve / reject",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Production Boundary",
+      "items": [
+        "Model output proposes; deterministic services authorize, validate, execute, and audit."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Release Discipline",
+      "items": [
+        "Prompt and model changes are versioned artifacts. Both use evaluation gates and rollback."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security Boundary",
+      "items": [
+        "Retrieval is permissioned before generation. High-risk actions require explicit approval."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  }
+}

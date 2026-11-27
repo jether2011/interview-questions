@@ -1,6 +1,7 @@
 # Spring Boot
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [What is Spring Boot?](#what-is-spring-boot)
 2. [Spring Boot App vs Microservice](#spring-boot-app-vs-microservice)
 3. [@Autowired — How it Works Internally](#autowired--how-it-works-internally)
@@ -12,6 +13,34 @@
 9. [Spring AOP](#spring-aop)
 10. [Docker & Deployment (EC2)](#docker--deployment-ec2)
 11. [Testing in Spring](#testing-in-spring)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Spring Boot Request Flow](diagrams/spring-boot-request-flow.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| What problem does Spring Boot solve? | It removes repetitive Spring setup through starters, auto-configuration, embedded servers, externalized configuration, and production-ready actuator endpoints. It accelerates service creation without hiding the need to understand Spring. | [Spring Boot reference](https://docs.spring.io/spring-boot/docs/current/reference/html/) |
+| How does @Autowired resolution work? | Spring resolves dependencies by type, applies qualifiers, primary/default candidates, and then fails or leaves optional dependencies unresolved. Constructor injection is preferred because dependencies are explicit, immutable, and testable. | [Spring core annotations](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html) |
+| Explain the Spring bean lifecycle. | Spring instantiates the bean, injects dependencies, applies awareness interfaces and post-processors, runs initialization callbacks, uses the bean, and invokes destruction callbacks when the context closes. | [Bean lifecycle](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html) |
+| How does @Transactional work? | Spring creates a proxy that starts or joins a transaction before the method and commits or rolls back afterward. Self-invocation bypasses the proxy, so internal calls do not create transactional behavior. | [Spring transaction management](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html) |
+| REQUIRED vs REQUIRES_NEW? | REQUIRED joins an existing transaction or creates one if absent; REQUIRES_NEW suspends the current transaction and starts an independent one. The choice affects rollback boundaries and locking behavior. | [Transaction propagation](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html) |
+| What causes the JPA N+1 problem? | Lazily loaded associations are fetched once per parent entity rather than in one join or batch. Use fetch joins, entity graphs, batch fetching, or DTO projections after measuring the actual query plan. | [Hibernate fetching](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#fetching) |
+| How does Spring Security authorize requests? | A servlet filter chain authenticates the caller, builds a SecurityContext, and authorization rules decide whether each request or method is allowed. OAuth2 resource-server support validates bearer tokens such as JWTs. | [Spring Security](https://docs.spring.io/spring-security/reference/) |
+| What is Spring AOP used for? | AOP centralizes cross-cutting behavior such as transactions, security, logging, and metrics behind proxy-based method interception. It is not a general replacement for object design or explicit business logic. | [Spring AOP](https://docs.spring.io/spring-framework/reference/core/aop.html) |
 
 ---
 

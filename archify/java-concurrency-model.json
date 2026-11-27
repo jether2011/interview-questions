@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Java Concurrency and Memory Model",
+    "output": "diagrams/java-concurrency-model.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "threads",
+      "type": "external",
+      "label": "Application Threads",
+      "sublabel": "parallel execution",
+      "explanation": "Threads execute tasks independently and interact through shared memory or explicit synchronization."
+    },
+    {
+      "id": "scheduler",
+      "type": "backend",
+      "label": "JVM Scheduler",
+      "sublabel": "virtual + platform threads",
+      "explanation": "The JVM maps virtual or platform threads onto available carrier/OS execution resources."
+    },
+    {
+      "id": "locks",
+      "type": "security",
+      "label": "Locks + Monitors",
+      "sublabel": "mutual exclusion",
+      "explanation": "synchronized and explicit locks create mutual exclusion and happens-before edges."
+    },
+    {
+      "id": "heap",
+      "type": "database",
+      "label": "Shared Heap",
+      "sublabel": "objects + fields",
+      "explanation": "Shared object fields are visible according to Java Memory Model rules."
+    },
+    {
+      "id": "atomics",
+      "type": "backend",
+      "label": "Atomic Variables",
+      "sublabel": "CAS operations",
+      "explanation": "Atomic classes use compare-and-set operations for lock-free read-modify-write behavior."
+    },
+    {
+      "id": "cpu",
+      "type": "cloud",
+      "label": "CPU Cores",
+      "sublabel": "parallel hardware",
+      "explanation": "Actual parallelism depends on cores, memory ordering, context switches, and contention."
+    }
+  ],
+  "connections": [
+    {
+      "from": "threads",
+      "to": "scheduler",
+      "label": "schedule"
+    },
+    {
+      "from": "scheduler",
+      "to": "cpu",
+      "label": "execute"
+    },
+    {
+      "from": "threads",
+      "to": "locks",
+      "label": "acquire/release"
+    },
+    {
+      "from": "locks",
+      "to": "heap",
+      "label": "visibility + ordering",
+      "variant": "security"
+    },
+    {
+      "from": "threads",
+      "to": "atomics",
+      "label": "lock-free updates"
+    },
+    {
+      "from": "atomics",
+      "to": "heap",
+      "label": "write state",
+      "variant": "dashed"
+    }
+  ]
+}

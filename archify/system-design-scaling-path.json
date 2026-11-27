@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "System Design Scaling Path",
+    "output": "diagrams/system-design-scaling-path.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "global traffic",
+      "explanation": "Users generate read and write traffic that must be absorbed without overloading one node."
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "DNS + CDN",
+      "sublabel": "edge caching",
+      "explanation": "DNS routes users and CDN caches static or cacheable responses near them."
+    },
+    {
+      "id": "lb",
+      "type": "security",
+      "label": "Load Balancer",
+      "sublabel": "health-aware routing",
+      "explanation": "The load balancer distributes traffic across healthy stateless instances."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Stateless APIs",
+      "sublabel": "horizontal scaling",
+      "explanation": "Stateless services can scale horizontally because no request depends on local instance state."
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Redis Cache",
+      "sublabel": "hot reads + rate limits",
+      "explanation": "Cache absorbs repeated reads and shared ephemeral state."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Primary DB",
+      "sublabel": "writes + reads",
+      "explanation": "The primary database owns durable writes; replicas can offload reads."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Queue / Stream",
+      "sublabel": "async work",
+      "explanation": "Queues absorb spikes and move expensive work to asynchronous workers."
+    }
+  ],
+  "connections": [
+    {
+      "from": "users",
+      "to": "edge",
+      "label": "HTTPS"
+    },
+    {
+      "from": "edge",
+      "to": "lb",
+      "label": "origin traffic"
+    },
+    {
+      "from": "lb",
+      "to": "api",
+      "label": "balanced requests",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "cache",
+      "label": "read/write-through"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "SQL / NoSQL"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "offload work",
+      "variant": "dashed"
+    }
+  ]
+}

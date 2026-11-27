@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Spring Boot Request and Transaction Flow",
+    "output": "diagrams/spring-boot-request-flow.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "HTTP Client",
+      "sublabel": "REST request",
+      "explanation": "Clients send authenticated HTTP requests with JSON payloads and headers."
+    },
+    {
+      "id": "filters",
+      "type": "security",
+      "label": "Security Filters",
+      "sublabel": "authn + authz",
+      "explanation": "Servlet filters authenticate credentials and enforce request-level authorization."
+    },
+    {
+      "id": "controller",
+      "type": "frontend",
+      "label": "REST Controller",
+      "sublabel": "validation + mapping",
+      "explanation": "Controllers map HTTP input, validate payloads, and call application services."
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "label": "Service Layer",
+      "sublabel": "domain logic",
+      "explanation": "Services coordinate domain rules and are usually the transactional boundary."
+    },
+    {
+      "id": "tx",
+      "type": "security",
+      "label": "Transaction Proxy",
+      "sublabel": "commit or rollback",
+      "explanation": "The transactional proxy starts or joins a transaction and commits or rolls back."
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "JPA Repository",
+      "sublabel": "persistence operations",
+      "explanation": "Repositories translate repository calls into SQL and manage entity persistence."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Relational DB",
+      "sublabel": "durable state",
+      "explanation": "The database enforces constraints, isolation, durability, and query execution."
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "filters",
+      "label": "HTTPS"
+    },
+    {
+      "from": "filters",
+      "to": "controller",
+      "label": "authorized"
+    },
+    {
+      "from": "controller",
+      "to": "service",
+      "label": "DTO / command"
+    },
+    {
+      "from": "service",
+      "to": "tx",
+      "label": "boundary"
+    },
+    {
+      "from": "tx",
+      "to": "repo",
+      "label": "persistence call"
+    },
+    {
+      "from": "repo",
+      "to": "db",
+      "label": "SQL",
+      "variant": "emphasis"
+    }
+  ]
+}

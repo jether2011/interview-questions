@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "EVM Transaction Lifecycle",
+    "output": "diagrams/evm-transaction-lifecycle.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "signer",
+      "type": "external",
+      "label": "Signer / Web3j",
+      "sublabel": "key + nonce",
+      "explanation": "The client builds, signs, and submits a transaction with account nonce and gas parameters."
+    },
+    {
+      "id": "rpc",
+      "type": "security",
+      "label": "RPC Node",
+      "sublabel": "validation + broadcast",
+      "explanation": "The RPC node validates basic transaction shape and forwards it to the network."
+    },
+    {
+      "id": "mempool",
+      "type": "messagebus",
+      "label": "Mempool",
+      "sublabel": "pending transactions",
+      "explanation": "Pending transactions wait for inclusion and may be replaced according to nonce/fee rules."
+    },
+    {
+      "id": "validator",
+      "type": "cloud",
+      "label": "Validator",
+      "sublabel": "block inclusion",
+      "explanation": "A validator selects and executes transactions in a block."
+    },
+    {
+      "id": "evm",
+      "type": "backend",
+      "label": "EVM Execution",
+      "sublabel": "state transition",
+      "explanation": "The EVM executes bytecode, consumes gas, writes state, emits logs, or reverts."
+    },
+    {
+      "id": "receipt",
+      "type": "database",
+      "label": "Receipt + Finality",
+      "sublabel": "status + logs + confirmations",
+      "explanation": "The receipt exposes status, gas used, contract address, and event logs; confidence grows with confirmations."
+    }
+  ],
+  "connections": [
+    {
+      "from": "signer",
+      "to": "rpc",
+      "label": "signed tx"
+    },
+    {
+      "from": "rpc",
+      "to": "mempool",
+      "label": "broadcast"
+    },
+    {
+      "from": "mempool",
+      "to": "validator",
+      "label": "candidate tx"
+    },
+    {
+      "from": "validator",
+      "to": "evm",
+      "label": "execute",
+      "variant": "emphasis"
+    },
+    {
+      "from": "evm",
+      "to": "receipt",
+      "label": "success / revert",
+      "variant": "security"
+    }
+  ]
+}

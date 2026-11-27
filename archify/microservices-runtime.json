@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Microservices Runtime Architecture",
+    "output": "diagrams/microservices-runtime.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "web + mobile",
+      "explanation": "Clients interact through a controlled API edge rather than directly with internal services."
+    },
+    {
+      "id": "gateway",
+      "type": "security",
+      "label": "API Gateway",
+      "sublabel": "routing + auth + quotas",
+      "explanation": "The gateway terminates public traffic, authenticates callers, routes requests, and applies quotas."
+    },
+    {
+      "id": "svc_a",
+      "type": "backend",
+      "label": "Order Service",
+      "sublabel": "owner: orders",
+      "explanation": "A service owns its domain logic and data boundary."
+    },
+    {
+      "id": "svc_b",
+      "type": "backend",
+      "label": "Payment Service",
+      "sublabel": "owner: payments",
+      "explanation": "Independent services deploy and scale separately."
+    },
+    {
+      "id": "discovery",
+      "type": "cloud",
+      "label": "Service Discovery",
+      "sublabel": "healthy instances",
+      "explanation": "Discovery or platform networking finds healthy service instances."
+    },
+    {
+      "id": "bus",
+      "type": "messagebus",
+      "label": "Event Broker",
+      "sublabel": "async integration",
+      "explanation": "The broker decouples services through events, retries, and consumer scaling."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "traces + metrics + logs",
+      "explanation": "Central telemetry connects requests and events across service boundaries."
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "gateway",
+      "label": "HTTPS"
+    },
+    {
+      "from": "gateway",
+      "to": "svc_a",
+      "label": "route"
+    },
+    {
+      "from": "gateway",
+      "to": "svc_b",
+      "label": "route"
+    },
+    {
+      "from": "svc_a",
+      "to": "discovery",
+      "label": "register/query",
+      "variant": "dashed"
+    },
+    {
+      "from": "svc_b",
+      "to": "discovery",
+      "label": "register/query",
+      "variant": "dashed"
+    },
+    {
+      "from": "svc_a",
+      "to": "bus",
+      "label": "publish event",
+      "variant": "dashed"
+    },
+    {
+      "from": "bus",
+      "to": "svc_b",
+      "label": "consume",
+      "variant": "emphasis"
+    },
+    {
+      "from": "svc_a",
+      "to": "obs",
+      "label": "telemetry",
+      "variant": "dashed"
+    },
+    {
+      "from": "svc_b",
+      "to": "obs",
+      "label": "telemetry",
+      "variant": "dashed"
+    }
+  ]
+}

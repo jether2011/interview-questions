@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "SOLID and Pattern Selection Map",
+    "output": "diagrams/design-patterns-solid-map.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client Code",
+      "sublabel": "stable use case",
+      "explanation": "Client code should depend on the smallest useful abstraction."
+    },
+    {
+      "id": "abstraction",
+      "type": "security",
+      "label": "Abstraction",
+      "sublabel": "interface or port",
+      "explanation": "Abstractions decouple high-level policy from implementation detail."
+    },
+    {
+      "id": "strategy",
+      "type": "backend",
+      "label": "Strategy",
+      "sublabel": "interchangeable algorithm",
+      "explanation": "Strategy selects algorithms polymorphically without conditional modification."
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "Adapter",
+      "sublabel": "interface translation",
+      "explanation": "Adapter translates one interface into another expected by the client."
+    },
+    {
+      "id": "decorator",
+      "type": "backend",
+      "label": "Decorator",
+      "sublabel": "add behavior",
+      "explanation": "Decorator wraps an implementation and adds behavior while preserving the interface."
+    },
+    {
+      "id": "impl",
+      "type": "database",
+      "label": "Implementations",
+      "sublabel": "details + infrastructure",
+      "explanation": "Concrete implementations contain infrastructure and low-level details."
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "abstraction",
+      "label": "depends on"
+    },
+    {
+      "from": "abstraction",
+      "to": "strategy",
+      "label": "choose algorithm"
+    },
+    {
+      "from": "abstraction",
+      "to": "adapter",
+      "label": "translate"
+    },
+    {
+      "from": "abstraction",
+      "to": "decorator",
+      "label": "compose"
+    },
+    {
+      "from": "strategy",
+      "to": "impl",
+      "label": "implemented by"
+    },
+    {
+      "from": "adapter",
+      "to": "impl",
+      "label": "adapts"
+    },
+    {
+      "from": "decorator",
+      "to": "impl",
+      "label": "wraps",
+      "variant": "dashed"
+    }
+  ]
+}

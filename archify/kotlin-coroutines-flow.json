@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Kotlin Coroutine Execution",
+    "output": "diagrams/kotlin-coroutines-flow.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "caller",
+      "type": "external",
+      "label": "Caller",
+      "sublabel": "suspend function",
+      "explanation": "Suspend functions write asynchronous logic in sequential style."
+    },
+    {
+      "id": "scope",
+      "type": "security",
+      "label": "CoroutineScope",
+      "sublabel": "structured concurrency",
+      "explanation": "Scopes own child coroutine lifecycles, cancellation, and error propagation."
+    },
+    {
+      "id": "builder",
+      "type": "backend",
+      "label": "launch / async",
+      "sublabel": "start work",
+      "explanation": "Builders create coroutines: launch for jobs and async for deferred results."
+    },
+    {
+      "id": "dispatcher",
+      "type": "backend",
+      "label": "Dispatcher",
+      "sublabel": "thread selection",
+      "explanation": "Dispatchers decide which threads execute continuation work."
+    },
+    {
+      "id": "workers",
+      "type": "cloud",
+      "label": "Worker Threads",
+      "sublabel": "carrier execution",
+      "explanation": "Coroutine continuations are scheduled onto available worker or carrier threads."
+    },
+    {
+      "id": "flow",
+      "type": "messagebus",
+      "label": "Flow",
+      "sublabel": "cold asynchronous stream",
+      "explanation": "Flow emits multiple values over time with suspension-aware operators."
+    }
+  ],
+  "connections": [
+    {
+      "from": "caller",
+      "to": "builder",
+      "label": "start"
+    },
+    {
+      "from": "builder",
+      "to": "scope",
+      "label": "child job"
+    },
+    {
+      "from": "scope",
+      "to": "dispatcher",
+      "label": "schedule"
+    },
+    {
+      "from": "dispatcher",
+      "to": "workers",
+      "label": "run continuation",
+      "variant": "emphasis"
+    },
+    {
+      "from": "builder",
+      "to": "flow",
+      "label": "emit stream",
+      "variant": "dashed"
+    },
+    {
+      "from": "flow",
+      "to": "caller",
+      "label": "collect values"
+    }
+  ]
+}

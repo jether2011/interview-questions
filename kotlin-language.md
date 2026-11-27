@@ -1,6 +1,7 @@
 # Kotlin Language
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Kotlin vs Java](#kotlin-vs-java)
 2. [Type System & Null Safety](#type-system--null-safety)
 3. [Classes & Objects](#classes--objects)
@@ -13,6 +14,34 @@
 10. [Java Interoperability](#java-interoperability)
 11. [Testing in Kotlin](#testing-in-kotlin)
 12. [Best Practices](#best-practices)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Kotlin Coroutines Flow](diagrams/kotlin-coroutines-flow.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| How does Kotlin null safety work? | Nullable and non-nullable types are distinct, forcing explicit handling at compile time. Safe calls, the Elvis operator, smart casts, and not-null assertions express different safety trade-offs. | [Kotlin null safety](https://kotlinlang.org/docs/null-safety.html) |
+| val vs var? | val is a read-only reference while var is mutable. val does not make the referenced object immutable; it only prevents reassignment of the variable. | [Kotlin properties](https://kotlinlang.org/docs/properties.html) |
+| data class vs regular class? | Data classes generate equals, hashCode, toString, copy, and component functions for data-centric modeling. They are not automatically immutable unless properties are vals and contained data is immutable. | [Kotlin data classes](https://kotlinlang.org/docs/data-classes.html) |
+| sealed class vs enum? | Enums enumerate constant instances; sealed classes represent a closed hierarchy where subclasses can carry different state. Exhaustive when expressions work with both. | [Kotlin sealed classes](https://kotlinlang.org/docs/sealed-classes.html) |
+| What problem do coroutines solve? | Coroutines write asynchronous work in sequential style without tying each operation to a platform thread. Structured concurrency scopes cancellation, error propagation, and lifecycle. | [Kotlin coroutines](https://kotlinlang.org/docs/coroutines-overview.html) |
+| launch vs async? | launch starts a fire-and-forget Job, while async starts work that produces a Deferred result through await. Unawaited async failures can be lost or surface later depending on scope. | [Coroutine basics](https://kotlinlang.org/docs/coroutines-basics.html) |
+| What is structured concurrency? | Child coroutines are bound to a parent scope: cancellation propagates, failures are supervised according to scope semantics, and the scope completes only when children complete. | [Structured concurrency](https://kotlinlang.org/docs/coroutines-basics.html#structured-concurrency) |
+| Flow vs suspend function? | A suspend function returns one result; Flow emits multiple values over time with cold-stream semantics and operators. Use Flow for streams and suspend functions for one-shot async operations. | [Kotlin Flow](https://kotlinlang.org/docs/flow.html) |
 
 ---
 

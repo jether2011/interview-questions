@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Setup
-No installation required. All content is Markdown.
+No installation is required. Canonical content is Markdown, and the interactive app is dependency-free static HTML/CSS/JS. Serve locally with `python3 -m http.server 8765` and open `app/index.html` or `app/system-design.html`.
 
 ## Content Style Rules
 
@@ -15,14 +15,16 @@ No installation required. All content is Markdown.
 - Questions as `###` headings (natural language, not numbered)
 - Code blocks with language tag: ` ```java ` / ` ```solidity ` / ` ```yaml `
 - Comparison tables for "vs" questions
-- Mermaid diagrams for architecture, flow, state machine, sequence topics
+- Mermaid diagrams for architecture, flow, state machine, sequence topics in Markdown
+- Archify standalone artifacts for major interactive architecture visuals
 - Short, scannable answers — not paragraphs of prose
 
-### When to Use Mermaid
+### When to Use Mermaid and Archify
 - Sequence diagrams: auth flows, distributed transactions, event flows
 - Flowcharts: architecture components, decision trees, request paths
 - State diagrams: circuit breaker states, lifecycle stages
-- Always prefer Mermaid over ASCII art
+- Prefer Mermaid over ASCII art in Markdown
+- Use Archify for validated interactive diagrams in `diagrams/`
 
 ## Context Files to Load
 
@@ -57,7 +59,12 @@ root/
 ├── database-caching.md
 ├── messaging-event-driven.md
 ├── solidity-blockchain.md
-└── kotlin-language.md
+├── kotlin-language.md
+├── ai/                                      # AI engineering modules
+├── app/                                     # dependency-free interactive study apps
+├── diagrams/                                # validated Archify HTML artifacts
+├── tools/                                   # data generation + validation scripts
+└── index.html                               # redirect to app/index.html
 ```
 
 ## AI Agent Rules
@@ -65,7 +72,8 @@ root/
 ### Always
 - Read context files before making changes
 - Keep code examples minimal and correct
-- Use Mermaid for architectural diagrams
+- Use Mermaid for lightweight architectural diagrams in Markdown
+- Generate or update Archify artifacts for major architecture flows
 - Update changelog.md after any changes
 - Add new Q&A to the correct file (don't mix topics)
 
@@ -80,6 +88,8 @@ root/
 1. Update `context/evolution/changelog.md`
 2. Update `context/intent/feature-<topic>.md` if new content added
 3. Update `README.md` if new files or significant restructuring
+4. If question banks or topic structure changed, run `python3 tools/build_study_data.py`
+5. Run `python3 tools/validate_study_platform.py` plus `node --check app/assets/study.js` and `node --check app/assets/design.js` when the app or links change
 
 ## Definition of Done
 

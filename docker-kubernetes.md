@@ -1,6 +1,7 @@
 # Docker & Kubernetes
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Docker Internals](#docker-internals)
 2. [Dockerfile Best Practices](#dockerfile-best-practices)
 3. [Docker Networking & Storage](#docker-networking--storage)
@@ -10,6 +11,34 @@
 7. [Scaling, Health & Scheduling](#scaling-health--scheduling)
 8. [Kubernetes Networking & Ingress](#kubernetes-networking--ingress)
 9. [Helm & Service Mesh](#helm--service-mesh)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Kubernetes Runtime](diagrams/kubernetes-runtime.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| Container vs virtual machine? | Containers share the host kernel and isolate processes with namespaces and cgroups; VMs virtualize hardware and run separate kernels. Containers are lighter, while VMs provide a stronger machine boundary. | [Docker containers](https://docs.docker.com/learn/content/what-is-a-container/) |
+| Why are Docker image layers important? | Layers enable cache reuse and smaller incremental transfers. Ordering Dockerfile instructions by change frequency directly affects build speed and image efficiency. | [Dockerfile best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/) |
+| What are the main Kubernetes control-plane components? | The API server exposes the control plane, etcd stores cluster state, the scheduler assigns pods to nodes, and controllers reconcile desired versus actual state. | [Kubernetes components](https://kubernetes.io/docs/concepts/overview/components/) |
+| Deployment vs StatefulSet? | Deployments manage interchangeable stateless replicas; StatefulSets provide stable network identity, ordered operations, and persistent volume association for stateful workloads. | [Kubernetes workloads](https://kubernetes.io/docs/concepts/workloads/) |
+| Readiness vs liveness vs startup probes? | Readiness controls whether traffic is sent, liveness determines whether the container should restart, and startup protects slow-starting applications by delaying the other checks. | [Kubernetes probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) |
+| Requests vs limits? | Requests influence scheduling and guaranteed resource allocation; limits cap usage. Bad memory limits cause OOM kills, while missing requests lead to poor placement and contention. | [Resource management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) |
+| How does HPA scale pods? | The Horizontal Pod Autoscaler compares observed metrics such as CPU or custom metrics against targets and adjusts replica count within configured bounds. It does not scale nodes by itself. | [HPA documentation](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) |
+| Rolling update vs blue-green vs canary? | Rolling updates replace instances gradually, blue-green switches traffic between two environments, and canary exposes a small cohort first with metric gates. The choice balances infrastructure cost, risk, and rollback speed. | [Kubernetes deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) |
 
 ---
 

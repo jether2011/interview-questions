@@ -1,6 +1,7 @@
 # Messaging & Event-Driven Architecture
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Core Concepts](#core-concepts)
 2. [Message Queues vs Event Brokers](#message-queues-vs-event-brokers)
 3. [Kafka Deep Dive](#kafka-deep-dive)
@@ -9,6 +10,34 @@
 6. [Event-Driven Patterns](#event-driven-patterns)
 7. [EDA in Microservices](#eda-in-microservices)
 8. [EDA Design Principles](#eda-design-principles)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Event Driven Pipeline](diagrams/event-driven-pipeline.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| Queue vs pub/sub vs stream? | Queues distribute work to competing consumers, pub/sub broadcasts messages to subscribers, and streams retain ordered events for replay and consumer-position tracking. | [Kafka documentation](https://kafka.apache.org/documentation/) |
+| Kafka partition guarantees what? | Kafka preserves order within a partition, not across the whole topic. Partitions are the unit of parallelism and determine ordering, consumer concurrency, and key affinity. | [Kafka design](https://kafka.apache.org/documentation/#design) |
+| At-least-once vs exactly-once? | At-least-once delivery can duplicate messages and requires idempotent consumers. Exactly-once semantics use producer idempotence and transactions within defined Kafka boundaries, but downstream side effects still need care. | [Kafka semantics](https://kafka.apache.org/documentation/#semantics) |
+| How implement idempotent consumers? | Store a unique event or idempotency key with the result of processing, enforce uniqueness transactionally where possible, and treat duplicates as already processed. | [Kafka producer idempotence](https://kafka.apache.org/documentation/#producerconfigs_enable.idempotence) |
+| What problem does the Outbox pattern solve? | It avoids dual-write inconsistency by writing state and an outbox event in one database transaction, then publishing the outbox asynchronously to the broker. | [Outbox pattern](https://microservices.io/patterns/data/transactional-outbox.html) |
+| What is a dead-letter queue? | A DLQ stores messages that cannot be processed after configured retries, preserving them for diagnosis and replay without blocking the main flow forever. | [AWS DLQ guidance](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) |
+| Why use schema registry? | It centralizes schemas and compatibility rules so producers and consumers can evolve events without breaking each other silently. Compatibility mode must match the evolution strategy. | [Confluent Schema Registry](https://docs.confluent.io/platform/current/schema-registry/index.html) |
+| Event Sourcing vs event-driven architecture? | Event-driven architecture uses events for integration; event sourcing uses events as the authoritative state history. They often appear together but are not synonymous. | [Event sourcing pattern](https://microservices.io/patterns/data/event-sourcing.html) |
 
 ---
 

@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "title": "AI Engineering Foundations",
+    "output": "diagrams/ai-engineering-foundations.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "rawdata",
+      "type": "external",
+      "label": "Raw Data",
+      "sublabel": "web, docs, code, licensed corpora",
+      "explanation": "Training and retrieval quality starts with source selection, licensing, filtering, deduplication, decontamination, and privacy controls."
+    },
+    {
+      "id": "tokenizer",
+      "type": "backend",
+      "label": "Tokenizer",
+      "sublabel": "subword units",
+      "explanation": "Tokenization converts text into model-consumable units. Token count drives context use, latency, and cost."
+    },
+    {
+      "id": "pretrain",
+      "type": "backend",
+      "label": "Pre-training",
+      "sublabel": "next-token objective",
+      "explanation": "Pre-training learns broad statistical language structure. It does not by itself create reliable factual grounding or product behavior."
+    },
+    {
+      "id": "posttrain",
+      "type": "backend",
+      "label": "Post-training",
+      "sublabel": "SFT + preference optimization",
+      "explanation": "Supervised fine-tuning and preference optimization align behavior, format, and instruction following."
+    },
+    {
+      "id": "adapt",
+      "type": "backend",
+      "label": "Adaptation Decision",
+      "sublabel": "prompt, retrieve, fine-tune, agent",
+      "explanation": "Choose the simplest adaptation that fixes the real failure: behavior, missing facts, stable domain pattern, or dynamic tool use."
+    },
+    {
+      "id": "prompt",
+      "type": "frontend",
+      "label": "Prompt + Context",
+      "sublabel": "instructions, examples, memory",
+      "explanation": "Context engineering assembles instructions, examples, retrieved facts, memory, constraints, and output contracts.",
+      "pos": [
+        300,
+        688
+      ]
+    },
+    {
+      "id": "rag",
+      "type": "database",
+      "label": "RAG Pipeline",
+      "sublabel": "chunk, embed, retrieve, cite",
+      "explanation": "RAG grounds answers in fresh or private evidence and enables citations and permission-aware retrieval.",
+      "pos": [
+        520,
+        688
+      ]
+    },
+    {
+      "id": "finetune",
+      "type": "backend",
+      "label": "Fine-tuning / LoRA",
+      "sublabel": "behavior adaptation",
+      "explanation": "PEFT methods such as LoRA update small adapter weights while keeping the base model frozen.",
+      "pos": [
+        740,
+        688
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "messagebus",
+      "label": "Agent Workflow",
+      "sublabel": "tools + feedback + budgets",
+      "explanation": "Agents dynamically choose tool actions. Production agents need authorization, budgets, traces, and stopping conditions.",
+      "pos": [
+        960,
+        688
+      ]
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "AI Application",
+      "sublabel": "chat, search, copilot, automation",
+      "explanation": "The user-facing product composes prompting, retrieval, tools, models, validation, and fallback behavior.",
+      "pos": [
+        400,
+        816
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "security",
+      "label": "Evaluation Harness",
+      "sublabel": "golden sets + adversarial tests",
+      "explanation": "Evaluation gates quality before release using task metrics, faithfulness, regression packs, red-team cases, cost, and latency.",
+      "pos": [
+        620,
+        944
+      ]
+    },
+    {
+      "id": "monitor",
+      "type": "cloud",
+      "label": "Production Telemetry",
+      "sublabel": "traces, drift, outcomes",
+      "explanation": "Online monitoring measures user outcomes, drift, cost, latency, safety, and failure patterns after release.",
+      "pos": [
+        48,
+        1072
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "rawdata",
+      "to": "tokenizer",
+      "label": "clean + tokenize"
+    },
+    {
+      "from": "tokenizer",
+      "to": "pretrain",
+      "label": "token stream"
+    },
+    {
+      "from": "pretrain",
+      "to": "posttrain",
+      "label": "base checkpoint"
+    },
+    {
+      "from": "posttrain",
+      "to": "adapt",
+      "label": "aligned model"
+    },
+    {
+      "from": "adapt",
+      "to": "prompt",
+      "label": "instructions"
+    },
+    {
+      "from": "adapt",
+      "to": "rag",
+      "label": "missing facts"
+    },
+    {
+      "from": "adapt",
+      "to": "finetune",
+      "label": "stable behavior"
+    },
+    {
+      "from": "adapt",
+      "to": "agent",
+      "label": "dynamic tools"
+    },
+    {
+      "from": "prompt",
+      "to": "app",
+      "variant": "emphasis"
+    },
+    {
+      "from": "rag",
+      "to": "app",
+      "label": "grounded context",
+      "variant": "emphasis"
+    },
+    {
+      "from": "finetune",
+      "to": "app",
+      "label": "adapted model"
+    },
+    {
+      "from": "agent",
+      "to": "app",
+      "label": "orchestration"
+    },
+    {
+      "from": "app",
+      "to": "eval",
+      "label": "candidate release"
+    },
+    {
+      "from": "eval",
+      "to": "monitor",
+      "label": "gated rollout",
+      "variant": "security"
+    },
+    {
+      "from": "monitor",
+      "to": "adapt",
+      "label": "failure evidence",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Core Decision",
+      "items": [
+        "Prompt for instructions, retrieve for facts, fine-tune for stable behavior, use agents only for dynamic work."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Quality Loop",
+      "items": [
+        "Offline evals gate release; online telemetry detects drift, cost growth, and user-facing failure."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cost Lens",
+      "items": [
+        "Every adaptation choice changes token usage, latency, infrastructure, and operational complexity."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  }
+}

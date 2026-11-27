@@ -1,6 +1,7 @@
 # Solidity & Blockchain
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Ethereum & Smart Contracts](#ethereum--smart-contracts)
 2. [EVM Transaction Lifecycle E2E](#evm-transaction-lifecycle-e2e)
 3. [Transaction Revert — What Happens?](#transaction-revert--what-happens)
@@ -13,6 +14,34 @@
 10. [Events & Logging](#events--logging)
 11. [Contract Interactions & Interfaces](#contract-interactions--interfaces)
 12. [Upgradeability Patterns](#upgradeability-patterns)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Evm Transaction Lifecycle](diagrams/evm-transaction-lifecycle.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| What is the EVM transaction lifecycle? | A client signs a transaction, broadcasts it, validators include it in a block, the EVM executes state transitions, and the receipt exposes status, gas used, and logs. Finality depends on later consensus confirmations. | [Ethereum transactions](https://ethereum.org/en/developers/docs/transactions/) |
+| What happens when a transaction reverts? | State changes from that transaction are rolled back, but gas consumed up to the revert is still paid. The transaction can still be included on-chain with failure status. | [Solidity errors](https://docs.soliditylang.org/en/latest/control-structures.html#error-handling) |
+| require vs revert vs assert? | require validates inputs/external conditions, revert explicitly aborts with optional error data, and assert is reserved for internal invariant violations. Modern Solidity commonly uses custom errors for gas-efficient reverts. | [Solidity error handling](https://docs.soliditylang.org/en/latest/control-structures.html#error-handling) |
+| Why is nonce management important? | The nonce orders transactions from an externally owned account and prevents replay. Parallel submission requires explicit nonce tracking or replacement strategy to avoid stuck or conflicting transactions. | [Ethereum accounts](https://ethereum.org/en/developers/docs/accounts/) |
+| How estimate gas safely? | Simulate or estimate execution, add a bounded buffer, monitor base fee and priority fee, and handle replacement transactions. Gas estimation can fail when execution would revert. | [Ethereum gas](https://ethereum.org/en/developers/docs/gas/) |
+| What is reentrancy? | Reentrancy happens when an external call reenters the vulnerable contract before state is updated. Prevent it with checks-effects-interactions, reentrancy guards, and careful external-call design. | [Solidity security considerations](https://docs.soliditylang.org/en/latest/security-considerations.html) |
+| How test smart-contract integration? | Use fast local node tests, contract unit tests, fork tests for real protocol state, and end-to-end tests against ephemeral environments. Test success, revert, nonce, gas, events, and finality behavior. | [Foundry](https://book.getfoundry.sh/), [Hardhat](https://hardhat.org/docs) |
+| Storage vs memory vs calldata? | Storage persists contract state, memory is temporary mutable data during execution, and calldata is read-only input data for external calls. Location affects gas and mutation semantics. | [Solidity data locations](https://docs.soliditylang.org/en/latest/types.html#data-location) |
 
 ---
 

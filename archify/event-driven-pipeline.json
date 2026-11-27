@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Event-Driven Messaging Pipeline",
+    "output": "diagrams/event-driven-pipeline.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "service",
+      "type": "external",
+      "label": "Producer Service",
+      "sublabel": "state change",
+      "explanation": "A service records business state and emits integration events."
+    },
+    {
+      "id": "outbox",
+      "type": "database",
+      "label": "Transactional Outbox",
+      "sublabel": "atomic write",
+      "explanation": "The outbox writes state and intent to publish in one local transaction."
+    },
+    {
+      "id": "broker",
+      "type": "messagebus",
+      "label": "Kafka Broker",
+      "sublabel": "partitioned log",
+      "explanation": "Kafka stores ordered events within partitions and scales consumers by partition."
+    },
+    {
+      "id": "consumer",
+      "type": "backend",
+      "label": "Consumer Group",
+      "sublabel": "parallel processing",
+      "explanation": "Consumer groups process partitions in parallel and commit offsets."
+    },
+    {
+      "id": "schema",
+      "type": "security",
+      "label": "Schema Registry",
+      "sublabel": "compatibility",
+      "explanation": "Schema registry enforces event compatibility and evolution rules."
+    },
+    {
+      "id": "dlq",
+      "type": "database",
+      "label": "Dead Letter Topic",
+      "sublabel": "poison messages",
+      "explanation": "Unprocessable events move to a DLQ after bounded retries."
+    }
+  ],
+  "connections": [
+    {
+      "from": "service",
+      "to": "outbox",
+      "label": "same DB transaction",
+      "variant": "security"
+    },
+    {
+      "from": "outbox",
+      "to": "broker",
+      "label": "publish async",
+      "variant": "emphasis"
+    },
+    {
+      "from": "schema",
+      "to": "broker",
+      "label": "validate compatibility",
+      "variant": "dashed"
+    },
+    {
+      "from": "broker",
+      "to": "consumer",
+      "label": "poll records"
+    },
+    {
+      "from": "consumer",
+      "to": "dlq",
+      "label": "after retry budget",
+      "variant": "dashed"
+    }
+  ]
+}

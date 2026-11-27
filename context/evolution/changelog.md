@@ -1,5 +1,67 @@
 # Changelog
 
+## [2026-11-27] - Interactive Interview Lab and AI Engineering Expansion
+
+### Summary
+
+Transformed the repository from Markdown-only reference sheets into a hybrid interview-preparation platform: canonical Markdown, reference-backed question banks, validated Archify diagrams, a general study app, and a visual System Design Lab.
+
+### Added
+
+**AI engineering track**
+- Added `ai/README.md` and five original English modules based on the public topic outlines of the requested ByteByteGo live tracks.
+- Added `ai/ai-engineering-foundations.md`: LLM lifecycle, decoding, post-training, prompting, RAG, agents, reasoning, evaluation, and local deployment.
+- Added `ai/production-ai-systems.md`: production architecture, pipelines, serving, inference optimization, monitoring, drift, governance, security, and progressive delivery.
+- Added `ai/ai-cost-optimization.md`: tokenomics, telemetry, caching, context compression, routing, distillation, and agent cost-control loops.
+- Added `ai/agentic-engineering-claude-code.md`: agentic loops, permissions, memory, skills, MCP, hooks, parallel agents, worktrees, and validation harnesses.
+- Added `ai/ai-product-engineering-youtube.md`: AI-assisted product decomposition, video-product architecture, auth/upload/storage, generated media, multimodal embeddings, pgvector search, deployment, analytics, and testing.
+- Added interview question banks with answer previews and references across the five AI modules.
+
+**Interview readiness across legacy topics**
+- Added a standardized “How to Use This File in Interviews” section to all 12 existing topic files.
+- Added topic-specific interview question banks to all 12 files.
+- Added concise answer previews and authoritative references for each bank question.
+- Added extra system-design questions for notification systems and chat systems.
+
+**Archify visual layer**
+- Added five validated AI architecture artifacts: foundations map, production AI platform, cost-control loop, agentic engineering loop, and AI video-product architecture.
+- Added twelve validated topic architecture artifacts covering Java runtime, Java concurrency, Spring request/transaction flow, microservices, system-design scaling, distributed consensus, Kubernetes, design patterns, database/cache, event-driven messaging, EVM transactions, and Kotlin coroutines.
+- Linked the artifacts from the corresponding canonical Markdown files.
+
+**Interactive study platform**
+- Added root `index.html` redirect.
+- Added `app/index.html`: dependency-free general study experience inspired by step-through learning applications.
+- Added `app/system-design.html`: progressive visual architecture scenarios inspired by interactive system-design learning.
+- Added search, hash-based deep links, keyboard navigation, hidden answer previews, reference links, deep-dive sections, local progress tracking, dark/light theme, and embedded diagrams.
+- Added guided scenarios for scaling request path, URL shortener, distributed rate limiter, notification system, and chat system.
+
+**Tooling**
+- Added `tools/build_study_data.py` to generate `app/assets/data.js` from canonical Markdown question banks and sections.
+- Added `tools/validate_study_platform.py` to validate internal links, question-bank integrity, diagram references, and required app assets.
+
+### Changed
+
+- Rewrote `README.md` as the platform entrypoint.
+- Rewrote `context/intent/project-intent.md` for the hybrid Markdown + interactive platform model.
+- Added `context/intent/feature-ai-engineering.md`.
+- Appended interview-readiness updates to existing feature intent files.
+- Updated `context/decisions/005-interactive-ai-study-platform.md` with the final `app/` implementation layout.
+- Updated `AGENTS.md` project structure, diagram guidance, and validation workflow.
+- Updated `IMPLEMENTATION_PLAN.md` completion status and final file layout.
+
+### Validation
+
+- `python3 tools/build_study_data.py` generated 17 app topics, 216 interview questions, and 163 deep-dive sections.
+- `python3 tools/validate_study_platform.py` passed.
+- `node --check app/assets/study.js` passed.
+- `node --check app/assets/design.js` passed.
+- Static pages were smoke-tested through a local HTTP server and headless Chrome screenshots.
+
+### Source Integrity
+
+The public ByteByteGo pages were used only as topic outlines. The AI explanations are original study notes backed by primary references, papers, or official documentation; proprietary course material was not copied.
+
+
 ## [2026-04-15] - Second Comprehensive Rewrite: Maximum Depth + Kotlin Update
 
 ### Summary

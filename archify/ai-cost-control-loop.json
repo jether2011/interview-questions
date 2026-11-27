@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "title": "AI Cost Control Loop",
+    "output": "diagrams/ai-cost-control-loop.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "requests",
+      "type": "external",
+      "label": "Product Requests",
+      "sublabel": "features, tenants, users",
+      "explanation": "Cost starts at product demand. Attribute every request to feature, tenant, workflow, and outcome.",
+      "pos": [
+        40,
+        80
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "security",
+      "label": "LLM Gateway",
+      "sublabel": "budgets + routing + telemetry",
+      "explanation": "The gateway centralizes provider access, budgets, routing, caching, fallback, and cost telemetry.",
+      "pos": [
+        250,
+        80
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Cache Layer",
+      "sublabel": "exact, semantic, provider prefix",
+      "explanation": "Caches avoid repeated model work. Semantic caches need permission scoping, thresholds, verifier checks, and staleness controls.",
+      "pos": [
+        450,
+        80
+      ]
+    },
+    {
+      "id": "compress",
+      "type": "backend",
+      "label": "Context Compression",
+      "sublabel": "prune, compact, external memory",
+      "explanation": "Compression removes stale tool output and redundant history while preserving goals, constraints, errors, and authoritative state.",
+      "pos": [
+        668,
+        80
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Model Router",
+      "sublabel": "rules + difficulty prediction",
+      "explanation": "Routers choose the cheapest model expected to satisfy quality. Cascades escalate only when confidence or verification fails.",
+      "pos": [
+        900,
+        240
+      ]
+    },
+    {
+      "id": "cheap",
+      "type": "cloud",
+      "label": "Small / Cheap Models",
+      "sublabel": "high-volume simple tasks",
+      "explanation": "Small models handle classification, extraction, routing, and straightforward generation at lower cost.",
+      "pos": [
+        900,
+        400
+      ]
+    },
+    {
+      "id": "strong",
+      "type": "cloud",
+      "label": "Frontier Models",
+      "sublabel": "difficult or high-risk tasks",
+      "explanation": "Frontier models are reserved for tasks where their quality benefit exceeds token, latency, and verification cost.",
+      "pos": [
+        1100,
+        400
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "messagebus",
+      "label": "Tools + Retrieval",
+      "sublabel": "APIs, vector search, workflows",
+      "explanation": "Tools and retrieval add their own cost and can amplify token use through verbose observations.",
+      "pos": [
+        668,
+        400
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Cost Observability",
+      "sublabel": "tokens, TTFT, latency, outcome",
+      "explanation": "Telemetry captures model, prompt version, token types, latency, cache status, tool count, cost, and task outcome.",
+      "pos": [
+        900,
+        560
+      ]
+    },
+    {
+      "id": "analytics",
+      "type": "database",
+      "label": "Unit Economics",
+      "sublabel": "cost per successful task",
+      "explanation": "Unit economics include retries, failed tasks, evals, guardrails, tools, and infrastructure\u2014not just list token price.",
+      "pos": [
+        500,
+        720
+      ]
+    },
+    {
+      "id": "optimize",
+      "type": "security",
+      "label": "Optimization Backlog",
+      "sublabel": "ROI-ranked changes + gates",
+      "explanation": "Optimizations ship behind quality evals and progressive rollout. Cost reduction that damages outcomes is not savings.",
+      "pos": [
+        250,
+        720
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "requests",
+      "to": "gateway",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gateway",
+      "to": "cache",
+      "label": "lookup"
+    },
+    {
+      "from": "cache",
+      "to": "compress",
+      "label": "miss"
+    },
+    {
+      "from": "compress",
+      "to": "router",
+      "label": "compact input"
+    },
+    {
+      "from": "router",
+      "to": "cheap",
+      "label": "easy",
+      "variant": "emphasis"
+    },
+    {
+      "from": "router",
+      "to": "strong",
+      "label": "difficult / escalated"
+    },
+    {
+      "from": "cheap",
+      "to": "strong",
+      "label": "cascade escalation",
+      "variant": "dashed"
+    },
+    {
+      "from": "router",
+      "to": "tools",
+      "label": "required evidence/actions"
+    },
+    {
+      "from": "tools",
+      "to": "compress",
+      "label": "verbose observations",
+      "variant": "dashed"
+    },
+    {
+      "from": "cheap",
+      "to": "obs",
+      "label": "usage + outcome",
+      "variant": "dashed"
+    },
+    {
+      "from": "strong",
+      "to": "obs",
+      "label": "usage + outcome",
+      "variant": "dashed"
+    },
+    {
+      "from": "gateway",
+      "to": "obs",
+      "label": "spans + attribution",
+      "variant": "dashed"
+    },
+    {
+      "from": "obs",
+      "to": "analytics",
+      "label": "aggregate"
+    },
+    {
+      "from": "analytics",
+      "to": "optimize",
+      "label": "top drivers"
+    },
+    {
+      "from": "optimize",
+      "to": "gateway",
+      "label": "policy + routing changes",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Measure First",
+      "items": [
+        "Optimize only after identifying top cost drivers, cache hit rate, waste rate, context distribution, and cost per successful task."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Highest ROI",
+      "items": [
+        "Remove unnecessary calls, shorten outputs, cache repeated work, compress context, then route or distill."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Quality Guardrail",
+      "items": [
+        "Every cost optimization needs offline evals and online rollback gates. False cache hits can be correctness or privacy incidents."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  }
+}

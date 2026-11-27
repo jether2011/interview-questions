@@ -1,6 +1,7 @@
 # System Design
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Interview Framework](#interview-framework)
 2. [Availability, SLA, SLO, SLI](#availability-sla-slo-sli)
 3. [Scalability](#scalability)
@@ -14,6 +15,36 @@
 11. [Design: Rate Limiter](#design-rate-limiter)
 12. [Design: Notification System](#design-notification-system)
 13. [Design: Chat System](#design-chat-system)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [System Design Scaling Path](diagrams/system-design-scaling-path.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| How do you structure a system design interview answer? | Clarify requirements, estimate scale, draw the high-level design, deep dive critical components, then analyze bottlenecks and trade-offs. Keep the design iterative and state assumptions explicitly. | [AWS architecture center](https://aws.amazon.com/architecture/) |
+| SLA vs SLO vs SLI? | SLI is the measured indicator, SLO is the internal target, and SLA is the external customer commitment. Error budget is the allowed unreliability derived from the SLO. | [Google SRE](https://sre.google/sre-book/service-level-objectives/) |
+| What does CAP really mean? | During a network partition, a system must choose between consistency and availability. It is not a general pick-two slogan; behavior outside partitions is a separate latency/consistency trade-off captured by PACELC. | [CAP theorem paper](https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf) |
+| Horizontal vs vertical scaling? | Vertical scaling increases machine size and is simple but capped; horizontal scaling adds machines and requires statelessness, load balancing, shared external state, and failure handling. | [AWS reliability pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html) |
+| Cache-aside vs write-through? | Cache-aside loads into cache on a miss and can serve stale data; write-through updates cache and database synchronously, improving consistency at the cost of write latency. | [AWS caching patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/caching.html) |
+| Why use consistent hashing? | It maps keys and nodes onto a hash ring so adding or removing a node redistributes only a small portion of keys instead of remapping nearly everything. Virtual nodes improve balance. | [Consistent hashing paper](https://people.eecs.berkeley.edu/~sylvia/papers/consistenthashing.pdf) |
+| How design a URL shortener at scale? | Use a unique key-generation strategy, fast key-value lookup, write persistence, cache hot redirects, asynchronous analytics, and capacity estimates. Discuss collisions, abuse, expiration, and read/write ratio. | [System design primer](https://github.com/donnemartin/system-design-primer) |
+| How implement distributed rate limiting? | Keep shared atomic counters or tokens in Redis and use algorithms such as token bucket or sliding window. The limiter must fail closed or open deliberately and handle clock skew and burst policy. | [Redis rate limiting](https://redis.io/learn/develop/java/spring/rate-limiting) |
+| How design a notification system at scale? | Accept notification requests through an API, buffer work in priority queues, route by user preference and channel, render templates, isolate provider integrations in workers, use bounded retries and DLQs, and record delivery status. | [AWS SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) |
+| How design a chat system? | Use persistent connections for realtime delivery, a durable ordered message store for canonical history, fan-out for online recipients, push notifications for offline users, approximate presence, partitioning by conversation or user, and explicit duplicate/ordering semantics. | [WebSockets RFC](https://datatracker.ietf.org/doc/html/rfc6455), [Kafka design](https://kafka.apache.org/documentation/#design) |
 
 ---
 

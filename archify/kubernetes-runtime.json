@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Kubernetes Runtime Architecture",
+    "output": "diagrams/kubernetes-runtime.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User Traffic",
+      "sublabel": "HTTPS",
+      "explanation": "Traffic enters the cluster through ingress or a cloud load balancer."
+    },
+    {
+      "id": "ingress",
+      "type": "security",
+      "label": "Ingress / Gateway",
+      "sublabel": "TLS + routing",
+      "explanation": "Ingress routes external traffic to cluster services."
+    },
+    {
+      "id": "svc",
+      "type": "messagebus",
+      "label": "Service",
+      "sublabel": "stable virtual IP",
+      "explanation": "A Service provides stable discovery and load balancing across pod endpoints."
+    },
+    {
+      "id": "pods",
+      "type": "backend",
+      "label": "Application Pods",
+      "sublabel": "ephemeral replicas",
+      "explanation": "Pods are ephemeral workload units scheduled across nodes."
+    },
+    {
+      "id": "nodes",
+      "type": "cloud",
+      "label": "Worker Nodes",
+      "sublabel": "compute capacity",
+      "explanation": "Nodes provide CPU, memory, networking, and container runtime capacity."
+    },
+    {
+      "id": "control",
+      "type": "security",
+      "label": "Control Plane",
+      "sublabel": "API + scheduler + controllers",
+      "explanation": "The control plane reconciles desired state: API server, etcd, scheduler, and controllers."
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "Config + Secrets",
+      "sublabel": "externalized configuration",
+      "explanation": "Configuration and secrets are injected into workloads without baking environment-specific values into images."
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "ingress",
+      "label": "HTTPS"
+    },
+    {
+      "from": "ingress",
+      "to": "svc",
+      "label": "route"
+    },
+    {
+      "from": "svc",
+      "to": "pods",
+      "label": "endpoints",
+      "variant": "emphasis"
+    },
+    {
+      "from": "pods",
+      "to": "nodes",
+      "label": "scheduled on"
+    },
+    {
+      "from": "control",
+      "to": "nodes",
+      "label": "reconcile desired state",
+      "variant": "security"
+    },
+    {
+      "from": "config",
+      "to": "pods",
+      "label": "env / volumes",
+      "variant": "dashed"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "title": "AI Video Product Architecture",
+    "output": "diagrams/ai-video-product-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Viewers + Creators",
+      "sublabel": "watch, upload, search, subscribe",
+      "explanation": "Users interact with home, watch, channel, search, shorts, subscriptions, and upload/admin surfaces."
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Next.js Web App",
+      "sublabel": "server + client rendering",
+      "explanation": "The web app renders product surfaces, calls backend APIs, handles player state, and emits watch events."
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "AuthN + AuthZ",
+      "sublabel": "sessions, user/channel ownership",
+      "explanation": "Authentication identifies users; authorization controls channel ownership, upload, publish, and admin actions."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL + pgvector",
+      "sublabel": "metadata + embeddings",
+      "explanation": "Postgres stores users, channels, videos, watch events, likes, subscriptions, and vector embeddings for MVP retrieval."
+    },
+    {
+      "id": "storage",
+      "type": "cloud",
+      "label": "Object Storage + CDN",
+      "sublabel": "video, thumbnails, images",
+      "explanation": "Large media assets are stored as objects and delivered through a CDN for latency and bandwidth efficiency."
+    },
+    {
+      "id": "upload",
+      "type": "backend",
+      "label": "Upload Pipeline",
+      "sublabel": "validation, processing, publish",
+      "explanation": "Upload accepts creator media, validates it, creates processing state, stores assets, and publishes metadata after processing."
+    },
+    {
+      "id": "generation",
+      "type": "backend",
+      "label": "GenAI Content Pipeline",
+      "sublabel": "plan, images, video, provenance",
+      "explanation": "The generation pipeline creates concepts, consistent keyframes, media artifacts, cost records, provenance, and publishing metadata."
+    },
+    {
+      "id": "workers",
+      "type": "messagebus",
+      "label": "Async Workers",
+      "sublabel": "transcode, thumbnails, indexing",
+      "explanation": "Long-running media processing and embedding jobs run asynchronously so user requests remain responsive."
+    },
+    {
+      "id": "embeddings",
+      "type": "backend",
+      "label": "Embedding Workers",
+      "sublabel": "text + image + multimodal vectors",
+      "explanation": "Embedding workers vectorize titles, descriptions, thumbnails, and optionally video representations with model version metadata."
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Search + Related",
+      "sublabel": "pgvector ANN + ranking signals",
+      "explanation": "Search embeds the query and retrieves nearest neighbors. Related videos use the current video vector plus freshness, popularity, and diversity."
+    },
+    {
+      "id": "analytics",
+      "type": "database",
+      "label": "Watch Analytics",
+      "sublabel": "events, aggregation, admin",
+      "explanation": "Watch-time events are batched, validated, deduplicated, aggregated, and exposed through operational dashboards."
+    },
+    {
+      "id": "tests",
+      "type": "security",
+      "label": "Validation Harness",
+      "sublabel": "unit, integration, Playwright",
+      "explanation": "Automated tests verify rendering, upload, search, permissions, analytics events, and browser behavior."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "trusted application backend",
+      "wraps": [
+        "auth",
+        "db",
+        "upload",
+        "generation",
+        "workers",
+        "embeddings",
+        "search",
+        "analytics"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "from": "users",
+      "to": "web",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "from": "web",
+      "to": "auth",
+      "label": "session + permissions",
+      "variant": "security"
+    },
+    {
+      "from": "web",
+      "to": "db",
+      "label": "metadata queries"
+    },
+    {
+      "from": "web",
+      "to": "storage",
+      "label": "play media",
+      "variant": "emphasis"
+    },
+    {
+      "from": "users",
+      "to": "upload",
+      "label": "creator upload"
+    },
+    {
+      "from": "upload",
+      "to": "storage",
+      "label": "store asset"
+    },
+    {
+      "from": "upload",
+      "to": "db",
+      "label": "video status"
+    },
+    {
+      "from": "upload",
+      "to": "workers",
+      "label": "process async",
+      "variant": "dashed"
+    },
+    {
+      "from": "generation",
+      "to": "storage",
+      "label": "generated media"
+    },
+    {
+      "from": "generation",
+      "to": "db",
+      "label": "provenance + metadata"
+    },
+    {
+      "from": "workers",
+      "to": "storage",
+      "label": "transcode + thumbnails"
+    },
+    {
+      "from": "workers",
+      "to": "db",
+      "label": "publish state"
+    },
+    {
+      "from": "db",
+      "to": "embeddings",
+      "label": "new content"
+    },
+    {
+      "from": "embeddings",
+      "to": "db",
+      "label": "vectors + model version"
+    },
+    {
+      "from": "web",
+      "to": "search",
+      "label": "query / current video"
+    },
+    {
+      "from": "search",
+      "to": "db",
+      "label": "vector + metadata search"
+    },
+    {
+      "from": "web",
+      "to": "analytics",
+      "label": "watch events",
+      "variant": "dashed"
+    },
+    {
+      "from": "tests",
+      "to": "web",
+      "label": "browser verification",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "MVP Boundary",
+      "items": [
+        "A clone teaches decomposition, data flow, embeddings, upload, and deployment; it does not reproduce YouTube-scale infrastructure."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Discovery Baseline",
+      "items": [
+        "Embeddings power semantic search and related videos. Real recommenders add multi-stage ranking, user context, feedback, and exploration."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Async Media",
+      "items": [
+        "Upload acknowledgment is fast; processing, generation, thumbnails, and indexing complete asynchronously."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  }
+}

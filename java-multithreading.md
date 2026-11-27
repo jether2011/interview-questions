@@ -1,6 +1,7 @@
 # Java Multithreading & Concurrency
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Thread Lifecycle](#thread-lifecycle)
 2. [Creating Threads](#creating-threads)
 3. [synchronized & Locks](#synchronized--locks)
@@ -15,6 +16,34 @@
 12. [Handle 10,000 Requests in a Java Microservice](#handle-10000-requests-in-a-java-microservice)
 13. [Race Conditions in Distributed Environments](#race-conditions-in-distributed-environments)
 14. [Fork/Join Framework](#forkjoin-framework)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Java Concurrency Model](diagrams/java-concurrency-model.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| What happens when threads contend for a lock? | Threads that cannot acquire the monitor or lock block or park, creating context switches and reduced parallelism. As contention grows, throughput can fall even when CPU is underutilized. | [Java concurrency](https://docs.oracle.com/javase/tutorial/essential/concurrency/) |
+| synchronized vs ReentrantLock? | synchronized is simpler and JVM-managed; ReentrantLock adds explicit lock/unlock, tryLock, timed waits, fairness options, and multiple conditions. Prefer synchronized unless the extra control is required. | [ReentrantLock API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) |
+| What does volatile guarantee? | volatile guarantees visibility and ordering around the volatile variable, but not atomicity for compound operations such as increment. Use atomics or locks for read-modify-write sequences. | [JLS memory model](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) |
+| What is the Java Memory Model? | It defines when actions in one thread become visible and ordered relative to actions in another through happens-before relationships. Without correct synchronization, threads can observe stale or partially ordered state. | [JLS chapter 17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) |
+| CountDownLatch vs CyclicBarrier? | CountDownLatch is a one-shot wait for N events; CyclicBarrier lets a fixed group of threads wait for each other at a reusable synchronization point. | [java.util.concurrent](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html) |
+| How do you prevent deadlock? | Establish a global lock ordering, keep critical sections small, avoid calling alien code while holding locks, use timeouts, and detect cycles in diagnostics. The most reliable strategy is prevention by ordering. | [Java concurrency tutorial](https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html) |
+| How do virtual threads change server design? | Virtual threads make blocking-style code cheap enough for high concurrency because the JVM schedules many virtual threads over fewer carrier threads. They do not remove the need for backpressure, pool sizing, or correct synchronization. | [JEP 444](https://openjdk.org/jeps/444) |
+| How handle 10k RPS in Java? | First measure the bottleneck. Typical answers combine horizontal scaling, connection/thread-pool tuning, nonblocking IO or virtual threads, caching, async work, backpressure, and database capacity planning. | [Java performance](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html) |
 
 ---
 

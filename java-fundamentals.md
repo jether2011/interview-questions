@@ -1,6 +1,7 @@
 # Java Fundamentals
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Tell Me About Yourself](#tell-me-about-yourself)
 2. [OOP — 4 Pillars](#oop--4-pillars)
 3. [Polymorphism](#polymorphism)
@@ -21,6 +22,34 @@
 18. [equals() & hashCode() Contract](#equals--hashcode-contract)
 19. [Immutable Classes](#immutable-classes)
 20. [JVM Memory & GC](#jvm-memory--gc)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Java Fundamentals Runtime](diagrams/java-fundamentals-runtime.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| What are the four pillars of OOP? | Encapsulation hides state behind controlled access, inheritance reuses behavior through an is-a relationship, polymorphism lets one interface have multiple implementations, and abstraction exposes essential behavior while hiding detail. | [Oracle Java tutorials](https://docs.oracle.com/javase/tutorial/java/concepts/) |
+| Abstract class vs interface? | Use an abstract class when closely related types share state or implementation; use an interface for a capability contract that unrelated types can implement. Java interfaces can have default and static methods, but they do not represent object state in the same way. | [Java interfaces](https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html) |
+| How does HashMap work internally? | HashMap hashes the key, selects a bucket, and resolves collisions with linked nodes that can treeify when buckets become large. Capacity, load factor, hash quality, and resizing drive performance. | [HashMap API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) |
+| Why override equals and hashCode together? | Equal objects must produce equal hash codes or hash-based collections will look in the wrong bucket and fail to find logically equal keys. The reverse is not required: equal hash codes do not imply equality. | [Object contract](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html) |
+| Checked vs unchecked exceptions? | Checked exceptions are recoverable conditions enforced by the compiler, while unchecked exceptions usually indicate programming errors or runtime failures. Modern Java design favors using checked exceptions sparingly for genuinely recoverable external conditions. | [Java exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/) |
+| How does polymorphism work in Java? | The compiler validates the method against the reference type, while the JVM dispatches instance methods dynamically based on the runtime object type. Overloading is compile-time selection; overriding is runtime dispatch. | [Java inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html) |
+| Why does Java avoid multiple class inheritance? | It avoids the diamond ambiguity where two parent classes provide conflicting implementations. Interfaces can be multiple-inherited because Java defines explicit conflict-resolution rules for default methods. | [Java language specification](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) |
+| map vs flatMap in streams? | map transforms each element one-to-one; flatMap transforms each element into a stream and flattens those streams into one. Use flatMap for nested or optional-like structures. | [Stream API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html) |
 
 ---
 

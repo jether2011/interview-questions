@@ -138,6 +138,13 @@ These are the topics interviewers most frequently ask about:
 - [Pattern: Q&A Format](../knowledge/patterns/qa-format.md)
 - [Pattern: Code Examples](../knowledge/patterns/code-examples.md)
 
+## Interview-Readiness Update (2026-11-27)
+
+- Added a curated interview question bank to the canonical Markdown file.
+- Each question now has a concise answer preview and authoritative references.
+- Added or linked a validated Archify visual artifact for the topic.
+- The topic is included in the dependency-free interactive study app with progress tracking, hidden answer previews, and deep-dive navigation.
+
 ## Status
 
 - **Created**: 2026-01-19 (Phase: Intent)

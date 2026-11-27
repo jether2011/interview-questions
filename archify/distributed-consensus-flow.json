@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Distributed Consensus and Fault Tolerance",
+    "output": "diagrams/distributed-consensus-flow.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client Request",
+      "sublabel": "write or read",
+      "explanation": "Clients need consistent results despite partial node and network failures."
+    },
+    {
+      "id": "leader",
+      "type": "backend",
+      "label": "Consensus Leader",
+      "sublabel": "serialize writes",
+      "explanation": "A leader proposes log entries and coordinates replication."
+    },
+    {
+      "id": "followers",
+      "type": "backend",
+      "label": "Follower Quorum",
+      "sublabel": "majority replication",
+      "explanation": "A majority must persist entries before commit in quorum-based consensus."
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Replicated Log",
+      "sublabel": "ordered operations",
+      "explanation": "The replicated log gives replicas the same operation order."
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": "State Machines",
+      "sublabel": "deterministic apply",
+      "explanation": "Each correct replica applies the same log sequence to reach the same state."
+    },
+    {
+      "id": "protect",
+      "type": "security",
+      "label": "Failure Controls",
+      "sublabel": "timeouts + retries + bulkheads",
+      "explanation": "Fault-tolerance controls contain partial failures and prevent retry amplification."
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "leader",
+      "label": "request"
+    },
+    {
+      "from": "leader",
+      "to": "followers",
+      "label": "append entries",
+      "variant": "emphasis"
+    },
+    {
+      "from": "followers",
+      "to": "log",
+      "label": "persist quorum"
+    },
+    {
+      "from": "log",
+      "to": "state",
+      "label": "commit order"
+    },
+    {
+      "from": "leader",
+      "to": "protect",
+      "label": "bound retries",
+      "variant": "security"
+    },
+    {
+      "from": "protect",
+      "to": "state",
+      "label": "isolate failure",
+      "variant": "dashed"
+    }
+  ]
+}

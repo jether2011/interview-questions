@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Java Runtime and Object Model",
+    "output": "diagrams/java-fundamentals-runtime.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "src",
+      "type": "external",
+      "label": "Java Source",
+      "sublabel": "types + objects",
+      "explanation": "Java source expresses classes, interfaces, generics, exceptions, and object relationships."
+    },
+    {
+      "id": "javac",
+      "type": "backend",
+      "label": "javac",
+      "sublabel": "compile-time checks",
+      "explanation": "The compiler checks types, overloads, checked exceptions, and generic constraints."
+    },
+    {
+      "id": "bytecode",
+      "type": "database",
+      "label": "Bytecode",
+      "sublabel": "portable class files",
+      "explanation": "Bytecode is the portable instruction format executed by the JVM."
+    },
+    {
+      "id": "jvm",
+      "type": "backend",
+      "label": "JVM",
+      "sublabel": "classloading + execution",
+      "explanation": "The JVM loads classes, verifies bytecode, and executes or compiles hot methods."
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "Heap + Stack",
+      "sublabel": "objects + frames",
+      "explanation": "Objects live in the heap; method frames and local references live on thread stacks."
+    },
+    {
+      "id": "gc",
+      "type": "cloud",
+      "label": "Garbage Collector",
+      "sublabel": "automatic reclamation",
+      "explanation": "The GC reclaims unreachable objects and influences pause time and throughput."
+    }
+  ],
+  "connections": [
+    {
+      "from": "src",
+      "to": "javac",
+      "label": "compile"
+    },
+    {
+      "from": "javac",
+      "to": "bytecode",
+      "label": "emit"
+    },
+    {
+      "from": "bytecode",
+      "to": "jvm",
+      "label": "load + verify"
+    },
+    {
+      "from": "jvm",
+      "to": "memory",
+      "label": "allocate"
+    },
+    {
+      "from": "memory",
+      "to": "gc",
+      "label": "unreachable objects",
+      "variant": "dashed"
+    }
+  ]
+}

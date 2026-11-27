@@ -1,6 +1,7 @@
 # Distributed Systems & Architecture
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Fundamentals](#fundamentals)
 2. [CAP, PACELC & Consistency Models](#cap-pacelc--consistency-models)
 3. [Consensus Algorithms](#consensus-algorithms)
@@ -10,6 +11,34 @@
 7. [Distributed Transactions](#distributed-transactions)
 8. [Data Structures for Distribution](#data-structures-for-distribution)
 9. [Architectural Patterns](#architectural-patterns)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Distributed Consensus Flow](diagrams/distributed-consensus-flow.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| Why are distributed systems hard? | Networks are unreliable and latency is nonzero, nodes fail independently, clocks are imperfect, and state can diverge. Correct design must assume partial failure rather than treating remote calls like local calls. | [Fallacies of distributed computing](https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing) |
+| CP vs AP systems? | CP systems prefer consistency and may reject operations during partitions; AP systems remain available and reconcile divergence later. The choice depends on business cost of stale or conflicting data. | [PACELC paper](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf) |
+| How does Raft achieve consensus? | Raft elects a leader, replicates log entries to a majority, and commits entries only after quorum acknowledgment. Leader election and log matching preserve safety across failures. | [Raft paper](https://raft.github.io/raft.pdf) |
+| Why is idempotency essential? | Retries are inevitable in distributed systems, so operations must be safe to perform more than once. Idempotency keys and unique constraints convert uncertain retries into controlled duplicates. | [Stripe idempotent APIs](https://stripe.com/docs/api/idempotent_requests) |
+| At-most-once vs at-least-once vs exactly-once? | At-most-once can lose messages, at-least-once can duplicate them, and exactly-once semantics require transactional coordination or careful deduplication within a bounded scope. In practice consumers still need idempotency. | [Kafka semantics](https://kafka.apache.org/documentation/#semantics) |
+| What is the bulkhead pattern? | It isolates resources such as thread pools, connections, queues, or tenants so one failing dependency or workload cannot consume everything. Bulkheads contain failure rather than preventing it. | [AWS bulkhead guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/bulkhead.html) |
+| Why not use wall-clock time for ordering? | Clocks drift and can move backward, so timestamps do not create reliable causal ordering. Logical clocks, hybrid clocks, version vectors, or consensus-generated ordering are safer depending on the requirement. | [Spanner TrueTime](https://cloud.google.com/spanner/docs/true-time-external-consistency) |
+| How prevent cascade failures? | Use timeouts, bounded retries with jitter, circuit breakers, bulkheads, load shedding, queues, backpressure, and graceful degradation. Retry storms often amplify outages more than the original failure. | [AWS retries guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/timeouts-retries-and-backoff-with-jitter.html) |
 
 ---
 

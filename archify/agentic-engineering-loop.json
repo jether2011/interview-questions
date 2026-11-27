@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "title": "Agentic Engineering Loop",
+    "output": "diagrams/agentic-engineering-loop.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "engineer",
+      "type": "external",
+      "label": "Engineer",
+      "sublabel": "intent, constraints, review",
+      "explanation": "The human defines goals, non-goals, architecture constraints, risk boundaries, and final acceptance."
+    },
+    {
+      "id": "brief",
+      "type": "frontend",
+      "label": "Scoped Brief",
+      "sublabel": "goal + files + validation",
+      "explanation": "Good tasks are small, independently verifiable, and explicit about ownership, contracts, commands, and rollback conditions."
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "Curated Memory",
+      "sublabel": "rules, decisions, second brain",
+      "explanation": "Persistent memory contains project truth, decisions, commands, and lessons. It is curated and lazy-loaded, not a transcript dump."
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "Coding Agent",
+      "sublabel": "gather \u2192 act \u2192 verify",
+      "explanation": "The agent gathers repository evidence, plans a bounded step, acts through tools, observes results, and verifies before stopping."
+    },
+    {
+      "id": "permissions",
+      "type": "security",
+      "label": "Permission Gate",
+      "sublabel": "read, edit, execute, approve",
+      "explanation": "Permissions restrict autonomy. High-risk commands and external side effects require approval or are blocked."
+    },
+    {
+      "id": "tools",
+      "type": "messagebus",
+      "label": "Agentic Tools",
+      "sublabel": "shell, browser, MCP, CLIs",
+      "explanation": "Tools expose structured capabilities. Tool output must be concise, authorized, validated, and cost-aware."
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "Repository + Worktree",
+      "sublabel": "isolated reviewable diff",
+      "explanation": "Worktrees isolate parallel changes. The output is a reviewable diff, not an opaque chat transcript."
+    },
+    {
+      "id": "hooks",
+      "type": "security",
+      "label": "Hooks + Harness",
+      "sublabel": "tests, lint, build, browser checks",
+      "explanation": "Hooks and validation harnesses automate feedback so the agent can self-correct without a human manually pasting errors."
+    },
+    {
+      "id": "evidence",
+      "type": "cloud",
+      "label": "Validation Evidence",
+      "sublabel": "logs, screenshots, traces, tests",
+      "explanation": "Evidence proves behavior: test output, console logs, screenshots, API responses, and build results."
+    },
+    {
+      "id": "review",
+      "type": "frontend",
+      "label": "PR Review",
+      "sublabel": "small diff + risk + evidence",
+      "explanation": "Human review remains accountable. Small scoped diffs and attached evidence reduce the review bottleneck."
+    },
+    {
+      "id": "compound",
+      "type": "backend",
+      "label": "Compound Improvement",
+      "sublabel": "new rules, tests, skills",
+      "explanation": "Every completed task should improve future work through better rules, tests, skills, memory, or harness automation."
+    }
+  ],
+  "connections": [
+    {
+      "from": "engineer",
+      "to": "brief",
+      "label": "define scope"
+    },
+    {
+      "from": "memory",
+      "to": "agent",
+      "label": "lazy-loaded context",
+      "variant": "dashed"
+    },
+    {
+      "from": "brief",
+      "to": "agent",
+      "label": "goal + constraints",
+      "variant": "emphasis"
+    },
+    {
+      "from": "agent",
+      "to": "permissions",
+      "label": "requested action"
+    },
+    {
+      "from": "permissions",
+      "to": "tools",
+      "label": "authorized call",
+      "variant": "security"
+    },
+    {
+      "from": "tools",
+      "to": "repo",
+      "label": "edit / execute"
+    },
+    {
+      "from": "repo",
+      "to": "hooks",
+      "label": "changed diff"
+    },
+    {
+      "from": "hooks",
+      "to": "evidence",
+      "label": "run validation"
+    },
+    {
+      "from": "evidence",
+      "to": "agent",
+      "label": "pass/fail feedback",
+      "variant": "emphasis"
+    },
+    {
+      "from": "evidence",
+      "to": "review",
+      "label": "proof attached"
+    },
+    {
+      "from": "repo",
+      "to": "review",
+      "label": "reviewable diff",
+      "variant": "emphasis"
+    },
+    {
+      "from": "engineer",
+      "to": "review",
+      "label": "accept / request changes"
+    },
+    {
+      "from": "review",
+      "to": "compound",
+      "label": "lesson learned"
+    },
+    {
+      "from": "compound",
+      "to": "memory",
+      "label": "curate rule / skill / test",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Control Loop",
+      "items": [
+        "Gather evidence, act within permissions, verify with deterministic checks, then stop or repair."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Compound Engineering",
+      "items": [
+        "The final artifact is not only code. It includes better rules, tests, skills, memory, and harnesses."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Human Accountability",
+      "items": [
+        "Agents can validate work, but humans own intent, risk acceptance, architecture, and final review."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  }
+}

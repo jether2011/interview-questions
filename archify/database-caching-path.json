@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Database and Cache Request Path",
+    "output": "diagrams/database-caching-path.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "app",
+      "type": "external",
+      "label": "Application",
+      "sublabel": "read / write",
+      "explanation": "Applications need low-latency reads and correct durable writes."
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Redis Cache",
+      "sublabel": "hot data",
+      "explanation": "Cache serves hot reads and can hold ephemeral shared state."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL Primary",
+      "sublabel": "durable writes",
+      "explanation": "The primary database owns transactional writes and constraints."
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Indexes",
+      "sublabel": "B-tree + covering",
+      "explanation": "Indexes reduce IO for selective access paths but increase write cost."
+    },
+    {
+      "id": "replica",
+      "type": "database",
+      "label": "Read Replica",
+      "sublabel": "read scaling",
+      "explanation": "Replicas offload reads but introduce replication lag."
+    },
+    {
+      "id": "tx",
+      "type": "security",
+      "label": "MVCC + Locks",
+      "sublabel": "isolation control",
+      "explanation": "Transactions use MVCC, locks, and isolation levels to preserve correctness."
+    }
+  ],
+  "connections": [
+    {
+      "from": "app",
+      "to": "cache",
+      "label": "lookup"
+    },
+    {
+      "from": "cache",
+      "to": "app",
+      "label": "hit"
+    },
+    {
+      "from": "cache",
+      "to": "db",
+      "label": "miss / write-through",
+      "variant": "dashed"
+    },
+    {
+      "from": "app",
+      "to": "tx",
+      "label": "transaction"
+    },
+    {
+      "from": "tx",
+      "to": "db",
+      "label": "commit",
+      "variant": "security"
+    },
+    {
+      "from": "db",
+      "to": "index",
+      "label": "query access path"
+    },
+    {
+      "from": "db",
+      "to": "replica",
+      "label": "replication",
+      "variant": "dashed"
+    }
+  ]
+}

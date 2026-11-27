@@ -1,6 +1,7 @@
 # Microservices Architecture & Patterns
 
 ## Table of Contents
+- [Interview Question Bank](#interview-question-bank)
 1. [Advantages of Microservices](#advantages-of-microservices)
 2. [Service Discovery](#service-discovery)
 3. [API Gateway](#api-gateway)
@@ -12,6 +13,34 @@
 9. [CQRS & Event Sourcing](#cqrs--event-sourcing)
 10. [Distributed Tracing & Observability](#distributed-tracing--observability)
 11. [Security in Microservices](#security-in-microservices)
+
+---
+
+<!-- interview-bank-v1 -->
+Interactive Archify diagram: [Microservices Runtime](diagrams/microservices-runtime.html)
+
+## How to Use This File in Interviews
+
+- Lead with the concise answer preview, then add one production nuance or failure mode.
+- Name trade-offs explicitly; senior answers are decision-oriented, not definitional.
+- Use the detailed sections for implementation mechanics and examples.
+- Finish system or design answers with measurement: metrics, tests, rollout, and rollback.
+
+---
+## Interview Question Bank
+
+> Rehearse the preview aloud, then use the detailed sections below for depth and examples.
+
+| Question | Answer preview | References |
+|---|---|---|
+| When are microservices a good fit? | They fit when independent scaling, deployment autonomy, organizational ownership, and fault isolation outweigh distributed-system complexity. Small or simple systems often start faster with a modular monolith. | [Microservices patterns](https://microservices.io/patterns/index.html) |
+| Client-side vs server-side service discovery? | Client-side discovery puts registry lookup and load balancing in the client; server-side discovery routes through a load balancer or platform that knows healthy instances. Kubernetes and cloud load balancers favor the server-side model. | [Client-side discovery](https://microservices.io/patterns/client-side-discovery), [server-side discovery](https://microservices.io/patterns/server-side-discovery) |
+| What belongs in an API gateway? | Routing, authentication, rate limits, request/response transformation, protocol termination, and centralized observability. Avoid putting core business rules in the gateway because that creates a distributed monolith bottleneck. | [API gateway pattern](https://microservices.io/patterns/apigateway.html) |
+| How does a circuit breaker work? | It monitors failures and opens after a threshold, failing fast instead of repeatedly calling an unhealthy dependency. After a cooldown it allows trial requests and closes again if they succeed. | [Resilience4j circuit breaker](https://resilience4j.readme.io/docs/circuitbreaker) |
+| Retry vs timeout vs circuit breaker? | Timeouts bound waiting, retries recover from transient failure, and circuit breakers prevent load amplification when failure persists. They must be configured together with budgets and idempotency. | [AWS reliability patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/timeouts-retries-and-backoff-with-jitter.html) |
+| What is the Saga pattern? | A saga coordinates a multi-service transaction through a sequence of local transactions, with compensating actions when a step fails. Choreography uses events; orchestration uses a central coordinator. | [Saga pattern](https://microservices.io/patterns/data/saga.html) |
+| Why database per service? | It preserves service autonomy and independent evolution. The cost is that joins and transactions across services require API composition, sagas, events, or CQRS rather than shared database access. | [Database per service](https://microservices.io/patterns/data/database-per-service.html) |
+| What observability is required in microservices? | Structured logs, metrics, distributed traces with correlation IDs, health checks, and service-level indicators. Without them, failures become impossible to localize across service boundaries. | [OpenTelemetry](https://opentelemetry.io/docs/) |
 
 ---
 

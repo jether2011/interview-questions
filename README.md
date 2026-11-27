@@ -1,99 +1,143 @@
-# Senior Java/Backend Interview Preparation Guide
+# Interview Lab: Senior Backend, System Design, and AI Engineering
 
-A dense, direct reference for senior Java/backend developers targeting international positions. Content is structured by theme, uses Mermaid diagrams for architecture, and provides concise code examples that explain concepts fast.
+An interview-ready study platform for senior Java/backend engineers expanding into distributed systems, system design, blockchain, Kotlin, and modern AI engineering.
+
+The repository now has three layers:
+
+1. **Canonical Markdown** — detailed, GitHub-readable study notes.
+2. **Interview question banks** — concise answer previews backed by authoritative references.
+3. **Interactive study apps and Archify diagrams** — step-through rehearsal and visual architecture learning.
+
+## Quick Start
+
+No package installation is required.
+
+```bash
+python3 -m http.server 8765
+```
+
+Open:
+
+- General study app: <http://127.0.0.1:8765/app/index.html>
+- System Design Lab: <http://127.0.0.1:8765/app/system-design.html>
+- Repository root redirect: <http://127.0.0.1:8765/>
+
+The apps are dependency-free static HTML/CSS/JavaScript. Progress is stored in browser `localStorage`.
+
+## Interactive Experiences
+
+### General Topics
+
+`app/index.html` provides an Algo-Lab-inspired study workflow:
+
+- 17 topic modules
+- 216 interview questions
+- hidden/revealable answer previews
+- authoritative reference links
+- deep-dive sections parsed from canonical Markdown
+- searchable chapter and lesson navigation
+- hash-based deep links such as `#/java-fundamentals/1`
+- keyboard navigation (`←`, `→`, `R`, `D`)
+- local progress tracking
+- embedded Archify diagrams
+- dark/light theme
+
+### System Design Lab
+
+`app/system-design.html` provides a Designed-to-Scale-inspired visual workflow:
+
+- progressive node/edge architecture scenes
+- guided interview steps
+- scenario briefings and execution checklists
+- URL shortener, distributed rate limiter, notification system, chat system, and scaling request path
+- answer previews and references
+- embedded Archify scaling-path diagram
+- deep links such as `#/url-shortener/2`
 
 ## Content Index
 
+### Core Backend Track
+
 | Topic | File | Key Areas |
 |---|---|---|
-| Java Fundamentals | [java-fundamentals.md](./java-fundamentals.md) | OOP pillars, polymorphism, collections, HashMap internals, exceptions, Streams, Java 8-21 |
-| Multithreading | [java-multithreading.md](./java-multithreading.md) | Thread contention, 10k RPS strategies, race conditions, locks, CompletableFuture, Virtual Threads |
-| Spring Boot | [spring-boot.md](./spring-boot.md) | Auto-configuration, @Autowired, Bean lifecycle, @Transactional, JPA, OAuth2, Docker, EC2 |
-| Microservices | [microservices-patterns.md](./microservices-patterns.md) | Service Discovery, API Gateway, Circuit Breaker, Saga, CQRS, Event Sourcing |
-| System Design | [system-design.md](./system-design.md) | CAP/PACELC, caching, sharding, consistent hashing, RESTful API design, rate limiter |
-| Distributed Systems | [distributed-systems-architecture.md](./distributed-systems-architecture.md) | Raft/Paxos, vector clocks, CRDT, fault tolerance, DDD, Hexagonal Architecture |
-| Docker & Kubernetes | [docker-kubernetes.md](./docker-kubernetes.md) | Docker internals, multi-stage builds, K8s architecture, HPA, probes, Helm, service mesh |
-| Design Patterns | [design-patterns-solid.md](./design-patterns-solid.md) | SOLID deep-dive, all GoF patterns with code, enterprise patterns |
-| Database & Caching | [database-caching.md](./database-caching.md) | SQL/NoSQL, B-tree indexes, MVCC, isolation levels, sharding, Redis data structures |
-| Messaging & EDA | [messaging-event-driven.md](./messaging-event-driven.md) | Kafka internals, delivery guarantees, Outbox, schema evolution, EDA patterns |
-| Solidity & Blockchain | [solidity-blockchain.md](./solidity-blockchain.md) | EVM E2E (Web3j), revert behavior, Testcontainers/Foundry/Hardhat testing, gas, security |
-| Kotlin | [kotlin-language.md](./kotlin-language.md) | Null safety, coroutines, Flow, sealed classes, generics, Java interop, testing |
-
-## Interview Topics Coverage
-
-### Core Java & OOP (Q1–Q16)
-- 4 OOP pillars with code examples
-- Static vs dynamic polymorphism, vtable dispatch
-- Diamond problem & multiple inheritance
-- Abstract class vs Interface (Java 8+ default methods)
-- ArrayList vs LinkedList Big-O, HashMap internals (buckets, treeify at 8, load factor 0.75)
-- equals()/hashCode() contract, immutable class rules
-- Checked vs unchecked exceptions, try-with-resources
-- map() vs flatMap(), Optional, Records, Sealed Classes
-
-### Multithreading & Concurrency (Q17–Q22)
-- Thread lifecycle, synchronized, ReentrantLock, ReadWriteLock
-- Thread contention: symptoms, jstack diagnosis, solutions
-- JMM happens-before, volatile vs AtomicInteger vs LongAdder
-- CountDownLatch, CyclicBarrier, Semaphore, Phaser
-- ThreadPoolExecutor, CompletableFuture async composition
-- **Handle 10,000 RPS**: WebFlux, Virtual Threads (Java 21), async 202, HikariCP tuning, horizontal scaling
-- **Race conditions in distributed systems**: optimistic lock, pessimistic lock, Redisson distributed lock, Redis atomic, idempotency keys, event sourcing
-
-### Spring Boot (Q23–Q30)
-- Auto-configuration, starters, Spring Boot vs Microservice
-- @Autowired resolution (type → qualifier → name), constructor injection
-- Bean lifecycle (8 steps), @Transactional propagation + 3 gotchas
-- JPA entity states, N+1 fix (JOIN FETCH, @EntityGraph, @BatchSize)
-- Spring Security, OAuth2 authorization code flow (Mermaid), JWT
-- Docker multi-stage Dockerfile, EC2 deployment
-
-### Microservices Architecture (Q31–Q40)
-- Advantages and trade-offs table
-- Service Discovery (Eureka), API Gateway (Spring Cloud Gateway)
-- Circuit Breaker state machine (Resilience4j), Bulkhead, Retry+jitter
-- Communication: REST vs gRPC vs Kafka comparison
-- Saga: choreography vs orchestration (both Mermaid sequences)
-- CQRS + Event Sourcing, DB per service
+| Java Fundamentals | [java-fundamentals.md](./java-fundamentals.md) | OOP, collections, HashMap internals, exceptions, Streams, Java 8-21 |
+| Java Multithreading | [java-multithreading.md](./java-multithreading.md) | JMM, contention, race conditions, virtual threads, 10k RPS |
+| Kotlin | [kotlin-language.md](./kotlin-language.md) | Null safety, data/sealed classes, coroutines, Flow, Java interop |
+| Spring Boot | [spring-boot.md](./spring-boot.md) | DI, auto-configuration, bean lifecycle, transactions, JPA, security |
+| Microservices | [microservices-patterns.md](./microservices-patterns.md) | Discovery, API gateway, resilience, sagas, CQRS, event sourcing |
+| Distributed Systems | [distributed-systems-architecture.md](./distributed-systems-architecture.md) | Consensus, consistency, replication, fault containment, DDD |
+| Docker & Kubernetes | [docker-kubernetes.md](./docker-kubernetes.md) | Images, containers, control plane, workloads, probes, HPA |
+| Database & Caching | [database-caching.md](./database-caching.md) | Indexes, MVCC, isolation, sharding, Redis, cache patterns |
+| Messaging & EDA | [messaging-event-driven.md](./messaging-event-driven.md) | Kafka, delivery semantics, outbox, DLQ, schema evolution |
+| Design Patterns & SOLID | [design-patterns-solid.md](./design-patterns-solid.md) | SOLID, GoF patterns, enterprise patterns, trade-offs |
+| Solidity & Blockchain | [solidity-blockchain.md](./solidity-blockchain.md) | EVM transactions, gas, reverts, security, contract testing |
 
 ### System Design
-- 5-step framework with estimation numbers
-- CAP theorem, PACELC, consistency models
-- Caching strategies (cache-aside, write-through, write-behind, stampede prevention)
-- Database sharding (range, hash, directory, consistent hashing)
-- **Queryable RESTful API design** (resource URLs, filtering, pagination, versioning)
-- URL shortener, Rate limiter (token bucket), Notification system, Chat system
 
-### Distributed Systems
-- Raft consensus algorithm, Paxos comparison
-- Vector clocks, Lamport clocks, HLC (Google Spanner TrueTime)
-- CRDTs, Bloom filters, HyperLogLog
-- 2PC vs Saga, TCC
-- Hexagonal architecture, Clean Architecture, DDD
-- Anti-patterns: distributed monolith, shared DB, chatty services
+| Topic | File | Key Areas |
+|---|---|---|
+| System Design | [system-design.md](./system-design.md) | Interview framework, CAP/PACELC, scaling, caching, sharding, REST API design, URL shortener, rate limiter, notification system, chat system |
 
-### Blockchain & Solidity
-- EVM transaction lifecycle E2E with Web3j Java code
-- Transaction revert: require vs revert vs assert + gas behavior
-- Smart contract testing: Testcontainers+Ganache JUnit5, Foundry (fuzz tests), Hardhat TypeScript
-- Gas optimization (7 techniques, operation cost table)
-- Security: reentrancy CEI pattern, tx.origin vs msg.sender
-- Proxy/upgradeability pattern with delegatecall
+### AI Engineering Track
 
-## Study Method
+The AI track is in [ai/README.md](./ai/README.md). It contains original study material organized from the public topic outlines of five ByteByteGo live courses; it does not copy proprietary course content.
 
-1. **Theme-by-theme**: read one file per session, don't skip around
-2. **Close and explain**: after reading an answer, close the file and explain it aloud — if you can't, re-read
-3. **Draw first**: for architecture questions, sketch the diagram on paper before looking at the Mermaid source
-4. **Code from memory**: close the file and write the code example from scratch
-5. **Teach it**: explain concepts as if interviewing someone else
+| Module | File | Focus |
+|---|---|---|
+| AI Engineering Foundations | [ai/ai-engineering-foundations.md](./ai/ai-engineering-foundations.md) | LLM foundations, adaptation, RAG, agents, reasoning, evaluation |
+| Production AI Systems | [ai/production-ai-systems.md](./ai/production-ai-systems.md) | Deployment, pipelines, serving, monitoring, security, governance |
+| AI Cost Optimization | [ai/ai-cost-optimization.md](./ai/ai-cost-optimization.md) | Tokenomics, telemetry, caching, context control, routing, agent cost loops |
+| Agentic Engineering with Claude Code | [ai/agentic-engineering-claude-code.md](./ai/agentic-engineering-claude-code.md) | Agentic loops, memory, skills, MCP, hooks, worktrees, validation |
+| AI Product Engineering: YouTube | [ai/ai-product-engineering-youtube.md](./ai/ai-product-engineering-youtube.md) | Product decomposition, full-stack implementation, media pipelines, multimodal search |
 
-## Format Conventions
+## Archify Visual Artifacts
 
-- Tables for comparison — fast to scan
-- Mermaid diagrams for sequence flows and architecture
-- Concise code (explains the concept, not production-ready verbosity)
-- No obvious statements — if it's basic knowledge, it's skipped
+Validated standalone interactive diagrams live in [diagrams/](./diagrams/). Major examples:
+
+- [AI engineering foundations](diagrams/ai-engineering-foundations.html)
+- [Production AI platform](diagrams/production-ai-platform.html)
+- [AI cost-control loop](diagrams/ai-cost-control-loop.html)
+- [Agentic engineering loop](diagrams/agentic-engineering-loop.html)
+- [AI video product architecture](diagrams/ai-video-product-architecture.html)
+- [System design scaling path](diagrams/system-design-scaling-path.html)
+- [Microservices runtime](diagrams/microservices-runtime.html)
+- [Kubernetes runtime](diagrams/kubernetes-runtime.html)
+- [Event-driven pipeline](diagrams/event-driven-pipeline.html)
+- [EVM transaction lifecycle](diagrams/evm-transaction-lifecycle.html)
+
+## How to Study
+
+1. **Start with the visual model** — open the Archify diagram and understand the major boundaries.
+2. **Practice the question bank aloud** — reveal the answer only after attempting your own.
+3. **Add one production nuance** — senior answers mention trade-offs, failure modes, measurement, and rollback.
+4. **Use deep-dive sections selectively** — correct weak spots rather than rereading everything.
+5. **Draw from memory** — especially for system design, consensus, messaging, Kubernetes, RAG, and agentic systems.
+6. **Finish with measurement** — metrics, tests, evaluation, rollout, and operational controls.
+
+## Maintenance
+
+Regenerate the app's data catalog after editing Markdown question banks:
+
+```bash
+python3 tools/build_study_data.py
+```
+
+Validate internal links, generated data, diagrams, and required assets:
+
+```bash
+python3 tools/validate_study_platform.py
+node --check app/assets/study.js
+node --check app/assets/design.js
+```
+
+## Content Principles
+
+- English only
+- technically accurate, reference-backed answers
+- concise previews plus deeper canonical explanations
+- no copied proprietary course material
+- original diagrams and original explanations
+- direct discussion of trade-offs, failure modes, and operational evidence
 
 ## Author
 
