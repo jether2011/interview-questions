@@ -24,21 +24,31 @@ Open:
 
 The apps are dependency-free static HTML/CSS/JavaScript. Progress is stored in browser `localStorage`.
 
+### Hosted version
+
+GitHub Pages deployment is configured through `.github/workflows/pages.yml`. After the workflow runs on `main`, the public project site is:
+
+<https://jether2011.github.io/interview-questions/>
+
+The site is a project page, so internal links intentionally use relative paths that work both locally and under the `/interview-questions/` subpath.
+
 ## Interactive Experiences
 
 ### General Topics
 
-`app/index.html` provides an Algo-Lab-inspired study workflow:
+`app/index.html` now opens directly on a roadmap-style study index rather than a sparse landing screen. It provides:
 
-- 17 topic modules
+- 17 topic modules grouped into Backend Engineering, System Design, and AI Engineering tracks
+- roadmap states (`start`, `learning`, `done`) with local progress
 - 216 interview questions
+- five study modes per topic: **Content**, **Q&A practice**, **Visual model**, **Draw**, and **Review**
 - hidden/revealable answer previews
 - authoritative reference links
 - deep-dive sections parsed from canonical Markdown
-- searchable chapter and lesson navigation
-- hash-based deep links such as `#/java-fundamentals/1`
-- keyboard navigation (`←`, `→`, `R`, `D`)
-- local progress tracking
+- searchable roadmap and lesson navigation
+- hash-based deep links such as `#/java-fundamentals/practice`
+- keyboard navigation (`←`, `→`, `R`, `D`, `1`-`5`)
+- integrated Excalidraw whiteboards saved locally per topic
 - embedded Archify diagrams
 - dark/light theme
 
@@ -52,6 +62,7 @@ The apps are dependency-free static HTML/CSS/JavaScript. Progress is stored in b
 - URL shortener, distributed rate limiter, notification system, chat system, and scaling request path
 - answer previews and references
 - embedded Archify scaling-path diagram
+- integrated Excalidraw whiteboards saved locally per scenario
 - deep links such as `#/url-shortener/2`
 
 ## Content Index
@@ -128,6 +139,7 @@ Validate internal links, generated data, diagrams, and required assets:
 python3 tools/validate_study_platform.py
 node --check app/assets/study.js
 node --check app/assets/design.js
+node --check app/assets/excalidraw-loader.js
 ```
 
 ## Content Principles

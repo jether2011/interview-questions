@@ -171,9 +171,24 @@ Implement a dedicated visual mode inspired by `designed-to-scale.vercel.app`:
 - Update `context/evolution/changelog.md`.
 - Update `AGENTS.md` project structure now that `ai/`, `app/`, `diagrams/`, and `tools/` are introduced.
 
+### Phase 8 — Public roadmap UX and deployment
+
+- [x] Inspect UX patterns from Hello Interview, TryExponent/Aced, and roadmap-style learning sites as inspiration only.
+- [x] Replace the sparse entry experience with an index-first roadmap home.
+- [x] Add local topic states (`learning` / `done`) and visible progress.
+- [x] Split topic study into Content, Q&A practice, Visual model, Draw, and Review modes.
+- [x] Integrate Excalidraw whiteboards for topics and System Design Lab scenarios.
+- [x] Preserve hash-based deep links and add mode-based routes.
+- [x] Add GitHub Pages Actions deployment using the repository root as a static artifact.
+- [x] Keep all internal asset links relative so local serving and the `/interview-questions/` project-site path both work.
+
+## Second Iteration Completion Status
+
+The roadmap UX, study-mode separation, Excalidraw integration, System Design Lab visual unification, and GitHub Pages workflow are implemented. The public URL is expected to be `https://jether2011.github.io/interview-questions/` after Pages is enabled and the workflow completes on `main`.
+
 ## Completion Status
 
-All planned phases have an implemented first version. The AI modules, legacy-topic question banks, Archify artifacts, static apps, validation tooling, context updates, and documentation are present. Future iterations can deepen scenario coverage and add more guided visual stories without changing the architecture.
+All planned first-iteration phases have an implemented version. The AI modules, legacy-topic question banks, Archify artifacts, static apps, validation tooling, context updates, and documentation are present. The second iteration adds the public roadmap UX, Excalidraw practice, and GitHub Pages deployment. Future iterations can deepen scenario coverage and add more guided visual stories without changing the architecture.
 
 ## Acceptance Criteria
 

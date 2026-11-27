@@ -1,5 +1,43 @@
 # Changelog
 
+## [2026-11-27] - Roadmap UX, Excalidraw Practice, and GitHub Pages
+
+### Summary
+
+Second product iteration focused on public usability: the static app now opens on a roadmap-style study index, separates five study modes per topic, integrates Excalidraw whiteboard practice, unifies the System Design Lab visual language, and adds GitHub Pages deployment.
+
+### Added
+
+- Roadmap-style home/index experience with learning-path cards, searchable topic cards, completion percentages, and local `learning` / `done` states.
+- Five topic study modes:
+  - **Content** — canonical deep-dive sections rendered in a focused reading layout.
+  - **Q&A practice** — revealable answer previews, references, completion tracking, and question navigation.
+  - **Visual model** — embedded validated Archify diagram.
+  - **Draw** — integrated Excalidraw whiteboard saved locally per topic.
+  - **Review** — recall checklist, unfinished-question queue, and primary references.
+- Excalidraw browser integration through `app/assets/excalidraw-loader.js`, CDN ESM imports, React dependency deduplication, local persistence, and clear-board controls.
+- Per-scenario Excalidraw whiteboards in the System Design Lab.
+- Keyboard shortcuts for mode switching (`1`-`5`), reveal (`R`), completion (`D`), search focus (`/`), navigation, and return to the roadmap (`Esc`).
+- GitHub Pages Actions workflow at `.github/workflows/pages.yml`.
+- ADR `context/decisions/006-roadmap-excalidraw-github-pages.md`.
+
+### Changed
+
+- Rebuilt `app/index.html` around an index-first learning roadmap rather than a sparse entry screen.
+- Reworked `app/assets/study.js` state handling, hash routes, roadmap rendering, mode rendering, progress/status persistence, and Excalidraw mounting.
+- Added `app/assets/redesign.css` for the cleaner visual system and reused it to unify System Design Lab styling.
+- Updated `README.md`, project intent, implementation plan, and validation guidance.
+- Preserved backwards-compatible hash behavior for numeric question links such as `#/java-fundamentals/1` while adding mode-based links such as `#/java-fundamentals/practice/1`.
+
+### Validation
+
+- `python3 tools/build_study_data.py` generated 17 topics, 216 questions, and 163 sections.
+- `python3 tools/validate_study_platform.py` passed.
+- `node --check app/assets/study.js` passed.
+- `node --check app/assets/design.js` passed.
+- `node --check app/assets/excalidraw-loader.js` passed.
+- Headless Chrome smoke tests verified the roadmap home, content mode, Q&A practice mode, Excalidraw draw mode, and System Design Lab whiteboard mounting.
+
 ## [2026-11-27] - Interactive Interview Lab and AI Engineering Expansion
 
 ### Summary

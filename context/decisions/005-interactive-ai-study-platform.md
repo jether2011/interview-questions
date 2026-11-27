@@ -19,7 +19,7 @@ Adopt a hybrid model:
 
 1. **Canonical content remains Markdown** so the repository stays readable on GitHub and portable.
 2. **AI content lives in a dedicated `ai/` directory** because the five source tracks are large enough to become separate modules.
-3. **A dependency-free static web app lives in `web/` with `index.html` at the repository root.** It consumes the Markdown and curated metadata directly; no package installation or framework build is required.
+3. **A dependency-free static web app lives in `app/` with a lightweight `index.html` redirect at the repository root.** It consumes the Markdown and curated metadata directly; no package installation or framework build is required.
 4. **Archify artifacts live in `diagrams/`** and are linked or embedded from both Markdown and the app.
 5. **System design receives a dedicated visual scene mode** because architecture interviews benefit from stepwise system construction more than linear text presentation.
 6. **Question banks are curated, concise, and reference-backed.** Detailed Markdown remains the source for deep study; answer previews are for rapid interview rehearsal.

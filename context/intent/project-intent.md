@@ -53,11 +53,12 @@ The AI expansion exists because senior backend interviews increasingly include L
 
 ### Interactive Platform
 
-- `app/index.html` — general topic study with question banks, hidden answer previews, references, deep-dive sections, search, progress, keyboard navigation, and Archify diagrams.
-- `app/system-design.html` — progressive visual system-design scenarios.
+- `app/index.html` — index-first roadmap experience with topic states, search, progress, keyboard navigation, canonical deep-dives, Q&A practice, Archify visual models, Excalidraw drawing practice, and review queues.
+- `app/system-design.html` — progressive visual system-design scenarios with guided delivery steps and per-scenario Excalidraw whiteboards.
 - `diagrams/` — validated standalone Archify artifacts.
 - `tools/build_study_data.py` — regenerates the static app data catalog from canonical Markdown.
 - `tools/validate_study_platform.py` — validates links, data integrity, and required assets.
+- `.github/workflows/pages.yml` — deploys the static site to GitHub Pages for public access under the project-site subpath.
 
 ## Source Integrity
 
@@ -75,4 +76,4 @@ The written explanations are original study notes and cite primary documentation
 
 - **Status**: Active
 - **Last updated**: 2026-11-27
-- **Format**: Markdown, dependency-free static HTML/CSS/JS, Archify HTML artifacts
+- **Format**: Markdown, dependency-free static HTML/CSS/JS, Archify HTML artifacts, GitHub Pages static deployment

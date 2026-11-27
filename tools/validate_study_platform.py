@@ -44,7 +44,7 @@ else:
             if not q.get('answer'): errors.append(f"{t.get('id')} empty answer: {q.get('question')}")
             if not q.get('references'): errors.append(f"{t.get('id')} missing references: {q.get('question')}")
 # Static assets.
-for rel in ['index.html','app/index.html','app/system-design.html','app/assets/app.css','app/assets/study.js','app/assets/design.js']:
+for rel in ['index.html','app/index.html','app/system-design.html','app/assets/app.css','app/assets/redesign.css','app/assets/study.js','app/assets/design.js','app/assets/excalidraw-loader.js','.github/workflows/pages.yml']:
     if not (ROOT/rel).exists(): errors.append(f'missing {rel}')
 if errors:
     print('VALIDATION FAILED')

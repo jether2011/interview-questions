@@ -1,1 +1,59 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interview Lab — General Topics</title><link rel="stylesheet" href="assets/app.css"></head><body><div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"></span><span>Interview Lab</span></div><nav class="mode-switch"><a class="active" href="index.html">General Topics</a><a href="system-design.html">System Design</a></nav><div class="top-actions"><button id="resetProgress" class="ghost-btn">Reset progress</button><button id="themeToggle" class="icon-btn" title="Toggle theme">◐</button></div></header><aside class="sidebar"><div class="search"><input id="search" type="search" placeholder="Search questions, topics, answers…"></div><div id="chapterList" class="chapter-list"></div><div class="side-footer"><div><kbd>←</kbd>/<kbd>→</kbd> navigate · <kbd>R</kbd> reveal · <kbd>D</kbd> diagram</div><div style="margin-top:8px">Progress is stored locally in your browser.</div></div></aside><main class="main"><section class="hero"><div><div id="eyebrow" class="eyebrow">Interview preparation</div><h1 id="topicTitle">General topics</h1><p id="topicSummary"></p><div id="stats" class="stat-row"></div></div><a id="sourceLink" class="source-link" target="_blank" rel="noreferrer">Open canonical Markdown ↗</a></section><section class="study-grid"><aside class="lesson-list"><header><h2>Questions</h2><span id="lessonProgress" class="progress-pill"></span></header><div id="lessonList" class="lesson-scroll"></div></aside><article class="panel question-panel"><div class="question-head"><div><div id="questionKicker" class="eyebrow"></div><h2 id="questionTitle" class="question-title"></h2></div><div class="question-actions"><button id="diagramBtn" class="ghost-btn">Diagram</button><button id="revealBtn" class="primary-btn">Reveal answer</button><button id="markBtn" class="ghost-btn">Mark complete</button></div></div><div id="answerBox" class="answer-box hidden-answer"><div class="answer-cover"><button id="coverReveal" class="primary-btn">Reveal answer preview</button></div><div class="answer-label">Answer preview</div><div id="answerText" class="answer-content"></div><div id="questionRefs" class="refs"></div></div><div id="diagramDrawer" class="diagram-drawer" hidden><div class="stage-head"><h2>Interactive architecture</h2><a id="diagramLink" class="source-link" target="_blank" rel="noreferrer">Open full screen ↗</a></div><iframe id="diagramFrame" class="diagram-frame" title="Interactive architecture diagram"></iframe></div><div><div class="eyebrow" style="margin-top:24px">Deep-dive sections</div><div id="detailTabs" class="detail-tabs"></div><div id="detailBody" class="detail-body"></div></div></article></section></main></div><script src="assets/data.js"></script><script src="assets/study.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interview Lab — Learning Roadmap</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/redesign.css">
+  <link rel="stylesheet" href="https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/dev/index.css">
+  <script type="importmap">
+    {"imports":{"react":"https://esm.sh/react@19.0.0","react/jsx-runtime":"https://esm.sh/react@19.0.0/jsx-runtime","react-dom":"https://esm.sh/react-dom@19.0.0","react-dom/client":"https://esm.sh/react-dom@19.0.0/client"}}
+  </script>
+</head>
+<body>
+<div class="lx-app">
+  <header class="lx-topbar">
+    <a class="lx-brand" href="#/"><span class="lx-brand-mark"></span><span>Interview Lab</span><small>interactive roadmap</small></a>
+    <nav class="lx-nav"><a class="active" href="index.html">Roadmap</a><a href="system-design.html">System Design Lab</a></nav>
+    <label class="lx-global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search topics, questions, concepts…"></label>
+    <div class="lx-actions"><button id="continueBtn" class="lx-primary">Continue</button><button id="themeToggle" class="lx-icon" title="Toggle theme">◐</button></div>
+  </header>
+  <div class="lx-shell">
+    <aside class="lx-rail">
+      <button id="homeBtn" class="lx-home-button">⌂ Roadmap index</button>
+      <div id="railGroups" class="lx-rail-groups"></div>
+      <div class="lx-rail-help"><b>Study loop</b><span>Learn → practice → draw → review</span><kbd>←</kbd><kbd>→</kbd><span>navigate</span></div>
+    </aside>
+    <main class="lx-main">
+      <section id="homeView" class="lx-home">
+        <div class="lx-hero">
+          <div>
+            <div class="lx-kicker">Public interview preparation roadmap</div>
+            <h1>Learn the system, practice the answer, draw the architecture.</h1>
+            <p>A clean interactive index for senior backend, distributed systems, system design, blockchain, Kotlin, and AI engineering interviews.</p>
+            <div class="lx-hero-actions"><button id="startBtn" class="lx-primary large">Start learning path</button><a class="lx-secondary large" href="system-design.html">Open System Design Lab</a></div>
+          </div>
+          <div class="lx-progress-card"><span id="overallPercent">0%</span><small>overall completion</small><div class="lx-progress-track"><div id="overallBar"></div></div><p id="overallText"></p></div>
+        </div>
+        <div id="homeStats" class="lx-metric-grid"></div>
+        <section><div class="lx-section-head"><div><span class="lx-kicker">Learning paths</span><h2>Choose a track</h2></div><p>Mark topics as learning or complete. Progress is saved locally in this browser.</p></div><div id="trackCards" class="lx-track-grid"></div></section>
+        <section><div class="lx-section-head"><div><span class="lx-kicker">Roadmap index</span><h2>All topics</h2></div><p>Open a topic, then move through content, questions, visual models, drawing, and review.</p></div><div id="topicCards" class="lx-topic-grid"></div></section>
+      </section>
+      <section id="topicView" class="lx-topic" hidden>
+        <div class="lx-topic-head"><div><button id="backBtn" class="lx-back">← Roadmap</button><div id="topicKicker" class="lx-kicker"></div><h1 id="topicTitle"></h1><p id="topicSummary"></p></div><div class="lx-topic-actions"><a id="sourceLink" target="_blank" rel="noreferrer" class="lx-secondary">Canonical Markdown ↗</a><button id="topicStatusBtn" class="lx-secondary">Mark learning</button></div></div>
+        <nav class="lx-modebar" aria-label="Study modes"><button data-mode="learn" class="active">01 · Content</button><button data-mode="practice">02 · Q&A practice</button><button data-mode="visual">03 · Visual model</button><button data-mode="draw">04 · Draw</button><button data-mode="review">05 · Review</button></nav>
+        <section id="mode-learn" class="lx-mode"><div class="lx-learn-layout"><aside id="sectionNav" class="lx-section-nav"></aside><article class="lx-article"><div id="articleBody"></div></article></div></section>
+        <section id="mode-practice" class="lx-mode" hidden><div class="lx-practice-layout"><aside class="lx-question-list"><header><b>Question bank</b><span id="practiceProgress"></span></header><div id="questionList"></div></aside><article class="lx-practice-card"><div class="lx-practice-top"><div><span id="questionKicker" class="lx-kicker"></span><h2 id="questionTitle"></h2></div><div class="lx-card-actions"><button id="revealBtn" class="lx-primary">Reveal answer</button><button id="markBtn" class="lx-secondary">Mark complete</button></div></div><div id="answerBox" class="lx-answer hidden"><button id="coverReveal" class="lx-primary">Reveal answer preview</button><div class="lx-answer-content"><span>Answer preview</span><p id="answerText"></p><div id="questionRefs" class="lx-refs"></div></div></div><div class="lx-practice-nav"><button id="prevQuestion" class="lx-secondary">← Previous</button><button id="nextQuestion" class="lx-primary">Next question →</button></div></article></div></section>
+        <section id="mode-visual" class="lx-mode" hidden><div class="lx-panel-head"><div><span class="lx-kicker">Interactive architecture</span><h2>Explore the system boundary</h2></div><a id="diagramLink" target="_blank" rel="noreferrer" class="lx-secondary">Open full screen ↗</a></div><iframe id="diagramFrame" class="lx-diagram" title="Interactive architecture diagram"></iframe></section>
+        <section id="mode-draw" class="lx-mode" hidden><div class="lx-panel-head"><div><span class="lx-kicker">Architecture whiteboard</span><h2>Draw the design from memory</h2><p>Use Excalidraw to reproduce the architecture, then compare it with the visual model. Your board is saved locally per topic.</p></div><div class="lx-card-actions"><button id="clearBoard" class="lx-secondary">Clear board</button><a class="lx-secondary" target="_blank" rel="noreferrer" href="https://excalidraw.com">Open Excalidraw ↗</a></div></div><div id="excalidrawHost" class="lx-excalidraw"><div class="lx-loading">Loading Excalidraw…</div></div></section>
+        <section id="mode-review" class="lx-mode" hidden><div class="lx-review-grid"><article class="lx-review-card"><span class="lx-kicker">Recall checklist</span><h2>Can you explain these aloud?</h2><ul id="reviewChecklist"></ul></article><article class="lx-review-card"><span class="lx-kicker">Unfinished rehearsal</span><h2>Question queue</h2><div id="reviewQueue"></div></article><article class="lx-review-card"><span class="lx-kicker">References</span><h2>Primary sources</h2><div id="topicReferences" class="lx-refs vertical"></div></article></div></section>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/study.js"></script>
+<script type="module" src="assets/excalidraw-loader.js"></script>
+</body>
+</html>

@@ -60,7 +60,9 @@ function renderBrief(){
  $('briefSteps').innerHTML=s.steps.map((x,i)=>'<div class="brief-step'+(i===state.step?' active':'')+'"><h4>'+(i+1)+'. '+esc(x.title)+'</h4><p>'+esc(x.body)+'</p></div>').join('');
  $('checklist').innerHTML=s.checklist.map((x,i)=>'<li class="'+(state.step>=Math.min(s.steps.length-1,Math.floor(i/2))?'done':'')+'">'+esc(x)+'</li>').join('');
 }
-function renderAll(){const s=cur();state.step=Math.max(0,Math.min(s.steps.length-1,state.step));history.replaceState(null,'','#/'+encodeURIComponent(s.id)+'/'+(state.step+1));renderList();renderMeta();renderCanvas();renderBrief()}
+function renderAll(){const s=cur();state.step=Math.max(0,Math.min(s.steps.length-1,state.step));history.replaceState(null,'','#/'+encodeURIComponent(s.id)+'/'+(state.step+1));renderList();renderMeta();renderCanvas();renderBrief();mountDesignBoard()}
+
+function mountDesignBoard(){const host=$('designExcalidrawHost');if(!host)return;const s=cur();if(host.dataset.scenario===s.id)return;if(!window.mountExcalidraw){setTimeout(mountDesignBoard,250);return}if(window.__excalidrawRoot){try{window.__excalidrawRoot.unmount()}catch(_){}}host.innerHTML='<div class="lx-loading">Loading Excalidraw…</div>';host.dataset.scenario=s.id;window.mountExcalidraw(host,'interview-lab-excalidraw-system-design-'+s.id)}
 function move(d){const s=cur();state.step=(state.step+d+s.steps.length)%s.steps.length;history.replaceState(null,'','#/'+encodeURIComponent(s.id)+'/'+(state.step+1));renderCanvas();renderBrief()}
 $('nextStep').onclick=()=>move(1);$('prevStep').onclick=()=>move(-1);
 $('scenarioSearch').oninput=e=>{state.search=e.target.value.trim();renderList()};
@@ -68,6 +70,7 @@ $('completeScenario').onclick=()=>{const s=cur();progress[s.id]=!progress[s.id];
 $('revealAnswer').onclick=()=>{const p=$('answerPanel');p.hidden=!p.hidden;$('revealAnswer').textContent=p.hidden?'Reveal answer preview':'Hide answer preview'};
 $('themeToggle').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};
 $('resetProgress').onclick=()=>{if(confirm('Reset system-design progress?')){progress={};save();renderList()}};
+$('clearDesignBoard').onclick=()=>{const s=cur();if(!confirm('Clear the local whiteboard for '+s.title+'?'))return;localStorage.removeItem('interview-lab-excalidraw-system-design-'+s.id);if(window.__excalidrawRoot)window.__excalidrawRoot.unmount();const host=$('designExcalidrawHost');delete host.dataset.scenario;host.innerHTML='<div class="lx-loading">Loading Excalidraw…</div>';mountDesignBoard()};
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key.toLowerCase()==='c')$('completeScenario').click()});
 renderAll();
 })();
