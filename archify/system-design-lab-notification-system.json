@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Notification System",
+    "output": "diagrams/system-design-lab-notification-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "services",
+      "type": "messagebus",
+      "label": "Business Services",
+      "sublabel": "events",
+      "explanation": "Define channels, priority classes, user preferences, delivery guarantees, volume spikes, provider constraints, and compliance requirements."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Notification API",
+      "sublabel": "validate + accept",
+      "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously."
+    },
+    {
+      "id": "pref",
+      "type": "external",
+      "label": "Preference Store",
+      "sublabel": "user channels",
+      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Priority Queues",
+      "sublabel": "buffer + retry",
+      "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously."
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Channel Router",
+      "sublabel": "email/SMS/push",
+      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently."
+    },
+    {
+      "id": "template",
+      "type": "backend",
+      "label": "Template Service",
+      "sublabel": "render content",
+      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently."
+    },
+    {
+      "id": "workers",
+      "type": "backend",
+      "label": "Delivery Workers",
+      "sublabel": "provider calls",
+      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits."
+    },
+    {
+      "id": "providers",
+      "type": "backend",
+      "label": "Providers",
+      "sublabel": "SES/SMS/APNs/FCM",
+      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits."
+    },
+    {
+      "id": "status",
+      "type": "database",
+      "label": "Status Store",
+      "sublabel": "delivery state",
+      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits."
+    },
+    {
+      "id": "dlq",
+      "type": "messagebus",
+      "label": "DLQ",
+      "sublabel": "poison messages",
+      "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "delivery metrics",
+      "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate."
+    }
+  ],
+  "connections": [
+    {
+      "from": "services",
+      "to": "api",
+      "label": "trigger"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "accepted"
+    },
+    {
+      "from": "api",
+      "to": "pref",
+      "label": "check preferences"
+    },
+    {
+      "from": "queue",
+      "to": "router",
+      "label": "consume"
+    },
+    {
+      "from": "pref",
+      "to": "router",
+      "label": "channel choice"
+    },
+    {
+      "from": "template",
+      "to": "router",
+      "label": "render"
+    },
+    {
+      "from": "router",
+      "to": "workers",
+      "label": "dispatch"
+    },
+    {
+      "from": "workers",
+      "to": "providers",
+      "label": "send"
+    },
+    {
+      "from": "workers",
+      "to": "status",
+      "label": "receipt/status"
+    },
+    {
+      "from": "queue",
+      "to": "dlq",
+      "label": "retry exhausted"
+    },
+    {
+      "from": "workers",
+      "to": "obs",
+      "label": "metrics/traces"
+    }
+  ]
+}

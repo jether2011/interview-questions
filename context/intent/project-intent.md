@@ -44,7 +44,7 @@ The AI expansion exists because senior backend interviews increasingly include L
 ### System Design
 
 - [System Design](feature-system-design.md)
-- Interactive System Design Lab with progressive architecture scenes for scaling, URL shortener, rate limiter, notification system, and chat system.
+- Interactive System Design Lab with sixteen progressive architecture scenarios covering foundational primitives and end-to-end interview designs.
 
 ### AI Engineering
 
@@ -53,10 +53,12 @@ The AI expansion exists because senior backend interviews increasingly include L
 
 ### Interactive Platform
 
-- `app/index.html` — index-first roadmap experience with topic states, search, progress, keyboard navigation, canonical deep-dives, Q&A practice, Archify visual models, Excalidraw drawing practice, and review queues.
-- `app/system-design.html` — progressive visual system-design scenarios with guided delivery steps and per-scenario Excalidraw whiteboards.
+- `app/index.html` — index-first roadmap experience with topic states, search, progress, keyboard navigation, canonical deep-dives, Q&A practice, question-synchronized Archify visual models, and review queues.
+- `app/system-design.html` — progressive visual system-design scenarios with guided delivery steps, step-synchronized Archify references, and per-scenario Excalidraw whiteboards.
 - `diagrams/` — validated standalone Archify artifacts.
 - `tools/build_study_data.py` — regenerates the static app data catalog from canonical Markdown.
+- `tools/build_design_data.py` — compiles the canonical system-design scenario dataset.
+- `tools/build_design_archify.py` — generates scenario-specific Archify IR candidates.
 - `tools/validate_study_platform.py` — validates links, data integrity, and required assets.
 - `.github/workflows/pages.yml` — deploys the static site to GitHub Pages for public access under the project-site subpath.
 

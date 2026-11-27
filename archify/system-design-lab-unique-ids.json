@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Unique IDs at Scale",
+    "output": "diagrams/system-design-lab-unique-ids.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "writers",
+      "type": "external",
+      "label": "Distributed Writers",
+      "sublabel": "many nodes",
+      "explanation": "Decide whether IDs must be sortable, opaque, human-visible, collision-resistant, compact, or generated offline."
+    },
+    {
+      "id": "ids",
+      "type": "backend",
+      "label": "ID Generator",
+      "sublabel": "allocation service",
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+    },
+    {
+      "id": "uuid",
+      "type": "backend",
+      "label": "UUID / Random",
+      "sublabel": "decentralized",
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+    },
+    {
+      "id": "range",
+      "type": "database",
+      "label": "Range Allocator",
+      "sublabel": "DB sequences",
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+    },
+    {
+      "id": "snow",
+      "type": "backend",
+      "label": "Time-based ID",
+      "sublabel": "timestamp+node+seq",
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Database",
+      "sublabel": "uniqueness constraint",
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+    },
+    {
+      "id": "clock",
+      "type": "backend",
+      "label": "Clock Skew",
+      "sublabel": "time instability",
+      "explanation": "Snowflake-style IDs combine timestamp, node identity, and sequence for rough ordering without a central allocator."
+    },
+    {
+      "id": "secret",
+      "type": "security",
+      "label": "Unpredictability",
+      "sublabel": "public exposure",
+      "explanation": "Clock rollback, node ID reuse, sequence exhaustion, collisions, and public predictability must be explicit."
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Index Locality",
+      "sublabel": "write amplification",
+      "explanation": "Random IDs can fragment B-tree indexes. Sortable or locality-aware IDs may reduce write amplification but can expose ordering."
+    }
+  ],
+  "connections": [
+    {
+      "from": "writers",
+      "to": "ids",
+      "label": "need ID"
+    },
+    {
+      "from": "ids",
+      "to": "uuid",
+      "label": "generate locally"
+    },
+    {
+      "from": "ids",
+      "to": "range",
+      "label": "allocate range"
+    },
+    {
+      "from": "ids",
+      "to": "snow",
+      "label": "compose sortable ID"
+    },
+    {
+      "from": "writers",
+      "to": "db",
+      "label": "insert unique key"
+    },
+    {
+      "from": "clock",
+      "to": "snow",
+      "label": "ordering risk"
+    },
+    {
+      "from": "secret",
+      "to": "uuid",
+      "label": "opaque public IDs"
+    },
+    {
+      "from": "snow",
+      "to": "index",
+      "label": "time locality"
+    },
+    {
+      "from": "uuid",
+      "to": "index",
+      "label": "random insertion cost"
+    }
+  ]
+}

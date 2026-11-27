@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Consensus and Leader Election",
+    "output": "diagrams/system-design-lab-consensus-leaders.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "clients",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "writes/reads",
+      "explanation": "Replicas must agree on operation order and leadership even when machines fail or messages are delayed."
+    },
+    {
+      "id": "leader",
+      "type": "backend",
+      "label": "Leader",
+      "sublabel": "orders operations",
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+    },
+    {
+      "id": "f1",
+      "type": "database",
+      "label": "Follower A",
+      "sublabel": "replica",
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+    },
+    {
+      "id": "f2",
+      "type": "database",
+      "label": "Follower B",
+      "sublabel": "replica",
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Replicated Log",
+      "sublabel": "same order",
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+    },
+    {
+      "id": "quorum",
+      "type": "backend",
+      "label": "Quorum",
+      "sublabel": "majority ack",
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+    },
+    {
+      "id": "elect",
+      "type": "backend",
+      "label": "Election",
+      "sublabel": "term + votes",
+      "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes."
+    },
+    {
+      "id": "new",
+      "type": "backend",
+      "label": "New Leader",
+      "sublabel": "after failure",
+      "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes."
+    },
+    {
+      "id": "lin",
+      "type": "backend",
+      "label": "Consistency Boundary",
+      "sublabel": "linearizable ops",
+      "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker."
+    },
+    {
+      "id": "part",
+      "type": "backend",
+      "label": "Partition",
+      "sublabel": "network split",
+      "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker."
+    }
+  ],
+  "connections": [
+    {
+      "from": "clients",
+      "to": "leader",
+      "label": "write"
+    },
+    {
+      "from": "leader",
+      "to": "f1",
+      "label": "append"
+    },
+    {
+      "from": "leader",
+      "to": "f2",
+      "label": "append"
+    },
+    {
+      "from": "leader",
+      "to": "log",
+      "label": "order operations"
+    },
+    {
+      "from": "f1",
+      "to": "quorum",
+      "label": "ack"
+    },
+    {
+      "from": "f2",
+      "to": "quorum",
+      "label": "ack"
+    },
+    {
+      "from": "elect",
+      "to": "leader",
+      "label": "votes/term"
+    },
+    {
+      "from": "elect",
+      "to": "new",
+      "label": "promote majority"
+    },
+    {
+      "from": "lin",
+      "to": "leader",
+      "label": "read/write consistency"
+    },
+    {
+      "from": "part",
+      "to": "f2",
+      "label": "minority isolated"
+    }
+  ]
+}

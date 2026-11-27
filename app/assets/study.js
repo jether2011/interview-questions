@@ -3,7 +3,7 @@
 const data=window.STUDY_DATA||{topics:[]};
 const topics=data.topics.filter(t=>t.questions&&t.questions.length);
 const $=id=>document.getElementById(id);
-const modes=['learn','practice','visual','draw','review'];
+const modes=['learn','practice','visual','review'];
 const progressKey='interview-lab-progress-v1';
 const statusKey='interview-lab-topic-status-v2';
 let progress=JSON.parse(localStorage.getItem(progressKey)||'{}');
@@ -43,11 +43,11 @@ function parseHash(){
  state.view='topic';state.topic=ti;state.mode='learn';
  if(parts[1]&&modes.includes(parts[1]))state.mode=parts[1];
  else if(parts[1]&&/^\d+$/.test(parts[1])){state.mode='practice';state.question=Math.max(0,parseInt(parts[1],10)-1)}
- if(parts[2]&&/^\d+$/.test(parts[2])){if(state.mode==='practice')state.question=Math.max(0,parseInt(parts[2],10)-1);if(state.mode==='learn')state.section=Math.max(0,parseInt(parts[2],10)-1)}
+ if(parts[2]&&/^\d+$/.test(parts[2])){if(state.mode==='practice'||state.mode==='visual')state.question=Math.max(0,parseInt(parts[2],10)-1);if(state.mode==='learn')state.section=Math.max(0,parseInt(parts[2],10)-1)}
  clampState();
 }
 function clampState(){const t=topics[state.topic];if(!t)return;state.question=Math.max(0,Math.min(t.questions.length-1,state.question));state.section=Math.max(0,Math.min((t.sections.length||1)-1,state.section))}
-function syncHash(){if(state.view==='home'){history.replaceState(null,'','#/');return}const t=topics[state.topic];let suffix='/'+encodeURIComponent(t.id)+'/'+state.mode;if(state.mode==='practice')suffix+='/'+(state.question+1);if(state.mode==='learn')suffix+='/'+(state.section+1);history.replaceState(null,'','#'+suffix)}
+function syncHash(){if(state.view==='home'){history.replaceState(null,'','#/');return}const t=topics[state.topic];let suffix='/'+encodeURIComponent(t.id)+'/'+state.mode;if(state.mode==='practice'||state.mode==='visual')suffix+='/'+(state.question+1);if(state.mode==='learn')suffix+='/'+(state.section+1);history.replaceState(null,'','#'+suffix)}
 function groupName(t){return t.category==='ai'?'AI engineering':t.category==='design'?'System design':'Backend engineering'}
 function renderRail(){
  const groups={};for(const {t,i} of filteredTopics()){(groups[groupName(t)] ||= []).push({t,i})}
@@ -75,7 +75,6 @@ function renderTopic(){
  document.querySelectorAll('.lx-modebar button').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
  modes.forEach(m=>$('mode-'+m).hidden=m!==state.mode);
  renderLearn(t);renderPractice(t);renderVisual(t);renderReview(t);
- if(state.mode==='draw')mountBoard(t);
 }
 function renderLearn(t){
  $('sectionNav').innerHTML=t.sections.map((s,i)=>'<button class="'+(i===state.section?'active':'')+'" data-section="'+i+'">'+String(i+1).padStart(2,'0')+' · '+esc(s.title)+'</button>').join('');
@@ -93,8 +92,20 @@ function renderPractice(t){
  $('answerBox').classList.toggle('hidden',!state.revealed);$('revealBtn').textContent=state.revealed?'Hide answer':'Reveal answer';
  $('markBtn').textContent=progress[key(t,q)]?'Completed ✓':'Mark complete';
 }
-function renderVisual(t){if($('diagramFrame').getAttribute('src')!==t.diagram)$('diagramFrame').src=t.diagram;$('diagramLink').href=t.diagram}
-function mountBoard(t){const host=$('excalidrawHost');if(!host||host.dataset.topic===t.id)return;if(!window.mountExcalidraw){setTimeout(()=>mountBoard(t),250);return}if(window.__excalidrawRoot){try{window.__excalidrawRoot.unmount()}catch(_){}}host.innerHTML='<div class="lx-loading">Loading Excalidraw…</div>';host.dataset.topic=t.id;window.mountExcalidraw(host,'interview-lab-excalidraw-'+t.id)}
+function visualFor(t,q){const visuals=t.visuals||[];const id=(q&&q.visual)||'default';return visuals.find(v=>v.id===id)||visuals.find(v=>v.id==='default')||visuals[0]||{id:'default',title:t.title+' visual model',diagram:t.diagram,nodes:t.diagramNodes||[]}}
+function focusLabel(visual,focus){const n=(visual.nodes||[]).find(x=>x.id===focus);return n?n.label:''}
+function setDiagramFocus(frame,diagram,focus){const base=diagram.split('#')[0];const hash=focus?'focus='+encodeURIComponent(focus):'';const url=base+'?embed=1'+(hash?'#'+hash:'');if(frame.dataset.diagram!==diagram){frame.dataset.diagram=diagram;frame.dataset.focus=focus||'';frame.src=url;return}if(frame.dataset.focus===(focus||''))return;frame.dataset.focus=focus||'';if(!hash)return;try{frame.contentWindow.location.hash=hash}catch(_){frame.src=url}}
+function renderVisual(t){
+ const q=t.questions[state.question],visual=visualFor(t,q),focus=(q&&q.focus)||((visual.nodes||[])[0]||{}).id||'';
+ $('visualTitle').textContent=visual.title||'Explore the system boundary';
+ const label=focusLabel(visual,focus);
+ $('visualCaption').textContent=q?'Focus for “'+q.question+'”'+(label?': '+label:''):'Choose a question focus and inspect the matching architectural component.';
+ $('visualCount').textContent=t.questions.length+' questions';
+ $('visualQuestionList').innerHTML=t.questions.map((item,i)=>'<button class="lx-question-item '+(i===state.question?'active':'')+'" data-question="'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="q">'+esc(item.question)+'</span><span class="done">'+(progress[key(t,item)]?'✓':'')+'</span></button>').join('');
+ $('visualQuestionList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.question=+b.dataset.question;renderAll()});
+ const frame=$('diagramFrame');setDiagramFocus(frame,visual.diagram||t.diagram,focus);
+ $('diagramLink').href=(visual.diagram||t.diagram)+(focus?'#focus='+encodeURIComponent(focus):'');
+}
 function renderReview(t){
  const incomplete=t.questions.map((q,i)=>({q,i})).filter(x=>!progress[key(t,x.q)]);
  const sectionNames=t.sections.slice(0,5).map(s=>s.title);
@@ -118,10 +129,9 @@ document.querySelectorAll('.lx-modebar button').forEach(b=>b.onclick=()=>{state.
 $('homeBtn').onclick=()=>{state.view='home';renderAll()};$('backBtn').onclick=()=>{state.view='home';renderAll()};
 $('continueBtn').onclick=()=>openTopic(continueTopic(),'learn');$('startBtn').onclick=()=>openTopic(continueTopic(),'learn');
 $('globalSearch').oninput=e=>{state.search=e.target.value.trim();if(state.view!=='home')renderRail();else renderAll(false)};
-$('themeToggle').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';const t=topics[state.topic];if(state.view==='topic'&&state.mode==='draw'){delete $('excalidrawHost').dataset.topic;if(window.__excalidrawRoot)window.__excalidrawRoot.unmount();mountBoard(t)}};
+$('themeToggle').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};
 $('topicStatusBtn').onclick=()=>{const t=topics[state.topic],st=effectiveStatus(t);topicStatus[t.id]=st==='learning'?'done':st==='done'?'':'learning';if(!topicStatus[t.id])delete topicStatus[t.id];saveStatus();renderAll()};
-$('revealBtn').onclick=toggleReveal;$('coverReveal').onclick=toggleReveal;$('markBtn').onclick=markQuestion;$('nextQuestion').onclick=()=>moveQuestion(1);$('prevQuestion').onclick=()=>moveQuestion(-1);
-$('clearBoard').onclick=()=>{const t=topics[state.topic];if(!confirm('Clear the local Excalidraw board for '+t.title+'?'))return;localStorage.removeItem('interview-lab-excalidraw-'+t.id);if(window.__excalidrawRoot)window.__excalidrawRoot.unmount();const host=$('excalidrawHost');delete host.dataset.topic;host.innerHTML='<div class="lx-loading">Loading Excalidraw…</div>';mountBoard(t)};
+$('revealBtn').onclick=toggleReveal;$('coverReveal').onclick=toggleReveal;$('visualFocusBtn').onclick=()=>{state.mode='visual';renderAll()};$('markBtn').onclick=markQuestion;$('nextQuestion').onclick=()=>moveQuestion(1);$('prevQuestion').onclick=()=>moveQuestion(-1);
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='/'){e.preventDefault();$('globalSearch').focus();return}if(state.view!=='topic')return;if(e.key==='Escape'){state.view='home';renderAll();return}if(e.key==='ArrowRight'){state.mode==='practice'?moveQuestion(1):state.mode==='learn'?moveSection(1):null}if(e.key==='ArrowLeft'){state.mode==='practice'?moveQuestion(-1):state.mode==='learn'?moveSection(-1):null}if(e.key.toLowerCase()==='r'&&state.mode==='practice')toggleReveal();if(e.key.toLowerCase()==='d'&&state.mode==='practice')markQuestion();const modeIndex=parseInt(e.key,10)-1;if(modeIndex>=0&&modeIndex<modes.length){state.mode=modes[modeIndex];renderAll()}});
 window.addEventListener('hashchange',()=>{parseHash();renderAll(false)});
 parseHash();renderAll(false);syncHash();

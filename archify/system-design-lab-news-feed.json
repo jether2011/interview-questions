@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "News Feed",
+    "output": "diagrams/system-design-lab-news-feed.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "author",
+      "type": "external",
+      "label": "Author",
+      "sublabel": "creates post",
+      "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio."
+    },
+    {
+      "id": "postapi",
+      "type": "backend",
+      "label": "Post API",
+      "sublabel": "validate + persist",
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+    },
+    {
+      "id": "postdb",
+      "type": "database",
+      "label": "Post Store",
+      "sublabel": "canonical posts",
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+    },
+    {
+      "id": "fanout",
+      "type": "backend",
+      "label": "Fanout Workers",
+      "sublabel": "write/read fan-out",
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+    },
+    {
+      "id": "feedcache",
+      "type": "external",
+      "label": "Feed Cache",
+      "sublabel": "per-user timelines",
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+    },
+    {
+      "id": "rank",
+      "type": "backend",
+      "label": "Ranking Service",
+      "sublabel": "score + filter",
+      "explanation": "The feed API reads cached candidates, applies ranking, filtering, pagination cursors, and privacy checks before returning a page."
+    },
+    {
+      "id": "reader",
+      "type": "external",
+      "label": "Reader",
+      "sublabel": "opens feed",
+      "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio."
+    },
+    {
+      "id": "feedapi",
+      "type": "backend",
+      "label": "Feed API",
+      "sublabel": "paginated read",
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+    },
+    {
+      "id": "media",
+      "type": "backend",
+      "label": "Media Pipeline",
+      "sublabel": "objects + processing",
+      "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines."
+    },
+    {
+      "id": "celebrity",
+      "type": "backend",
+      "label": "Celebrity Path",
+      "sublabel": "pull on read",
+      "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines."
+    },
+    {
+      "id": "metrics",
+      "type": "cloud",
+      "label": "Feed Metrics",
+      "sublabel": "latency + freshness",
+      "explanation": "Media moves through object storage and asynchronous processing. Measure freshness, feed latency, cache hit ratio, ranking failures, and fan-out lag."
+    }
+  ],
+  "connections": [
+    {
+      "from": "author",
+      "to": "postapi",
+      "label": "create post"
+    },
+    {
+      "from": "postapi",
+      "to": "postdb",
+      "label": "persist"
+    },
+    {
+      "from": "postapi",
+      "to": "fanout",
+      "label": "publish event",
+      "variant": "dashed"
+    },
+    {
+      "from": "fanout",
+      "to": "feedcache",
+      "label": "insert timeline items"
+    },
+    {
+      "from": "reader",
+      "to": "feedapi",
+      "label": "GET feed"
+    },
+    {
+      "from": "feedapi",
+      "to": "feedcache",
+      "label": "read candidates"
+    },
+    {
+      "from": "feedapi",
+      "to": "rank",
+      "label": "rank/filter"
+    },
+    {
+      "from": "postapi",
+      "to": "media",
+      "label": "media metadata"
+    },
+    {
+      "from": "celebrity",
+      "to": "feedapi",
+      "label": "merge celebrity posts"
+    },
+    {
+      "from": "feedapi",
+      "to": "metrics",
+      "label": "latency/freshness"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Scaling Request Path",
+    "output": "diagrams/system-design-lab-scaling-path.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "global traffic",
+      "explanation": "Start with traffic, latency, availability, consistency, geography, and data-growth requirements. A single client-to-service path is the baseline, not the final answer."
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "DNS + CDN",
+      "sublabel": "edge cache",
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "health-aware",
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+    },
+    {
+      "id": "api1",
+      "type": "database",
+      "label": "API A",
+      "sublabel": "stateless",
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+    },
+    {
+      "id": "api2",
+      "type": "database",
+      "label": "API B",
+      "sublabel": "stateless",
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Redis Cache",
+      "sublabel": "hot reads",
+      "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Primary DB",
+      "sublabel": "writes",
+      "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior."
+    },
+    {
+      "id": "replica",
+      "type": "database",
+      "label": "Read Replica",
+      "sublabel": "read scaling",
+      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Queue / Stream",
+      "sublabel": "backpressure",
+      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure."
+    },
+    {
+      "id": "workers",
+      "type": "backend",
+      "label": "Workers",
+      "sublabel": "async jobs",
+      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "SLIs + traces",
+      "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis."
+    },
+    {
+      "id": "deploy",
+      "type": "backend",
+      "label": "Progressive Delivery",
+      "sublabel": "canary + rollback",
+      "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis."
+    }
+  ],
+  "connections": [
+    {
+      "from": "users",
+      "to": "edge",
+      "label": "HTTPS"
+    },
+    {
+      "from": "users",
+      "to": "lb",
+      "label": "dynamic requests"
+    },
+    {
+      "from": "edge",
+      "to": "lb",
+      "label": "origin traffic"
+    },
+    {
+      "from": "lb",
+      "to": "api1",
+      "label": "balanced"
+    },
+    {
+      "from": "lb",
+      "to": "api2",
+      "label": "balanced"
+    },
+    {
+      "from": "api1",
+      "to": "cache",
+      "label": "read"
+    },
+    {
+      "from": "api2",
+      "to": "cache",
+      "label": "read"
+    },
+    {
+      "from": "api1",
+      "to": "db",
+      "label": "write/read"
+    },
+    {
+      "from": "api2",
+      "to": "db",
+      "label": "write/read"
+    },
+    {
+      "from": "db",
+      "to": "replica",
+      "label": "replicate"
+    },
+    {
+      "from": "api1",
+      "to": "queue",
+      "label": "offload",
+      "variant": "dashed"
+    },
+    {
+      "from": "api2",
+      "to": "queue",
+      "label": "offload",
+      "variant": "dashed"
+    },
+    {
+      "from": "queue",
+      "to": "workers",
+      "label": "consume"
+    },
+    {
+      "from": "api1",
+      "to": "obs",
+      "label": "telemetry"
+    },
+    {
+      "from": "api2",
+      "to": "obs",
+      "label": "telemetry"
+    },
+    {
+      "from": "deploy",
+      "to": "lb",
+      "label": "controlled release"
+    }
+  ]
+}

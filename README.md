@@ -40,28 +40,27 @@ The site is a project page, so internal links intentionally use relative paths t
 
 - 17 topic modules grouped into Backend Engineering, System Design, and AI Engineering tracks
 - roadmap states (`start`, `learning`, `done`) with local progress
-- 216 interview questions
-- five study modes per topic: **Content**, **Q&A practice**, **Visual model**, **Draw**, and **Review**
+- 226 interview questions
+- four study modes per topic: **Content**, **Q&A practice**, **Visual model**, and **Review**
 - hidden/revealable answer previews
 - authoritative reference links
 - deep-dive sections parsed from canonical Markdown
 - searchable roadmap and lesson navigation
 - hash-based deep links such as `#/java-fundamentals/practice`
-- keyboard navigation (`←`, `→`, `R`, `D`, `1`-`5`)
-- integrated Excalidraw whiteboards saved locally per topic
-- embedded Archify diagrams
+- keyboard navigation (`←`, `→`, `R`, `D`, `1`-`4`)
+- question-synchronized Archify diagrams with focused architectural components
 - dark/light theme
 
 ### System Design Lab
 
 `app/system-design.html` provides a Designed-to-Scale-inspired visual workflow:
 
-- progressive node/edge architecture scenes
+- 16 progressive node/edge architecture scenarios
 - guided interview steps
 - scenario briefings and execution checklists
-- URL shortener, distributed rate limiter, notification system, chat system, and scaling request path
+- scaling, request lifecycle, load balancing, caching/CDN, replication/failover, sharding/consistent hashing, unique IDs, consensus, queues/events, realtime updates, observability, URL shortener, rate limiter, notification system, chat system, and news feed
 - answer previews and references
-- embedded Archify scaling-path diagram
+- scenario-specific Archify references that focus the component associated with the current guided step
 - integrated Excalidraw whiteboards saved locally per scenario
 - deep links such as `#/url-shortener/2`
 
@@ -87,7 +86,7 @@ The site is a project page, so internal links intentionally use relative paths t
 
 | Topic | File | Key Areas |
 |---|---|---|
-| System Design | [system-design.md](./system-design.md) | Interview framework, CAP/PACELC, scaling, caching, sharding, REST API design, URL shortener, rate limiter, notification system, chat system |
+| System Design | [system-design.md](./system-design.md) | Interview framework, CAP/PACELC, scaling, caching, sharding, REST API design, URL shortener, rate limiter, notification system, chat system, news feed |
 
 ### AI Engineering Track
 
@@ -122,16 +121,20 @@ Validated standalone interactive diagrams live in [diagrams/](./diagrams/). Majo
 2. **Practice the question bank aloud** — reveal the answer only after attempting your own.
 3. **Add one production nuance** — senior answers mention trade-offs, failure modes, measurement, and rollback.
 4. **Use deep-dive sections selectively** — correct weak spots rather than rereading everything.
-5. **Draw from memory** — especially for system design, consensus, messaging, Kubernetes, RAG, and agentic systems.
+5. **Draw system designs from memory** — use the Excalidraw whiteboard inside the System Design Lab, then compare with the scenario-specific Archify model.
 6. **Finish with measurement** — metrics, tests, evaluation, rollout, and operational controls.
 
 ## Maintenance
 
-Regenerate the app's data catalog after editing Markdown question banks:
+Regenerate the app's data catalog after editing Markdown question banks, and regenerate the scenario catalog after editing `data/system-design-scenes.json`:
 
 ```bash
 python3 tools/build_study_data.py
+python3 tools/build_design_data.py
+python3 tools/build_design_archify.py
 ```
+
+After rebuilding scenario Archify candidates, finalize changed artifacts with the Archify CLI before committing.
 
 Validate internal links, generated data, diagrams, and required assets:
 

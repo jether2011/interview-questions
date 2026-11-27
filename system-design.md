@@ -45,6 +45,16 @@ Interactive Archify diagram: [System Design Scaling Path](diagrams/system-design
 | How implement distributed rate limiting? | Keep shared atomic counters or tokens in Redis and use algorithms such as token bucket or sliding window. The limiter must fail closed or open deliberately and handle clock skew and burst policy. | [Redis rate limiting](https://redis.io/learn/develop/java/spring/rate-limiting) |
 | How design a notification system at scale? | Accept notification requests through an API, buffer work in priority queues, route by user preference and channel, render templates, isolate provider integrations in workers, use bounded retries and DLQs, and record delivery status. | [AWS SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) |
 | How design a chat system? | Use persistent connections for realtime delivery, a durable ordered message store for canonical history, fan-out for online recipients, push notifications for offline users, approximate presence, partitioning by conversation or user, and explicit duplicate/ordering semantics. | [WebSockets RFC](https://datatracker.ietf.org/doc/html/rfc6455), [Kafka design](https://kafka.apache.org/documentation/#design) |
+| How decompose request latency? | Split the path into DNS, connection setup, edge, load balancer, application, cache, database, downstream calls, serialization, and client rendering. Use traces and latency SLIs to find the dominant and tail contributors. | [Google SRE monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) |
+| L4 vs L7 load balancing? | L4 balances connections using network-level information; L7 understands HTTP paths, headers, and cookies, enabling application-aware routing at the cost of more processing and complexity. | [AWS load balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html) |
+| When use database replication and how handle failover? | Use replicas for read scaling and availability, but make replication lag explicit. Failover requires health detection, fencing, promotion, client reconfiguration, split-brain prevention, and rehearsed recovery. | [PostgreSQL replication](https://www.postgresql.org/docs/current/high-availability.html) |
+| How choose a shard key? | Choose a key that matches dominant queries, distributes load evenly, minimizes cross-shard transactions, and avoids hotspots. A bad shard key is expensive because re-sharding requires data movement and operational coordination. | [MongoDB shard keys](https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/) |
+| How generate unique IDs in distributed systems? | Use UUIDs for decentralized uniqueness, database ranges for ordered allocation, or time-based IDs such as Snowflake when rough ordering and distributed generation matter. Address clock skew, collisions, predictability, and index locality. | [UUID RFC](https://datatracker.ietf.org/doc/html/rfc9562), [Snowflake](https://github.com/twitter-archive/snowflake) |
+| How does consensus elect a leader safely? | Nodes elect a leader for a term, the leader orders operations into a replicated log, and a quorum must acknowledge committed entries. Majority intersection and fencing prevent competing leaders from committing conflicting writes. | [Raft paper](https://raft.github.io/raft.pdf) |
+| At-least-once vs exactly-once delivery? | At-least-once can duplicate deliveries, so consumers need idempotency or deduplication. Exactly-once effects require transactional coordination or carefully scoped stream processing semantics; the channel alone rarely makes business effects exactly once. | [Kafka semantics](https://kafka.apache.org/documentation/#semantics) |
+| WebSockets vs SSE vs polling? | WebSockets are bidirectional persistent connections, SSE is efficient server-to-client streaming over HTTP, and polling is simpler but adds latency and load. Choose based on interaction direction, infrastructure support, scale, and reconnect semantics. | [WebSockets RFC](https://datatracker.ietf.org/doc/html/rfc6455), [SSE specification](https://html.spec.whatwg.org/multipage/server-sent-events.html) |
+| How design a news feed? | Persist posts canonically, use fan-out-on-write for normal authors, pull high-fan-out celebrity posts at read time, cache timeline candidates, apply ranking and privacy filters, paginate with cursors, and measure freshness. | [System design primer](https://github.com/donnemartin/system-design-primer) |
+| How define actionable observability? | Start with user symptoms and SLIs, use metrics for aggregates, logs for events, traces for causal paths, and alert on SLO burn rather than noise. Incidents should produce instrumentation and system improvements. | [Google SRE monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) |
 
 ---
 
@@ -602,3 +612,45 @@ flowchart TD
 6. **Group chat fan-out:** for large groups (>1000 members), don't fan-out at send time — pull on read
 7. **Read receipts:** separate event stream, async
 8. **End-to-end encryption:** keys managed on client, server never has plaintext
+
+---
+
+## Design: News Feed
+
+A news feed is a read-heavy timeline problem. The write path must remain simple and durable, while the read path needs low latency, ranking, privacy filtering, and pagination. The central architectural trade-off is **fan-out-on-write** versus **fan-out-on-read**.
+
+```mermaid
+flowchart TD
+    Author -->|create post| PostAPI[Post API]
+    PostAPI --> PostDB[(Post Store)]
+    PostAPI --> Fanout[Fanout Workers]
+    Fanout --> FeedCache[(Feed Cache)]
+    Reader --> FeedAPI[Feed API]
+    FeedAPI --> FeedCache
+    FeedAPI --> Rank[Ranking Service]
+    Rank --> FeedAPI
+```
+
+**Key design decisions:**
+1. **Canonical post store:** persists author, content, visibility, media references, and creation time.
+2. **Fan-out-on-write:** normal authors push post references into follower timeline caches; reads become fast.
+3. **Fan-out-on-read:** celebrity authors with millions of followers are pulled and merged at read time.
+4. **Ranking:** feed candidates are scored/filtered close to read time so ranking logic can evolve without rewriting timelines.
+5. **Pagination:** use opaque cursors based on timestamp/score, not offset pagination over changing feeds.
+6. **Freshness:** measure fan-out lag, cache hit ratio, ranking latency, and time-to-visible post.
+
+---
+
+## System Design Lab Scenario Index
+
+The interactive System Design Lab expands the canonical notes into progressive architecture scenarios. Current scenario families:
+
+- request lifecycle and latency decomposition
+- scaling request path and load balancing
+- caching and CDN behavior
+- replication, failover, sharding, and consistent hashing
+- unique ID generation and consensus
+- queues, events, realtime updates, and observability
+- URL shortener, rate limiter, notification system, chat system, and news feed
+
+Each lab scenario includes a progressive diagram, interview briefing, answer preview, execution checklist, scenario-specific Archify reference, and Excalidraw whiteboard practice.

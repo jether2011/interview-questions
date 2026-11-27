@@ -182,13 +182,26 @@ Implement a dedicated visual mode inspired by `designed-to-scale.vercel.app`:
 - [x] Add GitHub Pages Actions deployment using the repository root as a static artifact.
 - [x] Keep all internal asset links relative so local serving and the `/interview-questions/` project-site path both work.
 
+### Phase 9 — Adaptive visual models and expanded System Design Lab
+
+- [x] Remove topic-level Excalidraw mode and keep whiteboard practice only in the System Design Lab.
+- [x] Reduce general topics to four modes: Content, Q&A practice, Visual model, and Review.
+- [x] Add per-question Archify visual mappings with stable focus nodes.
+- [x] Synchronize System Design Lab Archify embeds with the active scenario and guided step.
+- [x] Move scenarios into a canonical dataset at `data/system-design-scenes.json`.
+- [x] Add `tools/build_design_data.py` to compile scenario data for the browser.
+- [x] Add `tools/build_design_archify.py` to generate scenario-specific Archify IR candidates.
+- [x] Expand the lab from five to sixteen scenarios covering foundational primitives and end-to-end designs.
+- [x] Generate and validate scenario-specific Archify artifacts.
+- [x] Align focus nodes with the step in which each component becomes visible.
+
 ## Second Iteration Completion Status
 
 The roadmap UX, study-mode separation, Excalidraw integration, System Design Lab visual unification, and GitHub Pages workflow are implemented. The public URL is expected to be `https://jether2011.github.io/interview-questions/` after Pages is enabled and the workflow completes on `main`.
 
 ## Completion Status
 
-All planned first-iteration phases have an implemented version. The AI modules, legacy-topic question banks, Archify artifacts, static apps, validation tooling, context updates, and documentation are present. The second iteration adds the public roadmap UX, Excalidraw practice, and GitHub Pages deployment. Future iterations can deepen scenario coverage and add more guided visual stories without changing the architecture.
+All planned first-iteration phases have an implemented version. The AI modules, legacy-topic question banks, Archify artifacts, static apps, validation tooling, context updates, and documentation are present. The second iteration added the public roadmap UX, Excalidraw practice, and GitHub Pages deployment. The third iteration narrows Excalidraw to the System Design Lab, makes Archify visuals question/step-aware, and expands the lab to sixteen scenarios generated from a canonical dataset.
 
 ## Acceptance Criteria
 
@@ -198,5 +211,7 @@ All planned first-iteration phases have an implemented version. The AI modules, 
 - Major architectural topics have validated Archify diagrams.
 - The static app opens locally with no package installation.
 - General topics use a step-through study experience.
-- System design has a dedicated visual scenario experience.
+- System design has a dedicated visual scenario experience with sixteen guided scenarios.
+- Archify visual models react to the selected question or guided step through stable focus-node deep links.
+- Excalidraw is scoped to system-design whiteboard practice rather than every topic.
 - The repository remains useful as plain Markdown on GitHub.

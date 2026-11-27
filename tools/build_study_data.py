@@ -46,6 +46,66 @@ def refs_from_cell(cell, refmap):
         else: out.append({'label':rid,'url':''})
     return out
 
+STOPWORDS=set('the a an and or of in to for with how why what when where is are vs at scale system design implement use does do you your'.split())
+SYSTEM_DESIGN_FOCUS={
+ 'url shortener':'api','rate limiting':'algo','notification':'router','chat system':'msg','request latency':'trace','l4 vs l7':'lb',
+ 'horizontal vs vertical':'lb','cache-aside':'cache','consistent hashing':'hash','shard key':'router','replication':'primary','unique ids':'ids',
+ 'consensus':'leader','at-least-once':'queue','websockets':'gw1','news feed':'fanout','observability':'slo'}
+
+SYSTEM_DESIGN_VISUALS=[
+ ('url shortener','url-shortener'),('rate limiting','rate-limiter'),('notification','notification-system'),('chat system','chat-system'),
+ ('request latency','request-lifecycle'),('l4 vs l7','load-balancing'),('horizontal vs vertical','scaling-path'),('cache-aside','caching-cdn'),
+ ('consistent hashing','sharding-consistent-hashing'),('shard key','sharding-consistent-hashing'),('replication','replication-failover'),
+ ('unique ids','unique-ids'),('consensus','consensus-leaders'),('at-least-once','message-queues-events'),('websockets','realtime-updates'),
+ ('news feed','news-feed'),('observability','observability')]
+
+def tokenize(text):
+    return [x for x in re.findall(r'[a-z0-9]+',str(text).lower()) if len(x)>2 and x not in STOPWORDS]
+
+def load_diagram_nodes(diagram):
+    if not diagram: return []
+    stem=Path(diagram).stem
+    path=ROOT/'archify'/(stem+'.json')
+    if not path.exists(): return []
+    try:
+        data=json.loads(path.read_text())
+    except Exception:
+        return []
+    return [{'id':c.get('id',''),'label':c.get('label',''),'sublabel':c.get('sublabel',''),'explanation':c.get('explanation',''),'type':c.get('type','')} for c in data.get('components',[]) if c.get('id')]
+
+def infer_focus(question,answer,nodes):
+    if not nodes: return ''
+    qtokens=tokenize(question)
+    atokens=tokenize(answer)
+    fallback=next((n['id'] for n in nodes if n.get('type')=='backend'),nodes[0]['id'])
+    best=(0,fallback)
+    qtext=(question+' '+answer).lower()
+    for node in nodes:
+        label=str(node.get('label','')).lower()
+        sub=str(node.get('sublabel','')).lower()
+        ntok=tokenize(label+' '+sub)
+        score=0
+        for tok in qtokens:
+            if tok in ntok: score+=8
+        for tok in atokens:
+            if tok in ntok: score+=3
+        if label and label in qtext: score+=15
+        if node['id'].replace('-',' ') in qtext: score+=5
+        if score>best[0]: best=(score,node['id'])
+    return best[1]
+
+def scenario_visual_for_question(question):
+    lower=question.lower()
+    for needle,slug in SYSTEM_DESIGN_VISUALS:
+        if needle in lower: return slug
+    return ''
+
+def system_design_scene_titles():
+    path=ROOT/'data/system-design-scenes.json'
+    if not path.exists(): return {}
+    try: return {x['id']:x.get('title',x['id']) for x in json.loads(path.read_text()).get('scenarios',[])}
+    except Exception: return {}
+
 def parse_topic(path, category, title, summary):
     text=(ROOT/path).read_text()
     refmap={}
@@ -92,7 +152,30 @@ def parse_topic(path, category, title, summary):
         for r in q['references']:
             if r.get('url') and (r['label'],r['url']) not in seen:
                 allrefs.append(r); seen.add((r['label'],r['url']))
-    return {'id':Path(path).stem,'title':title,'category':category,'summary':summary,'sourcePath':path.replace('ai/','../ai/') if path.startswith('ai/') else '../'+path,'diagram':diagram,'questions':questions,'sections':sections,'references':allrefs}
+    topic={'id':Path(path).stem,'title':title,'category':category,'summary':summary,'sourcePath':path.replace('ai/','../ai/') if path.startswith('ai/') else '../'+path,'diagram':diagram,'questions':questions,'sections':sections,'references':allrefs}
+    visuals={}
+    default_nodes=load_diagram_nodes(diagram)
+    if diagram: visuals['default']={'id':'default','title':title+' visual model','diagram':diagram,'nodes':default_nodes}
+    if topic['id']=='system-design':
+        for q in questions:
+            slug=scenario_visual_for_question(q['question'])
+            if slug:
+                diag='../diagrams/system-design-lab-'+slug+'.html'
+                q['visual']=slug
+                if slug not in visuals:
+                    visuals[slug]={'id':slug,'title':system_design_scene_titles().get(slug,slug.replace('-',' ').title()),'diagram':diag,'nodes':load_diagram_nodes(diag)}
+    for q in questions:
+        visual=visuals.get(q.get('visual','default'),visuals.get('default',{'nodes':[]}))
+        q['focus']=infer_focus(q['question'],q['answer'],visual.get('nodes',[]))
+        if topic['id']=='system-design':
+            lower=q['question'].lower()
+            for needle,node_id in SYSTEM_DESIGN_FOCUS.items():
+                if needle in lower and any(n.get('id')==node_id for n in visual.get('nodes',[])):
+                    q['focus']=node_id
+                    break
+    topic['visuals']=list(visuals.values())
+    topic['diagramNodes']=default_nodes
+    return topic
 
 def main():
     topics=[parse_topic(*t) for t in TOPICS]

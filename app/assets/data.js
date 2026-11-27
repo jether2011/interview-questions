@@ -17,7 +17,8 @@ window.STUDY_DATA = {
               "label": "Oracle Java tutorials",
               "url": "https://docs.oracle.com/javase/tutorial/java/concepts/"
             }
-          ]
+          ],
+          "focus": "javac"
         },
         {
           "question": "Abstract class vs interface?",
@@ -27,7 +28,8 @@ window.STUDY_DATA = {
               "label": "Java interfaces",
               "url": "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html"
             }
-          ]
+          ],
+          "focus": "bytecode"
         },
         {
           "question": "How does HashMap work internally?",
@@ -37,7 +39,8 @@ window.STUDY_DATA = {
               "label": "HashMap API",
               "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
             }
-          ]
+          ],
+          "focus": "javac"
         },
         {
           "question": "Why override equals and hashCode together?",
@@ -47,7 +50,8 @@ window.STUDY_DATA = {
               "label": "Object contract",
               "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html"
             }
-          ]
+          ],
+          "focus": "src"
         },
         {
           "question": "Checked vs unchecked exceptions?",
@@ -57,7 +61,8 @@ window.STUDY_DATA = {
               "label": "Java exceptions",
               "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/"
             }
-          ]
+          ],
+          "focus": "src"
         },
         {
           "question": "How does polymorphism work in Java?",
@@ -67,7 +72,8 @@ window.STUDY_DATA = {
               "label": "Java inheritance",
               "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html"
             }
-          ]
+          ],
+          "focus": "jvm"
         },
         {
           "question": "Why does Java avoid multiple class inheritance?",
@@ -77,7 +83,8 @@ window.STUDY_DATA = {
               "label": "Java language specification",
               "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html"
             }
-          ]
+          ],
+          "focus": "src"
         },
         {
           "question": "map vs flatMap in streams?",
@@ -87,7 +94,8 @@ window.STUDY_DATA = {
               "label": "Stream API",
               "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html"
             }
-          ]
+          ],
+          "focus": "javac"
         }
       ],
       "sections": [
@@ -205,6 +213,101 @@ window.STUDY_DATA = {
           "label": "Stream API",
           "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Java Fundamentals visual model",
+          "diagram": "../diagrams/java-fundamentals-runtime.html",
+          "nodes": [
+            {
+              "id": "src",
+              "label": "Java Source",
+              "sublabel": "types + objects",
+              "explanation": "Java source expresses classes, interfaces, generics, exceptions, and object relationships.",
+              "type": "external"
+            },
+            {
+              "id": "javac",
+              "label": "javac",
+              "sublabel": "compile-time checks",
+              "explanation": "The compiler checks types, overloads, checked exceptions, and generic constraints.",
+              "type": "backend"
+            },
+            {
+              "id": "bytecode",
+              "label": "Bytecode",
+              "sublabel": "portable class files",
+              "explanation": "Bytecode is the portable instruction format executed by the JVM.",
+              "type": "database"
+            },
+            {
+              "id": "jvm",
+              "label": "JVM",
+              "sublabel": "classloading + execution",
+              "explanation": "The JVM loads classes, verifies bytecode, and executes or compiles hot methods.",
+              "type": "backend"
+            },
+            {
+              "id": "memory",
+              "label": "Heap + Stack",
+              "sublabel": "objects + frames",
+              "explanation": "Objects live in the heap; method frames and local references live on thread stacks.",
+              "type": "database"
+            },
+            {
+              "id": "gc",
+              "label": "Garbage Collector",
+              "sublabel": "automatic reclamation",
+              "explanation": "The GC reclaims unreachable objects and influences pause time and throughput.",
+              "type": "cloud"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "src",
+          "label": "Java Source",
+          "sublabel": "types + objects",
+          "explanation": "Java source expresses classes, interfaces, generics, exceptions, and object relationships.",
+          "type": "external"
+        },
+        {
+          "id": "javac",
+          "label": "javac",
+          "sublabel": "compile-time checks",
+          "explanation": "The compiler checks types, overloads, checked exceptions, and generic constraints.",
+          "type": "backend"
+        },
+        {
+          "id": "bytecode",
+          "label": "Bytecode",
+          "sublabel": "portable class files",
+          "explanation": "Bytecode is the portable instruction format executed by the JVM.",
+          "type": "database"
+        },
+        {
+          "id": "jvm",
+          "label": "JVM",
+          "sublabel": "classloading + execution",
+          "explanation": "The JVM loads classes, verifies bytecode, and executes or compiles hot methods.",
+          "type": "backend"
+        },
+        {
+          "id": "memory",
+          "label": "Heap + Stack",
+          "sublabel": "objects + frames",
+          "explanation": "Objects live in the heap; method frames and local references live on thread stacks.",
+          "type": "database"
+        },
+        {
+          "id": "gc",
+          "label": "Garbage Collector",
+          "sublabel": "automatic reclamation",
+          "explanation": "The GC reclaims unreachable objects and influences pause time and throughput.",
+          "type": "cloud"
+        }
       ]
     },
     {
@@ -223,7 +326,8 @@ window.STUDY_DATA = {
               "label": "Java concurrency",
               "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/"
             }
-          ]
+          ],
+          "focus": "threads"
         },
         {
           "question": "synchronized vs ReentrantLock?",
@@ -233,7 +337,8 @@ window.STUDY_DATA = {
               "label": "ReentrantLock API",
               "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html"
             }
-          ]
+          ],
+          "focus": "scheduler"
         },
         {
           "question": "What does volatile guarantee?",
@@ -243,7 +348,8 @@ window.STUDY_DATA = {
               "label": "JLS memory model",
               "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
             }
-          ]
+          ],
+          "focus": "locks"
         },
         {
           "question": "What is the Java Memory Model?",
@@ -253,7 +359,8 @@ window.STUDY_DATA = {
               "label": "JLS chapter 17",
               "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
             }
-          ]
+          ],
+          "focus": "threads"
         },
         {
           "question": "CountDownLatch vs CyclicBarrier?",
@@ -263,7 +370,8 @@ window.STUDY_DATA = {
               "label": "java.util.concurrent",
               "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html"
             }
-          ]
+          ],
+          "focus": "threads"
         },
         {
           "question": "How do you prevent deadlock?",
@@ -273,7 +381,8 @@ window.STUDY_DATA = {
               "label": "Java concurrency tutorial",
               "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html"
             }
-          ]
+          ],
+          "focus": "locks"
         },
         {
           "question": "How do virtual threads change server design?",
@@ -283,7 +392,8 @@ window.STUDY_DATA = {
               "label": "JEP 444",
               "url": "https://openjdk.org/jeps/444"
             }
-          ]
+          ],
+          "focus": "scheduler"
         },
         {
           "question": "How handle 10k RPS in Java?",
@@ -293,7 +403,8 @@ window.STUDY_DATA = {
               "label": "Java performance",
               "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html"
             }
-          ]
+          ],
+          "focus": "threads"
         }
       ],
       "sections": [
@@ -387,6 +498,101 @@ window.STUDY_DATA = {
           "label": "Java performance",
           "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Java Multithreading visual model",
+          "diagram": "../diagrams/java-concurrency-model.html",
+          "nodes": [
+            {
+              "id": "threads",
+              "label": "Application Threads",
+              "sublabel": "parallel execution",
+              "explanation": "Threads execute tasks independently and interact through shared memory or explicit synchronization.",
+              "type": "external"
+            },
+            {
+              "id": "scheduler",
+              "label": "JVM Scheduler",
+              "sublabel": "virtual + platform threads",
+              "explanation": "The JVM maps virtual or platform threads onto available carrier/OS execution resources.",
+              "type": "backend"
+            },
+            {
+              "id": "locks",
+              "label": "Locks + Monitors",
+              "sublabel": "mutual exclusion",
+              "explanation": "synchronized and explicit locks create mutual exclusion and happens-before edges.",
+              "type": "security"
+            },
+            {
+              "id": "heap",
+              "label": "Shared Heap",
+              "sublabel": "objects + fields",
+              "explanation": "Shared object fields are visible according to Java Memory Model rules.",
+              "type": "database"
+            },
+            {
+              "id": "atomics",
+              "label": "Atomic Variables",
+              "sublabel": "CAS operations",
+              "explanation": "Atomic classes use compare-and-set operations for lock-free read-modify-write behavior.",
+              "type": "backend"
+            },
+            {
+              "id": "cpu",
+              "label": "CPU Cores",
+              "sublabel": "parallel hardware",
+              "explanation": "Actual parallelism depends on cores, memory ordering, context switches, and contention.",
+              "type": "cloud"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "threads",
+          "label": "Application Threads",
+          "sublabel": "parallel execution",
+          "explanation": "Threads execute tasks independently and interact through shared memory or explicit synchronization.",
+          "type": "external"
+        },
+        {
+          "id": "scheduler",
+          "label": "JVM Scheduler",
+          "sublabel": "virtual + platform threads",
+          "explanation": "The JVM maps virtual or platform threads onto available carrier/OS execution resources.",
+          "type": "backend"
+        },
+        {
+          "id": "locks",
+          "label": "Locks + Monitors",
+          "sublabel": "mutual exclusion",
+          "explanation": "synchronized and explicit locks create mutual exclusion and happens-before edges.",
+          "type": "security"
+        },
+        {
+          "id": "heap",
+          "label": "Shared Heap",
+          "sublabel": "objects + fields",
+          "explanation": "Shared object fields are visible according to Java Memory Model rules.",
+          "type": "database"
+        },
+        {
+          "id": "atomics",
+          "label": "Atomic Variables",
+          "sublabel": "CAS operations",
+          "explanation": "Atomic classes use compare-and-set operations for lock-free read-modify-write behavior.",
+          "type": "backend"
+        },
+        {
+          "id": "cpu",
+          "label": "CPU Cores",
+          "sublabel": "parallel hardware",
+          "explanation": "Actual parallelism depends on cores, memory ordering, context switches, and contention.",
+          "type": "cloud"
+        }
       ]
     },
     {
@@ -405,7 +611,8 @@ window.STUDY_DATA = {
               "label": "Kotlin null safety",
               "url": "https://kotlinlang.org/docs/null-safety.html"
             }
-          ]
+          ],
+          "focus": "builder"
         },
         {
           "question": "val vs var?",
@@ -415,7 +622,8 @@ window.STUDY_DATA = {
               "label": "Kotlin properties",
               "url": "https://kotlinlang.org/docs/properties.html"
             }
-          ]
+          ],
+          "focus": "builder"
         },
         {
           "question": "data class vs regular class?",
@@ -425,7 +633,8 @@ window.STUDY_DATA = {
               "label": "Kotlin data classes",
               "url": "https://kotlinlang.org/docs/data-classes.html"
             }
-          ]
+          ],
+          "focus": "builder"
         },
         {
           "question": "sealed class vs enum?",
@@ -435,7 +644,8 @@ window.STUDY_DATA = {
               "label": "Kotlin sealed classes",
               "url": "https://kotlinlang.org/docs/sealed-classes.html"
             }
-          ]
+          ],
+          "focus": "builder"
         },
         {
           "question": "What problem do coroutines solve?",
@@ -445,7 +655,8 @@ window.STUDY_DATA = {
               "label": "Kotlin coroutines",
               "url": "https://kotlinlang.org/docs/coroutines-overview.html"
             }
-          ]
+          ],
+          "focus": "scope"
         },
         {
           "question": "launch vs async?",
@@ -455,7 +666,8 @@ window.STUDY_DATA = {
               "label": "Coroutine basics",
               "url": "https://kotlinlang.org/docs/coroutines-basics.html"
             }
-          ]
+          ],
+          "focus": "builder"
         },
         {
           "question": "What is structured concurrency?",
@@ -465,7 +677,8 @@ window.STUDY_DATA = {
               "label": "Structured concurrency",
               "url": "https://kotlinlang.org/docs/coroutines-basics.html#structured-concurrency"
             }
-          ]
+          ],
+          "focus": "scope"
         },
         {
           "question": "Flow vs suspend function?",
@@ -475,7 +688,8 @@ window.STUDY_DATA = {
               "label": "Kotlin Flow",
               "url": "https://kotlinlang.org/docs/flow.html"
             }
-          ]
+          ],
+          "focus": "flow"
         }
       ],
       "sections": [
@@ -561,6 +775,101 @@ window.STUDY_DATA = {
           "label": "Kotlin Flow",
           "url": "https://kotlinlang.org/docs/flow.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Kotlin Language visual model",
+          "diagram": "../diagrams/kotlin-coroutines-flow.html",
+          "nodes": [
+            {
+              "id": "caller",
+              "label": "Caller",
+              "sublabel": "suspend function",
+              "explanation": "Suspend functions write asynchronous logic in sequential style.",
+              "type": "external"
+            },
+            {
+              "id": "scope",
+              "label": "CoroutineScope",
+              "sublabel": "structured concurrency",
+              "explanation": "Scopes own child coroutine lifecycles, cancellation, and error propagation.",
+              "type": "security"
+            },
+            {
+              "id": "builder",
+              "label": "launch / async",
+              "sublabel": "start work",
+              "explanation": "Builders create coroutines: launch for jobs and async for deferred results.",
+              "type": "backend"
+            },
+            {
+              "id": "dispatcher",
+              "label": "Dispatcher",
+              "sublabel": "thread selection",
+              "explanation": "Dispatchers decide which threads execute continuation work.",
+              "type": "backend"
+            },
+            {
+              "id": "workers",
+              "label": "Worker Threads",
+              "sublabel": "carrier execution",
+              "explanation": "Coroutine continuations are scheduled onto available worker or carrier threads.",
+              "type": "cloud"
+            },
+            {
+              "id": "flow",
+              "label": "Flow",
+              "sublabel": "cold asynchronous stream",
+              "explanation": "Flow emits multiple values over time with suspension-aware operators.",
+              "type": "messagebus"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "caller",
+          "label": "Caller",
+          "sublabel": "suspend function",
+          "explanation": "Suspend functions write asynchronous logic in sequential style.",
+          "type": "external"
+        },
+        {
+          "id": "scope",
+          "label": "CoroutineScope",
+          "sublabel": "structured concurrency",
+          "explanation": "Scopes own child coroutine lifecycles, cancellation, and error propagation.",
+          "type": "security"
+        },
+        {
+          "id": "builder",
+          "label": "launch / async",
+          "sublabel": "start work",
+          "explanation": "Builders create coroutines: launch for jobs and async for deferred results.",
+          "type": "backend"
+        },
+        {
+          "id": "dispatcher",
+          "label": "Dispatcher",
+          "sublabel": "thread selection",
+          "explanation": "Dispatchers decide which threads execute continuation work.",
+          "type": "backend"
+        },
+        {
+          "id": "workers",
+          "label": "Worker Threads",
+          "sublabel": "carrier execution",
+          "explanation": "Coroutine continuations are scheduled onto available worker or carrier threads.",
+          "type": "cloud"
+        },
+        {
+          "id": "flow",
+          "label": "Flow",
+          "sublabel": "cold asynchronous stream",
+          "explanation": "Flow emits multiple values over time with suspension-aware operators.",
+          "type": "messagebus"
+        }
       ]
     },
     {
@@ -579,7 +888,8 @@ window.STUDY_DATA = {
               "label": "Spring Boot reference",
               "url": "https://docs.spring.io/spring-boot/docs/current/reference/html/"
             }
-          ]
+          ],
+          "focus": "service"
         },
         {
           "question": "How does @Autowired resolution work?",
@@ -589,7 +899,8 @@ window.STUDY_DATA = {
               "label": "Spring core annotations",
               "url": "https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html"
             }
-          ]
+          ],
+          "focus": "service"
         },
         {
           "question": "Explain the Spring bean lifecycle.",
@@ -599,7 +910,8 @@ window.STUDY_DATA = {
               "label": "Bean lifecycle",
               "url": "https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html"
             }
-          ]
+          ],
+          "focus": "service"
         },
         {
           "question": "How does @Transactional work?",
@@ -609,7 +921,8 @@ window.STUDY_DATA = {
               "label": "Spring transaction management",
               "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
             }
-          ]
+          ],
+          "focus": "tx"
         },
         {
           "question": "REQUIRED vs REQUIRES_NEW?",
@@ -619,7 +932,8 @@ window.STUDY_DATA = {
               "label": "Transaction propagation",
               "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
             }
-          ]
+          ],
+          "focus": "tx"
         },
         {
           "question": "What causes the JPA N+1 problem?",
@@ -629,7 +943,8 @@ window.STUDY_DATA = {
               "label": "Hibernate fetching",
               "url": "https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#fetching"
             }
-          ]
+          ],
+          "focus": "repo"
         },
         {
           "question": "How does Spring Security authorize requests?",
@@ -639,7 +954,8 @@ window.STUDY_DATA = {
               "label": "Spring Security",
               "url": "https://docs.spring.io/spring-security/reference/"
             }
-          ]
+          ],
+          "focus": "filters"
         },
         {
           "question": "What is Spring AOP used for?",
@@ -649,7 +965,8 @@ window.STUDY_DATA = {
               "label": "Spring AOP",
               "url": "https://docs.spring.io/spring-framework/reference/core/aop.html"
             }
-          ]
+          ],
+          "focus": "filters"
         }
       ],
       "sections": [
@@ -731,6 +1048,115 @@ window.STUDY_DATA = {
           "label": "Spring AOP",
           "url": "https://docs.spring.io/spring-framework/reference/core/aop.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Spring Boot visual model",
+          "diagram": "../diagrams/spring-boot-request-flow.html",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "HTTP Client",
+              "sublabel": "REST request",
+              "explanation": "Clients send authenticated HTTP requests with JSON payloads and headers.",
+              "type": "external"
+            },
+            {
+              "id": "filters",
+              "label": "Security Filters",
+              "sublabel": "authn + authz",
+              "explanation": "Servlet filters authenticate credentials and enforce request-level authorization.",
+              "type": "security"
+            },
+            {
+              "id": "controller",
+              "label": "REST Controller",
+              "sublabel": "validation + mapping",
+              "explanation": "Controllers map HTTP input, validate payloads, and call application services.",
+              "type": "frontend"
+            },
+            {
+              "id": "service",
+              "label": "Service Layer",
+              "sublabel": "domain logic",
+              "explanation": "Services coordinate domain rules and are usually the transactional boundary.",
+              "type": "backend"
+            },
+            {
+              "id": "tx",
+              "label": "Transaction Proxy",
+              "sublabel": "commit or rollback",
+              "explanation": "The transactional proxy starts or joins a transaction and commits or rolls back.",
+              "type": "security"
+            },
+            {
+              "id": "repo",
+              "label": "JPA Repository",
+              "sublabel": "persistence operations",
+              "explanation": "Repositories translate repository calls into SQL and manage entity persistence.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Relational DB",
+              "sublabel": "durable state",
+              "explanation": "The database enforces constraints, isolation, durability, and query execution.",
+              "type": "database"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "client",
+          "label": "HTTP Client",
+          "sublabel": "REST request",
+          "explanation": "Clients send authenticated HTTP requests with JSON payloads and headers.",
+          "type": "external"
+        },
+        {
+          "id": "filters",
+          "label": "Security Filters",
+          "sublabel": "authn + authz",
+          "explanation": "Servlet filters authenticate credentials and enforce request-level authorization.",
+          "type": "security"
+        },
+        {
+          "id": "controller",
+          "label": "REST Controller",
+          "sublabel": "validation + mapping",
+          "explanation": "Controllers map HTTP input, validate payloads, and call application services.",
+          "type": "frontend"
+        },
+        {
+          "id": "service",
+          "label": "Service Layer",
+          "sublabel": "domain logic",
+          "explanation": "Services coordinate domain rules and are usually the transactional boundary.",
+          "type": "backend"
+        },
+        {
+          "id": "tx",
+          "label": "Transaction Proxy",
+          "sublabel": "commit or rollback",
+          "explanation": "The transactional proxy starts or joins a transaction and commits or rolls back.",
+          "type": "security"
+        },
+        {
+          "id": "repo",
+          "label": "JPA Repository",
+          "sublabel": "persistence operations",
+          "explanation": "Repositories translate repository calls into SQL and manage entity persistence.",
+          "type": "database"
+        },
+        {
+          "id": "db",
+          "label": "Relational DB",
+          "sublabel": "durable state",
+          "explanation": "The database enforces constraints, isolation, durability, and query execution.",
+          "type": "database"
+        }
       ]
     },
     {
@@ -749,7 +1175,8 @@ window.STUDY_DATA = {
               "label": "Microservices patterns",
               "url": "https://microservices.io/patterns/index.html"
             }
-          ]
+          ],
+          "focus": "svc_a"
         },
         {
           "question": "Client-side vs server-side service discovery?",
@@ -763,7 +1190,8 @@ window.STUDY_DATA = {
               "label": "server-side discovery",
               "url": "https://microservices.io/patterns/server-side-discovery"
             }
-          ]
+          ],
+          "focus": "discovery"
         },
         {
           "question": "What belongs in an API gateway?",
@@ -773,7 +1201,8 @@ window.STUDY_DATA = {
               "label": "API gateway pattern",
               "url": "https://microservices.io/patterns/apigateway.html"
             }
-          ]
+          ],
+          "focus": "gateway"
         },
         {
           "question": "How does a circuit breaker work?",
@@ -783,7 +1212,8 @@ window.STUDY_DATA = {
               "label": "Resilience4j circuit breaker",
               "url": "https://resilience4j.readme.io/docs/circuitbreaker"
             }
-          ]
+          ],
+          "focus": "svc_a"
         },
         {
           "question": "Retry vs timeout vs circuit breaker?",
@@ -793,7 +1223,8 @@ window.STUDY_DATA = {
               "label": "AWS reliability patterns",
               "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/timeouts-retries-and-backoff-with-jitter.html"
             }
-          ]
+          ],
+          "focus": "svc_a"
         },
         {
           "question": "What is the Saga pattern?",
@@ -803,7 +1234,8 @@ window.STUDY_DATA = {
               "label": "Saga pattern",
               "url": "https://microservices.io/patterns/data/saga.html"
             }
-          ]
+          ],
+          "focus": "svc_a"
         },
         {
           "question": "Why database per service?",
@@ -813,7 +1245,8 @@ window.STUDY_DATA = {
               "label": "Database per service",
               "url": "https://microservices.io/patterns/data/database-per-service.html"
             }
-          ]
+          ],
+          "focus": "svc_a"
         },
         {
           "question": "What observability is required in microservices?",
@@ -823,7 +1256,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry",
               "url": "https://opentelemetry.io/docs/"
             }
-          ]
+          ],
+          "focus": "obs"
         }
       ],
       "sections": [
@@ -909,6 +1343,115 @@ window.STUDY_DATA = {
           "label": "OpenTelemetry",
           "url": "https://opentelemetry.io/docs/"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Microservices Patterns visual model",
+          "diagram": "../diagrams/microservices-runtime.html",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "Clients",
+              "sublabel": "web + mobile",
+              "explanation": "Clients interact through a controlled API edge rather than directly with internal services.",
+              "type": "external"
+            },
+            {
+              "id": "gateway",
+              "label": "API Gateway",
+              "sublabel": "routing + auth + quotas",
+              "explanation": "The gateway terminates public traffic, authenticates callers, routes requests, and applies quotas.",
+              "type": "security"
+            },
+            {
+              "id": "svc_a",
+              "label": "Order Service",
+              "sublabel": "owner: orders",
+              "explanation": "A service owns its domain logic and data boundary.",
+              "type": "backend"
+            },
+            {
+              "id": "svc_b",
+              "label": "Payment Service",
+              "sublabel": "owner: payments",
+              "explanation": "Independent services deploy and scale separately.",
+              "type": "backend"
+            },
+            {
+              "id": "discovery",
+              "label": "Service Discovery",
+              "sublabel": "healthy instances",
+              "explanation": "Discovery or platform networking finds healthy service instances.",
+              "type": "cloud"
+            },
+            {
+              "id": "bus",
+              "label": "Event Broker",
+              "sublabel": "async integration",
+              "explanation": "The broker decouples services through events, retries, and consumer scaling.",
+              "type": "messagebus"
+            },
+            {
+              "id": "obs",
+              "label": "Observability",
+              "sublabel": "traces + metrics + logs",
+              "explanation": "Central telemetry connects requests and events across service boundaries.",
+              "type": "cloud"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "client",
+          "label": "Clients",
+          "sublabel": "web + mobile",
+          "explanation": "Clients interact through a controlled API edge rather than directly with internal services.",
+          "type": "external"
+        },
+        {
+          "id": "gateway",
+          "label": "API Gateway",
+          "sublabel": "routing + auth + quotas",
+          "explanation": "The gateway terminates public traffic, authenticates callers, routes requests, and applies quotas.",
+          "type": "security"
+        },
+        {
+          "id": "svc_a",
+          "label": "Order Service",
+          "sublabel": "owner: orders",
+          "explanation": "A service owns its domain logic and data boundary.",
+          "type": "backend"
+        },
+        {
+          "id": "svc_b",
+          "label": "Payment Service",
+          "sublabel": "owner: payments",
+          "explanation": "Independent services deploy and scale separately.",
+          "type": "backend"
+        },
+        {
+          "id": "discovery",
+          "label": "Service Discovery",
+          "sublabel": "healthy instances",
+          "explanation": "Discovery or platform networking finds healthy service instances.",
+          "type": "cloud"
+        },
+        {
+          "id": "bus",
+          "label": "Event Broker",
+          "sublabel": "async integration",
+          "explanation": "The broker decouples services through events, retries, and consumer scaling.",
+          "type": "messagebus"
+        },
+        {
+          "id": "obs",
+          "label": "Observability",
+          "sublabel": "traces + metrics + logs",
+          "explanation": "Central telemetry connects requests and events across service boundaries.",
+          "type": "cloud"
+        }
       ]
     },
     {
@@ -927,7 +1470,8 @@ window.STUDY_DATA = {
               "label": "Fallacies of distributed computing",
               "url": "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing"
             }
-          ]
+          ],
+          "focus": "state"
         },
         {
           "question": "CP vs AP systems?",
@@ -937,7 +1481,8 @@ window.STUDY_DATA = {
               "label": "PACELC paper",
               "url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf"
             }
-          ]
+          ],
+          "focus": "log"
         },
         {
           "question": "How does Raft achieve consensus?",
@@ -947,7 +1492,8 @@ window.STUDY_DATA = {
               "label": "Raft paper",
               "url": "https://raft.github.io/raft.pdf"
             }
-          ]
+          ],
+          "focus": "leader"
         },
         {
           "question": "Why is idempotency essential?",
@@ -957,7 +1503,8 @@ window.STUDY_DATA = {
               "label": "Stripe idempotent APIs",
               "url": "https://stripe.com/docs/api/idempotent_requests"
             }
-          ]
+          ],
+          "focus": "protect"
         },
         {
           "question": "At-most-once vs at-least-once vs exactly-once?",
@@ -967,7 +1514,8 @@ window.STUDY_DATA = {
               "label": "Kafka semantics",
               "url": "https://kafka.apache.org/documentation/#semantics"
             }
-          ]
+          ],
+          "focus": "leader"
         },
         {
           "question": "What is the bulkhead pattern?",
@@ -977,7 +1525,8 @@ window.STUDY_DATA = {
               "label": "AWS bulkhead guidance",
               "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/bulkhead.html"
             }
-          ]
+          ],
+          "focus": "protect"
         },
         {
           "question": "Why not use wall-clock time for ordering?",
@@ -987,7 +1536,8 @@ window.STUDY_DATA = {
               "label": "Spanner TrueTime",
               "url": "https://cloud.google.com/spanner/docs/true-time-external-consistency"
             }
-          ]
+          ],
+          "focus": "log"
         },
         {
           "question": "How prevent cascade failures?",
@@ -997,7 +1547,8 @@ window.STUDY_DATA = {
               "label": "AWS retries guidance",
               "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/timeouts-retries-and-backoff-with-jitter.html"
             }
-          ]
+          ],
+          "focus": "protect"
         }
       ],
       "sections": [
@@ -1071,6 +1622,101 @@ window.STUDY_DATA = {
           "label": "AWS retries guidance",
           "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/timeouts-retries-and-backoff-with-jitter.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Distributed Systems visual model",
+          "diagram": "../diagrams/distributed-consensus-flow.html",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "Client Request",
+              "sublabel": "write or read",
+              "explanation": "Clients need consistent results despite partial node and network failures.",
+              "type": "external"
+            },
+            {
+              "id": "leader",
+              "label": "Consensus Leader",
+              "sublabel": "serialize writes",
+              "explanation": "A leader proposes log entries and coordinates replication.",
+              "type": "backend"
+            },
+            {
+              "id": "followers",
+              "label": "Follower Quorum",
+              "sublabel": "majority replication",
+              "explanation": "A majority must persist entries before commit in quorum-based consensus.",
+              "type": "backend"
+            },
+            {
+              "id": "log",
+              "label": "Replicated Log",
+              "sublabel": "ordered operations",
+              "explanation": "The replicated log gives replicas the same operation order.",
+              "type": "database"
+            },
+            {
+              "id": "state",
+              "label": "State Machines",
+              "sublabel": "deterministic apply",
+              "explanation": "Each correct replica applies the same log sequence to reach the same state.",
+              "type": "database"
+            },
+            {
+              "id": "protect",
+              "label": "Failure Controls",
+              "sublabel": "timeouts + retries + bulkheads",
+              "explanation": "Fault-tolerance controls contain partial failures and prevent retry amplification.",
+              "type": "security"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "client",
+          "label": "Client Request",
+          "sublabel": "write or read",
+          "explanation": "Clients need consistent results despite partial node and network failures.",
+          "type": "external"
+        },
+        {
+          "id": "leader",
+          "label": "Consensus Leader",
+          "sublabel": "serialize writes",
+          "explanation": "A leader proposes log entries and coordinates replication.",
+          "type": "backend"
+        },
+        {
+          "id": "followers",
+          "label": "Follower Quorum",
+          "sublabel": "majority replication",
+          "explanation": "A majority must persist entries before commit in quorum-based consensus.",
+          "type": "backend"
+        },
+        {
+          "id": "log",
+          "label": "Replicated Log",
+          "sublabel": "ordered operations",
+          "explanation": "The replicated log gives replicas the same operation order.",
+          "type": "database"
+        },
+        {
+          "id": "state",
+          "label": "State Machines",
+          "sublabel": "deterministic apply",
+          "explanation": "Each correct replica applies the same log sequence to reach the same state.",
+          "type": "database"
+        },
+        {
+          "id": "protect",
+          "label": "Failure Controls",
+          "sublabel": "timeouts + retries + bulkheads",
+          "explanation": "Fault-tolerance controls contain partial failures and prevent retry amplification.",
+          "type": "security"
+        }
       ]
     },
     {
@@ -1089,7 +1735,8 @@ window.STUDY_DATA = {
               "label": "AWS architecture center",
               "url": "https://aws.amazon.com/architecture/"
             }
-          ]
+          ],
+          "focus": "api"
         },
         {
           "question": "SLA vs SLO vs SLI?",
@@ -1099,7 +1746,8 @@ window.STUDY_DATA = {
               "label": "Google SRE",
               "url": "https://sre.google/sre-book/service-level-objectives/"
             }
-          ]
+          ],
+          "focus": "api"
         },
         {
           "question": "What does CAP really mean?",
@@ -1109,7 +1757,8 @@ window.STUDY_DATA = {
               "label": "CAP theorem paper",
               "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf"
             }
-          ]
+          ],
+          "focus": "api"
         },
         {
           "question": "Horizontal vs vertical scaling?",
@@ -1119,7 +1768,9 @@ window.STUDY_DATA = {
               "label": "AWS reliability pillar",
               "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
             }
-          ]
+          ],
+          "visual": "scaling-path",
+          "focus": "lb"
         },
         {
           "question": "Cache-aside vs write-through?",
@@ -1129,7 +1780,9 @@ window.STUDY_DATA = {
               "label": "AWS caching patterns",
               "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/caching.html"
             }
-          ]
+          ],
+          "visual": "caching-cdn",
+          "focus": "cache"
         },
         {
           "question": "Why use consistent hashing?",
@@ -1139,7 +1792,9 @@ window.STUDY_DATA = {
               "label": "Consistent hashing paper",
               "url": "https://people.eecs.berkeley.edu/~sylvia/papers/consistenthashing.pdf"
             }
-          ]
+          ],
+          "visual": "sharding-consistent-hashing",
+          "focus": "hash"
         },
         {
           "question": "How design a URL shortener at scale?",
@@ -1149,7 +1804,9 @@ window.STUDY_DATA = {
               "label": "System design primer",
               "url": "https://github.com/donnemartin/system-design-primer"
             }
-          ]
+          ],
+          "visual": "url-shortener",
+          "focus": "api"
         },
         {
           "question": "How implement distributed rate limiting?",
@@ -1159,7 +1816,9 @@ window.STUDY_DATA = {
               "label": "Redis rate limiting",
               "url": "https://redis.io/learn/develop/java/spring/rate-limiting"
             }
-          ]
+          ],
+          "visual": "rate-limiter",
+          "focus": "algo"
         },
         {
           "question": "How design a notification system at scale?",
@@ -1169,7 +1828,9 @@ window.STUDY_DATA = {
               "label": "AWS SQS",
               "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
             }
-          ]
+          ],
+          "visual": "notification-system",
+          "focus": "router"
         },
         {
           "question": "How design a chat system?",
@@ -1183,7 +1844,137 @@ window.STUDY_DATA = {
               "label": "Kafka design",
               "url": "https://kafka.apache.org/documentation/#design"
             }
-          ]
+          ],
+          "visual": "chat-system",
+          "focus": "msg"
+        },
+        {
+          "question": "How decompose request latency?",
+          "answer": "Split the path into DNS, connection setup, edge, load balancer, application, cache, database, downstream calls, serialization, and client rendering. Use traces and latency SLIs to find the dominant and tail contributors.",
+          "references": [
+            {
+              "label": "Google SRE monitoring",
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+            }
+          ],
+          "visual": "request-lifecycle",
+          "focus": "trace"
+        },
+        {
+          "question": "L4 vs L7 load balancing?",
+          "answer": "L4 balances connections using network-level information; L7 understands HTTP paths, headers, and cookies, enabling application-aware routing at the cost of more processing and complexity.",
+          "references": [
+            {
+              "label": "AWS load balancing",
+              "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+            }
+          ],
+          "visual": "load-balancing",
+          "focus": "lb"
+        },
+        {
+          "question": "When use database replication and how handle failover?",
+          "answer": "Use replicas for read scaling and availability, but make replication lag explicit. Failover requires health detection, fencing, promotion, client reconfiguration, split-brain prevention, and rehearsed recovery.",
+          "references": [
+            {
+              "label": "PostgreSQL replication",
+              "url": "https://www.postgresql.org/docs/current/high-availability.html"
+            }
+          ],
+          "visual": "replication-failover",
+          "focus": "primary"
+        },
+        {
+          "question": "How choose a shard key?",
+          "answer": "Choose a key that matches dominant queries, distributes load evenly, minimizes cross-shard transactions, and avoids hotspots. A bad shard key is expensive because re-sharding requires data movement and operational coordination.",
+          "references": [
+            {
+              "label": "MongoDB shard keys",
+              "url": "https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/"
+            }
+          ],
+          "visual": "sharding-consistent-hashing",
+          "focus": "router"
+        },
+        {
+          "question": "How generate unique IDs in distributed systems?",
+          "answer": "Use UUIDs for decentralized uniqueness, database ranges for ordered allocation, or time-based IDs such as Snowflake when rough ordering and distributed generation matter. Address clock skew, collisions, predictability, and index locality.",
+          "references": [
+            {
+              "label": "UUID RFC",
+              "url": "https://datatracker.ietf.org/doc/html/rfc9562"
+            },
+            {
+              "label": "Snowflake",
+              "url": "https://github.com/twitter-archive/snowflake"
+            }
+          ],
+          "visual": "unique-ids",
+          "focus": "ids"
+        },
+        {
+          "question": "How does consensus elect a leader safely?",
+          "answer": "Nodes elect a leader for a term, the leader orders operations into a replicated log, and a quorum must acknowledge committed entries. Majority intersection and fencing prevent competing leaders from committing conflicting writes.",
+          "references": [
+            {
+              "label": "Raft paper",
+              "url": "https://raft.github.io/raft.pdf"
+            }
+          ],
+          "visual": "consensus-leaders",
+          "focus": "leader"
+        },
+        {
+          "question": "At-least-once vs exactly-once delivery?",
+          "answer": "At-least-once can duplicate deliveries, so consumers need idempotency or deduplication. Exactly-once effects require transactional coordination or carefully scoped stream processing semantics; the channel alone rarely makes business effects exactly once.",
+          "references": [
+            {
+              "label": "Kafka semantics",
+              "url": "https://kafka.apache.org/documentation/#semantics"
+            }
+          ],
+          "visual": "message-queues-events",
+          "focus": "queue"
+        },
+        {
+          "question": "WebSockets vs SSE vs polling?",
+          "answer": "WebSockets are bidirectional persistent connections, SSE is efficient server-to-client streaming over HTTP, and polling is simpler but adds latency and load. Choose based on interaction direction, infrastructure support, scale, and reconnect semantics.",
+          "references": [
+            {
+              "label": "WebSockets RFC",
+              "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+            },
+            {
+              "label": "SSE specification",
+              "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+            }
+          ],
+          "visual": "realtime-updates",
+          "focus": "gw1"
+        },
+        {
+          "question": "How design a news feed?",
+          "answer": "Persist posts canonically, use fan-out-on-write for normal authors, pull high-fan-out celebrity posts at read time, cache timeline candidates, apply ranking and privacy filters, paginate with cursors, and measure freshness.",
+          "references": [
+            {
+              "label": "System design primer",
+              "url": "https://github.com/donnemartin/system-design-primer"
+            }
+          ],
+          "visual": "news-feed",
+          "focus": "fanout"
+        },
+        {
+          "question": "How define actionable observability?",
+          "answer": "Start with user symptoms and SLIs, use metrics for aggregates, logs for events, traces for causal paths, and alert on SLO burn rather than noise. Incidents should produce instrumentation and system improvements.",
+          "references": [
+            {
+              "label": "Google SRE monitoring",
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+            }
+          ],
+          "visual": "observability",
+          "focus": "slo"
         }
       ],
       "sections": [
@@ -1238,6 +2029,14 @@ window.STUDY_DATA = {
         {
           "title": "Design: Chat System",
           "body": "A chat system is fundamentally a real-time message routing problem. WebSocket provides bidirectional, persistent connections so the server can push messages without the client polling. The challenge is that sender and receiver may be connected to *different* WebSocket servers — Kafka acts as the message bus between them. For persistence, Cassandra is ideal because messages are always appended (never updated), queried by conversation + time (perfectly mapped to partition key + clustering key), and write throughput is enormous.\n\n**Requirements:** 1-to-1 and group chat, online status, message history.\n\n```mermaid\nflowchart TD\n    Client -->|WebSocket| WSS[WebSocket Server]\n    Client2 -->|WebSocket| WSS2[WebSocket Server]\n    WSS -->|publish| Kafka[(Kafka)]\n    Kafka --> WSS2\n    WSS -->|store| MsgDB[(Message DB\\nCassandra)]\n    WSS -->|update presence| Cache[(Redis\\nOnline Status)]\n```\n\n**Key design decisions:**\n1. **WebSocket** for real-time; fallback to long polling\n2. **Message delivery:** publisher → Kafka → subscriber's server → WebSocket\n3. **Message storage:** Cassandra for write-heavy time-series (messages by conversation + time)\n4. **Online status:** Redis with TTL (heartbeat every 5s updates TTL)\n5. **Message ordering:** Snowflake ID (timestamp + machine ID + sequence) — time-sortable, globally unique\n6. **Group chat fan-out:** for large groups (>1000 members), don't fan-out at send time — pull on read\n7. **Read receipts:** separate event stream, async\n8. **End-to-end encryption:** keys managed on client, server never has plaintext"
+        },
+        {
+          "title": "Design: News Feed",
+          "body": "A news feed is a read-heavy timeline problem. The write path must remain simple and durable, while the read path needs low latency, ranking, privacy filtering, and pagination. The central architectural trade-off is **fan-out-on-write** versus **fan-out-on-read**.\n\n```mermaid\nflowchart TD\n    Author -->|create post| PostAPI[Post API]\n    PostAPI --> PostDB[(Post Store)]\n    PostAPI --> Fanout[Fanout Workers]\n    Fanout --> FeedCache[(Feed Cache)]\n    Reader --> FeedAPI[Feed API]\n    FeedAPI --> FeedCache\n    FeedAPI --> Rank[Ranking Service]\n    Rank --> FeedAPI\n```\n\n**Key design decisions:**\n1. **Canonical post store:** persists author, content, visibility, media references, and creation time.\n2. **Fan-out-on-write:** normal authors push post references into follower timeline caches; reads become fast.\n3. **Fan-out-on-read:** celebrity authors with millions of followers are pulled and merged at read time.\n4. **Ranking:** feed candidates are scored/filtered close to read time so ranking logic can evolve without rewriting timelines.\n5. **Pagination:** use opaque cursors based on timestamp/score, not offset pagination over changing feeds.\n6. **Freshness:** measure fan-out lag, cache hit ratio, ranking latency, and time-to-visible post."
+        },
+        {
+          "title": "System Design Lab Scenario Index",
+          "body": "The interactive System Design Lab expands the canonical notes into progressive architecture scenarios. Current scenario families:\n\n- request lifecycle and latency decomposition\n- scaling request path and load balancing\n- caching and CDN behavior\n- replication, failover, sharding, and consistent hashing\n- unique ID generation and consensus\n- queues, events, realtime updates, and observability\n- URL shortener, rate limiter, notification system, chat system, and news feed\n\nEach lab scenario includes a progressive diagram, interview briefing, answer preview, execution checklist, scenario-specific Archify reference, and Excalidraw whiteboard practice."
         }
       ],
       "references": [
@@ -1284,6 +2083,1397 @@ window.STUDY_DATA = {
         {
           "label": "Kafka design",
           "url": "https://kafka.apache.org/documentation/#design"
+        },
+        {
+          "label": "Google SRE monitoring",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": "AWS load balancing",
+          "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+        },
+        {
+          "label": "PostgreSQL replication",
+          "url": "https://www.postgresql.org/docs/current/high-availability.html"
+        },
+        {
+          "label": "MongoDB shard keys",
+          "url": "https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/"
+        },
+        {
+          "label": "UUID RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9562"
+        },
+        {
+          "label": "Snowflake",
+          "url": "https://github.com/twitter-archive/snowflake"
+        },
+        {
+          "label": "Raft paper",
+          "url": "https://raft.github.io/raft.pdf"
+        },
+        {
+          "label": "Kafka semantics",
+          "url": "https://kafka.apache.org/documentation/#semantics"
+        },
+        {
+          "label": "SSE specification",
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "System Design visual model",
+          "diagram": "../diagrams/system-design-scaling-path.html",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Users",
+              "sublabel": "global traffic",
+              "explanation": "Users generate read and write traffic that must be absorbed without overloading one node.",
+              "type": "external"
+            },
+            {
+              "id": "edge",
+              "label": "DNS + CDN",
+              "sublabel": "edge caching",
+              "explanation": "DNS routes users and CDN caches static or cacheable responses near them.",
+              "type": "cloud"
+            },
+            {
+              "id": "lb",
+              "label": "Load Balancer",
+              "sublabel": "health-aware routing",
+              "explanation": "The load balancer distributes traffic across healthy stateless instances.",
+              "type": "security"
+            },
+            {
+              "id": "api",
+              "label": "Stateless APIs",
+              "sublabel": "horizontal scaling",
+              "explanation": "Stateless services can scale horizontally because no request depends on local instance state.",
+              "type": "backend"
+            },
+            {
+              "id": "cache",
+              "label": "Redis Cache",
+              "sublabel": "hot reads + rate limits",
+              "explanation": "Cache absorbs repeated reads and shared ephemeral state.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Primary DB",
+              "sublabel": "writes + reads",
+              "explanation": "The primary database owns durable writes; replicas can offload reads.",
+              "type": "database"
+            },
+            {
+              "id": "queue",
+              "label": "Queue / Stream",
+              "sublabel": "async work",
+              "explanation": "Queues absorb spikes and move expensive work to asynchronous workers.",
+              "type": "messagebus"
+            }
+          ]
+        },
+        {
+          "id": "scaling-path",
+          "title": "Scaling Request Path",
+          "diagram": "../diagrams/system-design-lab-scaling-path.html",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Users",
+              "sublabel": "global traffic",
+              "explanation": "Start with traffic, latency, availability, consistency, geography, and data-growth requirements. A single client-to-service path is the baseline, not the final answer.",
+              "type": "external"
+            },
+            {
+              "id": "edge",
+              "label": "DNS + CDN",
+              "sublabel": "edge cache",
+              "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+              "type": "cloud"
+            },
+            {
+              "id": "lb",
+              "label": "Load Balancer",
+              "sublabel": "health-aware",
+              "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+              "type": "backend"
+            },
+            {
+              "id": "api1",
+              "label": "API A",
+              "sublabel": "stateless",
+              "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+              "type": "database"
+            },
+            {
+              "id": "api2",
+              "label": "API B",
+              "sublabel": "stateless",
+              "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+              "type": "database"
+            },
+            {
+              "id": "cache",
+              "label": "Redis Cache",
+              "sublabel": "hot reads",
+              "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Primary DB",
+              "sublabel": "writes",
+              "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior.",
+              "type": "database"
+            },
+            {
+              "id": "replica",
+              "label": "Read Replica",
+              "sublabel": "read scaling",
+              "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure.",
+              "type": "database"
+            },
+            {
+              "id": "queue",
+              "label": "Queue / Stream",
+              "sublabel": "backpressure",
+              "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure.",
+              "type": "messagebus"
+            },
+            {
+              "id": "workers",
+              "label": "Workers",
+              "sublabel": "async jobs",
+              "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure.",
+              "type": "backend"
+            },
+            {
+              "id": "obs",
+              "label": "Observability",
+              "sublabel": "SLIs + traces",
+              "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis.",
+              "type": "cloud"
+            },
+            {
+              "id": "deploy",
+              "label": "Progressive Delivery",
+              "sublabel": "canary + rollback",
+              "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis.",
+              "type": "backend"
+            }
+          ]
+        },
+        {
+          "id": "caching-cdn",
+          "title": "Caching and CDN",
+          "diagram": "../diagrams/system-design-lab-caching-cdn.html",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Users",
+              "sublabel": "global readers",
+              "explanation": "Measure read/write ratio, object size, freshness tolerance, personalization, and geographic distribution before choosing cache layers.",
+              "type": "external"
+            },
+            {
+              "id": "cdn",
+              "label": "CDN Edge",
+              "sublabel": "static/cacheable",
+              "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers.",
+              "type": "cloud"
+            },
+            {
+              "id": "lb",
+              "label": "Load Balancer",
+              "sublabel": "origin entry",
+              "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers.",
+              "type": "backend"
+            },
+            {
+              "id": "api",
+              "label": "API Service",
+              "sublabel": "read path",
+              "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data.",
+              "type": "backend"
+            },
+            {
+              "id": "cache",
+              "label": "Redis Cache",
+              "sublabel": "hot objects",
+              "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Primary DB",
+              "sublabel": "source of truth",
+              "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data.",
+              "type": "database"
+            },
+            {
+              "id": "writer",
+              "label": "Write API",
+              "sublabel": "mutation path",
+              "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs.",
+              "type": "external"
+            },
+            {
+              "id": "inv",
+              "label": "Invalidation",
+              "sublabel": "TTL / purge / versions",
+              "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs.",
+              "type": "backend"
+            },
+            {
+              "id": "hot",
+              "label": "Hot-key Controls",
+              "sublabel": "replication/sharding",
+              "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting.",
+              "type": "database"
+            },
+            {
+              "id": "obs",
+              "label": "Cache Metrics",
+              "sublabel": "hit ratio + lag",
+              "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting.",
+              "type": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "sharding-consistent-hashing",
+          "title": "Sharding and Consistent Hashing",
+          "diagram": "../diagrams/system-design-lab-sharding-consistent-hashing.html",
+          "nodes": [
+            {
+              "id": "clients",
+              "label": "Clients",
+              "sublabel": "keyed requests",
+              "explanation": "Sharding adds operational complexity. Establish storage, throughput, or isolation requirements that a single replicated node cannot satisfy.",
+              "type": "external"
+            },
+            {
+              "id": "router",
+              "label": "Shard Router",
+              "sublabel": "key → shard",
+              "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries.",
+              "type": "database"
+            },
+            {
+              "id": "hash",
+              "label": "Hash Ring",
+              "sublabel": "stable mapping",
+              "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries.",
+              "type": "backend"
+            },
+            {
+              "id": "s1",
+              "label": "Shard 1",
+              "sublabel": "key range/vnodes",
+              "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes.",
+              "type": "database"
+            },
+            {
+              "id": "s2",
+              "label": "Shard 2",
+              "sublabel": "key range/vnodes",
+              "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes.",
+              "type": "database"
+            },
+            {
+              "id": "s3",
+              "label": "Shard 3",
+              "sublabel": "key range/vnodes",
+              "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes.",
+              "type": "database"
+            },
+            {
+              "id": "meta",
+              "label": "Shard Metadata",
+              "sublabel": "ownership/version",
+              "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed.",
+              "type": "database"
+            },
+            {
+              "id": "mig",
+              "label": "Rebalancer",
+              "sublabel": "move ranges",
+              "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed.",
+              "type": "backend"
+            },
+            {
+              "id": "hot",
+              "label": "Hot Key",
+              "sublabel": "celebrity traffic",
+              "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model.",
+              "type": "backend"
+            },
+            {
+              "id": "agg",
+              "label": "Cross-shard Query",
+              "sublabel": "scatter/gather",
+              "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model.",
+              "type": "database"
+            }
+          ]
+        },
+        {
+          "id": "url-shortener",
+          "title": "URL Shortener",
+          "diagram": "../diagrams/system-design-lab-url-shortener.html",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "Client",
+              "sublabel": "short link click",
+              "explanation": "Define custom aliases, expiration, analytics, expected read/write ratio, redirect latency, and whether keys must be unpredictable.",
+              "type": "external"
+            },
+            {
+              "id": "cdn",
+              "label": "CDN / Edge",
+              "sublabel": "static assets",
+              "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
+              "type": "cloud"
+            },
+            {
+              "id": "lb",
+              "label": "Load Balancer",
+              "sublabel": "redirect traffic",
+              "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
+              "type": "backend"
+            },
+            {
+              "id": "api",
+              "label": "Redirect API",
+              "sublabel": "stateless",
+              "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
+              "type": "database"
+            },
+            {
+              "id": "cache",
+              "label": "Cache",
+              "sublabel": "hot mappings",
+              "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Mapping Store",
+              "sublabel": "key → long URL",
+              "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata.",
+              "type": "database"
+            },
+            {
+              "id": "ids",
+              "label": "Key Generator",
+              "sublabel": "base62 / range",
+              "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata.",
+              "type": "backend"
+            },
+            {
+              "id": "queue",
+              "label": "Event Stream",
+              "sublabel": "click events",
+              "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path.",
+              "type": "messagebus"
+            },
+            {
+              "id": "analytics",
+              "label": "Analytics",
+              "sublabel": "click aggregation",
+              "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path.",
+              "type": "backend"
+            },
+            {
+              "id": "admin",
+              "label": "Admin API",
+              "sublabel": "create + expire",
+              "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path.",
+              "type": "backend"
+            },
+            {
+              "id": "abuse",
+              "label": "Abuse Controls",
+              "sublabel": "rate + malware checks",
+              "explanation": "Discuss rate limits, malware scanning, cache hot keys, database partitioning, replica lag, multi-region behavior, and safe expiration.",
+              "type": "security"
+            }
+          ]
+        },
+        {
+          "id": "rate-limiter",
+          "title": "Distributed Rate Limiter",
+          "diagram": "../diagrams/system-design-lab-rate-limiter.html",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "Client",
+              "sublabel": "API calls",
+              "explanation": "Define whether limits apply per user, API key, IP, tenant, endpoint, cost unit, or combinations. Clarify burst and punishment semantics.",
+              "type": "external"
+            },
+            {
+              "id": "gw",
+              "label": "API Gateway",
+              "sublabel": "limit decision",
+              "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
+              "type": "backend"
+            },
+            {
+              "id": "algo",
+              "label": "Limiter Logic",
+              "sublabel": "bucket / window",
+              "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
+              "type": "database"
+            },
+            {
+              "id": "redis",
+              "label": "Redis",
+              "sublabel": "atomic counters",
+              "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances.",
+              "type": "database"
+            },
+            {
+              "id": "config",
+              "label": "Policy Store",
+              "sublabel": "tenant limits",
+              "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances.",
+              "type": "database"
+            },
+            {
+              "id": "app",
+              "label": "Backend APIs",
+              "sublabel": "protected service",
+              "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
+              "type": "backend"
+            },
+            {
+              "id": "obs",
+              "label": "Telemetry",
+              "sublabel": "deny/allow metrics",
+              "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior.",
+              "type": "cloud"
+            },
+            {
+              "id": "backup",
+              "label": "Fallback Policy",
+              "sublabel": "fail open/closed",
+              "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior.",
+              "type": "database"
+            }
+          ]
+        },
+        {
+          "id": "notification-system",
+          "title": "Notification System",
+          "diagram": "../diagrams/system-design-lab-notification-system.html",
+          "nodes": [
+            {
+              "id": "services",
+              "label": "Business Services",
+              "sublabel": "events",
+              "explanation": "Define channels, priority classes, user preferences, delivery guarantees, volume spikes, provider constraints, and compliance requirements.",
+              "type": "messagebus"
+            },
+            {
+              "id": "api",
+              "label": "Notification API",
+              "sublabel": "validate + accept",
+              "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously.",
+              "type": "backend"
+            },
+            {
+              "id": "pref",
+              "label": "Preference Store",
+              "sublabel": "user channels",
+              "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently.",
+              "type": "external"
+            },
+            {
+              "id": "queue",
+              "label": "Priority Queues",
+              "sublabel": "buffer + retry",
+              "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously.",
+              "type": "messagebus"
+            },
+            {
+              "id": "router",
+              "label": "Channel Router",
+              "sublabel": "email/SMS/push",
+              "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently.",
+              "type": "backend"
+            },
+            {
+              "id": "template",
+              "label": "Template Service",
+              "sublabel": "render content",
+              "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently.",
+              "type": "backend"
+            },
+            {
+              "id": "workers",
+              "label": "Delivery Workers",
+              "sublabel": "provider calls",
+              "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits.",
+              "type": "backend"
+            },
+            {
+              "id": "providers",
+              "label": "Providers",
+              "sublabel": "SES/SMS/APNs/FCM",
+              "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits.",
+              "type": "backend"
+            },
+            {
+              "id": "status",
+              "label": "Status Store",
+              "sublabel": "delivery state",
+              "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits.",
+              "type": "database"
+            },
+            {
+              "id": "dlq",
+              "label": "DLQ",
+              "sublabel": "poison messages",
+              "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate.",
+              "type": "messagebus"
+            },
+            {
+              "id": "obs",
+              "label": "Observability",
+              "sublabel": "delivery metrics",
+              "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate.",
+              "type": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "chat-system",
+          "title": "Chat System",
+          "diagram": "../diagrams/system-design-lab-chat-system.html",
+          "nodes": [
+            {
+              "id": "sender",
+              "label": "Sender",
+              "sublabel": "mobile/web",
+              "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior.",
+              "type": "backend"
+            },
+            {
+              "id": "ws",
+              "label": "WebSocket Gateway",
+              "sublabel": "persistent connections",
+              "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history.",
+              "type": "backend"
+            },
+            {
+              "id": "auth",
+              "label": "Auth Service",
+              "sublabel": "session identity",
+              "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths.",
+              "type": "security"
+            },
+            {
+              "id": "msg",
+              "label": "Message Service",
+              "sublabel": "validate + order",
+              "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history.",
+              "type": "backend"
+            },
+            {
+              "id": "store",
+              "label": "Message Store",
+              "sublabel": "partitioned history",
+              "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths.",
+              "type": "database"
+            },
+            {
+              "id": "fanout",
+              "label": "Fanout Service",
+              "sublabel": "recipient routing",
+              "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths.",
+              "type": "backend"
+            },
+            {
+              "id": "presence",
+              "label": "Presence Service",
+              "sublabel": "online state",
+              "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting.",
+              "type": "database"
+            },
+            {
+              "id": "push",
+              "label": "Push Notifications",
+              "sublabel": "offline users",
+              "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting.",
+              "type": "external"
+            },
+            {
+              "id": "receiver",
+              "label": "Receiver",
+              "sublabel": "multi-device",
+              "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior.",
+              "type": "backend"
+            },
+            {
+              "id": "media",
+              "label": "Media Pipeline",
+              "sublabel": "objects + scanning",
+              "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry.",
+              "type": "backend"
+            },
+            {
+              "id": "obs",
+              "label": "Observability",
+              "sublabel": "lag + delivery",
+              "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry.",
+              "type": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "request-lifecycle",
+          "title": "Request Lifecycle",
+          "diagram": "../diagrams/system-design-lab-request-lifecycle.html",
+          "nodes": [
+            {
+              "id": "user",
+              "label": "User",
+              "sublabel": "browser/client",
+              "explanation": "Define the user action, protocol, expected latency, payload size, geography, and whether the request is read or write heavy.",
+              "type": "external"
+            },
+            {
+              "id": "dns",
+              "label": "DNS Resolver",
+              "sublabel": "name → IP",
+              "explanation": "DNS translates the name to an address; TCP/TLS or QUIC setup adds network round trips before application bytes move.",
+              "type": "cloud"
+            },
+            {
+              "id": "edge",
+              "label": "CDN / Edge",
+              "sublabel": "TLS + cache",
+              "explanation": "DNS translates the name to an address; TCP/TLS or QUIC setup adds network round trips before application bytes move.",
+              "type": "cloud"
+            },
+            {
+              "id": "lb",
+              "label": "Load Balancer",
+              "sublabel": "entrypoint",
+              "explanation": "The edge and load balancer terminate or forward traffic, then the application performs authentication, validation, and business logic.",
+              "type": "backend"
+            },
+            {
+              "id": "app",
+              "label": "Application",
+              "sublabel": "business logic",
+              "explanation": "The edge and load balancer terminate or forward traffic, then the application performs authentication, validation, and business logic.",
+              "type": "messagebus"
+            },
+            {
+              "id": "cache",
+              "label": "Cache",
+              "sublabel": "fast reads",
+              "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Database",
+              "sublabel": "durable state",
+              "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone.",
+              "type": "database"
+            },
+            {
+              "id": "deps",
+              "label": "Dependencies",
+              "sublabel": "downstream APIs",
+              "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone.",
+              "type": "messagebus"
+            },
+            {
+              "id": "trace",
+              "label": "Tracing",
+              "sublabel": "request timeline",
+              "explanation": "Use distributed traces and SLIs to decompose total latency into network, application, cache, database, and downstream time.",
+              "type": "cloud"
+            },
+            {
+              "id": "slo",
+              "label": "SLI / SLO",
+              "sublabel": "latency budget",
+              "explanation": "Use distributed traces and SLIs to decompose total latency into network, application, cache, database, and downstream time.",
+              "type": "backend"
+            }
+          ]
+        },
+        {
+          "id": "load-balancing",
+          "title": "Load Balancing",
+          "diagram": "../diagrams/system-design-lab-load-balancing.html",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Users",
+              "sublabel": "many clients",
+              "explanation": "One instance has finite capacity and is a single point of failure. A balancer presents one stable endpoint while spreading work.",
+              "type": "external"
+            },
+            {
+              "id": "dns",
+              "label": "DNS",
+              "sublabel": "geo/simple routing",
+              "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+              "type": "cloud"
+            },
+            {
+              "id": "lb",
+              "label": "Load Balancer",
+              "sublabel": "L4 / L7",
+              "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+              "type": "backend"
+            },
+            {
+              "id": "pool",
+              "label": "Instance Pool",
+              "sublabel": "stateless services",
+              "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+              "type": "database"
+            },
+            {
+              "id": "a",
+              "label": "Instance A",
+              "sublabel": "healthy",
+              "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+              "type": "backend"
+            },
+            {
+              "id": "b",
+              "label": "Instance B",
+              "sublabel": "healthy",
+              "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+              "type": "backend"
+            },
+            {
+              "id": "c",
+              "label": "Instance C",
+              "sublabel": "unhealthy",
+              "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context.",
+              "type": "backend"
+            },
+            {
+              "id": "hc",
+              "label": "Health Checks",
+              "sublabel": "liveness/readiness",
+              "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context.",
+              "type": "backend"
+            },
+            {
+              "id": "session",
+              "label": "Session Store",
+              "sublabel": "external state",
+              "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context.",
+              "type": "database"
+            },
+            {
+              "id": "asg",
+              "label": "Autoscaling",
+              "sublabel": "capacity control",
+              "explanation": "Combine health checks, connection draining, autoscaling, and failure metrics. The balancer itself must also be redundant.",
+              "type": "backend"
+            }
+          ]
+        },
+        {
+          "id": "replication-failover",
+          "title": "Replication and Failover",
+          "diagram": "../diagrams/system-design-lab-replication-failover.html",
+          "nodes": [
+            {
+              "id": "clients",
+              "label": "Clients",
+              "sublabel": "reads + writes",
+              "explanation": "Define durability, read freshness, recovery time, recovery point, and whether replicas are synchronous or asynchronous.",
+              "type": "external"
+            },
+            {
+              "id": "proxy",
+              "label": "DB Proxy",
+              "sublabel": "routing",
+              "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+              "type": "database"
+            },
+            {
+              "id": "primary",
+              "label": "Primary DB",
+              "sublabel": "write authority",
+              "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+              "type": "external"
+            },
+            {
+              "id": "r1",
+              "label": "Replica A",
+              "sublabel": "read copy",
+              "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+              "type": "database"
+            },
+            {
+              "id": "r2",
+              "label": "Replica B",
+              "sublabel": "read copy",
+              "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+              "type": "database"
+            },
+            {
+              "id": "wal",
+              "label": "Replication Log",
+              "sublabel": "ordered changes",
+              "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+              "type": "database"
+            },
+            {
+              "id": "monitor",
+              "label": "Failure Detector",
+              "sublabel": "health + consensus",
+              "explanation": "Failover needs health detection, fencing, promotion, client reconfiguration, and protection against two primaries accepting writes.",
+              "type": "backend"
+            },
+            {
+              "id": "backup",
+              "label": "Backups / PITR",
+              "sublabel": "disaster recovery",
+              "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback.",
+              "type": "database"
+            },
+            {
+              "id": "runbook",
+              "label": "Failover Runbook",
+              "sublabel": "promotion + rollback",
+              "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback.",
+              "type": "backend"
+            }
+          ]
+        },
+        {
+          "id": "unique-ids",
+          "title": "Unique IDs at Scale",
+          "diagram": "../diagrams/system-design-lab-unique-ids.html",
+          "nodes": [
+            {
+              "id": "writers",
+              "label": "Distributed Writers",
+              "sublabel": "many nodes",
+              "explanation": "Decide whether IDs must be sortable, opaque, human-visible, collision-resistant, compact, or generated offline.",
+              "type": "external"
+            },
+            {
+              "id": "ids",
+              "label": "ID Generator",
+              "sublabel": "allocation service",
+              "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+              "type": "backend"
+            },
+            {
+              "id": "uuid",
+              "label": "UUID / Random",
+              "sublabel": "decentralized",
+              "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+              "type": "backend"
+            },
+            {
+              "id": "range",
+              "label": "Range Allocator",
+              "sublabel": "DB sequences",
+              "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+              "type": "database"
+            },
+            {
+              "id": "snow",
+              "label": "Time-based ID",
+              "sublabel": "timestamp+node+seq",
+              "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+              "type": "backend"
+            },
+            {
+              "id": "db",
+              "label": "Database",
+              "sublabel": "uniqueness constraint",
+              "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+              "type": "database"
+            },
+            {
+              "id": "clock",
+              "label": "Clock Skew",
+              "sublabel": "time instability",
+              "explanation": "Snowflake-style IDs combine timestamp, node identity, and sequence for rough ordering without a central allocator.",
+              "type": "backend"
+            },
+            {
+              "id": "secret",
+              "label": "Unpredictability",
+              "sublabel": "public exposure",
+              "explanation": "Clock rollback, node ID reuse, sequence exhaustion, collisions, and public predictability must be explicit.",
+              "type": "security"
+            },
+            {
+              "id": "index",
+              "label": "Index Locality",
+              "sublabel": "write amplification",
+              "explanation": "Random IDs can fragment B-tree indexes. Sortable or locality-aware IDs may reduce write amplification but can expose ordering.",
+              "type": "database"
+            }
+          ]
+        },
+        {
+          "id": "consensus-leaders",
+          "title": "Consensus and Leader Election",
+          "diagram": "../diagrams/system-design-lab-consensus-leaders.html",
+          "nodes": [
+            {
+              "id": "clients",
+              "label": "Clients",
+              "sublabel": "writes/reads",
+              "explanation": "Replicas must agree on operation order and leadership even when machines fail or messages are delayed.",
+              "type": "external"
+            },
+            {
+              "id": "leader",
+              "label": "Leader",
+              "sublabel": "orders operations",
+              "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+              "type": "backend"
+            },
+            {
+              "id": "f1",
+              "label": "Follower A",
+              "sublabel": "replica",
+              "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+              "type": "database"
+            },
+            {
+              "id": "f2",
+              "label": "Follower B",
+              "sublabel": "replica",
+              "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+              "type": "database"
+            },
+            {
+              "id": "log",
+              "label": "Replicated Log",
+              "sublabel": "same order",
+              "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+              "type": "database"
+            },
+            {
+              "id": "quorum",
+              "label": "Quorum",
+              "sublabel": "majority ack",
+              "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+              "type": "backend"
+            },
+            {
+              "id": "elect",
+              "label": "Election",
+              "sublabel": "term + votes",
+              "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes.",
+              "type": "backend"
+            },
+            {
+              "id": "new",
+              "label": "New Leader",
+              "sublabel": "after failure",
+              "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes.",
+              "type": "backend"
+            },
+            {
+              "id": "lin",
+              "label": "Consistency Boundary",
+              "sublabel": "linearizable ops",
+              "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker.",
+              "type": "backend"
+            },
+            {
+              "id": "part",
+              "label": "Partition",
+              "sublabel": "network split",
+              "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker.",
+              "type": "backend"
+            }
+          ]
+        },
+        {
+          "id": "message-queues-events",
+          "title": "Message Queues and Events",
+          "diagram": "../diagrams/system-design-lab-message-queues-events.html",
+          "nodes": [
+            {
+              "id": "prod",
+              "label": "Producer",
+              "sublabel": "business event",
+              "explanation": "A queue or log absorbs spikes and lets producers acknowledge accepted work without waiting for slow downstream processing.",
+              "type": "messagebus"
+            },
+            {
+              "id": "api",
+              "label": "Ingest API",
+              "sublabel": "validate + accept",
+              "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering.",
+              "type": "backend"
+            },
+            {
+              "id": "queue",
+              "label": "Queue / Stream",
+              "sublabel": "durable buffer",
+              "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering.",
+              "type": "messagebus"
+            },
+            {
+              "id": "part",
+              "label": "Partitions",
+              "sublabel": "parallel ordering",
+              "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering.",
+              "type": "backend"
+            },
+            {
+              "id": "c1",
+              "label": "Consumer A",
+              "sublabel": "worker",
+              "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering.",
+              "type": "backend"
+            },
+            {
+              "id": "c2",
+              "label": "Consumer B",
+              "sublabel": "worker",
+              "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering.",
+              "type": "backend"
+            },
+            {
+              "id": "db",
+              "label": "State Store",
+              "sublabel": "effects + dedupe",
+              "explanation": "At-least-once delivery is common. Consumers must be idempotent or use transactional/outbox patterns when exactly-once effects matter.",
+              "type": "database"
+            },
+            {
+              "id": "retry",
+              "label": "Retry Topic",
+              "sublabel": "backoff",
+              "explanation": "At-least-once delivery is common. Consumers must be idempotent or use transactional/outbox patterns when exactly-once effects matter.",
+              "type": "messagebus"
+            },
+            {
+              "id": "dlq",
+              "label": "DLQ",
+              "sublabel": "poison messages",
+              "explanation": "Retry transient failures with backoff and jitter. Poison messages move to a DLQ rather than blocking the partition forever.",
+              "type": "messagebus"
+            },
+            {
+              "id": "obs",
+              "label": "Lag Metrics",
+              "sublabel": "consumer health",
+              "explanation": "Monitor consumer lag, oldest message age, retry volume, DLQ growth, processing latency, and replay safety.",
+              "type": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "realtime-updates",
+          "title": "Real-time Updates",
+          "diagram": "../diagrams/system-design-lab-realtime-updates.html",
+          "nodes": [
+            {
+              "id": "clients",
+              "label": "Clients",
+              "sublabel": "web/mobile",
+              "explanation": "WebSockets are bidirectional; SSE is simple server-to-client streaming; polling is a fallback. Product latency and infrastructure constraints decide.",
+              "type": "external"
+            },
+            {
+              "id": "lb",
+              "label": "Edge / LB",
+              "sublabel": "terminate connections",
+              "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+              "type": "cloud"
+            },
+            {
+              "id": "gw1",
+              "label": "Gateway A",
+              "sublabel": "connections",
+              "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+              "type": "backend"
+            },
+            {
+              "id": "gw2",
+              "label": "Gateway B",
+              "sublabel": "connections",
+              "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+              "type": "backend"
+            },
+            {
+              "id": "svc",
+              "label": "App Service",
+              "sublabel": "state changes",
+              "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+              "type": "database"
+            },
+            {
+              "id": "bus",
+              "label": "Pub/Sub Bus",
+              "sublabel": "fan-out events",
+              "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+              "type": "messagebus"
+            },
+            {
+              "id": "store",
+              "label": "Durable Store",
+              "sublabel": "canonical state",
+              "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling.",
+              "type": "database"
+            },
+            {
+              "id": "presence",
+              "label": "Presence",
+              "sublabel": "ephemeral online state",
+              "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling.",
+              "type": "database"
+            },
+            {
+              "id": "push",
+              "label": "Push Fallback",
+              "sublabel": "offline notification",
+              "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback.",
+              "type": "backend"
+            },
+            {
+              "id": "metrics",
+              "label": "Connection Metrics",
+              "sublabel": "lag + drops",
+              "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback.",
+              "type": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "news-feed",
+          "title": "News Feed",
+          "diagram": "../diagrams/system-design-lab-news-feed.html",
+          "nodes": [
+            {
+              "id": "author",
+              "label": "Author",
+              "sublabel": "creates post",
+              "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio.",
+              "type": "external"
+            },
+            {
+              "id": "postapi",
+              "label": "Post API",
+              "sublabel": "validate + persist",
+              "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+              "type": "backend"
+            },
+            {
+              "id": "postdb",
+              "label": "Post Store",
+              "sublabel": "canonical posts",
+              "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+              "type": "database"
+            },
+            {
+              "id": "fanout",
+              "label": "Fanout Workers",
+              "sublabel": "write/read fan-out",
+              "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+              "type": "backend"
+            },
+            {
+              "id": "feedcache",
+              "label": "Feed Cache",
+              "sublabel": "per-user timelines",
+              "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+              "type": "external"
+            },
+            {
+              "id": "rank",
+              "label": "Ranking Service",
+              "sublabel": "score + filter",
+              "explanation": "The feed API reads cached candidates, applies ranking, filtering, pagination cursors, and privacy checks before returning a page.",
+              "type": "backend"
+            },
+            {
+              "id": "reader",
+              "label": "Reader",
+              "sublabel": "opens feed",
+              "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio.",
+              "type": "external"
+            },
+            {
+              "id": "feedapi",
+              "label": "Feed API",
+              "sublabel": "paginated read",
+              "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+              "type": "backend"
+            },
+            {
+              "id": "media",
+              "label": "Media Pipeline",
+              "sublabel": "objects + processing",
+              "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines.",
+              "type": "backend"
+            },
+            {
+              "id": "celebrity",
+              "label": "Celebrity Path",
+              "sublabel": "pull on read",
+              "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines.",
+              "type": "backend"
+            },
+            {
+              "id": "metrics",
+              "label": "Feed Metrics",
+              "sublabel": "latency + freshness",
+              "explanation": "Media moves through object storage and asynchronous processing. Measure freshness, feed latency, cache hit ratio, ranking failures, and fan-out lag.",
+              "type": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "observability",
+          "title": "Observability and SLOs",
+          "diagram": "../diagrams/system-design-lab-observability.html",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Users",
+              "sublabel": "symptoms",
+              "explanation": "Observability should answer whether users are hurt, where the failure boundary is, and whether a change made things better or worse.",
+              "type": "external"
+            },
+            {
+              "id": "edge",
+              "label": "Edge / APIs",
+              "sublabel": "entrypoints",
+              "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context.",
+              "type": "cloud"
+            },
+            {
+              "id": "svc",
+              "label": "Services",
+              "sublabel": "spans + logs",
+              "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "Data Stores",
+              "sublabel": "query signals",
+              "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+              "type": "database"
+            },
+            {
+              "id": "metrics",
+              "label": "Metrics",
+              "sublabel": "aggregated SLIs",
+              "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+              "type": "cloud"
+            },
+            {
+              "id": "logs",
+              "label": "Logs",
+              "sublabel": "structured events",
+              "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+              "type": "database"
+            },
+            {
+              "id": "traces",
+              "label": "Traces",
+              "sublabel": "causal path",
+              "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+              "type": "backend"
+            },
+            {
+              "id": "slo",
+              "label": "SLO / Error Budget",
+              "sublabel": "target + burn",
+              "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+              "type": "backend"
+            },
+            {
+              "id": "alert",
+              "label": "Alerting",
+              "sublabel": "actionable symptoms",
+              "explanation": "SLO burn-rate alerts page when user experience is at risk. Dashboards support diagnosis but are not themselves alerting strategy.",
+              "type": "backend"
+            },
+            {
+              "id": "incident",
+              "label": "Incident Review",
+              "sublabel": "root cause + fixes",
+              "explanation": "Use incidents, deploy markers, rollback evidence, and post-incident actions to improve both the system and its instrumentation.",
+              "type": "backend"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "users",
+          "label": "Users",
+          "sublabel": "global traffic",
+          "explanation": "Users generate read and write traffic that must be absorbed without overloading one node.",
+          "type": "external"
+        },
+        {
+          "id": "edge",
+          "label": "DNS + CDN",
+          "sublabel": "edge caching",
+          "explanation": "DNS routes users and CDN caches static or cacheable responses near them.",
+          "type": "cloud"
+        },
+        {
+          "id": "lb",
+          "label": "Load Balancer",
+          "sublabel": "health-aware routing",
+          "explanation": "The load balancer distributes traffic across healthy stateless instances.",
+          "type": "security"
+        },
+        {
+          "id": "api",
+          "label": "Stateless APIs",
+          "sublabel": "horizontal scaling",
+          "explanation": "Stateless services can scale horizontally because no request depends on local instance state.",
+          "type": "backend"
+        },
+        {
+          "id": "cache",
+          "label": "Redis Cache",
+          "sublabel": "hot reads + rate limits",
+          "explanation": "Cache absorbs repeated reads and shared ephemeral state.",
+          "type": "database"
+        },
+        {
+          "id": "db",
+          "label": "Primary DB",
+          "sublabel": "writes + reads",
+          "explanation": "The primary database owns durable writes; replicas can offload reads.",
+          "type": "database"
+        },
+        {
+          "id": "queue",
+          "label": "Queue / Stream",
+          "sublabel": "async work",
+          "explanation": "Queues absorb spikes and move expensive work to asynchronous workers.",
+          "type": "messagebus"
         }
       ]
     },
@@ -1303,7 +3493,8 @@ window.STUDY_DATA = {
               "label": "Docker containers",
               "url": "https://docs.docker.com/learn/content/what-is-a-container/"
             }
-          ]
+          ],
+          "focus": "svc"
         },
         {
           "question": "Why are Docker image layers important?",
@@ -1313,7 +3504,8 @@ window.STUDY_DATA = {
               "label": "Dockerfile best practices",
               "url": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/"
             }
-          ]
+          ],
+          "focus": "pods"
         },
         {
           "question": "What are the main Kubernetes control-plane components?",
@@ -1323,7 +3515,8 @@ window.STUDY_DATA = {
               "label": "Kubernetes components",
               "url": "https://kubernetes.io/docs/concepts/overview/components/"
             }
-          ]
+          ],
+          "focus": "control"
         },
         {
           "question": "Deployment vs StatefulSet?",
@@ -1333,7 +3526,8 @@ window.STUDY_DATA = {
               "label": "Kubernetes workloads",
               "url": "https://kubernetes.io/docs/concepts/workloads/"
             }
-          ]
+          ],
+          "focus": "svc"
         },
         {
           "question": "Readiness vs liveness vs startup probes?",
@@ -1343,7 +3537,8 @@ window.STUDY_DATA = {
               "label": "Kubernetes probes",
               "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
             }
-          ]
+          ],
+          "focus": "control"
         },
         {
           "question": "Requests vs limits?",
@@ -1353,7 +3548,8 @@ window.STUDY_DATA = {
               "label": "Resource management",
               "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
             }
-          ]
+          ],
+          "focus": "pods"
         },
         {
           "question": "How does HPA scale pods?",
@@ -1363,7 +3559,8 @@ window.STUDY_DATA = {
               "label": "HPA documentation",
               "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
             }
-          ]
+          ],
+          "focus": "pods"
         },
         {
           "question": "Rolling update vs blue-green vs canary?",
@@ -1373,7 +3570,8 @@ window.STUDY_DATA = {
               "label": "Kubernetes deployments",
               "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
             }
-          ]
+          ],
+          "focus": "user"
         }
       ],
       "sections": [
@@ -1447,6 +3645,115 @@ window.STUDY_DATA = {
           "label": "Kubernetes deployments",
           "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Docker & Kubernetes visual model",
+          "diagram": "../diagrams/kubernetes-runtime.html",
+          "nodes": [
+            {
+              "id": "user",
+              "label": "User Traffic",
+              "sublabel": "HTTPS",
+              "explanation": "Traffic enters the cluster through ingress or a cloud load balancer.",
+              "type": "external"
+            },
+            {
+              "id": "ingress",
+              "label": "Ingress / Gateway",
+              "sublabel": "TLS + routing",
+              "explanation": "Ingress routes external traffic to cluster services.",
+              "type": "security"
+            },
+            {
+              "id": "svc",
+              "label": "Service",
+              "sublabel": "stable virtual IP",
+              "explanation": "A Service provides stable discovery and load balancing across pod endpoints.",
+              "type": "messagebus"
+            },
+            {
+              "id": "pods",
+              "label": "Application Pods",
+              "sublabel": "ephemeral replicas",
+              "explanation": "Pods are ephemeral workload units scheduled across nodes.",
+              "type": "backend"
+            },
+            {
+              "id": "nodes",
+              "label": "Worker Nodes",
+              "sublabel": "compute capacity",
+              "explanation": "Nodes provide CPU, memory, networking, and container runtime capacity.",
+              "type": "cloud"
+            },
+            {
+              "id": "control",
+              "label": "Control Plane",
+              "sublabel": "API + scheduler + controllers",
+              "explanation": "The control plane reconciles desired state: API server, etcd, scheduler, and controllers.",
+              "type": "security"
+            },
+            {
+              "id": "config",
+              "label": "Config + Secrets",
+              "sublabel": "externalized configuration",
+              "explanation": "Configuration and secrets are injected into workloads without baking environment-specific values into images.",
+              "type": "database"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "user",
+          "label": "User Traffic",
+          "sublabel": "HTTPS",
+          "explanation": "Traffic enters the cluster through ingress or a cloud load balancer.",
+          "type": "external"
+        },
+        {
+          "id": "ingress",
+          "label": "Ingress / Gateway",
+          "sublabel": "TLS + routing",
+          "explanation": "Ingress routes external traffic to cluster services.",
+          "type": "security"
+        },
+        {
+          "id": "svc",
+          "label": "Service",
+          "sublabel": "stable virtual IP",
+          "explanation": "A Service provides stable discovery and load balancing across pod endpoints.",
+          "type": "messagebus"
+        },
+        {
+          "id": "pods",
+          "label": "Application Pods",
+          "sublabel": "ephemeral replicas",
+          "explanation": "Pods are ephemeral workload units scheduled across nodes.",
+          "type": "backend"
+        },
+        {
+          "id": "nodes",
+          "label": "Worker Nodes",
+          "sublabel": "compute capacity",
+          "explanation": "Nodes provide CPU, memory, networking, and container runtime capacity.",
+          "type": "cloud"
+        },
+        {
+          "id": "control",
+          "label": "Control Plane",
+          "sublabel": "API + scheduler + controllers",
+          "explanation": "The control plane reconciles desired state: API server, etcd, scheduler, and controllers.",
+          "type": "security"
+        },
+        {
+          "id": "config",
+          "label": "Config + Secrets",
+          "sublabel": "externalized configuration",
+          "explanation": "Configuration and secrets are injected into workloads without baking environment-specific values into images.",
+          "type": "database"
+        }
       ]
     },
     {
@@ -1465,7 +3772,8 @@ window.STUDY_DATA = {
               "label": "PostgreSQL indexes",
               "url": "https://www.postgresql.org/docs/current/indexes-types.html"
             }
-          ]
+          ],
+          "focus": "index"
         },
         {
           "question": "What is a covering index?",
@@ -1475,7 +3783,8 @@ window.STUDY_DATA = {
               "label": "Index-only scans",
               "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
             }
-          ]
+          ],
+          "focus": "index"
         },
         {
           "question": "Explain isolation levels.",
@@ -1485,7 +3794,8 @@ window.STUDY_DATA = {
               "label": "PostgreSQL transaction isolation",
               "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
             }
-          ]
+          ],
+          "focus": "tx"
         },
         {
           "question": "Optimistic vs pessimistic locking?",
@@ -1495,7 +3805,8 @@ window.STUDY_DATA = {
               "label": "PostgreSQL explicit locking",
               "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
             }
-          ]
+          ],
+          "focus": "tx"
         },
         {
           "question": "What is MVCC?",
@@ -1505,7 +3816,8 @@ window.STUDY_DATA = {
               "label": "PostgreSQL MVCC",
               "url": "https://www.postgresql.org/docs/current/mvcc-intro.html"
             }
-          ]
+          ],
+          "focus": "tx"
         },
         {
           "question": "Cache-aside vs write-through?",
@@ -1515,7 +3827,8 @@ window.STUDY_DATA = {
               "label": "AWS caching patterns",
               "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/caching.html"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "Redis Sentinel vs Cluster?",
@@ -1529,7 +3842,8 @@ window.STUDY_DATA = {
               "label": "Redis Cluster",
               "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "When should you not add an index?",
@@ -1539,7 +3853,8 @@ window.STUDY_DATA = {
               "label": "PostgreSQL index documentation",
               "url": "https://www.postgresql.org/docs/current/indexes.html"
             }
-          ]
+          ],
+          "focus": "index"
         }
       ],
       "sections": [
@@ -1621,6 +3936,101 @@ window.STUDY_DATA = {
           "label": "PostgreSQL index documentation",
           "url": "https://www.postgresql.org/docs/current/indexes.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Database & Caching visual model",
+          "diagram": "../diagrams/database-caching-path.html",
+          "nodes": [
+            {
+              "id": "app",
+              "label": "Application",
+              "sublabel": "read / write",
+              "explanation": "Applications need low-latency reads and correct durable writes.",
+              "type": "external"
+            },
+            {
+              "id": "cache",
+              "label": "Redis Cache",
+              "sublabel": "hot data",
+              "explanation": "Cache serves hot reads and can hold ephemeral shared state.",
+              "type": "database"
+            },
+            {
+              "id": "db",
+              "label": "PostgreSQL Primary",
+              "sublabel": "durable writes",
+              "explanation": "The primary database owns transactional writes and constraints.",
+              "type": "database"
+            },
+            {
+              "id": "index",
+              "label": "Indexes",
+              "sublabel": "B-tree + covering",
+              "explanation": "Indexes reduce IO for selective access paths but increase write cost.",
+              "type": "database"
+            },
+            {
+              "id": "replica",
+              "label": "Read Replica",
+              "sublabel": "read scaling",
+              "explanation": "Replicas offload reads but introduce replication lag.",
+              "type": "database"
+            },
+            {
+              "id": "tx",
+              "label": "MVCC + Locks",
+              "sublabel": "isolation control",
+              "explanation": "Transactions use MVCC, locks, and isolation levels to preserve correctness.",
+              "type": "security"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "app",
+          "label": "Application",
+          "sublabel": "read / write",
+          "explanation": "Applications need low-latency reads and correct durable writes.",
+          "type": "external"
+        },
+        {
+          "id": "cache",
+          "label": "Redis Cache",
+          "sublabel": "hot data",
+          "explanation": "Cache serves hot reads and can hold ephemeral shared state.",
+          "type": "database"
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL Primary",
+          "sublabel": "durable writes",
+          "explanation": "The primary database owns transactional writes and constraints.",
+          "type": "database"
+        },
+        {
+          "id": "index",
+          "label": "Indexes",
+          "sublabel": "B-tree + covering",
+          "explanation": "Indexes reduce IO for selective access paths but increase write cost.",
+          "type": "database"
+        },
+        {
+          "id": "replica",
+          "label": "Read Replica",
+          "sublabel": "read scaling",
+          "explanation": "Replicas offload reads but introduce replication lag.",
+          "type": "database"
+        },
+        {
+          "id": "tx",
+          "label": "MVCC + Locks",
+          "sublabel": "isolation control",
+          "explanation": "Transactions use MVCC, locks, and isolation levels to preserve correctness.",
+          "type": "security"
+        }
       ]
     },
     {
@@ -1639,7 +4049,8 @@ window.STUDY_DATA = {
               "label": "Kafka documentation",
               "url": "https://kafka.apache.org/documentation/"
             }
-          ]
+          ],
+          "focus": "consumer"
         },
         {
           "question": "Kafka partition guarantees what?",
@@ -1649,7 +4060,8 @@ window.STUDY_DATA = {
               "label": "Kafka design",
               "url": "https://kafka.apache.org/documentation/#design"
             }
-          ]
+          ],
+          "focus": "broker"
         },
         {
           "question": "At-least-once vs exactly-once?",
@@ -1659,7 +4071,8 @@ window.STUDY_DATA = {
               "label": "Kafka semantics",
               "url": "https://kafka.apache.org/documentation/#semantics"
             }
-          ]
+          ],
+          "focus": "consumer"
         },
         {
           "question": "How implement idempotent consumers?",
@@ -1669,7 +4082,8 @@ window.STUDY_DATA = {
               "label": "Kafka producer idempotence",
               "url": "https://kafka.apache.org/documentation/#producerconfigs_enable.idempotence"
             }
-          ]
+          ],
+          "focus": "consumer"
         },
         {
           "question": "What problem does the Outbox pattern solve?",
@@ -1679,7 +4093,8 @@ window.STUDY_DATA = {
               "label": "Outbox pattern",
               "url": "https://microservices.io/patterns/data/transactional-outbox.html"
             }
-          ]
+          ],
+          "focus": "outbox"
         },
         {
           "question": "What is a dead-letter queue?",
@@ -1689,7 +4104,8 @@ window.STUDY_DATA = {
               "label": "AWS DLQ guidance",
               "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
             }
-          ]
+          ],
+          "focus": "dlq"
         },
         {
           "question": "Why use schema registry?",
@@ -1699,7 +4115,8 @@ window.STUDY_DATA = {
               "label": "Confluent Schema Registry",
               "url": "https://docs.confluent.io/platform/current/schema-registry/index.html"
             }
-          ]
+          ],
+          "focus": "schema"
         },
         {
           "question": "Event Sourcing vs event-driven architecture?",
@@ -1709,7 +4126,8 @@ window.STUDY_DATA = {
               "label": "Event sourcing pattern",
               "url": "https://microservices.io/patterns/data/event-sourcing.html"
             }
-          ]
+          ],
+          "focus": "service"
         }
       ],
       "sections": [
@@ -1779,6 +4197,101 @@ window.STUDY_DATA = {
           "label": "Event sourcing pattern",
           "url": "https://microservices.io/patterns/data/event-sourcing.html"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Messaging & Events visual model",
+          "diagram": "../diagrams/event-driven-pipeline.html",
+          "nodes": [
+            {
+              "id": "service",
+              "label": "Producer Service",
+              "sublabel": "state change",
+              "explanation": "A service records business state and emits integration events.",
+              "type": "external"
+            },
+            {
+              "id": "outbox",
+              "label": "Transactional Outbox",
+              "sublabel": "atomic write",
+              "explanation": "The outbox writes state and intent to publish in one local transaction.",
+              "type": "database"
+            },
+            {
+              "id": "broker",
+              "label": "Kafka Broker",
+              "sublabel": "partitioned log",
+              "explanation": "Kafka stores ordered events within partitions and scales consumers by partition.",
+              "type": "messagebus"
+            },
+            {
+              "id": "consumer",
+              "label": "Consumer Group",
+              "sublabel": "parallel processing",
+              "explanation": "Consumer groups process partitions in parallel and commit offsets.",
+              "type": "backend"
+            },
+            {
+              "id": "schema",
+              "label": "Schema Registry",
+              "sublabel": "compatibility",
+              "explanation": "Schema registry enforces event compatibility and evolution rules.",
+              "type": "security"
+            },
+            {
+              "id": "dlq",
+              "label": "Dead Letter Topic",
+              "sublabel": "poison messages",
+              "explanation": "Unprocessable events move to a DLQ after bounded retries.",
+              "type": "database"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "service",
+          "label": "Producer Service",
+          "sublabel": "state change",
+          "explanation": "A service records business state and emits integration events.",
+          "type": "external"
+        },
+        {
+          "id": "outbox",
+          "label": "Transactional Outbox",
+          "sublabel": "atomic write",
+          "explanation": "The outbox writes state and intent to publish in one local transaction.",
+          "type": "database"
+        },
+        {
+          "id": "broker",
+          "label": "Kafka Broker",
+          "sublabel": "partitioned log",
+          "explanation": "Kafka stores ordered events within partitions and scales consumers by partition.",
+          "type": "messagebus"
+        },
+        {
+          "id": "consumer",
+          "label": "Consumer Group",
+          "sublabel": "parallel processing",
+          "explanation": "Consumer groups process partitions in parallel and commit offsets.",
+          "type": "backend"
+        },
+        {
+          "id": "schema",
+          "label": "Schema Registry",
+          "sublabel": "compatibility",
+          "explanation": "Schema registry enforces event compatibility and evolution rules.",
+          "type": "security"
+        },
+        {
+          "id": "dlq",
+          "label": "Dead Letter Topic",
+          "sublabel": "poison messages",
+          "explanation": "Unprocessable events move to a DLQ after bounded retries.",
+          "type": "database"
+        }
       ]
     },
     {
@@ -1797,7 +4310,8 @@ window.STUDY_DATA = {
               "label": "SOLID overview",
               "url": "https://en.wikipedia.org/wiki/SOLID"
             }
-          ]
+          ],
+          "focus": "strategy"
         },
         {
           "question": "Open/Closed Principle in practice?",
@@ -1807,7 +4321,8 @@ window.STUDY_DATA = {
               "label": "Open/Closed Principle",
               "url": "https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle"
             }
-          ]
+          ],
+          "focus": "strategy"
         },
         {
           "question": "What does Liskov Substitution require?",
@@ -1817,7 +4332,8 @@ window.STUDY_DATA = {
               "label": "Liskov substitution paper",
               "url": "https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf"
             }
-          ]
+          ],
+          "focus": "strategy"
         },
         {
           "question": "Interface Segregation vs Single Responsibility?",
@@ -1827,7 +4343,8 @@ window.STUDY_DATA = {
               "label": "SOLID overview",
               "url": "https://en.wikipedia.org/wiki/SOLID"
             }
-          ]
+          ],
+          "focus": "client"
         },
         {
           "question": "Why prefer dependency inversion?",
@@ -1837,7 +4354,8 @@ window.STUDY_DATA = {
               "label": "Dependency inversion principle",
               "url": "https://en.wikipedia.org/wiki/Dependency_inversion_principle"
             }
-          ]
+          ],
+          "focus": "abstraction"
         },
         {
           "question": "Factory Method vs Abstract Factory?",
@@ -1847,7 +4365,8 @@ window.STUDY_DATA = {
               "label": "GoF patterns",
               "url": "https://refactoring.guru/design-patterns"
             }
-          ]
+          ],
+          "focus": "strategy"
         },
         {
           "question": "Decorator vs Proxy vs Adapter?",
@@ -1857,7 +4376,8 @@ window.STUDY_DATA = {
               "label": "Structural patterns",
               "url": "https://refactoring.guru/design-patterns/structural-patterns"
             }
-          ]
+          ],
+          "focus": "adapter"
         },
         {
           "question": "When use Strategy vs State?",
@@ -1867,7 +4387,8 @@ window.STUDY_DATA = {
               "label": "Behavioral patterns",
               "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
             }
-          ]
+          ],
+          "focus": "strategy"
         }
       ],
       "sections": [
@@ -1925,6 +4446,101 @@ window.STUDY_DATA = {
           "label": "Behavioral patterns",
           "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Design Patterns & SOLID visual model",
+          "diagram": "../diagrams/design-patterns-solid-map.html",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "Client Code",
+              "sublabel": "stable use case",
+              "explanation": "Client code should depend on the smallest useful abstraction.",
+              "type": "external"
+            },
+            {
+              "id": "abstraction",
+              "label": "Abstraction",
+              "sublabel": "interface or port",
+              "explanation": "Abstractions decouple high-level policy from implementation detail.",
+              "type": "security"
+            },
+            {
+              "id": "strategy",
+              "label": "Strategy",
+              "sublabel": "interchangeable algorithm",
+              "explanation": "Strategy selects algorithms polymorphically without conditional modification.",
+              "type": "backend"
+            },
+            {
+              "id": "adapter",
+              "label": "Adapter",
+              "sublabel": "interface translation",
+              "explanation": "Adapter translates one interface into another expected by the client.",
+              "type": "backend"
+            },
+            {
+              "id": "decorator",
+              "label": "Decorator",
+              "sublabel": "add behavior",
+              "explanation": "Decorator wraps an implementation and adds behavior while preserving the interface.",
+              "type": "backend"
+            },
+            {
+              "id": "impl",
+              "label": "Implementations",
+              "sublabel": "details + infrastructure",
+              "explanation": "Concrete implementations contain infrastructure and low-level details.",
+              "type": "database"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "client",
+          "label": "Client Code",
+          "sublabel": "stable use case",
+          "explanation": "Client code should depend on the smallest useful abstraction.",
+          "type": "external"
+        },
+        {
+          "id": "abstraction",
+          "label": "Abstraction",
+          "sublabel": "interface or port",
+          "explanation": "Abstractions decouple high-level policy from implementation detail.",
+          "type": "security"
+        },
+        {
+          "id": "strategy",
+          "label": "Strategy",
+          "sublabel": "interchangeable algorithm",
+          "explanation": "Strategy selects algorithms polymorphically without conditional modification.",
+          "type": "backend"
+        },
+        {
+          "id": "adapter",
+          "label": "Adapter",
+          "sublabel": "interface translation",
+          "explanation": "Adapter translates one interface into another expected by the client.",
+          "type": "backend"
+        },
+        {
+          "id": "decorator",
+          "label": "Decorator",
+          "sublabel": "add behavior",
+          "explanation": "Decorator wraps an implementation and adds behavior while preserving the interface.",
+          "type": "backend"
+        },
+        {
+          "id": "impl",
+          "label": "Implementations",
+          "sublabel": "details + infrastructure",
+          "explanation": "Concrete implementations contain infrastructure and low-level details.",
+          "type": "database"
+        }
       ]
     },
     {
@@ -1943,7 +4559,8 @@ window.STUDY_DATA = {
               "label": "Ethereum transactions",
               "url": "https://ethereum.org/en/developers/docs/transactions/"
             }
-          ]
+          ],
+          "focus": "validator"
         },
         {
           "question": "What happens when a transaction reverts?",
@@ -1953,7 +4570,8 @@ window.STUDY_DATA = {
               "label": "Solidity errors",
               "url": "https://docs.soliditylang.org/en/latest/control-structures.html#error-handling"
             }
-          ]
+          ],
+          "focus": "evm"
         },
         {
           "question": "require vs revert vs assert?",
@@ -1963,7 +4581,8 @@ window.STUDY_DATA = {
               "label": "Solidity error handling",
               "url": "https://docs.soliditylang.org/en/latest/control-structures.html#error-handling"
             }
-          ]
+          ],
+          "focus": "evm"
         },
         {
           "question": "Why is nonce management important?",
@@ -1973,7 +4592,8 @@ window.STUDY_DATA = {
               "label": "Ethereum accounts",
               "url": "https://ethereum.org/en/developers/docs/accounts/"
             }
-          ]
+          ],
+          "focus": "signer"
         },
         {
           "question": "How estimate gas safely?",
@@ -1983,7 +4603,8 @@ window.STUDY_DATA = {
               "label": "Ethereum gas",
               "url": "https://ethereum.org/en/developers/docs/gas/"
             }
-          ]
+          ],
+          "focus": "evm"
         },
         {
           "question": "What is reentrancy?",
@@ -1993,7 +4614,8 @@ window.STUDY_DATA = {
               "label": "Solidity security considerations",
               "url": "https://docs.soliditylang.org/en/latest/security-considerations.html"
             }
-          ]
+          ],
+          "focus": "evm"
         },
         {
           "question": "How test smart-contract integration?",
@@ -2007,7 +4629,8 @@ window.STUDY_DATA = {
               "label": "Hardhat",
               "url": "https://hardhat.org/docs"
             }
-          ]
+          ],
+          "focus": "signer"
         },
         {
           "question": "Storage vs memory vs calldata?",
@@ -2017,7 +4640,8 @@ window.STUDY_DATA = {
               "label": "Solidity data locations",
               "url": "https://docs.soliditylang.org/en/latest/types.html#data-location"
             }
-          ]
+          ],
+          "focus": "evm"
         }
       ],
       "sections": [
@@ -2107,6 +4731,101 @@ window.STUDY_DATA = {
           "label": "Solidity data locations",
           "url": "https://docs.soliditylang.org/en/latest/types.html#data-location"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Solidity & Blockchain visual model",
+          "diagram": "../diagrams/evm-transaction-lifecycle.html",
+          "nodes": [
+            {
+              "id": "signer",
+              "label": "Signer / Web3j",
+              "sublabel": "key + nonce",
+              "explanation": "The client builds, signs, and submits a transaction with account nonce and gas parameters.",
+              "type": "external"
+            },
+            {
+              "id": "rpc",
+              "label": "RPC Node",
+              "sublabel": "validation + broadcast",
+              "explanation": "The RPC node validates basic transaction shape and forwards it to the network.",
+              "type": "security"
+            },
+            {
+              "id": "mempool",
+              "label": "Mempool",
+              "sublabel": "pending transactions",
+              "explanation": "Pending transactions wait for inclusion and may be replaced according to nonce/fee rules.",
+              "type": "messagebus"
+            },
+            {
+              "id": "validator",
+              "label": "Validator",
+              "sublabel": "block inclusion",
+              "explanation": "A validator selects and executes transactions in a block.",
+              "type": "cloud"
+            },
+            {
+              "id": "evm",
+              "label": "EVM Execution",
+              "sublabel": "state transition",
+              "explanation": "The EVM executes bytecode, consumes gas, writes state, emits logs, or reverts.",
+              "type": "backend"
+            },
+            {
+              "id": "receipt",
+              "label": "Receipt + Finality",
+              "sublabel": "status + logs + confirmations",
+              "explanation": "The receipt exposes status, gas used, contract address, and event logs; confidence grows with confirmations.",
+              "type": "database"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "signer",
+          "label": "Signer / Web3j",
+          "sublabel": "key + nonce",
+          "explanation": "The client builds, signs, and submits a transaction with account nonce and gas parameters.",
+          "type": "external"
+        },
+        {
+          "id": "rpc",
+          "label": "RPC Node",
+          "sublabel": "validation + broadcast",
+          "explanation": "The RPC node validates basic transaction shape and forwards it to the network.",
+          "type": "security"
+        },
+        {
+          "id": "mempool",
+          "label": "Mempool",
+          "sublabel": "pending transactions",
+          "explanation": "Pending transactions wait for inclusion and may be replaced according to nonce/fee rules.",
+          "type": "messagebus"
+        },
+        {
+          "id": "validator",
+          "label": "Validator",
+          "sublabel": "block inclusion",
+          "explanation": "A validator selects and executes transactions in a block.",
+          "type": "cloud"
+        },
+        {
+          "id": "evm",
+          "label": "EVM Execution",
+          "sublabel": "state transition",
+          "explanation": "The EVM executes bytecode, consumes gas, writes state, emits logs, or reverts.",
+          "type": "backend"
+        },
+        {
+          "id": "receipt",
+          "label": "Receipt + Finality",
+          "sublabel": "status + logs + confirmations",
+          "explanation": "The receipt exposes status, gas used, contract address, and event logs; confidence grows with confirmations.",
+          "type": "database"
+        }
       ]
     },
     {
@@ -2129,7 +4848,8 @@ window.STUDY_DATA = {
               "label": "Hugging Face, *Generation Strategies*",
               "url": "https://huggingface.co/docs/transformers/en/generation_strategies"
             }
-          ]
+          ],
+          "focus": "pretrain"
         },
         {
           "question": "What is the difference between pre-training, SFT, and RLHF?",
@@ -2143,7 +4863,8 @@ window.STUDY_DATA = {
               "label": "Rafailov et al., *Direct Preference Optimization*",
               "url": "https://arxiv.org/abs/2305.18290"
             }
-          ]
+          ],
+          "focus": "pretrain"
         },
         {
           "question": "Greedy decoding vs sampling?",
@@ -2153,7 +4874,8 @@ window.STUDY_DATA = {
               "label": "Hugging Face, *Generation Strategies*",
               "url": "https://huggingface.co/docs/transformers/en/generation_strategies"
             }
-          ]
+          ],
+          "focus": "pretrain"
         },
         {
           "question": "Why is beam search uncommon for open-ended chat?",
@@ -2163,7 +4885,8 @@ window.STUDY_DATA = {
               "label": "Hugging Face, *Generation Strategies*",
               "url": "https://huggingface.co/docs/transformers/en/generation_strategies"
             }
-          ]
+          ],
+          "focus": "app"
         },
         {
           "question": "When should you prompt, use RAG, or fine-tune?",
@@ -2177,7 +4900,8 @@ window.STUDY_DATA = {
               "label": "OpenAI, *Fine-tuning guide*",
               "url": "https://platform.openai.com/docs/guides/fine-tuning"
             }
-          ]
+          ],
+          "focus": "adapt"
         },
         {
           "question": "What is LoRA?",
@@ -2187,7 +4911,8 @@ window.STUDY_DATA = {
               "label": "Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*",
               "url": "https://arxiv.org/abs/2106.09685"
             }
-          ]
+          ],
+          "focus": "finetune"
         },
         {
           "question": "What is context engineering?",
@@ -2197,7 +4922,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Prompt engineering overview*",
               "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
             }
-          ]
+          ],
+          "focus": "prompt"
         },
         {
           "question": "Zero-shot vs few-shot prompting?",
@@ -2207,7 +4933,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Prompt engineering overview*",
               "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
             }
-          ]
+          ],
+          "focus": "prompt"
         },
         {
           "question": "What is chain-of-thought prompting?",
@@ -2217,7 +4944,8 @@ window.STUDY_DATA = {
               "label": "Wei et al., *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*",
               "url": "https://arxiv.org/abs/2201.11903"
             }
-          ]
+          ],
+          "focus": "monitor"
         },
         {
           "question": "What problem does RAG solve?",
@@ -2227,7 +4955,8 @@ window.STUDY_DATA = {
               "label": "Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*",
               "url": "https://arxiv.org/abs/2005.11401"
             }
-          ]
+          ],
+          "focus": "rag"
         },
         {
           "question": "How do you choose a chunking strategy?",
@@ -2241,7 +4970,8 @@ window.STUDY_DATA = {
               "label": "Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond*",
               "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations%5Fbm25%5Freview.pdf"
             }
-          ]
+          ],
+          "focus": "eval"
         },
         {
           "question": "What is hybrid search?",
@@ -2251,7 +4981,8 @@ window.STUDY_DATA = {
               "label": "Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond*",
               "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations%5Fbm25%5Freview.pdf"
             }
-          ]
+          ],
+          "focus": "app"
         },
         {
           "question": "Why use a reranker?",
@@ -2261,7 +4992,8 @@ window.STUDY_DATA = {
               "label": "Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond*",
               "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations%5Fbm25%5Freview.pdf"
             }
-          ]
+          ],
+          "focus": "eval"
         },
         {
           "question": "How do you evaluate RAG?",
@@ -2271,7 +5003,8 @@ window.STUDY_DATA = {
               "label": "RAGAS documentation",
               "url": "https://docs.ragas.io/"
             }
-          ]
+          ],
+          "focus": "rag"
         },
         {
           "question": "What is faithfulness?",
@@ -2281,7 +5014,8 @@ window.STUDY_DATA = {
               "label": "RAGAS documentation",
               "url": "https://docs.ragas.io/"
             }
-          ]
+          ],
+          "focus": "prompt"
         },
         {
           "question": "What is the “lost in the middle” problem?",
@@ -2291,7 +5025,8 @@ window.STUDY_DATA = {
               "label": "Liu et al., *Lost in the Middle: How Language Models Use Long Contexts*",
               "url": "https://arxiv.org/abs/2307.03172"
             }
-          ]
+          ],
+          "focus": "eval"
         },
         {
           "question": "What is an AI agent?",
@@ -2305,7 +5040,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Building effective agents*",
               "url": "https://www.anthropic.com/engineering/building-effective-agents"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "ReAct vs plan-then-execute?",
@@ -2315,7 +5051,8 @@ window.STUDY_DATA = {
               "label": "Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models*",
               "url": "https://arxiv.org/abs/2210.03629"
             }
-          ]
+          ],
+          "focus": "adapt"
         },
         {
           "question": "What is MCP?",
@@ -2325,7 +5062,8 @@ window.STUDY_DATA = {
               "label": "Model Context Protocol",
               "url": "https://modelcontextprotocol.io/"
             }
-          ]
+          ],
+          "focus": "prompt"
         },
         {
           "question": "When should you not use an agent?",
@@ -2339,7 +5077,8 @@ window.STUDY_DATA = {
               "label": "OpenAI, *A practical guide to building agents*",
               "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "How do you evaluate agents?",
@@ -2353,7 +5092,8 @@ window.STUDY_DATA = {
               "label": "OpenAI, *A practical guide to building agents*",
               "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "What are reasoning models?",
@@ -2367,7 +5107,8 @@ window.STUDY_DATA = {
               "label": "DeepSeek-AI, *DeepSeek-R1*",
               "url": "https://arxiv.org/abs/2501.12948"
             }
-          ]
+          ],
+          "focus": "posttrain"
         },
         {
           "question": "What is inference-time scaling?",
@@ -2381,7 +5122,8 @@ window.STUDY_DATA = {
               "label": "Wang et al., *Self-Consistency Improves Chain of Thought Reasoning*",
               "url": "https://arxiv.org/abs/2203.11171"
             }
-          ]
+          ],
+          "focus": "app"
         },
         {
           "question": "What is self-consistency?",
@@ -2391,7 +5133,8 @@ window.STUDY_DATA = {
               "label": "Wang et al., *Self-Consistency Improves Chain of Thought Reasoning*",
               "url": "https://arxiv.org/abs/2203.11171"
             }
-          ]
+          ],
+          "focus": "pretrain"
         },
         {
           "question": "When run models locally?",
@@ -2401,7 +5144,8 @@ window.STUDY_DATA = {
               "label": "vLLM documentation",
               "url": "https://docs.vllm.ai/"
             }
-          ]
+          ],
+          "focus": "tokenizer"
         }
       ],
       "sections": [
@@ -2507,6 +5251,185 @@ window.STUDY_DATA = {
           "label": "vLLM documentation",
           "url": "https://docs.vllm.ai/"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "AI Engineering Foundations visual model",
+          "diagram": "../diagrams/ai-engineering-foundations.html",
+          "nodes": [
+            {
+              "id": "rawdata",
+              "label": "Raw Data",
+              "sublabel": "web, docs, code, licensed corpora",
+              "explanation": "Training and retrieval quality starts with source selection, licensing, filtering, deduplication, decontamination, and privacy controls.",
+              "type": "external"
+            },
+            {
+              "id": "tokenizer",
+              "label": "Tokenizer",
+              "sublabel": "subword units",
+              "explanation": "Tokenization converts text into model-consumable units. Token count drives context use, latency, and cost.",
+              "type": "backend"
+            },
+            {
+              "id": "pretrain",
+              "label": "Pre-training",
+              "sublabel": "next-token objective",
+              "explanation": "Pre-training learns broad statistical language structure. It does not by itself create reliable factual grounding or product behavior.",
+              "type": "backend"
+            },
+            {
+              "id": "posttrain",
+              "label": "Post-training",
+              "sublabel": "SFT + preference optimization",
+              "explanation": "Supervised fine-tuning and preference optimization align behavior, format, and instruction following.",
+              "type": "backend"
+            },
+            {
+              "id": "adapt",
+              "label": "Adaptation Decision",
+              "sublabel": "prompt, retrieve, fine-tune, agent",
+              "explanation": "Choose the simplest adaptation that fixes the real failure: behavior, missing facts, stable domain pattern, or dynamic tool use.",
+              "type": "backend"
+            },
+            {
+              "id": "prompt",
+              "label": "Prompt + Context",
+              "sublabel": "instructions, examples, memory",
+              "explanation": "Context engineering assembles instructions, examples, retrieved facts, memory, constraints, and output contracts.",
+              "type": "frontend"
+            },
+            {
+              "id": "rag",
+              "label": "RAG Pipeline",
+              "sublabel": "chunk, embed, retrieve, cite",
+              "explanation": "RAG grounds answers in fresh or private evidence and enables citations and permission-aware retrieval.",
+              "type": "database"
+            },
+            {
+              "id": "finetune",
+              "label": "Fine-tuning / LoRA",
+              "sublabel": "behavior adaptation",
+              "explanation": "PEFT methods such as LoRA update small adapter weights while keeping the base model frozen.",
+              "type": "backend"
+            },
+            {
+              "id": "agent",
+              "label": "Agent Workflow",
+              "sublabel": "tools + feedback + budgets",
+              "explanation": "Agents dynamically choose tool actions. Production agents need authorization, budgets, traces, and stopping conditions.",
+              "type": "messagebus"
+            },
+            {
+              "id": "app",
+              "label": "AI Application",
+              "sublabel": "chat, search, copilot, automation",
+              "explanation": "The user-facing product composes prompting, retrieval, tools, models, validation, and fallback behavior.",
+              "type": "frontend"
+            },
+            {
+              "id": "eval",
+              "label": "Evaluation Harness",
+              "sublabel": "golden sets + adversarial tests",
+              "explanation": "Evaluation gates quality before release using task metrics, faithfulness, regression packs, red-team cases, cost, and latency.",
+              "type": "security"
+            },
+            {
+              "id": "monitor",
+              "label": "Production Telemetry",
+              "sublabel": "traces, drift, outcomes",
+              "explanation": "Online monitoring measures user outcomes, drift, cost, latency, safety, and failure patterns after release.",
+              "type": "cloud"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "rawdata",
+          "label": "Raw Data",
+          "sublabel": "web, docs, code, licensed corpora",
+          "explanation": "Training and retrieval quality starts with source selection, licensing, filtering, deduplication, decontamination, and privacy controls.",
+          "type": "external"
+        },
+        {
+          "id": "tokenizer",
+          "label": "Tokenizer",
+          "sublabel": "subword units",
+          "explanation": "Tokenization converts text into model-consumable units. Token count drives context use, latency, and cost.",
+          "type": "backend"
+        },
+        {
+          "id": "pretrain",
+          "label": "Pre-training",
+          "sublabel": "next-token objective",
+          "explanation": "Pre-training learns broad statistical language structure. It does not by itself create reliable factual grounding or product behavior.",
+          "type": "backend"
+        },
+        {
+          "id": "posttrain",
+          "label": "Post-training",
+          "sublabel": "SFT + preference optimization",
+          "explanation": "Supervised fine-tuning and preference optimization align behavior, format, and instruction following.",
+          "type": "backend"
+        },
+        {
+          "id": "adapt",
+          "label": "Adaptation Decision",
+          "sublabel": "prompt, retrieve, fine-tune, agent",
+          "explanation": "Choose the simplest adaptation that fixes the real failure: behavior, missing facts, stable domain pattern, or dynamic tool use.",
+          "type": "backend"
+        },
+        {
+          "id": "prompt",
+          "label": "Prompt + Context",
+          "sublabel": "instructions, examples, memory",
+          "explanation": "Context engineering assembles instructions, examples, retrieved facts, memory, constraints, and output contracts.",
+          "type": "frontend"
+        },
+        {
+          "id": "rag",
+          "label": "RAG Pipeline",
+          "sublabel": "chunk, embed, retrieve, cite",
+          "explanation": "RAG grounds answers in fresh or private evidence and enables citations and permission-aware retrieval.",
+          "type": "database"
+        },
+        {
+          "id": "finetune",
+          "label": "Fine-tuning / LoRA",
+          "sublabel": "behavior adaptation",
+          "explanation": "PEFT methods such as LoRA update small adapter weights while keeping the base model frozen.",
+          "type": "backend"
+        },
+        {
+          "id": "agent",
+          "label": "Agent Workflow",
+          "sublabel": "tools + feedback + budgets",
+          "explanation": "Agents dynamically choose tool actions. Production agents need authorization, budgets, traces, and stopping conditions.",
+          "type": "messagebus"
+        },
+        {
+          "id": "app",
+          "label": "AI Application",
+          "sublabel": "chat, search, copilot, automation",
+          "explanation": "The user-facing product composes prompting, retrieval, tools, models, validation, and fallback behavior.",
+          "type": "frontend"
+        },
+        {
+          "id": "eval",
+          "label": "Evaluation Harness",
+          "sublabel": "golden sets + adversarial tests",
+          "explanation": "Evaluation gates quality before release using task metrics, faithfulness, regression packs, red-team cases, cost, and latency.",
+          "type": "security"
+        },
+        {
+          "id": "monitor",
+          "label": "Production Telemetry",
+          "sublabel": "traces, drift, outcomes",
+          "explanation": "Online monitoring measures user outcomes, drift, cost, latency, safety, and failure patterns after release.",
+          "type": "cloud"
+        }
       ]
     },
     {
@@ -2529,7 +5452,8 @@ window.STUDY_DATA = {
               "label": "Sculley et al., *Hidden Technical Debt in Machine Learning Systems*",
               "url": "https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems"
             }
-          ]
+          ],
+          "focus": "observability"
         },
         {
           "question": "What is training/serving skew?",
@@ -2543,7 +5467,8 @@ window.STUDY_DATA = {
               "label": "MLflow documentation",
               "url": "https://mlflow.org/docs/latest/index.html"
             }
-          ]
+          ],
+          "focus": "pipelines"
         },
         {
           "question": "Batch vs online inference?",
@@ -2553,7 +5478,8 @@ window.STUDY_DATA = {
               "label": "Google Cloud, *MLOps: Continuous delivery and automation pipelines in machine learning*",
               "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
             }
-          ]
+          ],
+          "focus": "serving"
         },
         {
           "question": "Why use layered service architecture for AI?",
@@ -2567,7 +5493,8 @@ window.STUDY_DATA = {
               "label": "AWS Well-Architected Framework, Machine Learning Lens",
               "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/welcome.html"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "What belongs in a model artifact?",
@@ -2581,7 +5508,8 @@ window.STUDY_DATA = {
               "label": "Weights & Biases artifacts documentation",
               "url": "https://docs.wandb.ai/guides/artifacts/"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "How do you make LLM calls reliable?",
@@ -2595,7 +5523,8 @@ window.STUDY_DATA = {
               "label": "Google SRE, *Service Level Objectives*",
               "url": "https://sre.google/sre-book/service-level-objectives/"
             }
-          ]
+          ],
+          "focus": "pipelines"
         },
         {
           "question": "REST vs gRPC for AI serving?",
@@ -2605,7 +5534,8 @@ window.STUDY_DATA = {
               "label": "gRPC documentation",
               "url": "https://grpc.io/docs/"
             }
-          ]
+          ],
+          "focus": "serving"
         },
         {
           "question": "Why use streaming responses?",
@@ -2615,7 +5545,8 @@ window.STUDY_DATA = {
               "label": "vLLM documentation",
               "url": "https://docs.vllm.ai/"
             }
-          ]
+          ],
+          "focus": "serving"
         },
         {
           "question": "What is hybrid retrieval?",
@@ -2625,7 +5556,8 @@ window.STUDY_DATA = {
               "label": "Robertson & Zaragoza, BM25",
               "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations%5Fbm25%5Freview.pdf"
             }
-          ]
+          ],
+          "focus": "vectors"
         },
         {
           "question": "Prompting vs RAG vs fine-tuning?",
@@ -2639,7 +5571,8 @@ window.STUDY_DATA = {
               "label": "Hu et al., LoRA",
               "url": "https://arxiv.org/abs/2106.09685"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "What is reproducibility in ML?",
@@ -2653,7 +5586,8 @@ window.STUDY_DATA = {
               "label": "Weights & Biases artifacts documentation",
               "url": "https://docs.wandb.ai/guides/artifacts/"
             }
-          ]
+          ],
+          "focus": "experiments"
         },
         {
           "question": "What are prefill and decode in LLM inference?",
@@ -2667,7 +5601,8 @@ window.STUDY_DATA = {
               "label": "Dao et al., *FlashAttention*",
               "url": "https://arxiv.org/abs/2205.14135"
             }
-          ]
+          ],
+          "focus": "serving"
         },
         {
           "question": "What is continuous batching?",
@@ -2677,7 +5612,8 @@ window.STUDY_DATA = {
               "label": "vLLM documentation",
               "url": "https://docs.vllm.ai/"
             }
-          ]
+          ],
+          "focus": "serving"
         },
         {
           "question": "Why use semantic caching?",
@@ -2687,7 +5623,8 @@ window.STUDY_DATA = {
               "label": "OpenAI, *A practical guide to building agents*",
               "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
             }
-          ]
+          ],
+          "focus": "sources"
         },
         {
           "question": "Quantization vs distillation?",
@@ -2701,7 +5638,8 @@ window.STUDY_DATA = {
               "label": "Jacob et al., *Quantization and Training of Neural Networks*",
               "url": "https://arxiv.org/abs/1712.05877"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "What is speculative decoding?",
@@ -2711,7 +5649,8 @@ window.STUDY_DATA = {
               "label": "Leviathan et al., *Fast Inference from Transformers via Speculative Decoding*",
               "url": "https://arxiv.org/abs/2211.17192"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "What belongs in an AI eval harness?",
@@ -2725,7 +5664,8 @@ window.STUDY_DATA = {
               "label": "DeepEval documentation",
               "url": "https://deepeval.com/docs/getting-started"
             }
-          ]
+          ],
+          "focus": "release"
         },
         {
           "question": "Precision vs recall for fraud or risk models?",
@@ -2735,7 +5675,8 @@ window.STUDY_DATA = {
               "label": "scikit-learn model evaluation",
               "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
             }
-          ]
+          ],
+          "focus": "humans"
         },
         {
           "question": "Why calibrate model probabilities?",
@@ -2745,7 +5686,8 @@ window.STUDY_DATA = {
               "label": "scikit-learn probability calibration",
               "url": "https://scikit-learn.org/stable/modules/calibration.html"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "What is LLM-as-judge and what is its risk?",
@@ -2759,7 +5701,8 @@ window.STUDY_DATA = {
               "label": "DeepEval documentation",
               "url": "https://deepeval.com/docs/getting-started"
             }
-          ]
+          ],
+          "focus": "humans"
         },
         {
           "question": "What types of drift affect production AI?",
@@ -2773,7 +5716,8 @@ window.STUDY_DATA = {
               "label": "AWS Well-Architected Framework, Machine Learning Lens",
               "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/welcome.html"
             }
-          ]
+          ],
+          "focus": "experiments"
         },
         {
           "question": "What is progressive delivery for AI?",
@@ -2787,7 +5731,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry documentation",
               "url": "https://opentelemetry.io/docs/"
             }
-          ]
+          ],
+          "focus": "release"
         },
         {
           "question": "What is a prompt registry?",
@@ -2801,7 +5746,8 @@ window.STUDY_DATA = {
               "label": "NIST AI Risk Management Framework",
               "url": "https://www.nist.gov/itl/ai-risk-management-framework"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "How do you secure enterprise RAG?",
@@ -2815,7 +5761,8 @@ window.STUDY_DATA = {
               "label": "OWASP Top 10 for LLM Applications",
               "url": "https://genai.owasp.org/llm-top-10/"
             }
-          ]
+          ],
+          "focus": "vectors"
         },
         {
           "question": "What is OWASP LLM Top 10?",
@@ -2825,7 +5772,8 @@ window.STUDY_DATA = {
               "label": "OWASP Top 10 for LLM Applications",
               "url": "https://genai.owasp.org/llm-top-10/"
             }
-          ]
+          ],
+          "focus": "sources"
         },
         {
           "question": "When add human approval to an agent?",
@@ -2839,7 +5787,8 @@ window.STUDY_DATA = {
               "label": "NIST AI Risk Management Framework",
               "url": "https://www.nist.gov/itl/ai-risk-management-framework"
             }
-          ]
+          ],
+          "focus": "humans"
         },
         {
           "question": "Self-host vs managed model API?",
@@ -2853,7 +5802,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry GenAI semantic conventions",
               "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md"
             }
-          ]
+          ],
+          "focus": "registry"
         },
         {
           "question": "How do you set AI SLOs?",
@@ -2867,7 +5817,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry documentation",
               "url": "https://opentelemetry.io/docs/"
             }
-          ]
+          ],
+          "focus": "release"
         }
       ],
       "sections": [
@@ -2997,6 +5948,199 @@ window.STUDY_DATA = {
           "label": "OpenTelemetry GenAI semantic conventions",
           "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Production AI Systems visual model",
+          "diagram": "../diagrams/production-ai-platform.html",
+          "nodes": [
+            {
+              "id": "sources",
+              "label": "Enterprise Sources",
+              "sublabel": "docs, events, OLTP, data lake",
+              "explanation": "Production AI starts with governed data sources, ownership, retention policy, and permission metadata.",
+              "type": "external"
+            },
+            {
+              "id": "pipelines",
+              "label": "Data Pipelines",
+              "sublabel": "validation + lineage + versioning",
+              "explanation": "Pipelines enforce schema, quality gates, lineage, versioning, backfills, and training/serving parity.",
+              "type": "backend"
+            },
+            {
+              "id": "features",
+              "label": "Feature Store",
+              "sublabel": "offline + online features",
+              "explanation": "Feature stores reduce training/serving skew for traditional ML by reusing versioned feature definitions.",
+              "type": "database"
+            },
+            {
+              "id": "vectors",
+              "label": "Vector Indexes",
+              "sublabel": "embeddings + ACL metadata",
+              "explanation": "Vector indexes power semantic retrieval. Metadata must carry tenant, ACL, freshness, source, and embedding model version.",
+              "type": "database"
+            },
+            {
+              "id": "experiments",
+              "label": "Experiment Tracking",
+              "sublabel": "metrics, configs, data digests",
+              "explanation": "Experiment tracking records code, data digest, environment, configuration, metrics, and evaluation evidence.",
+              "type": "backend"
+            },
+            {
+              "id": "registry",
+              "label": "Model + Prompt Registry",
+              "sublabel": "versions, stages, approvals",
+              "explanation": "Registries make models and prompts immutable release artifacts with ownership, review, stage, rollback, and audit history.",
+              "type": "database"
+            },
+            {
+              "id": "packaging",
+              "label": "Artifact Packaging",
+              "sublabel": "container + contracts + sha256",
+              "explanation": "Package inference code, dependencies, schemas, artifact metadata, and service contracts into reproducible deployable units.",
+              "type": "backend"
+            },
+            {
+              "id": "serving",
+              "label": "Inference Services",
+              "sublabel": "batching, streaming, fallbacks",
+              "explanation": "Serving handles admission control, batching, streaming, model routing, retries, timeouts, fallback, and hardware utilization.",
+              "type": "backend"
+            },
+            {
+              "id": "gateway",
+              "label": "AI Gateway",
+              "sublabel": "auth, quotas, budgets, routing",
+              "explanation": "The gateway is the control plane for authentication, authorization, routing, budgets, cache policy, telemetry, and tenant attribution.",
+              "type": "security"
+            },
+            {
+              "id": "apps",
+              "label": "Applications",
+              "sublabel": "chat, search, agents, APIs",
+              "explanation": "User-facing applications consume AI through controlled interfaces, not direct unmanaged model access.",
+              "type": "frontend"
+            },
+            {
+              "id": "observability",
+              "label": "Observability + Evals",
+              "sublabel": "traces, metrics, quality gates",
+              "explanation": "Telemetry spans retrieval, prompts, models, tools, cost, latency, safety, and user outcomes.",
+              "type": "cloud"
+            },
+            {
+              "id": "release",
+              "label": "Progressive Delivery",
+              "sublabel": "shadow, canary, rollback",
+              "explanation": "Release controllers use quality, safety, latency, and cost gates before increasing traffic.",
+              "type": "security"
+            },
+            {
+              "id": "humans",
+              "label": "Human Review",
+              "sublabel": "approval for high-risk actions",
+              "explanation": "Human gates are required for high-impact, irreversible, regulated, or externally visible actions.",
+              "type": "external"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "sources",
+          "label": "Enterprise Sources",
+          "sublabel": "docs, events, OLTP, data lake",
+          "explanation": "Production AI starts with governed data sources, ownership, retention policy, and permission metadata.",
+          "type": "external"
+        },
+        {
+          "id": "pipelines",
+          "label": "Data Pipelines",
+          "sublabel": "validation + lineage + versioning",
+          "explanation": "Pipelines enforce schema, quality gates, lineage, versioning, backfills, and training/serving parity.",
+          "type": "backend"
+        },
+        {
+          "id": "features",
+          "label": "Feature Store",
+          "sublabel": "offline + online features",
+          "explanation": "Feature stores reduce training/serving skew for traditional ML by reusing versioned feature definitions.",
+          "type": "database"
+        },
+        {
+          "id": "vectors",
+          "label": "Vector Indexes",
+          "sublabel": "embeddings + ACL metadata",
+          "explanation": "Vector indexes power semantic retrieval. Metadata must carry tenant, ACL, freshness, source, and embedding model version.",
+          "type": "database"
+        },
+        {
+          "id": "experiments",
+          "label": "Experiment Tracking",
+          "sublabel": "metrics, configs, data digests",
+          "explanation": "Experiment tracking records code, data digest, environment, configuration, metrics, and evaluation evidence.",
+          "type": "backend"
+        },
+        {
+          "id": "registry",
+          "label": "Model + Prompt Registry",
+          "sublabel": "versions, stages, approvals",
+          "explanation": "Registries make models and prompts immutable release artifacts with ownership, review, stage, rollback, and audit history.",
+          "type": "database"
+        },
+        {
+          "id": "packaging",
+          "label": "Artifact Packaging",
+          "sublabel": "container + contracts + sha256",
+          "explanation": "Package inference code, dependencies, schemas, artifact metadata, and service contracts into reproducible deployable units.",
+          "type": "backend"
+        },
+        {
+          "id": "serving",
+          "label": "Inference Services",
+          "sublabel": "batching, streaming, fallbacks",
+          "explanation": "Serving handles admission control, batching, streaming, model routing, retries, timeouts, fallback, and hardware utilization.",
+          "type": "backend"
+        },
+        {
+          "id": "gateway",
+          "label": "AI Gateway",
+          "sublabel": "auth, quotas, budgets, routing",
+          "explanation": "The gateway is the control plane for authentication, authorization, routing, budgets, cache policy, telemetry, and tenant attribution.",
+          "type": "security"
+        },
+        {
+          "id": "apps",
+          "label": "Applications",
+          "sublabel": "chat, search, agents, APIs",
+          "explanation": "User-facing applications consume AI through controlled interfaces, not direct unmanaged model access.",
+          "type": "frontend"
+        },
+        {
+          "id": "observability",
+          "label": "Observability + Evals",
+          "sublabel": "traces, metrics, quality gates",
+          "explanation": "Telemetry spans retrieval, prompts, models, tools, cost, latency, safety, and user outcomes.",
+          "type": "cloud"
+        },
+        {
+          "id": "release",
+          "label": "Progressive Delivery",
+          "sublabel": "shadow, canary, rollback",
+          "explanation": "Release controllers use quality, safety, latency, and cost gates before increasing traffic.",
+          "type": "security"
+        },
+        {
+          "id": "humans",
+          "label": "Human Review",
+          "sublabel": "approval for high-risk actions",
+          "explanation": "Human gates are required for high-impact, irreversible, regulated, or externally visible actions.",
+          "type": "external"
+        }
       ]
     },
     {
@@ -3019,7 +6163,8 @@ window.STUDY_DATA = {
               "label": "Anthropic prompt caching",
               "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
             }
-          ]
+          ],
+          "focus": "obs"
         },
         {
           "question": "Why are output tokens expensive operationally?",
@@ -3033,7 +6178,8 @@ window.STUDY_DATA = {
               "label": "vLLM documentation",
               "url": "https://docs.vllm.ai/"
             }
-          ]
+          ],
+          "focus": "obs"
         },
         {
           "question": "What is cost per successful task?",
@@ -3047,7 +6193,8 @@ window.STUDY_DATA = {
               "label": "Langfuse documentation",
               "url": "https://langfuse.com/docs"
             }
-          ]
+          ],
+          "focus": "analytics"
         },
         {
           "question": "What is an LLM gateway?",
@@ -3061,7 +6208,8 @@ window.STUDY_DATA = {
               "label": "Portkey documentation",
               "url": "https://portkey.ai/docs"
             }
-          ]
+          ],
+          "focus": "gateway"
         },
         {
           "question": "Build vs buy an AI gateway?",
@@ -3075,7 +6223,8 @@ window.STUDY_DATA = {
               "label": "Portkey documentation",
               "url": "https://portkey.ai/docs"
             }
-          ]
+          ],
+          "focus": "gateway"
         },
         {
           "question": "What telemetry should every LLM call emit?",
@@ -3089,7 +6238,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry GenAI semantic conventions",
               "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md"
             }
-          ]
+          ],
+          "focus": "gateway"
         },
         {
           "question": "What is context rot?",
@@ -3103,7 +6253,8 @@ window.STUDY_DATA = {
               "label": "Anthropic context management / prompt engineering documentation",
               "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
             }
-          ]
+          ],
+          "focus": "compress"
         },
         {
           "question": "Exact cache vs semantic cache?",
@@ -3113,7 +6264,8 @@ window.STUDY_DATA = {
               "label": "FAISS documentation and repository",
               "url": "https://github.com/facebookresearch/faiss"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "How do you tune a semantic cache?",
@@ -3123,7 +6275,8 @@ window.STUDY_DATA = {
               "label": "FAISS documentation and repository",
               "url": "https://github.com/facebookresearch/faiss"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "What breaks provider prompt caching?",
@@ -3137,7 +6290,8 @@ window.STUDY_DATA = {
               "label": "OpenAI prompt caching",
               "url": "https://platform.openai.com/docs/guides/prompt-caching"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "Compaction vs caching?",
@@ -3151,7 +6305,8 @@ window.STUDY_DATA = {
               "label": "OpenAI prompt caching",
               "url": "https://platform.openai.com/docs/guides/prompt-caching"
             }
-          ]
+          ],
+          "focus": "compress"
         },
         {
           "question": "What tool output should be pruned first?",
@@ -3165,7 +6320,8 @@ window.STUDY_DATA = {
               "label": "OpenAI, *A practical guide to building agents*",
               "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
             }
-          ]
+          ],
+          "focus": "compress"
         },
         {
           "question": "What is model distillation?",
@@ -3175,7 +6331,8 @@ window.STUDY_DATA = {
               "label": "Hinton et al., *Distilling the Knowledge in a Neural Network*",
               "url": "https://arxiv.org/abs/1503.02531"
             }
-          ]
+          ],
+          "focus": "cheap"
         },
         {
           "question": "What is prompt/context distillation?",
@@ -3189,7 +6346,8 @@ window.STUDY_DATA = {
               "label": "Chen et al., *FrugalGPT*",
               "url": "https://arxiv.org/abs/2305.05176"
             }
-          ]
+          ],
+          "focus": "compress"
         },
         {
           "question": "What is a model cascade?",
@@ -3199,7 +6357,8 @@ window.STUDY_DATA = {
               "label": "Chen et al., *FrugalGPT*",
               "url": "https://arxiv.org/abs/2305.05176"
             }
-          ]
+          ],
+          "focus": "router"
         },
         {
           "question": "What is predictive model routing?",
@@ -3209,7 +6368,8 @@ window.STUDY_DATA = {
               "label": "Ong et al., *RouteLLM*",
               "url": "https://arxiv.org/abs/2406.18665"
             }
-          ]
+          ],
+          "focus": "router"
         },
         {
           "question": "How evaluate a model router?",
@@ -3219,7 +6379,8 @@ window.STUDY_DATA = {
               "label": "Ong et al., *RouteLLM*",
               "url": "https://arxiv.org/abs/2406.18665"
             }
-          ]
+          ],
+          "focus": "router"
         },
         {
           "question": "Why do agents amplify cost?",
@@ -3233,7 +6394,8 @@ window.STUDY_DATA = {
               "label": "Yao et al., *ReAct*",
               "url": "https://arxiv.org/abs/2210.03629"
             }
-          ]
+          ],
+          "focus": "analytics"
         },
         {
           "question": "What is a retry spiral?",
@@ -3247,7 +6409,8 @@ window.STUDY_DATA = {
               "label": "Yao et al., *ReAct*",
               "url": "https://arxiv.org/abs/2210.03629"
             }
-          ]
+          ],
+          "focus": "gateway"
         },
         {
           "question": "How stop runaway agents?",
@@ -3261,7 +6424,8 @@ window.STUDY_DATA = {
               "label": "Yao et al., *ReAct*",
               "url": "https://arxiv.org/abs/2210.03629"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "ReAct vs plan-then-execute for cost?",
@@ -3275,7 +6439,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Building effective agents*",
               "url": "https://www.anthropic.com/engineering/building-effective-agents"
             }
-          ]
+          ],
+          "focus": "obs"
         },
         {
           "question": "What is semantic convergence?",
@@ -3289,7 +6454,8 @@ window.STUDY_DATA = {
               "label": "Wang et al., *Self-Consistency Improves Chain of Thought Reasoning*",
               "url": "https://arxiv.org/abs/2203.11171"
             }
-          ]
+          ],
+          "focus": "cache"
         },
         {
           "question": "When not optimize cost?",
@@ -3303,7 +6469,8 @@ window.STUDY_DATA = {
               "label": "Langfuse documentation",
               "url": "https://langfuse.com/docs"
             }
-          ]
+          ],
+          "focus": "obs"
         }
       ],
       "sections": [
@@ -3405,6 +6572,171 @@ window.STUDY_DATA = {
           "label": "Wang et al., *Self-Consistency Improves Chain of Thought Reasoning*",
           "url": "https://arxiv.org/abs/2203.11171"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "AI Cost Optimization visual model",
+          "diagram": "../diagrams/ai-cost-control-loop.html",
+          "nodes": [
+            {
+              "id": "requests",
+              "label": "Product Requests",
+              "sublabel": "features, tenants, users",
+              "explanation": "Cost starts at product demand. Attribute every request to feature, tenant, workflow, and outcome.",
+              "type": "external"
+            },
+            {
+              "id": "gateway",
+              "label": "LLM Gateway",
+              "sublabel": "budgets + routing + telemetry",
+              "explanation": "The gateway centralizes provider access, budgets, routing, caching, fallback, and cost telemetry.",
+              "type": "security"
+            },
+            {
+              "id": "cache",
+              "label": "Cache Layer",
+              "sublabel": "exact, semantic, provider prefix",
+              "explanation": "Caches avoid repeated model work. Semantic caches need permission scoping, thresholds, verifier checks, and staleness controls.",
+              "type": "database"
+            },
+            {
+              "id": "compress",
+              "label": "Context Compression",
+              "sublabel": "prune, compact, external memory",
+              "explanation": "Compression removes stale tool output and redundant history while preserving goals, constraints, errors, and authoritative state.",
+              "type": "backend"
+            },
+            {
+              "id": "router",
+              "label": "Model Router",
+              "sublabel": "rules + difficulty prediction",
+              "explanation": "Routers choose the cheapest model expected to satisfy quality. Cascades escalate only when confidence or verification fails.",
+              "type": "backend"
+            },
+            {
+              "id": "cheap",
+              "label": "Small / Cheap Models",
+              "sublabel": "high-volume simple tasks",
+              "explanation": "Small models handle classification, extraction, routing, and straightforward generation at lower cost.",
+              "type": "cloud"
+            },
+            {
+              "id": "strong",
+              "label": "Frontier Models",
+              "sublabel": "difficult or high-risk tasks",
+              "explanation": "Frontier models are reserved for tasks where their quality benefit exceeds token, latency, and verification cost.",
+              "type": "cloud"
+            },
+            {
+              "id": "tools",
+              "label": "Tools + Retrieval",
+              "sublabel": "APIs, vector search, workflows",
+              "explanation": "Tools and retrieval add their own cost and can amplify token use through verbose observations.",
+              "type": "messagebus"
+            },
+            {
+              "id": "obs",
+              "label": "Cost Observability",
+              "sublabel": "tokens, TTFT, latency, outcome",
+              "explanation": "Telemetry captures model, prompt version, token types, latency, cache status, tool count, cost, and task outcome.",
+              "type": "cloud"
+            },
+            {
+              "id": "analytics",
+              "label": "Unit Economics",
+              "sublabel": "cost per successful task",
+              "explanation": "Unit economics include retries, failed tasks, evals, guardrails, tools, and infrastructure—not just list token price.",
+              "type": "database"
+            },
+            {
+              "id": "optimize",
+              "label": "Optimization Backlog",
+              "sublabel": "ROI-ranked changes + gates",
+              "explanation": "Optimizations ship behind quality evals and progressive rollout. Cost reduction that damages outcomes is not savings.",
+              "type": "security"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "requests",
+          "label": "Product Requests",
+          "sublabel": "features, tenants, users",
+          "explanation": "Cost starts at product demand. Attribute every request to feature, tenant, workflow, and outcome.",
+          "type": "external"
+        },
+        {
+          "id": "gateway",
+          "label": "LLM Gateway",
+          "sublabel": "budgets + routing + telemetry",
+          "explanation": "The gateway centralizes provider access, budgets, routing, caching, fallback, and cost telemetry.",
+          "type": "security"
+        },
+        {
+          "id": "cache",
+          "label": "Cache Layer",
+          "sublabel": "exact, semantic, provider prefix",
+          "explanation": "Caches avoid repeated model work. Semantic caches need permission scoping, thresholds, verifier checks, and staleness controls.",
+          "type": "database"
+        },
+        {
+          "id": "compress",
+          "label": "Context Compression",
+          "sublabel": "prune, compact, external memory",
+          "explanation": "Compression removes stale tool output and redundant history while preserving goals, constraints, errors, and authoritative state.",
+          "type": "backend"
+        },
+        {
+          "id": "router",
+          "label": "Model Router",
+          "sublabel": "rules + difficulty prediction",
+          "explanation": "Routers choose the cheapest model expected to satisfy quality. Cascades escalate only when confidence or verification fails.",
+          "type": "backend"
+        },
+        {
+          "id": "cheap",
+          "label": "Small / Cheap Models",
+          "sublabel": "high-volume simple tasks",
+          "explanation": "Small models handle classification, extraction, routing, and straightforward generation at lower cost.",
+          "type": "cloud"
+        },
+        {
+          "id": "strong",
+          "label": "Frontier Models",
+          "sublabel": "difficult or high-risk tasks",
+          "explanation": "Frontier models are reserved for tasks where their quality benefit exceeds token, latency, and verification cost.",
+          "type": "cloud"
+        },
+        {
+          "id": "tools",
+          "label": "Tools + Retrieval",
+          "sublabel": "APIs, vector search, workflows",
+          "explanation": "Tools and retrieval add their own cost and can amplify token use through verbose observations.",
+          "type": "messagebus"
+        },
+        {
+          "id": "obs",
+          "label": "Cost Observability",
+          "sublabel": "tokens, TTFT, latency, outcome",
+          "explanation": "Telemetry captures model, prompt version, token types, latency, cache status, tool count, cost, and task outcome.",
+          "type": "cloud"
+        },
+        {
+          "id": "analytics",
+          "label": "Unit Economics",
+          "sublabel": "cost per successful task",
+          "explanation": "Unit economics include retries, failed tasks, evals, guardrails, tools, and infrastructure—not just list token price.",
+          "type": "database"
+        },
+        {
+          "id": "optimize",
+          "label": "Optimization Backlog",
+          "sublabel": "ROI-ranked changes + gates",
+          "explanation": "Optimizations ship behind quality evals and progressive rollout. Cost reduction that damages outcomes is not savings.",
+          "type": "security"
+        }
       ]
     },
     {
@@ -3427,7 +6759,8 @@ window.STUDY_DATA = {
               "label": "ByteByteGo Live public outline",
               "url": "https://live.bytebytego.com/courses/claude-code"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "Why is context engineering important for coding agents?",
@@ -3441,7 +6774,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code memory*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/memory"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "What belongs in a `CLAUDE.md`?",
@@ -3455,7 +6789,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code memory*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/memory"
             }
-          ]
+          ],
+          "focus": "repo"
         },
         {
           "question": "What is the “fresh and condensed” principle?",
@@ -3469,7 +6804,8 @@ window.STUDY_DATA = {
               "label": "Anthropic prompt engineering/context guidance",
               "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "What is lazy loading in agent context?",
@@ -3483,7 +6819,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code memory*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/memory"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "What is a skill in an agentic coding system?",
@@ -3497,7 +6834,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code skills*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/skills"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "When should you create a skill?",
@@ -3511,7 +6849,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code skills*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/skills"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "What is MCP?",
@@ -3521,7 +6860,8 @@ window.STUDY_DATA = {
               "label": "Model Context Protocol",
               "url": "https://modelcontextprotocol.io/"
             }
-          ]
+          ],
+          "focus": "tools"
         },
         {
           "question": "When should you not use MCP?",
@@ -3535,7 +6875,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code MCP*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/mcp"
             }
-          ]
+          ],
+          "focus": "tools"
         },
         {
           "question": "What is a self-correcting chain?",
@@ -3549,7 +6890,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code hooks*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/hooks"
             }
-          ]
+          ],
+          "focus": "evidence"
         },
         {
           "question": "Why use hooks with coding agents?",
@@ -3563,7 +6905,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code settings and permissions*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/settings"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "How do permissions reduce agent risk?",
@@ -3577,7 +6920,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code settings and permissions*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/settings"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "Subagents vs separate agent instances?",
@@ -3591,7 +6935,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code subagents*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "Why use git worktrees for parallel agents?",
@@ -3605,7 +6950,8 @@ window.STUDY_DATA = {
               "label": "Git worktree documentation",
               "url": "https://git-scm.com/docs/git-worktree"
             }
-          ]
+          ],
+          "focus": "agent"
         },
         {
           "question": "What is the review bottleneck?",
@@ -3619,7 +6965,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code subagents*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents"
             }
-          ]
+          ],
+          "focus": "review"
         },
         {
           "question": "What are the Five Pillars of agentic engineering?",
@@ -3629,7 +6976,8 @@ window.STUDY_DATA = {
               "label": "Sangam Pandey, *The Five Pillars of Agentic Engineering*",
               "url": "https://sangampandey.info/blog/agentic-engineering-five-pillars"
             }
-          ]
+          ],
+          "focus": "engineer"
         },
         {
           "question": "What is compound engineering?",
@@ -3643,7 +6991,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Building effective agents*",
               "url": "https://www.anthropic.com/engineering/building-effective-agents"
             }
-          ]
+          ],
+          "focus": "compound"
         },
         {
           "question": "How audit a codebase for AI-readiness?",
@@ -3657,7 +7006,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Building effective agents*",
               "url": "https://www.anthropic.com/engineering/building-effective-agents"
             }
-          ]
+          ],
+          "focus": "hooks"
         },
         {
           "question": "What is a validation harness?",
@@ -3671,7 +7021,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Claude Code hooks*",
               "url": "https://docs.anthropic.com/en/docs/claude-code/hooks"
             }
-          ]
+          ],
+          "focus": "hooks"
         },
         {
           "question": "What is the human role in agentic engineering?",
@@ -3685,7 +7036,8 @@ window.STUDY_DATA = {
               "label": "Sangam Pandey, *The Five Pillars of Agentic Engineering*",
               "url": "https://sangampandey.info/blog/agentic-engineering-five-pillars"
             }
-          ]
+          ],
+          "focus": "engineer"
         }
       ],
       "sections": [
@@ -3767,6 +7119,171 @@ window.STUDY_DATA = {
           "label": "Anthropic, *Building effective agents*",
           "url": "https://www.anthropic.com/engineering/building-effective-agents"
         }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Agentic Engineering with Claude Code visual model",
+          "diagram": "../diagrams/agentic-engineering-loop.html",
+          "nodes": [
+            {
+              "id": "engineer",
+              "label": "Engineer",
+              "sublabel": "intent, constraints, review",
+              "explanation": "The human defines goals, non-goals, architecture constraints, risk boundaries, and final acceptance.",
+              "type": "external"
+            },
+            {
+              "id": "brief",
+              "label": "Scoped Brief",
+              "sublabel": "goal + files + validation",
+              "explanation": "Good tasks are small, independently verifiable, and explicit about ownership, contracts, commands, and rollback conditions.",
+              "type": "frontend"
+            },
+            {
+              "id": "memory",
+              "label": "Curated Memory",
+              "sublabel": "rules, decisions, second brain",
+              "explanation": "Persistent memory contains project truth, decisions, commands, and lessons. It is curated and lazy-loaded, not a transcript dump.",
+              "type": "database"
+            },
+            {
+              "id": "agent",
+              "label": "Coding Agent",
+              "sublabel": "gather → act → verify",
+              "explanation": "The agent gathers repository evidence, plans a bounded step, acts through tools, observes results, and verifies before stopping.",
+              "type": "backend"
+            },
+            {
+              "id": "permissions",
+              "label": "Permission Gate",
+              "sublabel": "read, edit, execute, approve",
+              "explanation": "Permissions restrict autonomy. High-risk commands and external side effects require approval or are blocked.",
+              "type": "security"
+            },
+            {
+              "id": "tools",
+              "label": "Agentic Tools",
+              "sublabel": "shell, browser, MCP, CLIs",
+              "explanation": "Tools expose structured capabilities. Tool output must be concise, authorized, validated, and cost-aware.",
+              "type": "messagebus"
+            },
+            {
+              "id": "repo",
+              "label": "Repository + Worktree",
+              "sublabel": "isolated reviewable diff",
+              "explanation": "Worktrees isolate parallel changes. The output is a reviewable diff, not an opaque chat transcript.",
+              "type": "database"
+            },
+            {
+              "id": "hooks",
+              "label": "Hooks + Harness",
+              "sublabel": "tests, lint, build, browser checks",
+              "explanation": "Hooks and validation harnesses automate feedback so the agent can self-correct without a human manually pasting errors.",
+              "type": "security"
+            },
+            {
+              "id": "evidence",
+              "label": "Validation Evidence",
+              "sublabel": "logs, screenshots, traces, tests",
+              "explanation": "Evidence proves behavior: test output, console logs, screenshots, API responses, and build results.",
+              "type": "cloud"
+            },
+            {
+              "id": "review",
+              "label": "PR Review",
+              "sublabel": "small diff + risk + evidence",
+              "explanation": "Human review remains accountable. Small scoped diffs and attached evidence reduce the review bottleneck.",
+              "type": "frontend"
+            },
+            {
+              "id": "compound",
+              "label": "Compound Improvement",
+              "sublabel": "new rules, tests, skills",
+              "explanation": "Every completed task should improve future work through better rules, tests, skills, memory, or harness automation.",
+              "type": "backend"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "engineer",
+          "label": "Engineer",
+          "sublabel": "intent, constraints, review",
+          "explanation": "The human defines goals, non-goals, architecture constraints, risk boundaries, and final acceptance.",
+          "type": "external"
+        },
+        {
+          "id": "brief",
+          "label": "Scoped Brief",
+          "sublabel": "goal + files + validation",
+          "explanation": "Good tasks are small, independently verifiable, and explicit about ownership, contracts, commands, and rollback conditions.",
+          "type": "frontend"
+        },
+        {
+          "id": "memory",
+          "label": "Curated Memory",
+          "sublabel": "rules, decisions, second brain",
+          "explanation": "Persistent memory contains project truth, decisions, commands, and lessons. It is curated and lazy-loaded, not a transcript dump.",
+          "type": "database"
+        },
+        {
+          "id": "agent",
+          "label": "Coding Agent",
+          "sublabel": "gather → act → verify",
+          "explanation": "The agent gathers repository evidence, plans a bounded step, acts through tools, observes results, and verifies before stopping.",
+          "type": "backend"
+        },
+        {
+          "id": "permissions",
+          "label": "Permission Gate",
+          "sublabel": "read, edit, execute, approve",
+          "explanation": "Permissions restrict autonomy. High-risk commands and external side effects require approval or are blocked.",
+          "type": "security"
+        },
+        {
+          "id": "tools",
+          "label": "Agentic Tools",
+          "sublabel": "shell, browser, MCP, CLIs",
+          "explanation": "Tools expose structured capabilities. Tool output must be concise, authorized, validated, and cost-aware.",
+          "type": "messagebus"
+        },
+        {
+          "id": "repo",
+          "label": "Repository + Worktree",
+          "sublabel": "isolated reviewable diff",
+          "explanation": "Worktrees isolate parallel changes. The output is a reviewable diff, not an opaque chat transcript.",
+          "type": "database"
+        },
+        {
+          "id": "hooks",
+          "label": "Hooks + Harness",
+          "sublabel": "tests, lint, build, browser checks",
+          "explanation": "Hooks and validation harnesses automate feedback so the agent can self-correct without a human manually pasting errors.",
+          "type": "security"
+        },
+        {
+          "id": "evidence",
+          "label": "Validation Evidence",
+          "sublabel": "logs, screenshots, traces, tests",
+          "explanation": "Evidence proves behavior: test output, console logs, screenshots, API responses, and build results.",
+          "type": "cloud"
+        },
+        {
+          "id": "review",
+          "label": "PR Review",
+          "sublabel": "small diff + risk + evidence",
+          "explanation": "Human review remains accountable. Small scoped diffs and attached evidence reduce the review bottleneck.",
+          "type": "frontend"
+        },
+        {
+          "id": "compound",
+          "label": "Compound Improvement",
+          "sublabel": "new rules, tests, skills",
+          "explanation": "Every completed task should improve future work through better rules, tests, skills, memory, or harness automation.",
+          "type": "backend"
+        }
       ]
     },
     {
@@ -3789,7 +7306,8 @@ window.STUDY_DATA = {
               "label": "Next.js documentation",
               "url": "https://nextjs.org/docs"
             }
-          ]
+          ],
+          "focus": "users"
         },
         {
           "question": "Why use Next.js/React for this MVP?",
@@ -3803,7 +7321,8 @@ window.STUDY_DATA = {
               "label": "Vercel documentation",
               "url": "https://vercel.com/docs"
             }
-          ]
+          ],
+          "focus": "web"
         },
         {
           "question": "How decompose work for AI coding agents?",
@@ -3817,7 +7336,8 @@ window.STUDY_DATA = {
               "label": "Anthropic Claude Code overview",
               "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
             }
-          ]
+          ],
+          "focus": "auth"
         },
         {
           "question": "What is the AI-assisted implementation loop?",
@@ -3831,7 +7351,8 @@ window.STUDY_DATA = {
               "label": "Anthropic Claude Code overview",
               "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
             }
-          ]
+          ],
+          "focus": "generation"
         },
         {
           "question": "Rollback vs fix forward?",
@@ -3841,7 +7362,8 @@ window.STUDY_DATA = {
               "label": "Anthropic, *Building effective agents*",
               "url": "https://www.anthropic.com/engineering/building-effective-agents"
             }
-          ]
+          ],
+          "focus": "upload"
         },
         {
           "question": "Why Postgres for the product database?",
@@ -3855,7 +7377,8 @@ window.STUDY_DATA = {
               "label": "pgvector repository",
               "url": "https://github.com/pgvector/pgvector"
             }
-          ]
+          ],
+          "focus": "search"
         },
         {
           "question": "Prisma vs Drizzle vs Kysely vs TypeORM?",
@@ -3869,7 +7392,8 @@ window.STUDY_DATA = {
               "label": "Drizzle ORM documentation",
               "url": "https://orm.drizzle.team/docs/overview"
             }
-          ]
+          ],
+          "focus": "auth"
         },
         {
           "question": "What belongs in a video data model?",
@@ -3883,7 +7407,8 @@ window.STUDY_DATA = {
               "label": "pgvector repository",
               "url": "https://github.com/pgvector/pgvector"
             }
-          ]
+          ],
+          "focus": "generation"
         },
         {
           "question": "Why separate user and channel?",
@@ -3897,7 +7422,8 @@ window.STUDY_DATA = {
               "label": "Next.js documentation",
               "url": "https://nextjs.org/docs"
             }
-          ]
+          ],
+          "focus": "auth"
         },
         {
           "question": "What is the generated content pipeline?",
@@ -3911,7 +7437,8 @@ window.STUDY_DATA = {
               "label": "Cloudflare Stream documentation",
               "url": "https://developers.cloudflare.com/stream/"
             }
-          ]
+          ],
+          "focus": "generation"
         },
         {
           "question": "Why use multimodal embeddings?",
@@ -3925,7 +7452,8 @@ window.STUDY_DATA = {
               "label": "Cohere embeddings documentation",
               "url": "https://docs.cohere.com/docs/embeddings"
             }
-          ]
+          ],
+          "focus": "embeddings"
         },
         {
           "question": "What is pgvector?",
@@ -3935,7 +7463,8 @@ window.STUDY_DATA = {
               "label": "pgvector repository",
               "url": "https://github.com/pgvector/pgvector"
             }
-          ]
+          ],
+          "focus": "db"
         },
         {
           "question": "How implement search with embeddings?",
@@ -3949,7 +7478,8 @@ window.STUDY_DATA = {
               "label": "Radford et al., *Learning Transferable Visual Models From Natural Language Supervision* (CLIP)",
               "url": "https://arxiv.org/abs/2103.00020"
             }
-          ]
+          ],
+          "focus": "search"
         },
         {
           "question": "How implement related videos?",
@@ -3963,7 +7493,8 @@ window.STUDY_DATA = {
               "label": "Covington et al., *Deep Neural Networks for YouTube Recommendations*",
               "url": "https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/"
             }
-          ]
+          ],
+          "focus": "search"
         },
         {
           "question": "Why are real recommenders different?",
@@ -3977,7 +7508,8 @@ window.STUDY_DATA = {
               "label": "Google Cloud architecture center, recommendation systems overview",
               "url": "https://docs.cloud.google.com/architecture/genai-product-recommendations"
             }
-          ]
+          ],
+          "focus": "db"
         },
         {
           "question": "How use likes as recommendation signals?",
@@ -3991,7 +7523,8 @@ window.STUDY_DATA = {
               "label": "Google Cloud architecture center, recommendation systems overview",
               "url": "https://docs.cloud.google.com/architecture/genai-product-recommendations"
             }
-          ]
+          ],
+          "focus": "search"
         },
         {
           "question": "Why use a CDN for media?",
@@ -4005,7 +7538,8 @@ window.STUDY_DATA = {
               "label": "AWS CloudFront documentation",
               "url": "https://docs.aws.amazon.com/cloudfront/"
             }
-          ]
+          ],
+          "focus": "storage"
         },
         {
           "question": "What is the upload pipeline?",
@@ -4019,7 +7553,8 @@ window.STUDY_DATA = {
               "label": "AWS CloudFront documentation",
               "url": "https://docs.aws.amazon.com/cloudfront/"
             }
-          ]
+          ],
+          "focus": "upload"
         },
         {
           "question": "Why deploy MVPs on Vercel?",
@@ -4033,7 +7568,8 @@ window.STUDY_DATA = {
               "label": "Next.js deployment documentation",
               "url": "https://nextjs.org/docs/app/building-your-application/deploying"
             }
-          ]
+          ],
+          "focus": "web"
         },
         {
           "question": "How test AI-built features?",
@@ -4047,7 +7583,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry documentation",
               "url": "https://opentelemetry.io/docs/"
             }
-          ]
+          ],
+          "focus": "tests"
         },
         {
           "question": "What production features are missing from a clone?",
@@ -4061,7 +7598,8 @@ window.STUDY_DATA = {
               "label": "Google Cloud architecture center, recommendation systems overview",
               "url": "https://docs.cloud.google.com/architecture/genai-product-recommendations"
             }
-          ]
+          ],
+          "focus": "analytics"
         },
         {
           "question": "How track watch time?",
@@ -4075,7 +7613,8 @@ window.STUDY_DATA = {
               "label": "OpenTelemetry documentation",
               "url": "https://opentelemetry.io/docs/"
             }
-          ]
+          ],
+          "focus": "analytics"
         }
       ],
       "sections": [
@@ -4180,6 +7719,185 @@ window.STUDY_DATA = {
         {
           "label": "OpenTelemetry documentation",
           "url": "https://opentelemetry.io/docs/"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "AI Product Engineering: YouTube visual model",
+          "diagram": "../diagrams/ai-video-product-architecture.html",
+          "nodes": [
+            {
+              "id": "users",
+              "label": "Viewers + Creators",
+              "sublabel": "watch, upload, search, subscribe",
+              "explanation": "Users interact with home, watch, channel, search, shorts, subscriptions, and upload/admin surfaces.",
+              "type": "external"
+            },
+            {
+              "id": "web",
+              "label": "Next.js Web App",
+              "sublabel": "server + client rendering",
+              "explanation": "The web app renders product surfaces, calls backend APIs, handles player state, and emits watch events.",
+              "type": "frontend"
+            },
+            {
+              "id": "auth",
+              "label": "AuthN + AuthZ",
+              "sublabel": "sessions, user/channel ownership",
+              "explanation": "Authentication identifies users; authorization controls channel ownership, upload, publish, and admin actions.",
+              "type": "security"
+            },
+            {
+              "id": "db",
+              "label": "PostgreSQL + pgvector",
+              "sublabel": "metadata + embeddings",
+              "explanation": "Postgres stores users, channels, videos, watch events, likes, subscriptions, and vector embeddings for MVP retrieval.",
+              "type": "database"
+            },
+            {
+              "id": "storage",
+              "label": "Object Storage + CDN",
+              "sublabel": "video, thumbnails, images",
+              "explanation": "Large media assets are stored as objects and delivered through a CDN for latency and bandwidth efficiency.",
+              "type": "cloud"
+            },
+            {
+              "id": "upload",
+              "label": "Upload Pipeline",
+              "sublabel": "validation, processing, publish",
+              "explanation": "Upload accepts creator media, validates it, creates processing state, stores assets, and publishes metadata after processing.",
+              "type": "backend"
+            },
+            {
+              "id": "generation",
+              "label": "GenAI Content Pipeline",
+              "sublabel": "plan, images, video, provenance",
+              "explanation": "The generation pipeline creates concepts, consistent keyframes, media artifacts, cost records, provenance, and publishing metadata.",
+              "type": "backend"
+            },
+            {
+              "id": "workers",
+              "label": "Async Workers",
+              "sublabel": "transcode, thumbnails, indexing",
+              "explanation": "Long-running media processing and embedding jobs run asynchronously so user requests remain responsive.",
+              "type": "messagebus"
+            },
+            {
+              "id": "embeddings",
+              "label": "Embedding Workers",
+              "sublabel": "text + image + multimodal vectors",
+              "explanation": "Embedding workers vectorize titles, descriptions, thumbnails, and optionally video representations with model version metadata.",
+              "type": "backend"
+            },
+            {
+              "id": "search",
+              "label": "Search + Related",
+              "sublabel": "pgvector ANN + ranking signals",
+              "explanation": "Search embeds the query and retrieves nearest neighbors. Related videos use the current video vector plus freshness, popularity, and diversity.",
+              "type": "backend"
+            },
+            {
+              "id": "analytics",
+              "label": "Watch Analytics",
+              "sublabel": "events, aggregation, admin",
+              "explanation": "Watch-time events are batched, validated, deduplicated, aggregated, and exposed through operational dashboards.",
+              "type": "database"
+            },
+            {
+              "id": "tests",
+              "label": "Validation Harness",
+              "sublabel": "unit, integration, Playwright",
+              "explanation": "Automated tests verify rendering, upload, search, permissions, analytics events, and browser behavior.",
+              "type": "security"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "users",
+          "label": "Viewers + Creators",
+          "sublabel": "watch, upload, search, subscribe",
+          "explanation": "Users interact with home, watch, channel, search, shorts, subscriptions, and upload/admin surfaces.",
+          "type": "external"
+        },
+        {
+          "id": "web",
+          "label": "Next.js Web App",
+          "sublabel": "server + client rendering",
+          "explanation": "The web app renders product surfaces, calls backend APIs, handles player state, and emits watch events.",
+          "type": "frontend"
+        },
+        {
+          "id": "auth",
+          "label": "AuthN + AuthZ",
+          "sublabel": "sessions, user/channel ownership",
+          "explanation": "Authentication identifies users; authorization controls channel ownership, upload, publish, and admin actions.",
+          "type": "security"
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL + pgvector",
+          "sublabel": "metadata + embeddings",
+          "explanation": "Postgres stores users, channels, videos, watch events, likes, subscriptions, and vector embeddings for MVP retrieval.",
+          "type": "database"
+        },
+        {
+          "id": "storage",
+          "label": "Object Storage + CDN",
+          "sublabel": "video, thumbnails, images",
+          "explanation": "Large media assets are stored as objects and delivered through a CDN for latency and bandwidth efficiency.",
+          "type": "cloud"
+        },
+        {
+          "id": "upload",
+          "label": "Upload Pipeline",
+          "sublabel": "validation, processing, publish",
+          "explanation": "Upload accepts creator media, validates it, creates processing state, stores assets, and publishes metadata after processing.",
+          "type": "backend"
+        },
+        {
+          "id": "generation",
+          "label": "GenAI Content Pipeline",
+          "sublabel": "plan, images, video, provenance",
+          "explanation": "The generation pipeline creates concepts, consistent keyframes, media artifacts, cost records, provenance, and publishing metadata.",
+          "type": "backend"
+        },
+        {
+          "id": "workers",
+          "label": "Async Workers",
+          "sublabel": "transcode, thumbnails, indexing",
+          "explanation": "Long-running media processing and embedding jobs run asynchronously so user requests remain responsive.",
+          "type": "messagebus"
+        },
+        {
+          "id": "embeddings",
+          "label": "Embedding Workers",
+          "sublabel": "text + image + multimodal vectors",
+          "explanation": "Embedding workers vectorize titles, descriptions, thumbnails, and optionally video representations with model version metadata.",
+          "type": "backend"
+        },
+        {
+          "id": "search",
+          "label": "Search + Related",
+          "sublabel": "pgvector ANN + ranking signals",
+          "explanation": "Search embeds the query and retrieves nearest neighbors. Related videos use the current video vector plus freshness, popularity, and diversity.",
+          "type": "backend"
+        },
+        {
+          "id": "analytics",
+          "label": "Watch Analytics",
+          "sublabel": "events, aggregation, admin",
+          "explanation": "Watch-time events are batched, validated, deduplicated, aggregated, and exposed through operational dashboards.",
+          "type": "database"
+        },
+        {
+          "id": "tests",
+          "label": "Validation Harness",
+          "sublabel": "unit, integration, Playwright",
+          "explanation": "Automated tests verify rendering, upload, search, permissions, analytics events, and browser behavior.",
+          "type": "security"
         }
       ]
     }

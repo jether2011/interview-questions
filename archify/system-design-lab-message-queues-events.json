@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Message Queues and Events",
+    "output": "diagrams/system-design-lab-message-queues-events.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "prod",
+      "type": "messagebus",
+      "label": "Producer",
+      "sublabel": "business event",
+      "explanation": "A queue or log absorbs spikes and lets producers acknowledge accepted work without waiting for slow downstream processing."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Ingest API",
+      "sublabel": "validate + accept",
+      "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Queue / Stream",
+      "sublabel": "durable buffer",
+      "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering."
+    },
+    {
+      "id": "part",
+      "type": "backend",
+      "label": "Partitions",
+      "sublabel": "parallel ordering",
+      "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering."
+    },
+    {
+      "id": "c1",
+      "type": "backend",
+      "label": "Consumer A",
+      "sublabel": "worker",
+      "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering."
+    },
+    {
+      "id": "c2",
+      "type": "backend",
+      "label": "Consumer B",
+      "sublabel": "worker",
+      "explanation": "Partitions allow parallel consumers. Keys control ordering affinity; more parallelism can weaken global ordering."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "State Store",
+      "sublabel": "effects + dedupe",
+      "explanation": "At-least-once delivery is common. Consumers must be idempotent or use transactional/outbox patterns when exactly-once effects matter."
+    },
+    {
+      "id": "retry",
+      "type": "messagebus",
+      "label": "Retry Topic",
+      "sublabel": "backoff",
+      "explanation": "At-least-once delivery is common. Consumers must be idempotent or use transactional/outbox patterns when exactly-once effects matter."
+    },
+    {
+      "id": "dlq",
+      "type": "messagebus",
+      "label": "DLQ",
+      "sublabel": "poison messages",
+      "explanation": "Retry transient failures with backoff and jitter. Poison messages move to a DLQ rather than blocking the partition forever."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Lag Metrics",
+      "sublabel": "consumer health",
+      "explanation": "Monitor consumer lag, oldest message age, retry volume, DLQ growth, processing latency, and replay safety."
+    }
+  ],
+  "connections": [
+    {
+      "from": "prod",
+      "to": "api",
+      "label": "publish",
+      "variant": "dashed"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "append"
+    },
+    {
+      "from": "queue",
+      "to": "part",
+      "label": "partition by key"
+    },
+    {
+      "from": "part",
+      "to": "c1",
+      "label": "poll"
+    },
+    {
+      "from": "part",
+      "to": "c2",
+      "label": "poll"
+    },
+    {
+      "from": "c1",
+      "to": "db",
+      "label": "process effect"
+    },
+    {
+      "from": "c2",
+      "to": "db",
+      "label": "process effect"
+    },
+    {
+      "from": "c1",
+      "to": "retry",
+      "label": "retryable failure"
+    },
+    {
+      "from": "retry",
+      "to": "queue",
+      "label": "requeue later",
+      "variant": "dashed"
+    },
+    {
+      "from": "retry",
+      "to": "dlq",
+      "label": "exhausted"
+    },
+    {
+      "from": "queue",
+      "to": "obs",
+      "label": "lag/age metrics"
+    }
+  ]
+}

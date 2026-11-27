@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Chat System",
+    "output": "diagrams/system-design-lab-chat-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "sender",
+      "type": "backend",
+      "label": "Sender",
+      "sublabel": "mobile/web",
+      "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior."
+    },
+    {
+      "id": "ws",
+      "type": "backend",
+      "label": "WebSocket Gateway",
+      "sublabel": "persistent connections",
+      "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history."
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Auth Service",
+      "sublabel": "session identity",
+      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths."
+    },
+    {
+      "id": "msg",
+      "type": "backend",
+      "label": "Message Service",
+      "sublabel": "validate + order",
+      "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history."
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Message Store",
+      "sublabel": "partitioned history",
+      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths."
+    },
+    {
+      "id": "fanout",
+      "type": "backend",
+      "label": "Fanout Service",
+      "sublabel": "recipient routing",
+      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths."
+    },
+    {
+      "id": "presence",
+      "type": "database",
+      "label": "Presence Service",
+      "sublabel": "online state",
+      "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting."
+    },
+    {
+      "id": "push",
+      "type": "external",
+      "label": "Push Notifications",
+      "sublabel": "offline users",
+      "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting."
+    },
+    {
+      "id": "receiver",
+      "type": "backend",
+      "label": "Receiver",
+      "sublabel": "multi-device",
+      "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior."
+    },
+    {
+      "id": "media",
+      "type": "backend",
+      "label": "Media Pipeline",
+      "sublabel": "objects + scanning",
+      "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "lag + delivery",
+      "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry."
+    }
+  ],
+  "connections": [
+    {
+      "from": "sender",
+      "to": "ws",
+      "label": "send message"
+    },
+    {
+      "from": "receiver",
+      "to": "ws",
+      "label": "subscribe"
+    },
+    {
+      "from": "ws",
+      "to": "auth",
+      "label": "authenticate"
+    },
+    {
+      "from": "ws",
+      "to": "msg",
+      "label": "accepted message"
+    },
+    {
+      "from": "msg",
+      "to": "store",
+      "label": "append"
+    },
+    {
+      "from": "msg",
+      "to": "fanout",
+      "label": "fan out"
+    },
+    {
+      "from": "fanout",
+      "to": "ws",
+      "label": "deliver online"
+    },
+    {
+      "from": "fanout",
+      "to": "push",
+      "label": "offline push"
+    },
+    {
+      "from": "presence",
+      "to": "fanout",
+      "label": "online state"
+    },
+    {
+      "from": "sender",
+      "to": "media",
+      "label": "upload media"
+    },
+    {
+      "from": "media",
+      "to": "store",
+      "label": "media metadata"
+    },
+    {
+      "from": "msg",
+      "to": "obs",
+      "label": "delivery metrics"
+    }
+  ]
+}

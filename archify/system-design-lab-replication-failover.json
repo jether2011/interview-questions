@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Replication and Failover",
+    "output": "diagrams/system-design-lab-replication-failover.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "clients",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "reads + writes",
+      "explanation": "Define durability, read freshness, recovery time, recovery point, and whether replicas are synchronous or asynchronous."
+    },
+    {
+      "id": "proxy",
+      "type": "database",
+      "label": "DB Proxy",
+      "sublabel": "routing",
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+    },
+    {
+      "id": "primary",
+      "type": "external",
+      "label": "Primary DB",
+      "sublabel": "write authority",
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+    },
+    {
+      "id": "r1",
+      "type": "database",
+      "label": "Replica A",
+      "sublabel": "read copy",
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "Replica B",
+      "sublabel": "read copy",
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+    },
+    {
+      "id": "wal",
+      "type": "database",
+      "label": "Replication Log",
+      "sublabel": "ordered changes",
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+    },
+    {
+      "id": "monitor",
+      "type": "backend",
+      "label": "Failure Detector",
+      "sublabel": "health + consensus",
+      "explanation": "Failover needs health detection, fencing, promotion, client reconfiguration, and protection against two primaries accepting writes."
+    },
+    {
+      "id": "backup",
+      "type": "database",
+      "label": "Backups / PITR",
+      "sublabel": "disaster recovery",
+      "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback."
+    },
+    {
+      "id": "runbook",
+      "type": "backend",
+      "label": "Failover Runbook",
+      "sublabel": "promotion + rollback",
+      "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback."
+    }
+  ],
+  "connections": [
+    {
+      "from": "clients",
+      "to": "proxy",
+      "label": "SQL"
+    },
+    {
+      "from": "proxy",
+      "to": "primary",
+      "label": "writes"
+    },
+    {
+      "from": "proxy",
+      "to": "r1",
+      "label": "reads"
+    },
+    {
+      "from": "proxy",
+      "to": "r2",
+      "label": "reads"
+    },
+    {
+      "from": "primary",
+      "to": "wal",
+      "label": "stream changes"
+    },
+    {
+      "from": "wal",
+      "to": "r1",
+      "label": "apply"
+    },
+    {
+      "from": "wal",
+      "to": "r2",
+      "label": "apply"
+    },
+    {
+      "from": "monitor",
+      "to": "proxy",
+      "label": "route/reset"
+    },
+    {
+      "from": "monitor",
+      "to": "primary",
+      "label": "promote/fence"
+    },
+    {
+      "from": "primary",
+      "to": "backup",
+      "label": "snapshots/binlogs"
+    },
+    {
+      "from": "runbook",
+      "to": "monitor",
+      "label": "operator control"
+    }
+  ]
+}

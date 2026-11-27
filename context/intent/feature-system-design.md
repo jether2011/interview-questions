@@ -106,6 +106,15 @@ Essential topics for system design interviews:
 - Added or linked a validated Archify visual artifact for the topic.
 - The topic is included in the dependency-free interactive study app with progress tracking, hidden answer previews, and deep-dive navigation.
 
+
+## Adaptive Visual Lab Update (2026-11-27)
+
+- Expanded the System Design Lab from five to sixteen scenarios.
+- Added scenario-specific Archify artifacts generated from the canonical scene dataset.
+- Guided steps now deep-link to focused Archify nodes instead of showing a static diagram.
+- Excalidraw remains available per scenario because whiteboard communication is a core system-design interview skill.
+- Scenario coverage now includes scaling, caching/CDN, sharding/consistent hashing, URL shortener, rate limiter, notification system, chat system, request lifecycle, load balancing, replication/failover, unique IDs, consensus, queues/events, realtime updates, news feed, and observability.
+
 ## Status
 - **Created**: 2026-01-19 (Phase: Intent)
 - **Updated**: 2026-01-19 - Enhanced content for better study experience

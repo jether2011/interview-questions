@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "URL Shortener",
+    "output": "diagrams/system-design-lab-url-shortener.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client",
+      "sublabel": "short link click",
+      "explanation": "Define custom aliases, expiration, analytics, expected read/write ratio, redirect latency, and whether keys must be unpredictable."
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "CDN / Edge",
+      "sublabel": "static assets",
+      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "redirect traffic",
+      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."
+    },
+    {
+      "id": "api",
+      "type": "database",
+      "label": "Redirect API",
+      "sublabel": "stateless",
+      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Cache",
+      "sublabel": "hot mappings",
+      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Mapping Store",
+      "sublabel": "key → long URL",
+      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata."
+    },
+    {
+      "id": "ids",
+      "type": "backend",
+      "label": "Key Generator",
+      "sublabel": "base62 / range",
+      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Event Stream",
+      "sublabel": "click events",
+      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path."
+    },
+    {
+      "id": "analytics",
+      "type": "backend",
+      "label": "Analytics",
+      "sublabel": "click aggregation",
+      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path."
+    },
+    {
+      "id": "admin",
+      "type": "backend",
+      "label": "Admin API",
+      "sublabel": "create + expire",
+      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path."
+    },
+    {
+      "id": "abuse",
+      "type": "security",
+      "label": "Abuse Controls",
+      "sublabel": "rate + malware checks",
+      "explanation": "Discuss rate limits, malware scanning, cache hot keys, database partitioning, replica lag, multi-region behavior, and safe expiration."
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "cdn",
+      "label": "static"
+    },
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "GET /{key}"
+    },
+    {
+      "from": "cdn",
+      "to": "lb",
+      "label": "origin"
+    },
+    {
+      "from": "lb",
+      "to": "api",
+      "label": "route"
+    },
+    {
+      "from": "api",
+      "to": "cache",
+      "label": "lookup"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "miss / write"
+    },
+    {
+      "from": "admin",
+      "to": "ids",
+      "label": "allocate key"
+    },
+    {
+      "from": "admin",
+      "to": "db",
+      "label": "persist mapping"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "click event",
+      "variant": "dashed"
+    },
+    {
+      "from": "queue",
+      "to": "analytics",
+      "label": "aggregate"
+    },
+    {
+      "from": "admin",
+      "to": "api",
+      "label": "creation path"
+    },
+    {
+      "from": "client",
+      "to": "abuse",
+      "label": "abuse signal"
+    },
+    {
+      "from": "abuse",
+      "to": "admin",
+      "label": "block / expire"
+    }
+  ]
+}

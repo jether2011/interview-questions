@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Distributed Rate Limiter",
+    "output": "diagrams/system-design-lab-rate-limiter.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client",
+      "sublabel": "API calls",
+      "explanation": "Define whether limits apply per user, API key, IP, tenant, endpoint, cost unit, or combinations. Clarify burst and punishment semantics."
+    },
+    {
+      "id": "gw",
+      "type": "backend",
+      "label": "API Gateway",
+      "sublabel": "limit decision",
+      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."
+    },
+    {
+      "id": "algo",
+      "type": "database",
+      "label": "Limiter Logic",
+      "sublabel": "bucket / window",
+      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "atomic counters",
+      "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances."
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "Policy Store",
+      "sublabel": "tenant limits",
+      "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances."
+    },
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "Backend APIs",
+      "sublabel": "protected service",
+      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Telemetry",
+      "sublabel": "deny/allow metrics",
+      "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior."
+    },
+    {
+      "id": "backup",
+      "type": "database",
+      "label": "Fallback Policy",
+      "sublabel": "fail open/closed",
+      "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior."
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "gw",
+      "label": "request"
+    },
+    {
+      "from": "gw",
+      "to": "algo",
+      "label": "evaluate"
+    },
+    {
+      "from": "algo",
+      "to": "redis",
+      "label": "token update"
+    },
+    {
+      "from": "config",
+      "to": "algo",
+      "label": "load policy"
+    },
+    {
+      "from": "gw",
+      "to": "app",
+      "label": "allowed"
+    },
+    {
+      "from": "gw",
+      "to": "client",
+      "label": "429 + headers"
+    },
+    {
+      "from": "algo",
+      "to": "obs",
+      "label": "decision metrics"
+    },
+    {
+      "from": "backup",
+      "to": "algo",
+      "label": "degraded mode"
+    }
+  ]
+}

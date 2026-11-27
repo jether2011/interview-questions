@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Sharding and Consistent Hashing",
+    "output": "diagrams/system-design-lab-sharding-consistent-hashing.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "clients",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "keyed requests",
+      "explanation": "Sharding adds operational complexity. Establish storage, throughput, or isolation requirements that a single replicated node cannot satisfy."
+    },
+    {
+      "id": "router",
+      "type": "database",
+      "label": "Shard Router",
+      "sublabel": "key → shard",
+      "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries."
+    },
+    {
+      "id": "hash",
+      "type": "backend",
+      "label": "Hash Ring",
+      "sublabel": "stable mapping",
+      "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries."
+    },
+    {
+      "id": "s1",
+      "type": "database",
+      "label": "Shard 1",
+      "sublabel": "key range/vnodes",
+      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes."
+    },
+    {
+      "id": "s2",
+      "type": "database",
+      "label": "Shard 2",
+      "sublabel": "key range/vnodes",
+      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes."
+    },
+    {
+      "id": "s3",
+      "type": "database",
+      "label": "Shard 3",
+      "sublabel": "key range/vnodes",
+      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes."
+    },
+    {
+      "id": "meta",
+      "type": "database",
+      "label": "Shard Metadata",
+      "sublabel": "ownership/version",
+      "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed."
+    },
+    {
+      "id": "mig",
+      "type": "backend",
+      "label": "Rebalancer",
+      "sublabel": "move ranges",
+      "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed."
+    },
+    {
+      "id": "hot",
+      "type": "backend",
+      "label": "Hot Key",
+      "sublabel": "celebrity traffic",
+      "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model."
+    },
+    {
+      "id": "agg",
+      "type": "database",
+      "label": "Cross-shard Query",
+      "sublabel": "scatter/gather",
+      "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model."
+    }
+  ],
+  "connections": [
+    {
+      "from": "clients",
+      "to": "router",
+      "label": "keyed request"
+    },
+    {
+      "from": "router",
+      "to": "hash",
+      "label": "hash(key)"
+    },
+    {
+      "from": "hash",
+      "to": "s1",
+      "label": "range owner"
+    },
+    {
+      "from": "hash",
+      "to": "s2",
+      "label": "range owner"
+    },
+    {
+      "from": "hash",
+      "to": "s3",
+      "label": "range owner"
+    },
+    {
+      "from": "meta",
+      "to": "router",
+      "label": "ownership table"
+    },
+    {
+      "from": "mig",
+      "to": "s1",
+      "label": "copy/move"
+    },
+    {
+      "from": "mig",
+      "to": "s3",
+      "label": "copy/move"
+    },
+    {
+      "from": "hot",
+      "to": "s2",
+      "label": "overload"
+    },
+    {
+      "from": "router",
+      "to": "agg",
+      "label": "fan-out query"
+    }
+  ]
+}

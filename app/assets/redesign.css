@@ -6,3 +6,23 @@ body{background:var(--lx-bg);color:var(--lx-text);font-family:Inter,ui-sans-seri
 @media(max-width:760px){.lx-app{height:auto;overflow-x:hidden}.lx-topbar{height:auto;flex-wrap:wrap;padding:12px;row-gap:10px}.lx-brand{min-width:0}.lx-brand small{display:none}.lx-actions{margin-left:auto}.lx-nav{order:2;flex-basis:100%;justify-content:center}.lx-global-search{order:3;flex-basis:100%;max-width:none}.lx-hero h1{font-size:clamp(32px,11vw,44px);overflow-wrap:anywhere}.lx-hero-actions a,.lx-hero-actions button{width:100%;justify-content:center}.lx-shell{display:block}.lx-rail{display:none}.lx-home,.lx-topic{padding:18px 14px 50px}.lx-topic-grid,.lx-track-grid,.lx-metric-grid{grid-template-columns:1fr}.lx-topic-head,.lx-practice-top,.lx-panel-head{display:block}.lx-topic-actions,.lx-card-actions{justify-content:flex-start;margin-top:12px}.lx-modebar{top:0}.lx-diagram,.lx-excalidraw{min-height:480px;height:70vh}}
 /* System Design Lab visual unification */
 .design-app{background:var(--lx-bg);color:var(--lx-text)}.design-app .topbar{height:68px;padding:0 22px;border-bottom:1px solid var(--lx-line);background:color-mix(in srgb,var(--lx-panel) 88%,transparent);backdrop-filter:blur(18px)}.design-app .brand{font-weight:850}.design-app .brand-mark{border-radius:10px;background:linear-gradient(135deg,var(--lx-accent),var(--lx-accent2))}.design-app .mode-switch{background:var(--lx-soft);border-color:var(--lx-line)}.design-app .mode-switch a.active{background:var(--lx-accent);color:#03211e}.design-app .sidebar{background:var(--lx-panel);border-color:var(--lx-line)}.design-app .search input{background:var(--lx-soft);border-color:var(--lx-line)}.design-app .scenario{border:1px solid transparent;border-radius:14px}.design-app .scenario:hover{background:var(--lx-soft)}.design-app .scenario.active{background:var(--lx-accent-bg);border-color:color-mix(in srgb,var(--lx-accent) 45%,var(--lx-line))}.design-app .panel{background:var(--lx-panel);border-color:var(--lx-line);border-radius:20px;box-shadow:var(--lx-shadow)}.design-app .primary-btn{background:var(--lx-accent);border-color:var(--lx-accent);color:#03211e;font-weight:800}.design-app .ghost-btn,.design-app .icon-btn{background:var(--lx-panel);color:var(--lx-text);border-color:var(--lx-line)}.design-app .brief-step{background:var(--lx-soft);border-color:var(--lx-line)}.design-app .brief-step.active{background:var(--lx-accent-bg);border-color:var(--lx-accent)}.design-app .design-canvas{border-color:var(--lx-line);background:radial-gradient(circle at 50% 20%,rgba(45,212,191,.08),transparent 30rem),#080c13}.sd-whiteboard{height:560px;min-height:480px;margin-top:12px}.design-app .diagram-frame{border-color:var(--lx-line)}
+/* Question-synchronized visual models */
+.lx-visual-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}.lx-visual-nav{background:var(--lx-panel);border:1px solid var(--lx-line);border-radius:18px;overflow:hidden;align-self:start;position:sticky;top:70px}.lx-visual-nav header{display:flex;justify-content:space-between;gap:12px;padding:13px 14px;border-bottom:1px solid var(--lx-line)}.lx-visual-nav header span{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--lx-accent)}.lx-visual-nav>div{max-height:calc(100vh - 170px);overflow:auto;padding:8px}.lx-visual-stage{min-width:0}.lx-visual-stage .lx-diagram{height:calc(100vh - 190px)}
+@media(max-width:1050px){.lx-visual-layout{grid-template-columns:1fr}.lx-visual-nav{position:static}.lx-visual-nav>div{max-height:300px}}
+/* Mobile System Design Lab refinement */
+@media(max-width:760px){
+.design-app .topbar{height:auto;flex-wrap:wrap;padding:10px 12px;row-gap:8px}
+.design-app .brand{font-size:14px;min-width:0}
+.design-app .mode-switch{order:3;flex-basis:100%;width:auto;justify-content:center}
+.design-app .top-actions{margin-left:auto;gap:6px}
+.design-app .top-actions .ghost-btn{padding:7px 8px;font-size:12px;white-space:nowrap}
+.design-app .scenario-list{max-height:280px;overflow:auto}
+.design-app .side-footer{display:none}
+.design-app .design-main{padding:14px}
+.design-app .hero h1{font-size:clamp(30px,10vw,42px);overflow-wrap:anywhere}
+.design-app .stage-head{display:block}
+.design-app .step-controls{margin-top:10px;justify-content:flex-start}
+.design-app .design-canvas{height:360px}
+.design-app .diagram-frame{height:480px}
+.design-app .sd-whiteboard{height:480px;min-height:420px}
+}

@@ -62,6 +62,7 @@ root/
 ├── kotlin-language.md
 ├── ai/                                      # AI engineering modules
 ├── app/                                     # dependency-free interactive study apps
+├── data/                                    # canonical structured scenario datasets
 ├── diagrams/                                # validated Archify HTML artifacts
 ├── tools/                                   # data generation + validation scripts
 ├── .github/workflows/pages.yml              # GitHub Pages deployment
@@ -90,7 +91,8 @@ root/
 2. Update `context/intent/feature-<topic>.md` if new content added
 3. Update `README.md` if new files or significant restructuring
 4. If question banks or topic structure changed, run `python3 tools/build_study_data.py`
-5. Run `python3 tools/validate_study_platform.py` plus `node --check app/assets/study.js`, `node --check app/assets/design.js`, and `node --check app/assets/excalidraw-loader.js` when the app or links change
+5. If system-design scenes changed, run `python3 tools/build_design_data.py` and `python3 tools/build_design_archify.py`, then finalize changed Archify artifacts
+6. Run `python3 tools/validate_study_platform.py` plus `node --check app/assets/study.js`, `node --check app/assets/design.js`, and `node --check app/assets/excalidraw-loader.js` when the app or links change
 
 ## Definition of Done
 

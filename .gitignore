@@ -1,1 +1,5 @@
 .archify/
+diagrams/*.browser-check.json
+diagrams/*.delivery.json
+diagrams/*.finalize.json
+diagrams/*.finalize-summary.json

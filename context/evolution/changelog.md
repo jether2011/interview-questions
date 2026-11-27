@@ -1,5 +1,41 @@
 # Changelog
 
+## [2026-11-27] - Adaptive Visual Models and Expanded System Design Lab
+
+### Summary
+
+Third product iteration focused on feedback-driven usability: removed unnecessary topic-level drawing canvases, made Archify visuals respond to the selected question or guided design step, and expanded the System Design Lab from five to sixteen scenarios backed by a canonical dataset.
+
+### Added
+
+- Canonical system-design scenario dataset at `data/system-design-scenes.json` with 16 scenarios, 162 nodes, and 80 guided steps.
+- New scenarios for caching/CDN, sharding/consistent hashing, request lifecycle, load balancing, replication/failover, unique IDs, consensus/leader election, message queues/events, realtime updates, news feed, and observability.
+- `tools/build_design_data.py` to compile scenario data into `app/assets/design-data.js`.
+- `tools/build_design_archify.py` to generate scenario-specific Archify architecture IR candidates.
+- Sixteen validated scenario-specific Archify artifacts under `diagrams/system-design-lab-*.html` with source IR under `archify/system-design-lab-*.json`.
+- Per-question visual mappings in generated study data so general-topic Visual mode can focus the most relevant diagram node.
+- Step-aware Archify synchronization in the System Design Lab using `?embed=1#focus=<node-id>` deep links.
+- ADR `context/decisions/007-adaptive-visual-system-design-scenarios.md`.
+
+### Changed
+
+- Removed Draw mode from general topics; the general topic flow is now Content, Q&A practice, Visual model, and Review.
+- Kept Excalidraw only in the System Design Lab, where whiteboard practice is interview-relevant.
+- Expanded `system-design.md` with additional interview questions for the new scenarios; the app now indexes 226 questions and 165 sections.
+- Updated visual captions to explain which diagram component is focused for the current question or guided step.
+- Aligned scenario focus nodes with the guided step in which the component becomes visible.
+- Refined mobile System Design Lab layout with a bounded scenario rail, wrapped top navigation, and smaller canvas/whiteboard heights.
+- Updated README, project intent, feature intent, implementation plan, and agent workflow documentation.
+
+### Validation
+
+- `python3 tools/build_study_data.py` regenerated the study catalog.
+- `python3 tools/build_design_data.py` generated 16 scenarios, 162 nodes, and 80 steps.
+- `python3 tools/validate_study_platform.py` passed.
+- `node --check` passed for `study.js`, `design.js`, `design-data.js`, and `excalidraw-loader.js`.
+- Headless Chrome smoke tests verified question-focused visual mode and the expanded news-feed scenario.
+
+
 ## [2026-11-27] - Roadmap UX, Excalidraw Practice, and GitHub Pages
 
 ### Summary

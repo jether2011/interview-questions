@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Observability and SLOs",
+    "output": "diagrams/system-design-lab-observability.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "symptoms",
+      "explanation": "Observability should answer whether users are hurt, where the failure boundary is, and whether a change made things better or worse."
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "Edge / APIs",
+      "sublabel": "entrypoints",
+      "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context."
+    },
+    {
+      "id": "svc",
+      "type": "database",
+      "label": "Services",
+      "sublabel": "spans + logs",
+      "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Data Stores",
+      "sublabel": "query signals",
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+    },
+    {
+      "id": "metrics",
+      "type": "cloud",
+      "label": "Metrics",
+      "sublabel": "aggregated SLIs",
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+    },
+    {
+      "id": "logs",
+      "type": "database",
+      "label": "Logs",
+      "sublabel": "structured events",
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+    },
+    {
+      "id": "traces",
+      "type": "backend",
+      "label": "Traces",
+      "sublabel": "causal path",
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+    },
+    {
+      "id": "slo",
+      "type": "backend",
+      "label": "SLO / Error Budget",
+      "sublabel": "target + burn",
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+    },
+    {
+      "id": "alert",
+      "type": "backend",
+      "label": "Alerting",
+      "sublabel": "actionable symptoms",
+      "explanation": "SLO burn-rate alerts page when user experience is at risk. Dashboards support diagnosis but are not themselves alerting strategy."
+    },
+    {
+      "id": "incident",
+      "type": "backend",
+      "label": "Incident Review",
+      "sublabel": "root cause + fixes",
+      "explanation": "Use incidents, deploy markers, rollback evidence, and post-incident actions to improve both the system and its instrumentation."
+    }
+  ],
+  "connections": [
+    {
+      "from": "users",
+      "to": "edge",
+      "label": "requests"
+    },
+    {
+      "from": "edge",
+      "to": "svc",
+      "label": "propagate context"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "query spans"
+    },
+    {
+      "from": "svc",
+      "to": "metrics",
+      "label": "RED/USE metrics"
+    },
+    {
+      "from": "svc",
+      "to": "logs",
+      "label": "structured logs"
+    },
+    {
+      "from": "svc",
+      "to": "traces",
+      "label": "span export"
+    },
+    {
+      "from": "metrics",
+      "to": "slo",
+      "label": "SLI calculation"
+    },
+    {
+      "from": "slo",
+      "to": "alert",
+      "label": "burn-rate alert"
+    },
+    {
+      "from": "alert",
+      "to": "incident",
+      "label": "investigate"
+    },
+    {
+      "from": "incident",
+      "to": "svc",
+      "label": "remediate/deploy"
+    }
+  ]
+}

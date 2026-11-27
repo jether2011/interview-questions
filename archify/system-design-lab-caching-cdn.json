@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Caching and CDN",
+    "output": "diagrams/system-design-lab-caching-cdn.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "global readers",
+      "explanation": "Measure read/write ratio, object size, freshness tolerance, personalization, and geographic distribution before choosing cache layers."
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "CDN Edge",
+      "sublabel": "static/cacheable",
+      "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers."
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "origin entry",
+      "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API Service",
+      "sublabel": "read path",
+      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data."
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Redis Cache",
+      "sublabel": "hot objects",
+      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Primary DB",
+      "sublabel": "source of truth",
+      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data."
+    },
+    {
+      "id": "writer",
+      "type": "external",
+      "label": "Write API",
+      "sublabel": "mutation path",
+      "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs."
+    },
+    {
+      "id": "inv",
+      "type": "backend",
+      "label": "Invalidation",
+      "sublabel": "TTL / purge / versions",
+      "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs."
+    },
+    {
+      "id": "hot",
+      "type": "database",
+      "label": "Hot-key Controls",
+      "sublabel": "replication/sharding",
+      "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting."
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Cache Metrics",
+      "sublabel": "hit ratio + lag",
+      "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting."
+    }
+  ],
+  "connections": [
+    {
+      "from": "users",
+      "to": "cdn",
+      "label": "cacheable GET"
+    },
+    {
+      "from": "users",
+      "to": "lb",
+      "label": "dynamic GET"
+    },
+    {
+      "from": "cdn",
+      "to": "lb",
+      "label": "origin miss"
+    },
+    {
+      "from": "lb",
+      "to": "api",
+      "label": "forward"
+    },
+    {
+      "from": "api",
+      "to": "cache",
+      "label": "lookup"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "cache miss"
+    },
+    {
+      "from": "writer",
+      "to": "db",
+      "label": "write"
+    },
+    {
+      "from": "writer",
+      "to": "inv",
+      "label": "invalidate/update"
+    },
+    {
+      "from": "hot",
+      "to": "cache",
+      "label": "protect hot keys"
+    },
+    {
+      "from": "api",
+      "to": "obs",
+      "label": "hit/miss metrics"
+    }
+  ]
+}

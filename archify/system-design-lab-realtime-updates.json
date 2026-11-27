@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Real-time Updates",
+    "output": "diagrams/system-design-lab-realtime-updates.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "clients",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "web/mobile",
+      "explanation": "WebSockets are bidirectional; SSE is simple server-to-client streaming; polling is a fallback. Product latency and infrastructure constraints decide."
+    },
+    {
+      "id": "lb",
+      "type": "cloud",
+      "label": "Edge / LB",
+      "sublabel": "terminate connections",
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+    },
+    {
+      "id": "gw1",
+      "type": "backend",
+      "label": "Gateway A",
+      "sublabel": "connections",
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+    },
+    {
+      "id": "gw2",
+      "type": "backend",
+      "label": "Gateway B",
+      "sublabel": "connections",
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+    },
+    {
+      "id": "svc",
+      "type": "database",
+      "label": "App Service",
+      "sublabel": "state changes",
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+    },
+    {
+      "id": "bus",
+      "type": "messagebus",
+      "label": "Pub/Sub Bus",
+      "sublabel": "fan-out events",
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Durable Store",
+      "sublabel": "canonical state",
+      "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling."
+    },
+    {
+      "id": "presence",
+      "type": "database",
+      "label": "Presence",
+      "sublabel": "ephemeral online state",
+      "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling."
+    },
+    {
+      "id": "push",
+      "type": "backend",
+      "label": "Push Fallback",
+      "sublabel": "offline notification",
+      "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback."
+    },
+    {
+      "id": "metrics",
+      "type": "cloud",
+      "label": "Connection Metrics",
+      "sublabel": "lag + drops",
+      "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback."
+    }
+  ],
+  "connections": [
+    {
+      "from": "clients",
+      "to": "lb",
+      "label": "WebSocket/SSE"
+    },
+    {
+      "from": "lb",
+      "to": "gw1",
+      "label": "connection"
+    },
+    {
+      "from": "lb",
+      "to": "gw2",
+      "label": "connection"
+    },
+    {
+      "from": "svc",
+      "to": "store",
+      "label": "commit update"
+    },
+    {
+      "from": "svc",
+      "to": "bus",
+      "label": "publish event",
+      "variant": "dashed"
+    },
+    {
+      "from": "bus",
+      "to": "gw1",
+      "label": "deliver"
+    },
+    {
+      "from": "bus",
+      "to": "gw2",
+      "label": "deliver"
+    },
+    {
+      "from": "gw1",
+      "to": "clients",
+      "label": "push update"
+    },
+    {
+      "from": "gw2",
+      "to": "presence",
+      "label": "heartbeat"
+    },
+    {
+      "from": "bus",
+      "to": "push",
+      "label": "offline fallback"
+    },
+    {
+      "from": "gw1",
+      "to": "metrics",
+      "label": "connection telemetry"
+    }
+  ]
+}

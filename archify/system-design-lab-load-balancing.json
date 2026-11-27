@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Load Balancing",
+    "output": "diagrams/system-design-lab-load-balancing.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "many clients",
+      "explanation": "One instance has finite capacity and is a single point of failure. A balancer presents one stable endpoint while spreading work."
+    },
+    {
+      "id": "dns",
+      "type": "cloud",
+      "label": "DNS",
+      "sublabel": "geo/simple routing",
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "L4 / L7",
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+    },
+    {
+      "id": "pool",
+      "type": "database",
+      "label": "Instance Pool",
+      "sublabel": "stateless services",
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+    },
+    {
+      "id": "a",
+      "type": "backend",
+      "label": "Instance A",
+      "sublabel": "healthy",
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "Instance B",
+      "sublabel": "healthy",
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+    },
+    {
+      "id": "c",
+      "type": "backend",
+      "label": "Instance C",
+      "sublabel": "unhealthy",
+      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context."
+    },
+    {
+      "id": "hc",
+      "type": "backend",
+      "label": "Health Checks",
+      "sublabel": "liveness/readiness",
+      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context."
+    },
+    {
+      "id": "session",
+      "type": "database",
+      "label": "Session Store",
+      "sublabel": "external state",
+      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context."
+    },
+    {
+      "id": "asg",
+      "type": "backend",
+      "label": "Autoscaling",
+      "sublabel": "capacity control",
+      "explanation": "Combine health checks, connection draining, autoscaling, and failure metrics. The balancer itself must also be redundant."
+    }
+  ],
+  "connections": [
+    {
+      "from": "users",
+      "to": "dns",
+      "label": "resolve"
+    },
+    {
+      "from": "users",
+      "to": "lb",
+      "label": "traffic"
+    },
+    {
+      "from": "lb",
+      "to": "pool",
+      "label": "choose target"
+    },
+    {
+      "from": "pool",
+      "to": "a",
+      "label": "forward"
+    },
+    {
+      "from": "pool",
+      "to": "b",
+      "label": "forward"
+    },
+    {
+      "from": "pool",
+      "to": "c",
+      "label": "drain/block"
+    },
+    {
+      "from": "hc",
+      "to": "lb",
+      "label": "health state"
+    },
+    {
+      "from": "session",
+      "to": "a",
+      "label": "shared session"
+    },
+    {
+      "from": "asg",
+      "to": "pool",
+      "label": "scale in/out"
+    }
+  ]
+}
