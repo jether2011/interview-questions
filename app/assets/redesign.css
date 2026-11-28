@@ -26,3 +26,6 @@ body{background:var(--lx-bg);color:var(--lx-text);font-family:Inter,ui-sans-seri
 .design-app .diagram-frame{height:480px}
 .design-app .sd-whiteboard{height:480px;min-height:420px}
 }
+
+/* Revealed answers remove the cover control completely */
+.lx-answer:not(.hidden)>button{display:none}

@@ -89,7 +89,7 @@ function renderPractice(t){
  $('questionKicker').textContent='Question '+(state.question+1)+' of '+t.questions.length;
  $('questionTitle').textContent=q.question;$('answerText').textContent=q.answer;
  $('questionRefs').innerHTML=q.references.map(r=>r.url?'<a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>':'<span>'+esc(r.label)+'</span>').join('');
- $('answerBox').classList.toggle('hidden',!state.revealed);$('revealBtn').textContent=state.revealed?'Hide answer':'Reveal answer';
+ $('answerBox').classList.toggle('hidden',!state.revealed);$('coverReveal').hidden=state.revealed;$('revealBtn').textContent=state.revealed?'Hide answer':'Reveal answer';
  $('markBtn').textContent=progress[key(t,q)]?'Completed ✓':'Mark complete';
 }
 function visualFor(t,q){const visuals=t.visuals||[];const id=(q&&q.visual)||'default';return visuals.find(v=>v.id===id)||visuals.find(v=>v.id==='default')||visuals[0]||{id:'default',title:t.title+' visual model',diagram:t.diagram,nodes:t.diagramNodes||[]}}

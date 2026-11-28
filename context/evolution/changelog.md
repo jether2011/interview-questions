@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-11-27] - Q&A Answer Reveal Usability Fix
+
+### Fixed
+
+- The centered “Reveal answer preview” cover control is now removed after the answer is revealed, so it no longer blocks or visually interferes with reading the answer. The top-level button correctly switches to “Hide answer”.
+
+
 ## [2026-11-27] - Adaptive Visual Models and Expanded System Design Lab
 
 ### Summary
