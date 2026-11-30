@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * JInterview Lab design tokens — ported from app/assets/redesign.css.
+ * Dark is the default theme; [data-theme="light"] overrides.
+ */
+@theme inline {
+  --font-title: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-editorial: "Fraunces", Georgia, serif;
+
+  --color-lx-bg: var(--lx-bg);
+  --color-lx-panel: var(--lx-panel);
+  --color-lx-soft: var(--lx-soft);
+  --color-lx-line: var(--lx-line);
+  --color-lx-text: var(--lx-text);
+  --color-lx-muted: var(--lx-muted);
+  --color-lx-accent: var(--lx-accent);
+  --color-lx-accent2: var(--lx-accent2);
+  --color-lx-good: var(--lx-good);
+  --color-lx-warn: var(--lx-warn);
+  --color-lx-danger: var(--lx-danger);
+}
+
+:root {
+  color-scheme: dark;
+  --lx-bg: #07080a;
+  --lx-panel: #0c0f13;
+  --lx-soft: #13171d;
+  --lx-line: #242b34;
+  --lx-text: #eef1f3;
+  --lx-muted: #9aa4ae;
+  --lx-accent: #ff6a2b;
+  --lx-accent2: #5eead4;
+  --lx-good: #34d399;
+  --lx-warn: #fbbf24;
+  --lx-danger: #fb7185;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --lx-bg: #f5f6f3;
+  --lx-panel: #ffffff;
+  --lx-soft: #edf0ed;
+  --lx-line: #d9ded8;
+  --lx-text: #121417;
+  --lx-muted: #667085;
+  --lx-accent: #e2500e;
+  --lx-accent2: #0d9488;
+  --lx-good: #059669;
+  --lx-warn: #b45309;
+  --lx-danger: #dc2645;
+}
+
+body {
+  background: var(--lx-bg);
+  color: var(--lx-text);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--lx-accent) 34%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lx-accent);
+  outline-offset: 2px;
+}
