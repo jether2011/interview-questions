@@ -1,5 +1,56 @@
 # Changelog
 
+## [2026-11-30] - JInterview Lab Brand, Guided Visual Lessons, and Learning Loop
+
+### Summary
+
+Transformed the interactive platform into **JInterview Lab**, a personal guided interview rehearsal system. The update replaces the generic visual identity with a portrait-derived brand, refactors the interface toward a clean editorial design system, turns Visual Model into a guided visual-learning step, adds local spaced repetition and mock rehearsal, and validates an isolated Remotion pilot for pre-rendered motion recaps.
+
+### Added
+
+- ADR `context/decisions/008-jinterview-learning-platform-transformation.md` documenting the accepted product, brand, visual-lesson, learning-loop, and Remotion boundaries.
+- Portrait-derived local brand system in `app/assets/brand/`: source portrait, scalable SVG mark, favicon ICO/PNGs, touch icons, web app icons, and reproducible generation script `tools/brand/generate_brand_assets.py`.
+- `app/manifest.webmanifest` plus favicon, touch-icon, theme-color, and description metadata in both apps.
+- Locally served open-font typography: Inter, Space Grotesk, JetBrains Mono, and Fraunces italic.
+- Orientation cards on the home roadmap for continuation, due recall, the food-delivery Visual Lesson, and System Design Lab.
+- Local spaced repetition using `again`, `hard`, `good`, and `easy` recall confidence ratings, due scheduling, repetition counts, and per-topic due recall queues.
+- Two-minute mock rehearsal timer in Q&A practice.
+- Guided Visual Lesson framework in `app/assets/visual-lessons.js` and `app/assets/study.js`:
+  - conclusion-first visual thesis;
+  - scoped concept chips;
+  - numbered step-through explanation;
+  - large focused Archify stage;
+  - interview prompt, senior nuance, and production check panels;
+  - trade-off table, failure modes, and canonical deep links;
+  - keyboard and play/pause step navigation.
+- Complete food-delivery marketplace Visual Lesson pilot with eight guided architecture steps synchronized to Archify focus nodes.
+- Isolated Remotion pilot in `video/` with pinned dependencies and a 12-second branded `FoodDeliveryVisualLesson` composition.
+- Static rendered motion recap and poster in `app/assets/media/`, embedded through a normal `<video>` element without adding React/Node/Remotion to the deployed runtime.
+- `tools/validate_visual_lessons.js` for lesson metadata, focus-node, canonical-section, and media validation.
+- `tools/smoke_static_app.py` for local static serving, asset, rendered home, practice, and Visual Lesson smoke checks.
+
+### Changed
+
+- Product name and page metadata now use `JInterview Lab`.
+- The visual system now uses solid editorial surfaces, precise borders, warm orange accents, teal progress signals, stronger typographic hierarchy, and consistent spacing rather than the previous gold exchange-style retrofit.
+- Hero content now has explicit internal horizontal padding and no longer touches the panel boundary.
+- Hidden answers are covered with an opaque recall state rather than visual blur; content surfaces no longer use frosted-glass blur.
+- Theme choice persists in `localStorage`; `?theme=light` and `?theme=dark` can be used for explicit previewing.
+- Visual lesson step changes update same-origin Archify iframe focus through `#focus=<node>` hash synchronization without a full application reload.
+- Mobile header controls wrap in document flow at narrow widths instead of overlapping the hero.
+- README, project intent, interactive-platform feature documentation, and AGENTS validation guidance were updated.
+
+### Validation
+
+- `python3 tools/build_study_data.py` — 19 topics, 281 questions, 185 sections.
+- `python3 tools/build_design_data.py` — 17 scenarios, 180 nodes, 86 steps.
+- `python3 tools/validate_study_platform.py` — passed, including visual lesson metadata validation.
+- `python3 tools/smoke_static_app.py` — passed.
+- `node --check` passed for `study.js`, `design.js`, `excalidraw-loader.js`, `visual-lessons.js`, and `tools/validate_visual_lessons.js`.
+- Remotion composition discovery and render passed: 1280×720, 30fps, 360 frames, 12 seconds, MP4 output approximately 552 KB.
+- Headless screenshots inspected for desktop dark, desktop light, mobile 390px, practice mode, guided visual lesson, and System Design Lab.
+- CDP interaction verification confirmed visual lesson step navigation updates the Archify iframe to `#focus=ledger` without a full application reload.
+
 ## [2026-11-30] - Guided Roadmaps, Pannable Visuals, and Exchange-Style UX
 
 ### Summary

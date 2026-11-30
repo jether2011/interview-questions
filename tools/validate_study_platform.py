@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Repository validation for the interview study platform."""
-import json,re,sys
+import json,re,sys,subprocess
 from pathlib import Path
 from urllib.parse import unquote,urlparse
 ROOT=Path(__file__).resolve().parents[1]
@@ -49,7 +49,7 @@ else:
                 node_ids={n.get('id') for n in visual.get('nodes',[])}
                 if q.get('focus') not in node_ids: errors.append(f"{t.get('id')} invalid visual focus for: {q.get('question')}")
 # Static assets.
-for rel in ['index.html','app/index.html','app/system-design.html','app/assets/app.css','app/assets/redesign.css','app/assets/study.js','app/assets/design.js','app/assets/excalidraw-loader.js','app/assets/design-data.js','data/system-design-scenes.json','tools/build_design_data.py','tools/build_design_archify.py','.github/workflows/pages.yml']:
+for rel in ['index.html','app/index.html','app/system-design.html','app/assets/app.css','app/assets/redesign.css','app/assets/study.js','app/assets/visual-lessons.js','app/manifest.webmanifest','app/assets/brand/favicon.ico','app/assets/brand/jinterview-icon-512.png','app/assets/fonts/Inter-Variable.woff2','app/assets/fonts/SpaceGrotesk-Variable.woff2','app/assets/media/food-delivery-visual-lesson.mp4','app/assets/design.js','app/assets/excalidraw-loader.js','app/assets/design-data.js','data/system-design-scenes.json','tools/build_design_data.py','tools/build_design_archify.py','.github/workflows/pages.yml']:
     if not (ROOT/rel).exists(): errors.append(f'missing {rel}')
 # System Design Lab scenario catalog integrity.
 design_data_path=ROOT/'app/assets/design-data.js'
@@ -69,6 +69,13 @@ if design_data_path.exists():
                 elif node_steps[focus]>idx: errors.append(f'{slug} step {idx+1} focus {focus} is not visible yet')
     except Exception as e:
         errors.append(f'app/assets/design-data.js invalid: {e}')
+
+# Guided visual lesson metadata integrity.
+try:
+    node_check=subprocess.run(['node',str(ROOT/'tools/validate_visual_lessons.js')],cwd=ROOT,capture_output=True,text=True,timeout=15)
+    if node_check.returncode: errors.append(node_check.stdout.strip()+node_check.stderr.strip())
+except Exception as e:
+    errors.append(f'visual lesson validator failed to run: {e}')
 
 if errors:
     print('VALIDATION FAILED')

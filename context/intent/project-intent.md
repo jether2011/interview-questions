@@ -2,13 +2,13 @@
 
 ## What
 
-A hybrid interview-preparation platform for senior backend engineers covering Java, Kotlin, Spring, microservices, distributed systems, system design, databases, messaging, blockchain, and modern AI engineering.
+A hybrid interview-preparation platform for senior backend engineers covering Java, Kotlin, Spring, microservices, distributed systems, system design, databases, messaging, blockchain, modern AI engineering, and evidence-backed company-specific preparation. The public interactive product is branded **JInterview Lab**.
 
 The repository has three layers:
 
 1. **Canonical Markdown** — detailed study notes readable directly on GitHub.
 2. **Interview question banks** — common questions with concise answer previews and authoritative references.
-3. **Interactive study experiences** — a dependency-free static app plus Archify-generated visual artifacts.
+3. **Interactive study experiences** — a dependency-free static app, guided visual lessons, local spaced repetition, and Archify-generated visual artifacts. Optional Remotion video authoring is isolated from the deployed runtime.
 
 ## Why
 
@@ -58,9 +58,9 @@ The AI expansion exists because senior backend interviews increasingly include L
 
 ### Interactive Platform
 
-- `app/index.html` — index-first guided-roadmap experience with collapsible navigation, topic states, search, progress, keyboard navigation, canonical deep-dives, concise answer-depth frames, Q&A practice, pannable question-synchronized Archify visual models, and review queues.
+- `app/index.html` — JInterview Lab guided-roadmap experience with portrait-derived branding, orientation cards, collapsible navigation, topic states, search, progress, keyboard navigation, canonical deep-dives, concise answer-depth frames, Q&A practice, mock rehearsal timing, local spaced repetition, guided step-through Archify visual lessons, and review queues.
 - `app/system-design.html` — progressive visual system-design scenarios with collapsible scenario navigation, guided delivery steps, step-synchronized Archify references, and per-scenario Excalidraw whiteboards.
-- [Interactive Platform UX and Guided Roadmaps](feature-interactive-platform.md) — interaction and visual-design intent for the guided roadmaps, collapsible navigation, answer-depth frames, and pannable visual models.
+- [JInterview Lab Interactive Learning Platform](feature-interactive-platform.md) — interaction, brand, visual-design, visual-lesson, spaced-repetition, and optional video-authoring intent.
 - `diagrams/` — validated standalone Archify artifacts.
 - `tools/build_study_data.py` — regenerates the static app data catalog from canonical Markdown.
 - `tools/build_design_data.py` — compiles the canonical system-design scenario dataset.
@@ -84,4 +84,4 @@ The written explanations are original study notes and cite primary documentation
 
 - **Status**: Active
 - **Last updated**: 2026-11-30
-- **Format**: Markdown, dependency-free static HTML/CSS/JS, Archify HTML artifacts, GitHub Pages static deployment
+- **Format**: Markdown, dependency-free static HTML/CSS/JS, Archify HTML artifacts, local static media, isolated optional Remotion authoring workspace, GitHub Pages static deployment
