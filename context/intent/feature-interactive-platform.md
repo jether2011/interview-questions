@@ -4,7 +4,7 @@
 
 The interactive study platform layer in `app/index.html` and `app/system-design.html`. It turns the canonical Markdown question banks into a guided interview rehearsal product with:
 
-- The **JInterview Lab** personal brand, using a locally generated portrait-derived icon system, favicon, app icons, manifest, and local open-font typography.
+- The **JInterview Lab** personal brand, using a locally generated flat vector avatar (Hipsters-inspired amber badge with thick outlines, rectangular glasses, suit and tie derived from the source portrait), favicon, app icons, manifest, and local open-font typography.
 - A clean Archify-inspired editorial visual language: solid reading surfaces, precise borders, strong spacing, warm orange accent, teal progress signals, and complete dark/light themes without frosted-glass content panels.
 - Orientation-first home cards for continuation, due recall, the food-delivery visual lesson, and the System Design Lab.
 - Track-level guided roadmaps for Backend Engineering, AI Engineering, System Design, and Company Interview Prep.

@@ -1,5 +1,30 @@
 # Changelog
 
+## [2026-11-30] - Hipsters-Style Flat Avatar Brand
+
+### Summary
+
+Restyled the JInterview Lab logo and favicon as a hand-crafted flat vector illustration inspired by the Hipsters.Tech badge aesthetic: amber circular badge, thick dark outlines, bold flat colors, rectangular dark-framed glasses as the signature element, short cropped hair, and suit with geometric-patterned tie derived from the source portrait.
+
+### Added
+
+- `tools/brand/jinterview-avatar.svg` — canonical hand-crafted flat vector avatar source.
+- `app/assets/brand/jinterview-avatar.svg` — scalable copy served by the app and used directly in both app headers.
+
+### Changed
+
+- All raster brand assets regenerated from the vector avatar: favicon ICO (16/32/48 multi-resolution), favicon PNGs, and icons 64/180/192/512, all circular badges with transparent corners.
+- `tools/brand/generate_brand_assets.py` rewritten: SVG -> headless Chrome raster at 2048px -> circular alpha mask -> downscaled PNG pipeline (previously photographic rounded-square badges).
+- Headers in `app/index.html` and `app/system-design.html` now use the crisp SVG mark instead of the 64px PNG.
+- Removed the unreferenced superseded `jinterview-mark.svg` and accidental duplicate files.
+
+### Validation
+
+- `python3 tools/validate_study_platform.py` — passed.
+- `python3 tools/smoke_static_app.py` — passed.
+- Headless screenshots inspected: dark theme, light theme, and System Design Lab headers; avatar legibility verified at 16/32/48/64/180/192/512px.
+
+
 ## [2026-11-30] - JInterview Lab Brand, Guided Visual Lessons, and Learning Loop
 
 ### Summary
