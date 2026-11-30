@@ -1,5 +1,37 @@
 # Changelog
 
+## [2026-11-30] - Guided Roadmaps, Pannable Visuals, and Exchange-Style UX
+
+### Summary
+
+Reworked the interactive study platform around guided track progression, more flexible architecture inspection, concise answer depth, and a denser exchange-style visual language. The update is interaction-focused: canonical Markdown content and generated catalogs remain unchanged.
+
+### Added
+
+- Dedicated guided roadmap routes for Backend Engineering, AI Engineering, System Design, and Company Interview Prep.
+- Ordered roadmap stages with outcome statements, checkpoints, progress indicators, and links into topics, review mode, or System Design Lab scenarios.
+- Persistent collapsible lateral navigation in both the general study app and the System Design Lab.
+- Mouse-grab panning, zoom controls, reset behavior, and a pan/native-interaction toggle for question-focused Archify visual models.
+- Concise answer-depth frames for practice mode: domain-aware senior nuance, production measurement close, and direct links to relevant canonical deep-dive sections.
+- Dark exchange-style visual system with thin borders, compact technical labels, tabular metrics, restrained gold/green accents, elevated cards, and unified System Design Lab styling.
+- Feature documentation at `context/intent/feature-interactive-platform.md`.
+
+### Changed
+
+- Track cards on the home roadmap now open guided roadmap views instead of acting only as static summaries.
+- The default dark theme now uses the denser exchange-style palette; the existing light-theme toggle remains available.
+- Visual model iframes render inside a bounded pannable viewport while preserving `?embed=1#focus=<node>` deep-link synchronization.
+- Answer reveal remains active-recall-first; depth appears only after the user reveals the core answer.
+
+### Validation
+
+- `python3 tools/build_study_data.py` — 19 topics, 281 questions, 185 sections.
+- `python3 tools/build_design_data.py` — 17 scenarios, 180 nodes, 86 steps.
+- `python3 tools/validate_study_platform.py` — passed.
+- `node --check` passed for `study.js`, `design.js`, and `excalidraw-loader.js`.
+- Headless browser interaction harnesses verified sidebar persistence in both apps, all four guided roadmap routes, roadmap-node navigation, canonical-depth navigation, zoom controls, mouse-grab panning, and mobile horizontal-overflow behavior.
+- Headless screenshots inspected home, guided roadmap, practice, visual model, System Design Lab, and narrow/mobile layouts.
+
 ## [2026-11-30] - Food Delivery Company Interview Preparation
 
 ### Summary

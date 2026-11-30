@@ -39,17 +39,21 @@ The site is a project page, so internal links intentionally use relative paths t
 `app/index.html` now opens directly on a roadmap-style study index rather than a sparse landing screen. It provides:
 
 - 19 topic modules grouped into Backend Engineering, System Design, AI Engineering, and Company Interview Prep tracks
+- guided track roadmaps with ordered stages, checkpoints, progress, and deep links into topics or System Design Lab scenarios
+- persistent collapsible lateral navigation
 - roadmap states (`start`, `learning`, `done`) with local progress
 - 281 interview questions
 - four study modes per topic: **Content**, **Q&A practice**, **Visual model**, and **Review**
-- hidden/revealable answer previews
+- hidden/revealable core answers
+- concise answer-depth frames with a senior nuance, production measurement close, and canonical deep-dive links
 - authoritative reference links
 - deep-dive sections parsed from canonical Markdown
 - searchable roadmap and lesson navigation
 - hash-based deep links such as `#/java-fundamentals/practice`
 - keyboard navigation (`←`, `→`, `R`, `D`, `1`-`4`)
 - question-synchronized Archify diagrams with focused architectural components
-- dark/light theme
+- mouse-grab panning, zoom controls, reset, and a native-interaction toggle for visual models
+- dark exchange-style visual system with a light-theme alternative
 
 ### System Design Lab
 
@@ -59,6 +63,7 @@ The site is a project page, so internal links intentionally use relative paths t
 - guided interview steps
 - scenario briefings and execution checklists
 - scaling, request lifecycle, load balancing, caching/CDN, replication/failover, sharding/consistent hashing, unique IDs, consensus, queues/events, realtime updates, observability, URL shortener, rate limiter, notification system, chat system, news feed, and food-delivery marketplaces
+- persistent collapsible scenario navigation
 - answer previews and references
 - scenario-specific Archify references that focus the component associated with the current guided step
 - integrated Excalidraw whiteboards saved locally per scenario
