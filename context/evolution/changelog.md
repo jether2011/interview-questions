@@ -449,3 +449,23 @@ All content files rewritten from **verbose Q&A books** to **dense, interview-foc
 ### [2026-01-19] - Major Content Expansion
 ### [2026-01-19] - Enhanced Feature Documentation
 ### [2026-01-19] - Context Mesh Added
+
+## 2026-11-30 — SaaS foundation: E0 complete, E1 configs delivered
+
+### E0 — Foundation shells (complete)
+- **E0-S1**: npm-workspaces monorepo skeleton — `apps/`, `packages/config` (shared tsconfig + eslint flat config), root scripts, zero-vulnerability install.
+- **E0-S2**: `packages/content-types` — zod schemas for the three generated catalogs, **validated against the real data**: 19 topics, 281 questions, 185 sections, 17 scenarios, 1 visual lesson — all parse clean.
+- **E0-S3**: `apps/web` — Next.js 16 App Router shell, Tailwind v4, brand tokens ported from `redesign.css` (dark/light), avatar/favicon wiring, standalone output for docker. Build passes.
+- **E0-S4**: `apps/api` — NestJS 12 shell: fail-fast env config (verified: crashes fast without `MONGO_URL`/`JWT_SECRET`), `/health` endpoint, security headers baseline, exact-origin CORS, trust-proxy limited to backend-proxy IPs, request-id middleware. Verified booting and serving `/health`.
+
+### E1 — Edge & infrastructure (configs delivered, live verification pending)
+- Root `docker-compose.yml`: mongo 8, redis 8 (volatile, allkeys-lru), api, web, backend-proxy, gateway — fixed subnet `172.28.0.0/24` with `ip_range` guard so dynamic services can never collide with fixed proxy IPs.
+- `docker-compose.prod.yml` with `!reset` port closure + Caddy edge — **verified statically**: merged prod config publishes only 80/443 (Caddy); all service ports closed.
+- `infra/nginx/` gateway + backend-proxy templates with exact /32 trust chain.
+- Root `Caddyfile`, `.env.example` with all integration variables.
+- Both compose files pass `docker compose config -q`.
+- **Pending**: live `docker compose up` verification — Docker Desktop networking hung during this session (registry pulls stalled despite reachable Hub); daemon restart in progress. Acceptance to be completed when the daemon recovers or at first VPS deploy.
+
+### Notes
+- Static legacy app untouched — `tools/validate_study_platform.py` passes.
+- macOS duplicate-file pattern (` 2.` suffixes) continues to appear; inspected before every commit.

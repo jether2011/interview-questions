@@ -1,0 +1,49 @@
+# Production override — use WITH the base file, never alone:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Requires Docker Compose v2.24+ (the !reset tag). No secrets here — they stay in .env.
+services:
+  mongo:
+    restart: unless-stopped
+    ports: !reset []        # dev publishes 127.0.0.1:27017 — closed in prod
+
+  redis:
+    restart: unless-stopped
+    ports: !reset []        # cache never leaves the internal network
+
+  api:
+    restart: unless-stopped
+    ports: !reset []
+
+  web:
+    restart: unless-stopped
+
+  backend-proxy:
+    restart: unless-stopped
+
+  gateway:
+    restart: unless-stopped
+    ports: !reset []        # Caddy is the only public edge
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: jinterview-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      default:
+        ipv4_address: 172.28.0.2     # matches GATEWAY_TRUSTED_PROXY_CIDR
+    depends_on:
+      gateway:
+        condition: service_started
+
+volumes:
+  caddy-data:
+  caddy-config:

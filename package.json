@@ -1,0 +1,23 @@
+{
+  "name": "jinterview-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JInterview Lab — multitenant interview learning platform monorepo",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3"
+  }
+}
