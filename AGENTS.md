@@ -67,6 +67,7 @@ root/
 ├── data/                                    # canonical structured scenario datasets
 ├── diagrams/                                # validated Archify HTML artifacts
 ├── tools/                                   # data generation + validation scripts
+├── video/                                   # optional isolated Remotion authoring pilot (not runtime-required)
 ├── .github/workflows/pages.yml              # GitHub Pages deployment
 └── index.html                               # redirect to app/index.html
 ```
@@ -94,7 +95,7 @@ root/
 3. Update `README.md` if new files or significant restructuring
 4. If question banks or topic structure changed, run `python3 tools/build_study_data.py`
 5. If system-design scenes changed, run `python3 tools/build_design_data.py` and `python3 tools/build_design_archify.py`, then finalize changed Archify artifacts
-6. Run `python3 tools/validate_study_platform.py` plus `node --check app/assets/study.js`, `node --check app/assets/design.js`, and `node --check app/assets/excalidraw-loader.js` when the app or links change
+6. Run `python3 tools/validate_study_platform.py`, `python3 tools/smoke_static_app.py`, plus `node --check app/assets/study.js`, `node --check app/assets/design.js`, and `node --check app/assets/excalidraw-loader.js` when the app or links change
 
 ## Definition of Done
 

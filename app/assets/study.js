@@ -8,14 +8,59 @@ const progressKey='interview-lab-progress-v1';
 const statusKey='interview-lab-topic-status-v2';
 let progress=JSON.parse(localStorage.getItem(progressKey)||'{}');
 let topicStatus=JSON.parse(localStorage.getItem(statusKey)||'{}');
-const state={view:'home',topic:0,mode:'learn',question:0,section:0,search:'',revealed:false,track:'Backend engineering'};
+const reviewKey='jinterview-review-v1';
+let reviews=JSON.parse(localStorage.getItem(reviewKey)||'{}');
+let mockTimer=null,mockDeadline=0;
+const state={view:'home',topic:0,mode:'learn',question:0,section:0,search:'',revealed:false,track:'Backend engineering',lessonStep:0,lessonTopic:'',lessonQuestion:-1};
 const railKey='interview-lab-rail-collapsed-v1';
 const storedRailCollapsed=localStorage.getItem(railKey);
 let railCollapsed=storedRailCollapsed===null?window.matchMedia('(max-width: 760px)').matches:storedRailCollapsed==='1';
 let visualZoom=1.2;
 let panMode=true;
+const visualLessonData=window.VISUAL_LESSONS||{};
+let lessonPlaying=false;
+let lessonTimer=null;
 function saveProgress(){localStorage.setItem(progressKey,JSON.stringify(progress))}
 function saveStatus(){localStorage.setItem(statusKey,JSON.stringify(topicStatus))}
+function saveReviews(){localStorage.setItem(reviewKey,JSON.stringify(reviews))}
+function reviewEntry(t,q){return reviews[key(t,q)]||null}
+function allQuestionRefs(){
+ const out=[];
+ topics.forEach((t,ti)=>t.questions.forEach((q,i)=>{const entry=reviewEntry(t,q);out.push({t,ti,q,i,entry,due:entry?entry.due:0})}));
+ return out;
+}
+function dueQuestionRefs(){const now=Date.now();return allQuestionRefs().filter(x=>x.entry&&x.due<=now).sort((a,b)=>a.due-b.due)}
+function formatDue(ts){
+ const diff=ts-Date.now();
+ if(diff<=0)return 'due now';
+ const mins=Math.round(diff/60000);
+ if(mins<60)return 'in '+mins+'m';
+ const hours=Math.round(mins/60);
+ if(hours<48)return 'in '+hours+'h';
+ return 'in '+Math.round(hours/24)+'d';
+}
+function scheduleReview(t,q,rating){
+ const now=Date.now(),k=key(t,q),old=reviews[k]||{interval:0,reps:0,lapses:0};
+ const day=24*60*60*1000;
+ let interval;
+ if(rating==='again')interval=10*60*1000;
+ else if(rating==='hard')interval=old.interval?Math.round(old.interval*1.2):day;
+ else if(rating==='easy')interval=old.interval?Math.round(old.interval*3):4*day;
+ else interval=old.interval?Math.round(old.interval*2):2*day;
+ reviews[k]={interval,due:now+interval,reps:(old.reps||0)+1,lapses:(old.lapses||0)+(rating==='again'?1:0),lastRating:rating,updatedAt:now};
+ progress[k]=true;saveProgress();saveReviews();
+}
+function stopMock(){if(mockTimer)clearInterval(mockTimer);mockTimer=null;mockDeadline=0}
+function updateMockButton(){
+ const btn=$('mockBtn');if(!btn)return;
+ if(!mockDeadline){btn.textContent='Mock 2:00';btn.classList.remove('active');return}
+ const left=Math.max(0,mockDeadline-Date.now()),sec=Math.ceil(left/1000);
+ btn.textContent='Mock '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');btn.classList.add('active');
+}
+function startMock(){
+ stopMock();mockDeadline=Date.now()+120000;updateMockButton();
+ mockTimer=setInterval(()=>{updateMockButton();if(Date.now()>=mockDeadline){stopMock();state.revealed=true;renderAll()}},500);
+}
 function key(t,q){return t.id+'::'+q.question}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function inline(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code>$1</code>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');s=s.replace(/\*([^*]+)\*/g,'<em>$1</em>');s=s.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noreferrer">$1</a>');return s}
@@ -129,7 +174,21 @@ function renderRail(){
 function renderHome(){
  const totalQ=topics.reduce((a,t)=>a+t.questions.length,0),done=topics.reduce((a,t)=>a+counts(t).done,0),pct=totalQ?Math.round(done/totalQ*100):0;
  $('overallPercent').textContent=pct+'%';$('overallBar').style.width=pct+'%';$('overallText').textContent=done+' of '+totalQ+' questions completed';
- $('homeStats').innerHTML=[[topics.length,'interactive topics'],[totalQ,'interview questions'],[topics.reduce((a,t)=>a+t.sections.length,0),'deep-dive sections'],[topics.filter(t=>t.diagram).length,'Archify diagrams']].map(x=>'<div class="lx-metric"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ const due=dueQuestionRefs(),scheduled=allQuestionRefs().filter(x=>x.entry).length;
+ const next=topics[continueTopic()];
+ $('homeOrientation').innerHTML=[
+  {id:'continue',k:'Continue',v:next?next.title:'Start learning',p:'Resume the recommended next topic in dependency order.'},
+  {id:'review',k:'Due recall',v:String(due.length),p:due.length?'Spaced-repetition questions are ready now.':'No scheduled recall is due right now.'},
+  {id:'visual',k:'Visual lesson',v:'Food delivery',p:'Practice the guided architecture explanation pilot.'},
+  {id:'design',k:'System Design Lab',v:'17 scenarios',p:'Whiteboard progressive architecture delivery.'}
+ ].map(x=>'<button class="lx-orientation-card" data-action="'+x.id+'"><span class="lx-kicker">'+x.k+'</span><b>'+esc(x.v)+'</b><p>'+esc(x.p)+'</p></button>').join('');
+ $('homeOrientation').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.action==='continue')openTopic(continueTopic(),'learn');
+  else if(b.dataset.action==='visual'){const i=topicById('food-delivery-system-design');openTopic(i>=0?i:continueTopic(),'visual')}
+  else if(b.dataset.action==='design')location.href='system-design.html#/food-delivery-platform/1';
+  else if(due.length)openTopic(due[0].ti,'practice',due[0].i);else openTopic(continueTopic(),'review');
+ });
+ $('homeStats').innerHTML=[[topics.length,'interactive topics'],[totalQ,'interview questions'],[topics.reduce((a,t)=>a+t.sections.length,0),'deep-dive sections'],[scheduled,'scheduled recall items']].map(x=>'<div class="lx-metric"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('trackCards').innerHTML=TRACK_ORDER.map(name=>{const desc=TRACK_INFO[name];const items=topics.filter(t=>groupName(t)===name);const q=items.reduce((a,t)=>a+t.questions.length,0),d=items.reduce((a,t)=>a+counts(t).done,0),p=q?Math.round(d/q*100):0;return '<article class="lx-track-card" data-track="'+esc(name)+'"><span class="lx-kicker">Roadmap</span><h3>'+name+'</h3><p>'+desc+'</p><div class="lx-progress-track"><div style="width:'+p+'%"></div></div><div class="lx-track-meta"><span>'+items.length+' topics</span><span>'+p+'% complete</span></div><button class="lx-secondary lx-roadmap-open">Open guided roadmap →</button></article>'}).join('');
  document.querySelectorAll('.lx-track-card').forEach(card=>card.onclick=()=>openRoadmap(card.dataset.track));
  $('topicCards').innerHTML=filteredTopics().map(({t,i})=>{const c=counts(t),st=effectiveStatus(t);return '<article class="lx-topic-card" data-topic="'+i+'"><div class="lx-card-top"><span class="lx-badge '+t.category+'">'+esc(groupName(t))+'</span><span class="lx-rail-count">'+c.pct+'%</span></div><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p><div class="lx-topic-progress"><div class="lx-progress-track"><div style="width:'+c.pct+'%"></div></div><small><span>'+c.done+'/'+c.total+' questions</span><span>'+t.sections.length+' sections</span></small></div><div class="lx-topic-actions"><button class="lx-status-btn '+(st==='learning'?'active':'')+'" data-status="learning">Learning</button><button class="lx-status-btn '+(st==='done'?'active':'')+'" data-status="done">Done</button></div></article>'}).join('');
@@ -138,7 +197,7 @@ function renderHome(){
   card.querySelectorAll('.lx-status-btn').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const t=topics[+card.dataset.topic];topicStatus[t.id]=topicStatus[t.id]===btn.dataset.status?'':btn.dataset.status;if(!topicStatus[t.id])delete topicStatus[t.id];saveStatus();renderAll(false)});
  });
 }
-function openTopic(index,mode='learn'){state.view='topic';state.topic=index;state.mode=mode;state.question=0;state.section=0;state.revealed=false;clampState();renderAll()}
+function openTopic(index,mode='learn',question=0){state.view='topic';state.topic=index;state.mode=mode;state.question=question;state.section=0;state.revealed=false;state.lessonTopic='';state.lessonQuestion=-1;state.lessonStep=0;clearLessonPlayback();stopMock();clampState();renderAll()}
 function renderTopic(){
  const t=topics[state.topic];clampState();
  $('topicKicker').textContent=groupName(t)+' · '+t.id.replaceAll('-',' ');
@@ -146,6 +205,7 @@ function renderTopic(){
  const st=effectiveStatus(t);$('topicStatusBtn').textContent=st==='done'?'Completed ✓':st==='learning'?'Learning · mark done':'Mark learning';
  document.querySelectorAll('.lx-modebar button').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
  modes.forEach(m=>$('mode-'+m).hidden=m!==state.mode);
+ if(state.mode!=='visual')clearLessonPlayback();
  renderLearn(t);renderPractice(t);renderVisual(t);renderReview(t);
 }
 function renderLearn(t){
@@ -217,6 +277,12 @@ function renderRoadmap(){
  $('roadmapContinueBtn').onclick=()=>{for(const stage of stages)for(const node of stage.nodes){const pr=roadmapNodeProgress(node);if(node.href||!pr||pr.done<pr.total)return openRoadmapNode(node)}};
 }
 
+function renderPracticeReview(t,q){
+ const entry=reviewEntry(t,q);
+ if(!state.revealed){$('reviewRating').innerHTML='';return}
+ $('reviewRating').innerHTML='<span class="lx-depth-label">Recall confidence</span><div class="lx-rating-row">'+['again','hard','good','easy'].map(r=>'<button class="lx-rating '+r+'" data-rating="'+r+'">'+r+'</button>').join('')+'</div><small>'+(entry?'Next recall '+formatDue(entry.due)+' · '+entry.reps+' repetitions':'Rate after explaining aloud; this schedules the next recall.')+'</small>';
+ $('reviewRating').querySelectorAll('button').forEach(b=>b.onclick=()=>{scheduleReview(t,q,b.dataset.rating);renderAll()});
+}
 function renderPractice(t){
  const q=t.questions[state.question],c=counts(t);if(!q)return;
  $('practiceProgress').textContent=c.done+'/'+c.total+' complete';
@@ -226,7 +292,7 @@ function renderPractice(t){
  $('questionTitle').textContent=q.question;$('answerText').textContent=q.answer;renderAnswerDepth(t,q);
  $('questionRefs').innerHTML=q.references.map(r=>r.url?'<a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>':'<span>'+esc(r.label)+'</span>').join('');
  $('answerBox').classList.toggle('hidden',!state.revealed);$('coverReveal').hidden=state.revealed;$('revealBtn').textContent=state.revealed?'Hide answer':'Reveal answer';
- $('markBtn').textContent=progress[key(t,q)]?'Completed ✓':'Mark complete';
+ $('markBtn').textContent=progress[key(t,q)]?'Completed ✓':'Mark complete';renderPracticeReview(t,q);updateMockButton();
 }
 
 function questionItemsHtml(t){
@@ -239,6 +305,45 @@ function questionButtonHtml(t,item,i){return '<button class="lx-question-item '+
 
 function visualFor(t,q){const visuals=t.visuals||[];const id=(q&&q.visual)||'default';return visuals.find(v=>v.id===id)||visuals.find(v=>v.id==='default')||visuals[0]||{id:'default',title:t.title+' visual model',diagram:t.diagram,nodes:t.diagramNodes||[]}}
 function focusLabel(visual,focus){const n=(visual.nodes||[]).find(x=>x.id===focus);return n?n.label:''}
+function lessonForTopic(t){
+ const custom=visualLessonData[t.id];
+ if(custom)return {...custom,pilot:true};
+ const visual=visualFor(t,t.questions[state.question]||t.questions[0]);
+ const focused=t.questions.filter(q=>q.focus).slice(0,6);
+ const source=focused.length?focused:t.questions.slice(0,5);
+ return {
+  pilot:false,
+  thesis:'Use the diagram as an explanation sequence: establish the boundary, follow the main path, identify ownership, then close with failure modes and production evidence.',
+  appliesTo:[t.title,'interview whiteboarding','architecture explanation'],
+  steps:source.map((q,i)=>({id:'question-'+i,title:'Explain: '+q.question,focus:q.focus||((visual.nodes||[])[0]||{}).id||'',duration:6,explanation:q.answer,interviewPrompt:q.question,seniorNuance:nuanceCue(q.answer),productionCheck:productionCue(q.question+' '+q.answer+' '+(q.category||''))})),
+  tradeoffs:[['Correctness boundary','Makes ownership and failure behavior explicit','Requires discipline before scaling or optimization'],['Focused visual explanation','Helps the interviewer follow the architecture','Must still be backed by concrete production trade-offs'],['Canonical depth','Connects recall to auditable source material','Requires active review rather than passive reading']],
+  failureModes:['The diagram is shown without a clear ordering of responsibilities','A scaling answer skips correctness and failure boundaries','Production metrics are not connected to the claimed design'],
+  canonicalSections:(t.sections||[]).slice(0,4).map(s=>s.title)
+ };
+}
+function clampLessonStep(lesson){state.lessonStep=Math.max(0,Math.min(lesson.steps.length-1,state.lessonStep||0))}
+function lessonStepForQuestion(lesson,q){const idx=q&&q.focus?lesson.steps.findIndex(s=>s.focus===q.focus):-1;return idx>=0?idx:0}
+function ensureLessonStep(t,lesson,q){
+ if(state.lessonTopic!==t.id){state.lessonTopic=t.id;state.lessonQuestion=state.question;state.lessonStep=lessonStepForQuestion(lesson,q)}
+ else if(state.lessonQuestion!==state.question){state.lessonQuestion=state.question;state.lessonStep=lessonStepForQuestion(lesson,q)}
+ clampLessonStep(lesson);
+}
+function clearLessonPlayback(){lessonPlaying=false;if(lessonTimer)clearTimeout(lessonTimer);lessonTimer=null}
+function currentLessonStep(lesson){clampLessonStep(lesson);return lesson.steps[state.lessonStep]}
+function moveLessonStep(d){const t=topics[state.topic];if(!t)return;const lesson=lessonForTopic(t);state.lessonStep=(state.lessonStep+d+lesson.steps.length)%lesson.steps.length;renderAll()}
+function scheduleLessonPlayback(){
+ if(lessonTimer)clearTimeout(lessonTimer);
+ if(!lessonPlaying)return;
+ const t=topics[state.topic];if(!t)return;
+ const lesson=lessonForTopic(t),step=currentLessonStep(lesson);
+ lessonTimer=setTimeout(()=>{if(!lessonPlaying||state.mode!=='visual'||state.view!=='topic'){clearLessonPlayback();return}moveLessonStep(1);scheduleLessonPlayback()},Math.max(3,step.duration||6)*1000);
+}
+function toggleLessonPlayback(){lessonPlaying=!lessonPlaying;if(lessonPlaying)scheduleLessonPlayback();else clearLessonPlayback();renderAll(false)}
+function findCanonicalSections(t,names){
+ const out=[],used=new Set();
+ for(const name of names||[]){const needle=String(name).toLowerCase();const idx=(t.sections||[]).findIndex((s,i)=>!used.has(i)&&(s.title.toLowerCase()===needle||s.title.toLowerCase().includes(needle)||needle.includes(s.title.toLowerCase())));if(idx>=0){used.add(idx);out.push({s:t.sections[idx],i:idx})}}
+ return out;
+}
 function setDiagramFocus(frame,diagram,focus){const base=diagram.split('#')[0];const hash=focus?'focus='+encodeURIComponent(focus):'';const url=base+'?embed=1'+(hash?'#'+hash:'');if(frame.dataset.diagram!==diagram){frame.dataset.diagram=diagram;frame.dataset.focus=focus||'';frame.src=url;return}if(frame.dataset.focus===(focus||''))return;frame.dataset.focus=focus||'';if(!hash)return;try{frame.contentWindow.location.hash=hash}catch(_){frame.src=url}}
 function sizeVisualCanvas(recenter=false){
  const viewport=$('visualViewport'),canvas=$('visualCanvas');if(!viewport||!canvas)return;
@@ -264,23 +369,48 @@ function wireVisualPan(){
 }
 
 function renderVisual(t){
- const q=t.questions[state.question],visual=visualFor(t,q),focus=(q&&q.focus)||((visual.nodes||[])[0]||{}).id||'';
- $('visualTitle').textContent=visual.title||'Explore the system boundary';
+ const q=t.questions[state.question],visual=visualFor(t,q),lesson=lessonForTopic(t);
+ ensureLessonStep(t,lesson,q);
+ const step=currentLessonStep(lesson),focus=step.focus||(q&&q.focus)||((visual.nodes||[])[0]||{}).id||'';
+ $('visualTitle').textContent=visual.title||'Learn how to read the architecture';
  const label=focusLabel(visual,focus);
- $('visualCaption').textContent=q?'Focus for “'+q.question+'”'+(label?': '+label:''):'Choose a question focus and inspect the matching architectural component.';
+ $('visualCaption').textContent=(lesson.pilot?'Pilot visual lesson':'Adaptive visual lesson')+' · step '+(state.lessonStep+1)+' of '+lesson.steps.length+(label?' · focus: '+label:'');
+ $('visualThesis').textContent=lesson.thesis;
+ $('visualScope').innerHTML=(lesson.appliesTo||[]).map(x=>'<span>'+esc(x)+'</span>').join('');
+ $('visualStepCount').textContent=(state.lessonStep+1)+'/'+lesson.steps.length;
+ $('visualStepList').innerHTML=lesson.steps.map((item,i)=>'<button class="lx-visual-step'+(i===state.lessonStep?' active':'')+(i<state.lessonStep?' done':'')+'" data-step="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(item.title)+'</b><small>'+esc(focusLabel(visual,item.focus)||item.focus)+'</small></button>').join('');
+ $('visualStepList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.lessonStep=+b.dataset.step;renderAll()});
  $('visualCount').textContent=t.questions.length+' questions';
  $('visualQuestionList').innerHTML=questionItemsHtml(t);
- $('visualQuestionList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.question=+b.dataset.question;renderAll()});
+ $('visualQuestionList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.question=+b.dataset.question;state.lessonQuestion=state.question;state.lessonStep=lessonStepForQuestion(lesson,t.questions[state.question]);state.revealed=false;renderAll()});
+ $('visualStepTitle').textContent=step.title;
+ $('visualStepExplain').textContent=step.explanation;
+ $('visualInterviewPrompt').textContent=step.interviewPrompt;
+ $('visualSeniorNuance').textContent=step.seniorNuance;
+ $('visualProductionCheck').textContent=step.productionCheck;
+ $('visualTradeoffs').innerHTML='<table><thead><tr><th>Decision</th><th>Why it helps</th><th>Cost</th></tr></thead><tbody>'+(lesson.tradeoffs||[]).map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table>';
+ $('visualFailures').innerHTML=(lesson.failureModes||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+ const rel=findCanonicalSections(t,lesson.canonicalSections);
+ $('visualDepth').innerHTML=(rel.length?rel.map(x=>'<button class="lx-depth-link" data-section="'+x.i+'">'+esc(x.s.title)+' <span>open canonical section →</span></button>').join(''):'<p class="lx-depth-empty">Use the topic sections to connect the visual explanation to canonical depth.</p>');
+ $('visualDepth').querySelectorAll('.lx-depth-link').forEach(b=>b.onclick=()=>{state.mode='learn';state.section=+b.dataset.section;state.revealed=false;clearLessonPlayback();renderAll()});
+ const mediaPanel=$('visualMediaPanel'),media=$('visualMedia');if(lesson.media){mediaPanel.hidden=false;media.src=lesson.media.src;media.poster=lesson.media.poster;$('visualMediaCaption').textContent=lesson.media.caption}else{mediaPanel.hidden=true;media.removeAttribute('src');media.removeAttribute('poster');media.load()}
  const frame=$('diagramFrame');setDiagramFocus(frame,visual.diagram||t.diagram,focus);
  $('diagramLink').href=(visual.diagram||t.diagram)+(focus?'#focus='+encodeURIComponent(focus):'');
+ $('lessonPlayBtn').textContent=lessonPlaying?'Pause lesson':'Play lesson';
+ $('lessonPlayBtn').classList.toggle('active',lessonPlaying);
  requestAnimationFrame(()=>sizeVisualCanvas());
 }
 function renderReview(t){
  const incomplete=t.questions.map((q,i)=>({q,i})).filter(x=>!progress[key(t,x.q)]);
  const sectionNames=t.sections.slice(0,5).map(s=>s.title);
  $('reviewChecklist').innerHTML=sectionNames.map(s=>'<li>Explain “'+esc(s)+'” aloud in two minutes.</li>').join('')+'<li>Draw the complete architecture from memory.</li><li>Name one scaling trade-off, one failure mode, and one measurement signal.</li>';
- $('reviewQueue').innerHTML=incomplete.length?incomplete.slice(0,8).map(x=>'<div class="lx-queue-item"><span>'+esc(x.q.question)+'</span><button data-question="'+x.i+'">Practice →</button></div>').join(''):'<p>All questions in this topic are complete. Use spaced repetition tomorrow.</p>';
+ $('reviewQueue').innerHTML=incomplete.length?incomplete.slice(0,8).map(x=>'<div class="lx-queue-item"><span>'+esc(x.q.question)+'</span><button data-question="'+x.i+'">Practice →</button></div>').join(''):'<p>All questions in this topic are complete. Use spaced repetition to keep recall fresh.</p>';
  $('reviewQueue').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.mode='practice';state.question=+b.dataset.question;state.revealed=false;renderAll()});
+ const now=Date.now(),topicRefs=t.questions.map((q,i)=>({q,i,entry:reviewEntry(t,q)})).filter(x=>x.entry);
+ const due=topicRefs.filter(x=>x.entry.due<=now).sort((a,b)=>a.entry.due-b.entry.due);
+ const upcoming=topicRefs.filter(x=>x.entry.due>now).sort((a,b)=>a.entry.due-b.entry.due);
+ $('dueReviewList').innerHTML=due.length?due.slice(0,7).map(x=>'<div class="lx-queue-item due"><span>'+esc(x.q.question)+'</span><button data-question="'+x.i+'">Recall now →</button></div>').join(''):upcoming.length?'<p>Next recall: “'+esc(upcoming[0].q.question)+'” '+formatDue(upcoming[0].entry.due)+'.</p>':'<p>No recall scheduled in this topic yet. Reveal an answer in practice mode and rate your recall confidence.</p>';
+ $('dueReviewList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.mode='practice';state.question=+b.dataset.question;state.revealed=false;renderAll()});
  const refs=[];const seen=new Set();for(const r of t.references||[]){if(r.url&&!seen.has(r.url)){seen.add(r.url);refs.push(r)}}
  $('topicReferences').innerHTML=refs.slice(0,14).map(r=>'<a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>').join('');
 }
@@ -291,7 +421,7 @@ function renderAll(updateHash=true){
 }
 function toggleReveal(){state.revealed=!state.revealed;renderAll()}
 function markQuestion(){const t=topics[state.topic],q=t.questions[state.question],k=key(t,q);progress[k]=!progress[k];if(!progress[k])delete progress[k];saveProgress();renderAll()}
-function moveQuestion(d){const t=topics[state.topic];state.question=(state.question+d+t.questions.length)%t.questions.length;state.revealed=false;renderAll()}
+function moveQuestion(d){const t=topics[state.topic];state.question=(state.question+d+t.questions.length)%t.questions.length;state.revealed=false;stopMock();renderAll()}
 function moveSection(d){const t=topics[state.topic];state.section=(state.section+d+t.sections.length)%t.sections.length;renderAll()}
 function continueTopic(){const learning=topics.findIndex(t=>effectiveStatus(t)==='learning'&&counts(t).done<counts(t).total);if(learning>=0)return learning;const incomplete=topics.findIndex(t=>counts(t).done<counts(t).total);return incomplete>=0?incomplete:0}
 function applyRailCollapsed(){document.querySelector('.lx-app').classList.toggle('rail-collapsed',railCollapsed);$('railToggle').classList.toggle('active',!railCollapsed);$('railToggle').title=railCollapsed?'Expand sidebar':'Collapse sidebar'}
@@ -300,10 +430,10 @@ $('homeBtn').onclick=()=>{state.view='home';renderAll()};$('backBtn').onclick=()
 $('continueBtn').onclick=()=>openTopic(continueTopic(),'learn');$('startBtn').onclick=()=>openTopic(continueTopic(),'learn');
 $('globalSearch').oninput=e=>{state.search=e.target.value.trim();if(state.view!=='home')renderRail();else renderAll(false)};
 $('railToggle').onclick=()=>{railCollapsed=!railCollapsed;localStorage.setItem(railKey,railCollapsed?'1':'0');applyRailCollapsed()};
-$('themeToggle').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};
+const themeKey='jinterview-theme-v1';const requestedTheme=new URLSearchParams(location.search).get('theme');document.documentElement.dataset.theme=(requestedTheme==='light'||requestedTheme==='dark')?requestedTheme:(localStorage.getItem(themeKey)||'dark');$('themeToggle').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';localStorage.setItem(themeKey,h.dataset.theme)};
 $('topicStatusBtn').onclick=()=>{const t=topics[state.topic],st=effectiveStatus(t);topicStatus[t.id]=st==='learning'?'done':st==='done'?'':'learning';if(!topicStatus[t.id])delete topicStatus[t.id];saveStatus();renderAll()};
-$('revealBtn').onclick=toggleReveal;$('coverReveal').onclick=toggleReveal;$('visualFocusBtn').onclick=()=>{state.mode='visual';renderAll()};$('markBtn').onclick=markQuestion;$('nextQuestion').onclick=()=>moveQuestion(1);$('prevQuestion').onclick=()=>moveQuestion(-1);
-document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='/'){e.preventDefault();$('globalSearch').focus();return}if(e.key==='Escape'&&state.view==='roadmap'){state.view='home';renderAll();return}if(state.view!=='topic')return;if(e.key==='Escape'){state.view='home';renderAll();return}if(e.key==='ArrowRight'){state.mode==='practice'?moveQuestion(1):state.mode==='learn'?moveSection(1):null}if(e.key==='ArrowLeft'){state.mode==='practice'?moveQuestion(-1):state.mode==='learn'?moveSection(-1):null}if(e.key.toLowerCase()==='r'&&state.mode==='practice')toggleReveal();if(e.key.toLowerCase()==='d'&&state.mode==='practice')markQuestion();const modeIndex=parseInt(e.key,10)-1;if(modeIndex>=0&&modeIndex<modes.length){state.mode=modes[modeIndex];renderAll()}});
+$('revealBtn').onclick=toggleReveal;$('coverReveal').onclick=toggleReveal;$('visualFocusBtn').onclick=()=>{state.mode='visual';renderAll()};$('markBtn').onclick=markQuestion;$('mockBtn').onclick=()=>{if(mockDeadline)stopMock();else startMock();updateMockButton()};$('nextQuestion').onclick=()=>moveQuestion(1);$('prevQuestion').onclick=()=>moveQuestion(-1);$('lessonPrevBtn').onclick=()=>moveLessonStep(-1);$('lessonNextBtn').onclick=()=>moveLessonStep(1);$('lessonPlayBtn').onclick=toggleLessonPlayback;
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='/'){e.preventDefault();$('globalSearch').focus();return}if(e.key==='Escape'&&state.view==='roadmap'){state.view='home';renderAll();return}if(state.view!=='topic')return;if(e.key==='Escape'){state.view='home';renderAll();return}if(e.key==='ArrowRight'){state.mode==='practice'?moveQuestion(1):state.mode==='learn'?moveSection(1):state.mode==='visual'?moveLessonStep(1):null}if(e.key==='ArrowLeft'){state.mode==='practice'?moveQuestion(-1):state.mode==='learn'?moveSection(-1):state.mode==='visual'?moveLessonStep(-1):null}if(e.key===' '&&state.mode==='visual'){e.preventDefault();toggleLessonPlayback()}if(e.key.toLowerCase()==='r'&&state.mode==='practice')toggleReveal();if(e.key.toLowerCase()==='d'&&state.mode==='practice')markQuestion();const modeIndex=parseInt(e.key,10)-1;if(modeIndex>=0&&modeIndex<modes.length){state.mode=modes[modeIndex];renderAll()}});
 window.addEventListener('hashchange',()=>{parseHash();renderAll(false)});
 applyRailCollapsed();wireVisualPan();setPanMode(true);parseHash();renderAll(false);syncHash();
 })();

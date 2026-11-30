@@ -1,16 +1,16 @@
-# Interview Lab: Senior Backend, System Design, and AI Engineering
+# JInterview Lab: Senior Backend, System Design, and AI Engineering
 
-An interview-ready study platform for senior Java/backend engineers expanding into distributed systems, system design, blockchain, Kotlin, modern AI engineering, and evidence-backed company-specific food-delivery interview preparation.
+JInterview Lab is a guided interview rehearsal platform for senior Java/backend engineers expanding into distributed systems, system design, blockchain, Kotlin, modern AI engineering, and evidence-backed company-specific food-delivery interview preparation.
 
 The repository now has three layers:
 
 1. **Canonical Markdown** — detailed, GitHub-readable study notes.
 2. **Interview question banks** — concise answer previews backed by authoritative references.
-3. **Interactive study apps and Archify diagrams** — step-through rehearsal and visual architecture learning.
+3. **Interactive study apps, guided visual lessons, and Archify diagrams** — step-through rehearsal, visual architecture learning, local spaced repetition, and optional pre-rendered motion recaps.
 
 ## Quick Start
 
-No package installation is required.
+No package installation is required to run the learning apps.
 
 ```bash
 python3 -m http.server 8765
@@ -22,7 +22,7 @@ Open:
 - System Design Lab: <http://127.0.0.1:8765/app/system-design.html>
 - Repository root redirect: <http://127.0.0.1:8765/>
 
-The apps are dependency-free static HTML/CSS/JavaScript. Progress is stored in browser `localStorage`.
+The deployed apps are dependency-free static HTML/CSS/JavaScript. Progress and spaced-repetition state are stored in browser `localStorage`. The optional Remotion pilot in `video/` is an isolated authoring workspace and is not required at runtime.
 
 ### Hosted version
 
@@ -44,16 +44,22 @@ The site is a project page, so internal links intentionally use relative paths t
 - roadmap states (`start`, `learning`, `done`) with local progress
 - 281 interview questions
 - four study modes per topic: **Content**, **Q&A practice**, **Visual model**, and **Review**
+- portrait-derived JInterview Lab brand, favicon, app icons, manifest, and local editorial typography
+- orientation cards for continuation, due recall, visual lessons, and System Design Lab
 - hidden/revealable core answers
 - concise answer-depth frames with a senior nuance, production measurement close, and canonical deep-dive links
+- local spaced repetition with `again`, `hard`, `good`, and `easy` confidence ratings
+- two-minute mock rehearsal timer for interview-style answer attempts
 - authoritative reference links
 - deep-dive sections parsed from canonical Markdown
 - searchable roadmap and lesson navigation
 - hash-based deep links such as `#/java-fundamentals/practice`
 - keyboard navigation (`←`, `→`, `R`, `D`, `1`-`4`)
-- question-synchronized Archify diagrams with focused architectural components
+- guided Visual Lessons with conclusion-first thesis, numbered steps, trade-offs, failure modes, production checks, and canonical links
+- question/step-synchronized Archify diagrams with focused architectural components
 - mouse-grab panning, zoom controls, reset, and a native-interaction toggle for visual models
-- dark exchange-style visual system with a light-theme alternative
+- a complete food-delivery marketplace Visual Lesson pilot plus an optional 12-second Remotion-rendered motion recap
+- persistent dark/light themes using solid, crisp editorial surfaces rather than frosted-glass panels
 
 ### System Design Lab
 
@@ -131,12 +137,13 @@ Validated standalone interactive diagrams live in [diagrams/](./diagrams/). Majo
 
 ## How to Study
 
-1. **Start with the visual model** — open the Archify diagram and understand the major boundaries.
-2. **Practice the question bank aloud** — reveal the answer only after attempting your own.
-3. **Add one production nuance** — senior answers mention trade-offs, failure modes, measurement, and rollback.
-4. **Use deep-dive sections selectively** — correct weak spots rather than rereading everything.
-5. **Draw system designs from memory** — use the Excalidraw whiteboard inside the System Design Lab, then compare with the scenario-specific Archify model.
-6. **Finish with measurement** — metrics, tests, evaluation, rollout, and operational controls.
+1. **Orient** — use the home cards and guided roadmap to choose the next dependency-ordered step.
+2. **Learn selectively** — use canonical deep-dive sections to correct weak spots rather than rereading everything.
+3. **Recall aloud** — attempt the answer before revealing it; use the two-minute mock timer when rehearsing interview delivery.
+4. **Visualize** — move through the guided Visual Lesson steps and explain why each architectural boundary exists.
+5. **Rate recall honestly** — `again`, `hard`, `good`, or `easy` schedules the next local spaced-repetition review.
+6. **Draw system designs from memory** — use the Excalidraw whiteboard inside the System Design Lab, then compare with the scenario-specific Archify model.
+7. **Finish with measurement** — metrics, tests, evaluation, rollout, and operational evidence.
 
 ## Maintenance
 
@@ -154,10 +161,24 @@ Validate internal links, generated data, diagrams, and required assets:
 
 ```bash
 python3 tools/validate_study_platform.py
+python3 tools/smoke_static_app.py
 node --check app/assets/study.js
 node --check app/assets/design.js
 node --check app/assets/excalidraw-loader.js
 ```
+
+
+## Optional Remotion Video Pilot
+
+The `video/` directory contains an isolated Remotion authoring workspace used to render the branded food-delivery motion recap. It is not part of the deployed app runtime. To inspect or regenerate it:
+
+```bash
+npm install --prefix video
+cd video
+npx remotion render src/index.js FoodDeliveryVisualLesson output/food-delivery-visual-lesson.mp4 --codec=h264 --crf=23
+```
+
+The committed app uses the static output in `app/assets/media/` through a normal `<video>` element. Remotion is source-available rather than OSI open source; re-check licensing before broader organizational use.
 
 ## Content Principles
 
