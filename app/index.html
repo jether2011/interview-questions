@@ -11,6 +11,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/brand/jinterview-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/app.css">
   <link rel="stylesheet" href="assets/redesign.css">
 </head>
@@ -75,7 +77,7 @@
                 <button id="zoomOutBtn" class="lx-icon" title="Zoom out">−</button><span id="zoomLabel" class="lx-zoom-label">120%</span><button id="zoomInBtn" class="lx-icon" title="Zoom in">+</button><button id="zoomResetBtn" class="lx-secondary">Reset</button>
                 <span class="lx-visual-hint">Use ←/→ for steps; drag the canvas or turn pan off to inspect details.</span>
               </div>
-              <div id="visualViewport" class="lx-visual-viewport"><div id="visualCanvas" class="lx-visual-canvas"><iframe id="diagramFrame" class="lx-diagram" title="Interactive architecture diagram"></iframe><div id="panOverlay" class="lx-pan-overlay" aria-hidden="true"></div></div></div>
+              <div id="visualViewport" class="lx-visual-viewport"><div id="visualCanvas" class="lx-visual-canvas"><iframe id="diagramFrame" class="lx-diagram" title="Interactive architecture diagram" loading="lazy"></iframe><div id="panOverlay" class="lx-pan-overlay" aria-hidden="true"></div></div></div>
             </div>
           </div>
           <div class="lx-visual-detail-grid">
@@ -83,6 +85,7 @@
             <article><span class="lx-depth-label">Interview prompt</span><p id="visualInterviewPrompt"></p><span class="lx-depth-label">Senior nuance</span><p id="visualSeniorNuance"></p></article>
             <article><span class="lx-depth-label">Production check</span><p id="visualProductionCheck"></p></article>
           </div>
+          <article id="visualMediaPanel" class="lx-visual-media" hidden><div><span class="lx-depth-label">Motion recap</span><h3>Watch the architecture thesis in motion</h3><p id="visualMediaCaption"></p></div><video id="visualMedia" controls preload="metadata" playsinline></video></article>
           <div class="lx-visual-analysis-grid">
             <article><span class="lx-depth-label">Trade-off table</span><div id="visualTradeoffs"></div></article>
             <article><span class="lx-depth-label">Failure modes</span><ul id="visualFailures"></ul></article>

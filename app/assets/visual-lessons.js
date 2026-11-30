@@ -3,7 +3,8 @@ window.VISUAL_LESSONS={
   "food-delivery-system-design":{
     thesis:"A food-delivery marketplace is not one synchronous order workflow. It is a three-sided system that separates customer-facing order correctness from asynchronous restaurant acceptance, payment settlement, dispatch optimization, courier tracking, and notification fan-out.",
     appliesTo:["three-sided marketplaces","geo discovery","order state machines","event-driven dispatch","real-time tracking","payments and refunds"],
-    canonicalSections:["Domain Model and Order State Machine","End-to-End Ordering Architecture","Restaurant Search, Home Feed, and Availability","Dispatch, Courier Assignment, and ETA","Real-Time Tracking and Notifications","Payments, Refunds, and Financial Consistency","Reliability, Scale, Observability, and Experimentation"],
+    media:{src:"assets/media/food-delivery-visual-lesson.mp4",poster:"assets/media/food-delivery-visual-lesson-poster.jpg",caption:"A 12-second branded motion recap generated with the isolated Remotion pilot. Use it after the interactive step-through, not as a substitute for active recall."},
+    canonicalSections:["Domain Model and Order State Machine","End-to-End Ordering Architecture","Restaurant Search, Home Feed, and Availability","Dispatch, Courier Assignment, and ETA","Real-Time Tracking and Notifications","Payments, Payouts, Refunds, and Idempotency","Scaling, Reliability, and Observability"],
     steps:[
       {
         id:"marketplace-boundary",

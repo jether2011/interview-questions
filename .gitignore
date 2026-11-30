@@ -3,3 +3,9 @@ diagrams/*.browser-check.json
 diagrams/*.delivery.json
 diagrams/*.finalize.json
 diagrams/*.finalize-summary.json
+video/node_modules/
+video/output/
+.cache/
+.remotion/
+video/.cache/
+video/.remotion/
