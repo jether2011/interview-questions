@@ -34,7 +34,7 @@
     },
     {
       "id": "api",
-      "type": "database",
+      "type": "backend",
       "label": "Redirect API",
       "sublabel": "stateless",
       "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."

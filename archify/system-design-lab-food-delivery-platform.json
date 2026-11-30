@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Food Delivery Marketplace",
+    "output": "diagrams/system-design-lab-food-delivery-platform.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "customer",
+      "type": "external",
+      "label": "Customer",
+      "sublabel": "browses + orders",
+      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+    },
+    {
+      "id": "restaurant",
+      "type": "external",
+      "label": "Restaurant",
+      "sublabel": "accepts + prepares",
+      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+    },
+    {
+      "id": "courier",
+      "type": "external",
+      "label": "Courier",
+      "sublabel": "moves + delivers",
+      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "API Gateway",
+      "sublabel": "auth + routing",
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+    },
+    {
+      "id": "catalog",
+      "type": "backend",
+      "label": "Catalog Service",
+      "sublabel": "menus + availability",
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+    },
+    {
+      "id": "searchidx",
+      "type": "database",
+      "label": "Search Index",
+      "sublabel": "geo + lexical + vector",
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+    },
+    {
+      "id": "geoindex",
+      "type": "database",
+      "label": "Geo Index",
+      "sublabel": "H3/cells + distance",
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+    },
+    {
+      "id": "orderapi",
+      "type": "backend",
+      "label": "Order Service",
+      "sublabel": "state machine owner",
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+    },
+    {
+      "id": "orderdb",
+      "type": "database",
+      "label": "Order DB",
+      "sublabel": "canonical order state",
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+    },
+    {
+      "id": "payment",
+      "type": "external",
+      "label": "Payment Service",
+      "sublabel": "authorize/capture/refund",
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+    },
+    {
+      "id": "ledger",
+      "type": "cloud",
+      "label": "Payment Ledger",
+      "sublabel": "auditable money facts",
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+    },
+    {
+      "id": "bus",
+      "type": "messagebus",
+      "label": "Event Bus",
+      "sublabel": "order/payment events",
+      "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly."
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Read Projections",
+      "sublabel": "status + history + cache",
+      "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly."
+    },
+    {
+      "id": "dispatch",
+      "type": "backend",
+      "label": "Dispatch Engine",
+      "sublabel": "match + batch + optimize",
+      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+    },
+    {
+      "id": "eta",
+      "type": "backend",
+      "label": "ETA Service",
+      "sublabel": "prep + travel prediction",
+      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+    },
+    {
+      "id": "tracking",
+      "type": "backend",
+      "label": "Tracking Service",
+      "sublabel": "live courier positions",
+      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+    },
+    {
+      "id": "notify",
+      "type": "backend",
+      "label": "Notification Service",
+      "sublabel": "push/SMS/email updates",
+      "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures."
+    },
+    {
+      "id": "observability",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "SLOs + funnel + lag",
+      "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures."
+    }
+  ],
+  "connections": [
+    {
+      "from": "customer",
+      "to": "gateway",
+      "label": "browse / checkout"
+    },
+    {
+      "from": "restaurant",
+      "to": "gateway",
+      "label": "accept / status"
+    },
+    {
+      "from": "courier",
+      "to": "gateway",
+      "label": "assignments / location"
+    },
+    {
+      "from": "gateway",
+      "to": "catalog",
+      "label": "discovery reads"
+    },
+    {
+      "from": "catalog",
+      "to": "searchidx",
+      "label": "index menus"
+    },
+    {
+      "from": "catalog",
+      "to": "geoindex",
+      "label": "availability by area"
+    },
+    {
+      "from": "gateway",
+      "to": "orderapi",
+      "label": "create order"
+    },
+    {
+      "from": "orderapi",
+      "to": "orderdb",
+      "label": "commit transitions"
+    },
+    {
+      "from": "orderapi",
+      "to": "payment",
+      "label": "authorize/capture"
+    },
+    {
+      "from": "payment",
+      "to": "ledger",
+      "label": "money events",
+      "variant": "dashed"
+    },
+    {
+      "from": "orderapi",
+      "to": "bus",
+      "label": "publish committed events",
+      "variant": "dashed"
+    },
+    {
+      "from": "payment",
+      "to": "bus",
+      "label": "payment facts"
+    },
+    {
+      "from": "bus",
+      "to": "cache",
+      "label": "project read models"
+    },
+    {
+      "from": "bus",
+      "to": "restaurant",
+      "label": "order ticket events",
+      "variant": "dashed"
+    },
+    {
+      "from": "restaurant",
+      "to": "bus",
+      "label": "accept/preparing facts"
+    },
+    {
+      "from": "bus",
+      "to": "dispatch",
+      "label": "eligible orders"
+    },
+    {
+      "from": "geoindex",
+      "to": "dispatch",
+      "label": "nearby courier candidates"
+    },
+    {
+      "from": "dispatch",
+      "to": "eta",
+      "label": "timing predictions"
+    },
+    {
+      "from": "courier",
+      "to": "tracking",
+      "label": "location stream"
+    },
+    {
+      "from": "tracking",
+      "to": "geoindex",
+      "label": "latest positions"
+    },
+    {
+      "from": "bus",
+      "to": "notify",
+      "label": "status updates"
+    },
+    {
+      "from": "notify",
+      "to": "customer",
+      "label": "push + fallback"
+    },
+    {
+      "from": "orderapi",
+      "to": "observability",
+      "label": "RED + order funnel"
+    },
+    {
+      "from": "dispatch",
+      "to": "observability",
+      "label": "solver latency + backlog"
+    },
+    {
+      "from": "bus",
+      "to": "observability",
+      "label": "consumer lag"
+    }
+  ]
+}

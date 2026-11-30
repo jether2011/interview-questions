@@ -20,7 +20,7 @@
     },
     {
       "id": "proxy",
-      "type": "database",
+      "type": "backend",
       "label": "DB Proxy",
       "sublabel": "routing",
       "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."

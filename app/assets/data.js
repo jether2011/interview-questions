@@ -10,6 +10,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/java-fundamentals-runtime.html",
       "questions": [
         {
+          "category": "General",
           "question": "What are the four pillars of OOP?",
           "answer": "Encapsulation hides state behind controlled access, inheritance reuses behavior through an is-a relationship, polymorphism lets one interface have multiple implementations, and abstraction exposes essential behavior while hiding detail.",
           "references": [
@@ -21,6 +22,7 @@ window.STUDY_DATA = {
           "focus": "javac"
         },
         {
+          "category": "General",
           "question": "Abstract class vs interface?",
           "answer": "Use an abstract class when closely related types share state or implementation; use an interface for a capability contract that unrelated types can implement. Java interfaces can have default and static methods, but they do not represent object state in the same way.",
           "references": [
@@ -32,6 +34,7 @@ window.STUDY_DATA = {
           "focus": "bytecode"
         },
         {
+          "category": "General",
           "question": "How does HashMap work internally?",
           "answer": "HashMap hashes the key, selects a bucket, and resolves collisions with linked nodes that can treeify when buckets become large. Capacity, load factor, hash quality, and resizing drive performance.",
           "references": [
@@ -43,6 +46,7 @@ window.STUDY_DATA = {
           "focus": "javac"
         },
         {
+          "category": "General",
           "question": "Why override equals and hashCode together?",
           "answer": "Equal objects must produce equal hash codes or hash-based collections will look in the wrong bucket and fail to find logically equal keys. The reverse is not required: equal hash codes do not imply equality.",
           "references": [
@@ -54,6 +58,7 @@ window.STUDY_DATA = {
           "focus": "src"
         },
         {
+          "category": "General",
           "question": "Checked vs unchecked exceptions?",
           "answer": "Checked exceptions are recoverable conditions enforced by the compiler, while unchecked exceptions usually indicate programming errors or runtime failures. Modern Java design favors using checked exceptions sparingly for genuinely recoverable external conditions.",
           "references": [
@@ -65,6 +70,7 @@ window.STUDY_DATA = {
           "focus": "src"
         },
         {
+          "category": "General",
           "question": "How does polymorphism work in Java?",
           "answer": "The compiler validates the method against the reference type, while the JVM dispatches instance methods dynamically based on the runtime object type. Overloading is compile-time selection; overriding is runtime dispatch.",
           "references": [
@@ -76,6 +82,7 @@ window.STUDY_DATA = {
           "focus": "jvm"
         },
         {
+          "category": "General",
           "question": "Why does Java avoid multiple class inheritance?",
           "answer": "It avoids the diamond ambiguity where two parent classes provide conflicting implementations. Interfaces can be multiple-inherited because Java defines explicit conflict-resolution rules for default methods.",
           "references": [
@@ -87,6 +94,7 @@ window.STUDY_DATA = {
           "focus": "src"
         },
         {
+          "category": "General",
           "question": "map vs flatMap in streams?",
           "answer": "map transforms each element one-to-one; flatMap transforms each element into a stream and flattens those streams into one. Use flatMap for nested or optional-like structures.",
           "references": [
@@ -319,6 +327,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/java-concurrency-model.html",
       "questions": [
         {
+          "category": "General",
           "question": "What happens when threads contend for a lock?",
           "answer": "Threads that cannot acquire the monitor or lock block or park, creating context switches and reduced parallelism. As contention grows, throughput can fall even when CPU is underutilized.",
           "references": [
@@ -330,6 +339,7 @@ window.STUDY_DATA = {
           "focus": "threads"
         },
         {
+          "category": "General",
           "question": "synchronized vs ReentrantLock?",
           "answer": "synchronized is simpler and JVM-managed; ReentrantLock adds explicit lock/unlock, tryLock, timed waits, fairness options, and multiple conditions. Prefer synchronized unless the extra control is required.",
           "references": [
@@ -341,6 +351,7 @@ window.STUDY_DATA = {
           "focus": "scheduler"
         },
         {
+          "category": "General",
           "question": "What does volatile guarantee?",
           "answer": "volatile guarantees visibility and ordering around the volatile variable, but not atomicity for compound operations such as increment. Use atomics or locks for read-modify-write sequences.",
           "references": [
@@ -352,6 +363,7 @@ window.STUDY_DATA = {
           "focus": "locks"
         },
         {
+          "category": "General",
           "question": "What is the Java Memory Model?",
           "answer": "It defines when actions in one thread become visible and ordered relative to actions in another through happens-before relationships. Without correct synchronization, threads can observe stale or partially ordered state.",
           "references": [
@@ -363,6 +375,7 @@ window.STUDY_DATA = {
           "focus": "threads"
         },
         {
+          "category": "General",
           "question": "CountDownLatch vs CyclicBarrier?",
           "answer": "CountDownLatch is a one-shot wait for N events; CyclicBarrier lets a fixed group of threads wait for each other at a reusable synchronization point.",
           "references": [
@@ -374,6 +387,7 @@ window.STUDY_DATA = {
           "focus": "threads"
         },
         {
+          "category": "General",
           "question": "How do you prevent deadlock?",
           "answer": "Establish a global lock ordering, keep critical sections small, avoid calling alien code while holding locks, use timeouts, and detect cycles in diagnostics. The most reliable strategy is prevention by ordering.",
           "references": [
@@ -385,6 +399,7 @@ window.STUDY_DATA = {
           "focus": "locks"
         },
         {
+          "category": "General",
           "question": "How do virtual threads change server design?",
           "answer": "Virtual threads make blocking-style code cheap enough for high concurrency because the JVM schedules many virtual threads over fewer carrier threads. They do not remove the need for backpressure, pool sizing, or correct synchronization.",
           "references": [
@@ -396,6 +411,7 @@ window.STUDY_DATA = {
           "focus": "scheduler"
         },
         {
+          "category": "General",
           "question": "How handle 10k RPS in Java?",
           "answer": "First measure the bottleneck. Typical answers combine horizontal scaling, connection/thread-pool tuning, nonblocking IO or virtual threads, caching, async work, backpressure, and database capacity planning.",
           "references": [
@@ -604,6 +620,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/kotlin-coroutines-flow.html",
       "questions": [
         {
+          "category": "General",
           "question": "How does Kotlin null safety work?",
           "answer": "Nullable and non-nullable types are distinct, forcing explicit handling at compile time. Safe calls, the Elvis operator, smart casts, and not-null assertions express different safety trade-offs.",
           "references": [
@@ -615,6 +632,7 @@ window.STUDY_DATA = {
           "focus": "builder"
         },
         {
+          "category": "General",
           "question": "val vs var?",
           "answer": "val is a read-only reference while var is mutable. val does not make the referenced object immutable; it only prevents reassignment of the variable.",
           "references": [
@@ -626,6 +644,7 @@ window.STUDY_DATA = {
           "focus": "builder"
         },
         {
+          "category": "General",
           "question": "data class vs regular class?",
           "answer": "Data classes generate equals, hashCode, toString, copy, and component functions for data-centric modeling. They are not automatically immutable unless properties are vals and contained data is immutable.",
           "references": [
@@ -637,6 +656,7 @@ window.STUDY_DATA = {
           "focus": "builder"
         },
         {
+          "category": "General",
           "question": "sealed class vs enum?",
           "answer": "Enums enumerate constant instances; sealed classes represent a closed hierarchy where subclasses can carry different state. Exhaustive when expressions work with both.",
           "references": [
@@ -648,6 +668,7 @@ window.STUDY_DATA = {
           "focus": "builder"
         },
         {
+          "category": "General",
           "question": "What problem do coroutines solve?",
           "answer": "Coroutines write asynchronous work in sequential style without tying each operation to a platform thread. Structured concurrency scopes cancellation, error propagation, and lifecycle.",
           "references": [
@@ -659,6 +680,7 @@ window.STUDY_DATA = {
           "focus": "scope"
         },
         {
+          "category": "General",
           "question": "launch vs async?",
           "answer": "launch starts a fire-and-forget Job, while async starts work that produces a Deferred result through await. Unawaited async failures can be lost or surface later depending on scope.",
           "references": [
@@ -670,6 +692,7 @@ window.STUDY_DATA = {
           "focus": "builder"
         },
         {
+          "category": "General",
           "question": "What is structured concurrency?",
           "answer": "Child coroutines are bound to a parent scope: cancellation propagates, failures are supervised according to scope semantics, and the scope completes only when children complete.",
           "references": [
@@ -681,6 +704,7 @@ window.STUDY_DATA = {
           "focus": "scope"
         },
         {
+          "category": "General",
           "question": "Flow vs suspend function?",
           "answer": "A suspend function returns one result; Flow emits multiple values over time with cold-stream semantics and operators. Use Flow for streams and suspend functions for one-shot async operations.",
           "references": [
@@ -881,6 +905,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/spring-boot-request-flow.html",
       "questions": [
         {
+          "category": "General",
           "question": "What problem does Spring Boot solve?",
           "answer": "It removes repetitive Spring setup through starters, auto-configuration, embedded servers, externalized configuration, and production-ready actuator endpoints. It accelerates service creation without hiding the need to understand Spring.",
           "references": [
@@ -892,6 +917,7 @@ window.STUDY_DATA = {
           "focus": "service"
         },
         {
+          "category": "General",
           "question": "How does @Autowired resolution work?",
           "answer": "Spring resolves dependencies by type, applies qualifiers, primary/default candidates, and then fails or leaves optional dependencies unresolved. Constructor injection is preferred because dependencies are explicit, immutable, and testable.",
           "references": [
@@ -903,6 +929,7 @@ window.STUDY_DATA = {
           "focus": "service"
         },
         {
+          "category": "General",
           "question": "Explain the Spring bean lifecycle.",
           "answer": "Spring instantiates the bean, injects dependencies, applies awareness interfaces and post-processors, runs initialization callbacks, uses the bean, and invokes destruction callbacks when the context closes.",
           "references": [
@@ -914,6 +941,7 @@ window.STUDY_DATA = {
           "focus": "service"
         },
         {
+          "category": "General",
           "question": "How does @Transactional work?",
           "answer": "Spring creates a proxy that starts or joins a transaction before the method and commits or rolls back afterward. Self-invocation bypasses the proxy, so internal calls do not create transactional behavior.",
           "references": [
@@ -925,6 +953,7 @@ window.STUDY_DATA = {
           "focus": "tx"
         },
         {
+          "category": "General",
           "question": "REQUIRED vs REQUIRES_NEW?",
           "answer": "REQUIRED joins an existing transaction or creates one if absent; REQUIRES_NEW suspends the current transaction and starts an independent one. The choice affects rollback boundaries and locking behavior.",
           "references": [
@@ -936,6 +965,7 @@ window.STUDY_DATA = {
           "focus": "tx"
         },
         {
+          "category": "General",
           "question": "What causes the JPA N+1 problem?",
           "answer": "Lazily loaded associations are fetched once per parent entity rather than in one join or batch. Use fetch joins, entity graphs, batch fetching, or DTO projections after measuring the actual query plan.",
           "references": [
@@ -947,6 +977,7 @@ window.STUDY_DATA = {
           "focus": "repo"
         },
         {
+          "category": "General",
           "question": "How does Spring Security authorize requests?",
           "answer": "A servlet filter chain authenticates the caller, builds a SecurityContext, and authorization rules decide whether each request or method is allowed. OAuth2 resource-server support validates bearer tokens such as JWTs.",
           "references": [
@@ -958,6 +989,7 @@ window.STUDY_DATA = {
           "focus": "filters"
         },
         {
+          "category": "General",
           "question": "What is Spring AOP used for?",
           "answer": "AOP centralizes cross-cutting behavior such as transactions, security, logging, and metrics behind proxy-based method interception. It is not a general replacement for object design or explicit business logic.",
           "references": [
@@ -1168,6 +1200,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/microservices-runtime.html",
       "questions": [
         {
+          "category": "General",
           "question": "When are microservices a good fit?",
           "answer": "They fit when independent scaling, deployment autonomy, organizational ownership, and fault isolation outweigh distributed-system complexity. Small or simple systems often start faster with a modular monolith.",
           "references": [
@@ -1179,6 +1212,7 @@ window.STUDY_DATA = {
           "focus": "svc_a"
         },
         {
+          "category": "General",
           "question": "Client-side vs server-side service discovery?",
           "answer": "Client-side discovery puts registry lookup and load balancing in the client; server-side discovery routes through a load balancer or platform that knows healthy instances. Kubernetes and cloud load balancers favor the server-side model.",
           "references": [
@@ -1194,6 +1228,7 @@ window.STUDY_DATA = {
           "focus": "discovery"
         },
         {
+          "category": "General",
           "question": "What belongs in an API gateway?",
           "answer": "Routing, authentication, rate limits, request/response transformation, protocol termination, and centralized observability. Avoid putting core business rules in the gateway because that creates a distributed monolith bottleneck.",
           "references": [
@@ -1205,6 +1240,7 @@ window.STUDY_DATA = {
           "focus": "gateway"
         },
         {
+          "category": "General",
           "question": "How does a circuit breaker work?",
           "answer": "It monitors failures and opens after a threshold, failing fast instead of repeatedly calling an unhealthy dependency. After a cooldown it allows trial requests and closes again if they succeed.",
           "references": [
@@ -1216,6 +1252,7 @@ window.STUDY_DATA = {
           "focus": "svc_a"
         },
         {
+          "category": "General",
           "question": "Retry vs timeout vs circuit breaker?",
           "answer": "Timeouts bound waiting, retries recover from transient failure, and circuit breakers prevent load amplification when failure persists. They must be configured together with budgets and idempotency.",
           "references": [
@@ -1227,6 +1264,7 @@ window.STUDY_DATA = {
           "focus": "svc_a"
         },
         {
+          "category": "General",
           "question": "What is the Saga pattern?",
           "answer": "A saga coordinates a multi-service transaction through a sequence of local transactions, with compensating actions when a step fails. Choreography uses events; orchestration uses a central coordinator.",
           "references": [
@@ -1238,6 +1276,7 @@ window.STUDY_DATA = {
           "focus": "svc_a"
         },
         {
+          "category": "General",
           "question": "Why database per service?",
           "answer": "It preserves service autonomy and independent evolution. The cost is that joins and transactions across services require API composition, sagas, events, or CQRS rather than shared database access.",
           "references": [
@@ -1249,6 +1288,7 @@ window.STUDY_DATA = {
           "focus": "svc_a"
         },
         {
+          "category": "General",
           "question": "What observability is required in microservices?",
           "answer": "Structured logs, metrics, distributed traces with correlation IDs, health checks, and service-level indicators. Without them, failures become impossible to localize across service boundaries.",
           "references": [
@@ -1463,6 +1503,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/distributed-consensus-flow.html",
       "questions": [
         {
+          "category": "General",
           "question": "Why are distributed systems hard?",
           "answer": "Networks are unreliable and latency is nonzero, nodes fail independently, clocks are imperfect, and state can diverge. Correct design must assume partial failure rather than treating remote calls like local calls.",
           "references": [
@@ -1474,6 +1515,7 @@ window.STUDY_DATA = {
           "focus": "state"
         },
         {
+          "category": "General",
           "question": "CP vs AP systems?",
           "answer": "CP systems prefer consistency and may reject operations during partitions; AP systems remain available and reconcile divergence later. The choice depends on business cost of stale or conflicting data.",
           "references": [
@@ -1485,6 +1527,7 @@ window.STUDY_DATA = {
           "focus": "log"
         },
         {
+          "category": "General",
           "question": "How does Raft achieve consensus?",
           "answer": "Raft elects a leader, replicates log entries to a majority, and commits entries only after quorum acknowledgment. Leader election and log matching preserve safety across failures.",
           "references": [
@@ -1496,6 +1539,7 @@ window.STUDY_DATA = {
           "focus": "leader"
         },
         {
+          "category": "General",
           "question": "Why is idempotency essential?",
           "answer": "Retries are inevitable in distributed systems, so operations must be safe to perform more than once. Idempotency keys and unique constraints convert uncertain retries into controlled duplicates.",
           "references": [
@@ -1507,6 +1551,7 @@ window.STUDY_DATA = {
           "focus": "protect"
         },
         {
+          "category": "General",
           "question": "At-most-once vs at-least-once vs exactly-once?",
           "answer": "At-most-once can lose messages, at-least-once can duplicate them, and exactly-once semantics require transactional coordination or careful deduplication within a bounded scope. In practice consumers still need idempotency.",
           "references": [
@@ -1518,6 +1563,7 @@ window.STUDY_DATA = {
           "focus": "leader"
         },
         {
+          "category": "General",
           "question": "What is the bulkhead pattern?",
           "answer": "It isolates resources such as thread pools, connections, queues, or tenants so one failing dependency or workload cannot consume everything. Bulkheads contain failure rather than preventing it.",
           "references": [
@@ -1529,6 +1575,7 @@ window.STUDY_DATA = {
           "focus": "protect"
         },
         {
+          "category": "General",
           "question": "Why not use wall-clock time for ordering?",
           "answer": "Clocks drift and can move backward, so timestamps do not create reliable causal ordering. Logical clocks, hybrid clocks, version vectors, or consensus-generated ordering are safer depending on the requirement.",
           "references": [
@@ -1540,6 +1587,7 @@ window.STUDY_DATA = {
           "focus": "log"
         },
         {
+          "category": "General",
           "question": "How prevent cascade failures?",
           "answer": "Use timeouts, bounded retries with jitter, circuit breakers, bulkheads, load shedding, queues, backpressure, and graceful degradation. Retry storms often amplify outages more than the original failure.",
           "references": [
@@ -1728,6 +1776,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/system-design-scaling-path.html",
       "questions": [
         {
+          "category": "General",
           "question": "How do you structure a system design interview answer?",
           "answer": "Clarify requirements, estimate scale, draw the high-level design, deep dive critical components, then analyze bottlenecks and trade-offs. Keep the design iterative and state assumptions explicitly.",
           "references": [
@@ -1739,6 +1788,7 @@ window.STUDY_DATA = {
           "focus": "api"
         },
         {
+          "category": "General",
           "question": "SLA vs SLO vs SLI?",
           "answer": "SLI is the measured indicator, SLO is the internal target, and SLA is the external customer commitment. Error budget is the allowed unreliability derived from the SLO.",
           "references": [
@@ -1750,6 +1800,7 @@ window.STUDY_DATA = {
           "focus": "api"
         },
         {
+          "category": "General",
           "question": "What does CAP really mean?",
           "answer": "During a network partition, a system must choose between consistency and availability. It is not a general pick-two slogan; behavior outside partitions is a separate latency/consistency trade-off captured by PACELC.",
           "references": [
@@ -1761,6 +1812,7 @@ window.STUDY_DATA = {
           "focus": "api"
         },
         {
+          "category": "General",
           "question": "Horizontal vs vertical scaling?",
           "answer": "Vertical scaling increases machine size and is simple but capped; horizontal scaling adds machines and requires statelessness, load balancing, shared external state, and failure handling.",
           "references": [
@@ -1773,6 +1825,7 @@ window.STUDY_DATA = {
           "focus": "lb"
         },
         {
+          "category": "General",
           "question": "Cache-aside vs write-through?",
           "answer": "Cache-aside loads into cache on a miss and can serve stale data; write-through updates cache and database synchronously, improving consistency at the cost of write latency.",
           "references": [
@@ -1785,6 +1838,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "Why use consistent hashing?",
           "answer": "It maps keys and nodes onto a hash ring so adding or removing a node redistributes only a small portion of keys instead of remapping nearly everything. Virtual nodes improve balance.",
           "references": [
@@ -1797,6 +1851,7 @@ window.STUDY_DATA = {
           "focus": "hash"
         },
         {
+          "category": "General",
           "question": "How design a URL shortener at scale?",
           "answer": "Use a unique key-generation strategy, fast key-value lookup, write persistence, cache hot redirects, asynchronous analytics, and capacity estimates. Discuss collisions, abuse, expiration, and read/write ratio.",
           "references": [
@@ -1809,6 +1864,7 @@ window.STUDY_DATA = {
           "focus": "api"
         },
         {
+          "category": "General",
           "question": "How implement distributed rate limiting?",
           "answer": "Keep shared atomic counters or tokens in Redis and use algorithms such as token bucket or sliding window. The limiter must fail closed or open deliberately and handle clock skew and burst policy.",
           "references": [
@@ -1821,6 +1877,7 @@ window.STUDY_DATA = {
           "focus": "algo"
         },
         {
+          "category": "General",
           "question": "How design a notification system at scale?",
           "answer": "Accept notification requests through an API, buffer work in priority queues, route by user preference and channel, render templates, isolate provider integrations in workers, use bounded retries and DLQs, and record delivery status.",
           "references": [
@@ -1833,6 +1890,7 @@ window.STUDY_DATA = {
           "focus": "router"
         },
         {
+          "category": "General",
           "question": "How design a chat system?",
           "answer": "Use persistent connections for realtime delivery, a durable ordered message store for canonical history, fan-out for online recipients, push notifications for offline users, approximate presence, partitioning by conversation or user, and explicit duplicate/ordering semantics.",
           "references": [
@@ -1849,6 +1907,7 @@ window.STUDY_DATA = {
           "focus": "msg"
         },
         {
+          "category": "General",
           "question": "How decompose request latency?",
           "answer": "Split the path into DNS, connection setup, edge, load balancer, application, cache, database, downstream calls, serialization, and client rendering. Use traces and latency SLIs to find the dominant and tail contributors.",
           "references": [
@@ -1861,6 +1920,7 @@ window.STUDY_DATA = {
           "focus": "trace"
         },
         {
+          "category": "General",
           "question": "L4 vs L7 load balancing?",
           "answer": "L4 balances connections using network-level information; L7 understands HTTP paths, headers, and cookies, enabling application-aware routing at the cost of more processing and complexity.",
           "references": [
@@ -1873,6 +1933,7 @@ window.STUDY_DATA = {
           "focus": "lb"
         },
         {
+          "category": "General",
           "question": "When use database replication and how handle failover?",
           "answer": "Use replicas for read scaling and availability, but make replication lag explicit. Failover requires health detection, fencing, promotion, client reconfiguration, split-brain prevention, and rehearsed recovery.",
           "references": [
@@ -1885,6 +1946,7 @@ window.STUDY_DATA = {
           "focus": "primary"
         },
         {
+          "category": "General",
           "question": "How choose a shard key?",
           "answer": "Choose a key that matches dominant queries, distributes load evenly, minimizes cross-shard transactions, and avoids hotspots. A bad shard key is expensive because re-sharding requires data movement and operational coordination.",
           "references": [
@@ -1897,6 +1959,7 @@ window.STUDY_DATA = {
           "focus": "router"
         },
         {
+          "category": "General",
           "question": "How generate unique IDs in distributed systems?",
           "answer": "Use UUIDs for decentralized uniqueness, database ranges for ordered allocation, or time-based IDs such as Snowflake when rough ordering and distributed generation matter. Address clock skew, collisions, predictability, and index locality.",
           "references": [
@@ -1913,6 +1976,7 @@ window.STUDY_DATA = {
           "focus": "ids"
         },
         {
+          "category": "General",
           "question": "How does consensus elect a leader safely?",
           "answer": "Nodes elect a leader for a term, the leader orders operations into a replicated log, and a quorum must acknowledge committed entries. Majority intersection and fencing prevent competing leaders from committing conflicting writes.",
           "references": [
@@ -1925,6 +1989,7 @@ window.STUDY_DATA = {
           "focus": "leader"
         },
         {
+          "category": "General",
           "question": "At-least-once vs exactly-once delivery?",
           "answer": "At-least-once can duplicate deliveries, so consumers need idempotency or deduplication. Exactly-once effects require transactional coordination or carefully scoped stream processing semantics; the channel alone rarely makes business effects exactly once.",
           "references": [
@@ -1937,6 +2002,7 @@ window.STUDY_DATA = {
           "focus": "queue"
         },
         {
+          "category": "General",
           "question": "WebSockets vs SSE vs polling?",
           "answer": "WebSockets are bidirectional persistent connections, SSE is efficient server-to-client streaming over HTTP, and polling is simpler but adds latency and load. Choose based on interaction direction, infrastructure support, scale, and reconnect semantics.",
           "references": [
@@ -1953,6 +2019,7 @@ window.STUDY_DATA = {
           "focus": "gw1"
         },
         {
+          "category": "General",
           "question": "How design a news feed?",
           "answer": "Persist posts canonically, use fan-out-on-write for normal authors, pull high-fan-out celebrity posts at read time, cache timeline candidates, apply ranking and privacy filters, paginate with cursors, and measure freshness.",
           "references": [
@@ -1965,6 +2032,7 @@ window.STUDY_DATA = {
           "focus": "fanout"
         },
         {
+          "category": "General",
           "question": "How define actionable observability?",
           "answer": "Start with user symptoms and SLIs, use metrics for aggregates, logs for events, traces for causal paths, and alert on SLO burn rather than noise. Incidents should produce instrumentation and system improvements.",
           "references": [
@@ -2209,14 +2277,14 @@ window.STUDY_DATA = {
               "label": "API A",
               "sublabel": "stateless",
               "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "api2",
               "label": "API B",
               "sublabel": "stateless",
               "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "cache",
@@ -2454,7 +2522,7 @@ window.STUDY_DATA = {
               "label": "Redirect API",
               "sublabel": "stateless",
               "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "cache",
@@ -2531,7 +2599,7 @@ window.STUDY_DATA = {
               "label": "Limiter Logic",
               "sublabel": "bucket / window",
               "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "redis",
@@ -2706,7 +2774,7 @@ window.STUDY_DATA = {
               "label": "Presence Service",
               "sublabel": "online state",
               "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "push",
@@ -2846,7 +2914,7 @@ window.STUDY_DATA = {
               "label": "Instance Pool",
               "sublabel": "stateless services",
               "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "a",
@@ -2909,7 +2977,7 @@ window.STUDY_DATA = {
               "label": "DB Proxy",
               "sublabel": "routing",
               "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "primary",
@@ -2993,7 +3061,7 @@ window.STUDY_DATA = {
               "label": "Range Allocator",
               "sublabel": "DB sequences",
               "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "snow",
@@ -3224,7 +3292,7 @@ window.STUDY_DATA = {
               "label": "App Service",
               "sublabel": "state changes",
               "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "bus",
@@ -3245,7 +3313,7 @@ window.STUDY_DATA = {
               "label": "Presence",
               "sublabel": "ephemeral online state",
               "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "push",
@@ -3371,7 +3439,7 @@ window.STUDY_DATA = {
               "label": "Services",
               "sublabel": "spans + logs",
               "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "db",
@@ -3392,7 +3460,7 @@ window.STUDY_DATA = {
               "label": "Logs",
               "sublabel": "structured events",
               "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
-              "type": "database"
+              "type": "backend"
             },
             {
               "id": "traces",
@@ -3486,6 +3554,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/kubernetes-runtime.html",
       "questions": [
         {
+          "category": "General",
           "question": "Container vs virtual machine?",
           "answer": "Containers share the host kernel and isolate processes with namespaces and cgroups; VMs virtualize hardware and run separate kernels. Containers are lighter, while VMs provide a stronger machine boundary.",
           "references": [
@@ -3497,6 +3566,7 @@ window.STUDY_DATA = {
           "focus": "svc"
         },
         {
+          "category": "General",
           "question": "Why are Docker image layers important?",
           "answer": "Layers enable cache reuse and smaller incremental transfers. Ordering Dockerfile instructions by change frequency directly affects build speed and image efficiency.",
           "references": [
@@ -3508,6 +3578,7 @@ window.STUDY_DATA = {
           "focus": "pods"
         },
         {
+          "category": "General",
           "question": "What are the main Kubernetes control-plane components?",
           "answer": "The API server exposes the control plane, etcd stores cluster state, the scheduler assigns pods to nodes, and controllers reconcile desired versus actual state.",
           "references": [
@@ -3519,6 +3590,7 @@ window.STUDY_DATA = {
           "focus": "control"
         },
         {
+          "category": "General",
           "question": "Deployment vs StatefulSet?",
           "answer": "Deployments manage interchangeable stateless replicas; StatefulSets provide stable network identity, ordered operations, and persistent volume association for stateful workloads.",
           "references": [
@@ -3530,6 +3602,7 @@ window.STUDY_DATA = {
           "focus": "svc"
         },
         {
+          "category": "General",
           "question": "Readiness vs liveness vs startup probes?",
           "answer": "Readiness controls whether traffic is sent, liveness determines whether the container should restart, and startup protects slow-starting applications by delaying the other checks.",
           "references": [
@@ -3541,6 +3614,7 @@ window.STUDY_DATA = {
           "focus": "control"
         },
         {
+          "category": "General",
           "question": "Requests vs limits?",
           "answer": "Requests influence scheduling and guaranteed resource allocation; limits cap usage. Bad memory limits cause OOM kills, while missing requests lead to poor placement and contention.",
           "references": [
@@ -3552,6 +3626,7 @@ window.STUDY_DATA = {
           "focus": "pods"
         },
         {
+          "category": "General",
           "question": "How does HPA scale pods?",
           "answer": "The Horizontal Pod Autoscaler compares observed metrics such as CPU or custom metrics against targets and adjusts replica count within configured bounds. It does not scale nodes by itself.",
           "references": [
@@ -3563,6 +3638,7 @@ window.STUDY_DATA = {
           "focus": "pods"
         },
         {
+          "category": "General",
           "question": "Rolling update vs blue-green vs canary?",
           "answer": "Rolling updates replace instances gradually, blue-green switches traffic between two environments, and canary exposes a small cohort first with metric gates. The choice balances infrastructure cost, risk, and rollback speed.",
           "references": [
@@ -3765,6 +3841,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/database-caching-path.html",
       "questions": [
         {
+          "category": "General",
           "question": "B-tree vs hash index?",
           "answer": "B-tree supports equality and ordered range scans; hash indexes optimize equality lookups but do not preserve order. Most relational workloads therefore use B-tree-family indexes by default.",
           "references": [
@@ -3776,6 +3853,7 @@ window.STUDY_DATA = {
           "focus": "index"
         },
         {
+          "category": "General",
           "question": "What is a covering index?",
           "answer": "It contains all columns needed by a query so the database can answer from the index without visiting the table heap. It can reduce IO but increases write and storage cost.",
           "references": [
@@ -3787,6 +3865,7 @@ window.STUDY_DATA = {
           "focus": "index"
         },
         {
+          "category": "General",
           "question": "Explain isolation levels.",
           "answer": "Isolation levels define which concurrency anomalies are possible, such as dirty reads, nonrepeatable reads, and phantoms. Stronger isolation improves correctness guarantees but can reduce concurrency or increase retries.",
           "references": [
@@ -3798,6 +3877,7 @@ window.STUDY_DATA = {
           "focus": "tx"
         },
         {
+          "category": "General",
           "question": "Optimistic vs pessimistic locking?",
           "answer": "Pessimistic locking locks rows before update and fits high-contention critical sections; optimistic locking validates versions at commit time and works well when conflicts are rare.",
           "references": [
@@ -3809,6 +3889,7 @@ window.STUDY_DATA = {
           "focus": "tx"
         },
         {
+          "category": "General",
           "question": "What is MVCC?",
           "answer": "Multiversion concurrency control keeps multiple row versions so readers can use snapshots without blocking writers in the same way as naive locking. Cleanup such as vacuuming is required to remove dead versions.",
           "references": [
@@ -3820,6 +3901,7 @@ window.STUDY_DATA = {
           "focus": "tx"
         },
         {
+          "category": "General",
           "question": "Cache-aside vs write-through?",
           "answer": "Cache-aside populates on read misses and is simple but can be stale; write-through synchronously updates cache and database, improving consistency but adding write latency.",
           "references": [
@@ -3831,6 +3913,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "Redis Sentinel vs Cluster?",
           "answer": "Sentinel provides high availability and failover for a primary-replica topology; Redis Cluster shards data across nodes for horizontal scaling. They solve different problems and can be compared only with topology in mind.",
           "references": [
@@ -3846,6 +3929,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "When should you not add an index?",
           "answer": "Avoid indexes on small tables, low-selectivity predicates, or write-heavy columns where read benefit does not pay for write amplification, storage, and maintenance. Verify with execution plans.",
           "references": [
@@ -4042,6 +4126,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/event-driven-pipeline.html",
       "questions": [
         {
+          "category": "General",
           "question": "Queue vs pub/sub vs stream?",
           "answer": "Queues distribute work to competing consumers, pub/sub broadcasts messages to subscribers, and streams retain ordered events for replay and consumer-position tracking.",
           "references": [
@@ -4053,6 +4138,7 @@ window.STUDY_DATA = {
           "focus": "consumer"
         },
         {
+          "category": "General",
           "question": "Kafka partition guarantees what?",
           "answer": "Kafka preserves order within a partition, not across the whole topic. Partitions are the unit of parallelism and determine ordering, consumer concurrency, and key affinity.",
           "references": [
@@ -4064,6 +4150,7 @@ window.STUDY_DATA = {
           "focus": "broker"
         },
         {
+          "category": "General",
           "question": "At-least-once vs exactly-once?",
           "answer": "At-least-once delivery can duplicate messages and requires idempotent consumers. Exactly-once semantics use producer idempotence and transactions within defined Kafka boundaries, but downstream side effects still need care.",
           "references": [
@@ -4075,6 +4162,7 @@ window.STUDY_DATA = {
           "focus": "consumer"
         },
         {
+          "category": "General",
           "question": "How implement idempotent consumers?",
           "answer": "Store a unique event or idempotency key with the result of processing, enforce uniqueness transactionally where possible, and treat duplicates as already processed.",
           "references": [
@@ -4086,6 +4174,7 @@ window.STUDY_DATA = {
           "focus": "consumer"
         },
         {
+          "category": "General",
           "question": "What problem does the Outbox pattern solve?",
           "answer": "It avoids dual-write inconsistency by writing state and an outbox event in one database transaction, then publishing the outbox asynchronously to the broker.",
           "references": [
@@ -4097,6 +4186,7 @@ window.STUDY_DATA = {
           "focus": "outbox"
         },
         {
+          "category": "General",
           "question": "What is a dead-letter queue?",
           "answer": "A DLQ stores messages that cannot be processed after configured retries, preserving them for diagnosis and replay without blocking the main flow forever.",
           "references": [
@@ -4108,6 +4198,7 @@ window.STUDY_DATA = {
           "focus": "dlq"
         },
         {
+          "category": "General",
           "question": "Why use schema registry?",
           "answer": "It centralizes schemas and compatibility rules so producers and consumers can evolve events without breaking each other silently. Compatibility mode must match the evolution strategy.",
           "references": [
@@ -4119,6 +4210,7 @@ window.STUDY_DATA = {
           "focus": "schema"
         },
         {
+          "category": "General",
           "question": "Event Sourcing vs event-driven architecture?",
           "answer": "Event-driven architecture uses events for integration; event sourcing uses events as the authoritative state history. They often appear together but are not synonymous.",
           "references": [
@@ -4303,6 +4395,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/design-patterns-solid-map.html",
       "questions": [
         {
+          "category": "General",
           "question": "What is the Single Responsibility Principle?",
           "answer": "A class should have one reason to change, meaning one cohesive responsibility or actor. It reduces coupling and makes change impact easier to reason about.",
           "references": [
@@ -4314,6 +4407,7 @@ window.STUDY_DATA = {
           "focus": "strategy"
         },
         {
+          "category": "General",
           "question": "Open/Closed Principle in practice?",
           "answer": "Behavior should be extended through new implementations or composition rather than repeated modification of stable code. Strategy and polymorphism are common mechanisms.",
           "references": [
@@ -4325,6 +4419,7 @@ window.STUDY_DATA = {
           "focus": "strategy"
         },
         {
+          "category": "General",
           "question": "What does Liskov Substitution require?",
           "answer": "Subtypes must preserve the behavioral expectations of the base type: preconditions cannot be strengthened, postconditions cannot be weakened, and invariants must hold.",
           "references": [
@@ -4336,6 +4431,7 @@ window.STUDY_DATA = {
           "focus": "strategy"
         },
         {
+          "category": "General",
           "question": "Interface Segregation vs Single Responsibility?",
           "answer": "ISP focuses on narrow client-specific contracts so callers do not depend on unused methods; SRP focuses on cohesion and reasons to change. They reinforce each other but are not the same principle.",
           "references": [
@@ -4347,6 +4443,7 @@ window.STUDY_DATA = {
           "focus": "client"
         },
         {
+          "category": "General",
           "question": "Why prefer dependency inversion?",
           "answer": "High-level policy should depend on abstractions rather than low-level details, enabling substitution, testing, and independent evolution. Dependency injection is one implementation mechanism.",
           "references": [
@@ -4358,6 +4455,7 @@ window.STUDY_DATA = {
           "focus": "abstraction"
         },
         {
+          "category": "General",
           "question": "Factory Method vs Abstract Factory?",
           "answer": "Factory Method creates one object through a polymorphic creation hook; Abstract Factory creates families of related objects with consistent constraints.",
           "references": [
@@ -4369,6 +4467,7 @@ window.STUDY_DATA = {
           "focus": "strategy"
         },
         {
+          "category": "General",
           "question": "Decorator vs Proxy vs Adapter?",
           "answer": "Adapter changes an interface, decorator adds behavior while preserving the interface, and proxy controls access to another object. Their shapes are similar but intent differs.",
           "references": [
@@ -4380,6 +4479,7 @@ window.STUDY_DATA = {
           "focus": "adapter"
         },
         {
+          "category": "General",
           "question": "When use Strategy vs State?",
           "answer": "Strategy selects interchangeable algorithms externally; State changes object behavior as internal state transitions. Both use composition, but ownership and trigger of variation differ.",
           "references": [
@@ -4552,6 +4652,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/evm-transaction-lifecycle.html",
       "questions": [
         {
+          "category": "General",
           "question": "What is the EVM transaction lifecycle?",
           "answer": "A client signs a transaction, broadcasts it, validators include it in a block, the EVM executes state transitions, and the receipt exposes status, gas used, and logs. Finality depends on later consensus confirmations.",
           "references": [
@@ -4563,6 +4664,7 @@ window.STUDY_DATA = {
           "focus": "validator"
         },
         {
+          "category": "General",
           "question": "What happens when a transaction reverts?",
           "answer": "State changes from that transaction are rolled back, but gas consumed up to the revert is still paid. The transaction can still be included on-chain with failure status.",
           "references": [
@@ -4574,6 +4676,7 @@ window.STUDY_DATA = {
           "focus": "evm"
         },
         {
+          "category": "General",
           "question": "require vs revert vs assert?",
           "answer": "require validates inputs/external conditions, revert explicitly aborts with optional error data, and assert is reserved for internal invariant violations. Modern Solidity commonly uses custom errors for gas-efficient reverts.",
           "references": [
@@ -4585,6 +4688,7 @@ window.STUDY_DATA = {
           "focus": "evm"
         },
         {
+          "category": "General",
           "question": "Why is nonce management important?",
           "answer": "The nonce orders transactions from an externally owned account and prevents replay. Parallel submission requires explicit nonce tracking or replacement strategy to avoid stuck or conflicting transactions.",
           "references": [
@@ -4596,6 +4700,7 @@ window.STUDY_DATA = {
           "focus": "signer"
         },
         {
+          "category": "General",
           "question": "How estimate gas safely?",
           "answer": "Simulate or estimate execution, add a bounded buffer, monitor base fee and priority fee, and handle replacement transactions. Gas estimation can fail when execution would revert.",
           "references": [
@@ -4607,6 +4712,7 @@ window.STUDY_DATA = {
           "focus": "evm"
         },
         {
+          "category": "General",
           "question": "What is reentrancy?",
           "answer": "Reentrancy happens when an external call reenters the vulnerable contract before state is updated. Prevent it with checks-effects-interactions, reentrancy guards, and careful external-call design.",
           "references": [
@@ -4618,6 +4724,7 @@ window.STUDY_DATA = {
           "focus": "evm"
         },
         {
+          "category": "General",
           "question": "How test smart-contract integration?",
           "answer": "Use fast local node tests, contract unit tests, fork tests for real protocol state, and end-to-end tests against ephemeral environments. Test success, revert, nonce, gas, events, and finality behavior.",
           "references": [
@@ -4633,6 +4740,7 @@ window.STUDY_DATA = {
           "focus": "signer"
         },
         {
+          "category": "General",
           "question": "Storage vs memory vs calldata?",
           "answer": "Storage persists contract state, memory is temporary mutable data during execution, and calldata is read-only input data for external calls. Location affects gas and mutation semantics.",
           "references": [
@@ -4837,6 +4945,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/ai-engineering-foundations.html",
       "questions": [
         {
+          "category": "General",
           "question": "How does an LLM generate text?",
           "answer": "It tokenizes input, represents tokens as vectors, applies Transformer layers to model context, and repeatedly samples the next token from a probability distribution until a stop condition. Decoding settings control determinism, diversity, and length.",
           "references": [
@@ -4852,6 +4961,7 @@ window.STUDY_DATA = {
           "focus": "pretrain"
         },
         {
+          "category": "General",
           "question": "What is the difference between pre-training, SFT, and RLHF?",
           "answer": "Pre-training learns broad statistical language structure from large corpora; SFT teaches instruction-following from demonstrations; RLHF or related preference optimization aligns outputs with human or verifier preferences.",
           "references": [
@@ -4867,6 +4977,7 @@ window.STUDY_DATA = {
           "focus": "pretrain"
         },
         {
+          "category": "General",
           "question": "Greedy decoding vs sampling?",
           "answer": "Greedy chooses the highest-probability token each step and is deterministic but repetitive; sampling introduces controlled randomness. Temperature scales logits, top-k limits the candidate count, and top-p limits cumulative probability mass.",
           "references": [
@@ -4878,6 +4989,7 @@ window.STUDY_DATA = {
           "focus": "pretrain"
         },
         {
+          "category": "General",
           "question": "Why is beam search uncommon for open-ended chat?",
           "answer": "Beam search optimizes sequence probability, which often favors generic, repetitive text. Open-ended generation usually uses sampling methods because diversity and naturalness matter more than maximum likelihood.",
           "references": [
@@ -4889,6 +5001,7 @@ window.STUDY_DATA = {
           "focus": "app"
         },
         {
+          "category": "General",
           "question": "When should you prompt, use RAG, or fine-tune?",
           "answer": "Prompt for instructions and reasoning scaffolding, use RAG when answers depend on private or changing facts, and fine-tune when stable behavior, format, style, or domain decisions cannot be reliably induced through context. Production systems often combine all three.",
           "references": [
@@ -4904,6 +5017,7 @@ window.STUDY_DATA = {
           "focus": "adapt"
         },
         {
+          "category": "General",
           "question": "What is LoRA?",
           "answer": "Low-Rank Adaptation freezes the base model and trains small low-rank matrices inserted into selected layers, reducing trainable parameters and infrastructure cost compared with full fine-tuning.",
           "references": [
@@ -4915,6 +5029,7 @@ window.STUDY_DATA = {
           "focus": "finetune"
         },
         {
+          "category": "General",
           "question": "What is context engineering?",
           "answer": "The deliberate construction of model input: instructions, examples, retrieved facts, tool state, memory, constraints, and output schema. It also includes compaction, ordering, provenance, and removal of stale or irrelevant context.",
           "references": [
@@ -4926,6 +5041,7 @@ window.STUDY_DATA = {
           "focus": "prompt"
         },
         {
+          "category": "General",
           "question": "Zero-shot vs few-shot prompting?",
           "answer": "Zero-shot gives only the task instruction; few-shot adds examples that demonstrate format, tone, edge cases, or reasoning structure. Few-shot improves consistency but consumes tokens and can overfit the examples.",
           "references": [
@@ -4937,6 +5053,7 @@ window.STUDY_DATA = {
           "focus": "prompt"
         },
         {
+          "category": "General",
           "question": "What is chain-of-thought prompting?",
           "answer": "It asks the model to decompose a problem into intermediate steps. It can improve multi-step reasoning, but production systems should expose concise rationales rather than hidden detailed reasoning traces.",
           "references": [
@@ -4948,6 +5065,7 @@ window.STUDY_DATA = {
           "focus": "monitor"
         },
         {
+          "category": "General",
           "question": "What problem does RAG solve?",
           "answer": "RAG grounds generation in retrieved external or private knowledge, reducing dependence on static model memory and enabling citations, permission filtering, and fresher information.",
           "references": [
@@ -4959,6 +5077,7 @@ window.STUDY_DATA = {
           "focus": "rag"
         },
         {
+          "category": "General",
           "question": "How do you choose a chunking strategy?",
           "answer": "Match chunk boundaries to document structure and query granularity. Chunks must be small enough for precise retrieval but large enough to preserve meaning; metadata and overlap help recover context.",
           "references": [
@@ -4974,6 +5093,7 @@ window.STUDY_DATA = {
           "focus": "eval"
         },
         {
+          "category": "General",
           "question": "What is hybrid search?",
           "answer": "Hybrid search combines sparse lexical retrieval such as BM25 with dense vector retrieval, then often reranks results. It handles exact identifiers and keyword mismatch better than either method alone.",
           "references": [
@@ -4985,6 +5105,7 @@ window.STUDY_DATA = {
           "focus": "app"
         },
         {
+          "category": "General",
           "question": "Why use a reranker?",
           "answer": "First-stage retrieval optimizes recall cheaply; a reranker uses a stronger model to order the top candidates by query-document relevance, improving precision without scanning the whole corpus.",
           "references": [
@@ -4996,6 +5117,7 @@ window.STUDY_DATA = {
           "focus": "eval"
         },
         {
+          "category": "General",
           "question": "How do you evaluate RAG?",
           "answer": "Evaluate retrieval and generation separately: context recall/precision for retrieval, faithfulness and answer correctness for generation, plus end-to-end task success, latency, cost, and user feedback.",
           "references": [
@@ -5007,6 +5129,7 @@ window.STUDY_DATA = {
           "focus": "rag"
         },
         {
+          "category": "General",
           "question": "What is faithfulness?",
           "answer": "Faithfulness measures whether the answer's claims are supported by the retrieved context. It is a hallucination-control metric, not a measure of whether the answer is objectively true in the world.",
           "references": [
@@ -5018,6 +5141,7 @@ window.STUDY_DATA = {
           "focus": "prompt"
         },
         {
+          "category": "General",
           "question": "What is the “lost in the middle” problem?",
           "answer": "Models often use information at the beginning or end of long contexts better than information in the middle. Mitigate with stronger retrieval, reranking, ordering, compression, and smaller context packages.",
           "references": [
@@ -5029,6 +5153,7 @@ window.STUDY_DATA = {
           "focus": "eval"
         },
         {
+          "category": "General",
           "question": "What is an AI agent?",
           "answer": "An agent is a system in which a model chooses actions toward a goal using observations, tools, memory, and feedback. A fixed chain is a workflow; autonomy and dynamic control flow are what make a system agentic.",
           "references": [
@@ -5044,6 +5169,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "ReAct vs plan-then-execute?",
           "answer": "ReAct interleaves reasoning and acting step by step; plan-then-execute creates a plan first and then executes it. ReAct adapts quickly, while explicit plans are easier to inspect, budget, and validate.",
           "references": [
@@ -5055,6 +5181,7 @@ window.STUDY_DATA = {
           "focus": "adapt"
         },
         {
+          "category": "General",
           "question": "What is MCP?",
           "answer": "Model Context Protocol is an open protocol for exposing tools, resources, and prompts to model-powered applications through a standardized client-server interface.",
           "references": [
@@ -5066,6 +5193,7 @@ window.STUDY_DATA = {
           "focus": "prompt"
         },
         {
+          "category": "General",
           "question": "When should you not use an agent?",
           "answer": "Avoid agents when a deterministic workflow, direct API call, or single model invocation meets the requirement. Agents add cost, latency, failure surface, authorization complexity, and evaluation difficulty.",
           "references": [
@@ -5081,6 +5209,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "How do you evaluate agents?",
           "answer": "Measure task success, tool-call correctness, trajectory quality, constraint violations, recovery behavior, cost, latency, and human override rate. Component evals are insufficient because errors compound across steps.",
           "references": [
@@ -5096,6 +5225,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "What are reasoning models?",
           "answer": "Reasoning models allocate more computation to intermediate problem-solving before producing an answer. They can be created or improved through reasoning-focused SFT, reinforcement learning, verifiers, and inference-time search.",
           "references": [
@@ -5111,6 +5241,7 @@ window.STUDY_DATA = {
           "focus": "posttrain"
         },
         {
+          "category": "General",
           "question": "What is inference-time scaling?",
           "answer": "Improving output by spending more compute at inference: sampling multiple candidates, sequential revision, verifier-guided search, tree search, or longer controlled reasoning. It trades latency and cost for quality.",
           "references": [
@@ -5126,6 +5257,7 @@ window.STUDY_DATA = {
           "focus": "app"
         },
         {
+          "category": "General",
           "question": "What is self-consistency?",
           "answer": "Sample multiple independent reasoning paths and select the most consistent final answer, usually by majority vote. It helps some reasoning tasks but multiplies token cost.",
           "references": [
@@ -5137,6 +5269,7 @@ window.STUDY_DATA = {
           "focus": "pretrain"
         },
         {
+          "category": "General",
           "question": "When run models locally?",
           "answer": "Local deployment is attractive for privacy, offline use, predictable cost, experimentation, and control. The trade-offs are hardware constraints, weaker model quality, operations burden, and inefficient utilization at low scale.",
           "references": [
@@ -5441,6 +5574,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/production-ai-platform.html",
       "questions": [
         {
+          "category": "General",
           "question": "What changes when an AI prototype becomes a production system?",
           "answer": "Prototypes optimize for demonstration; production systems add reliability, security, reproducibility, observability, cost controls, rollout management, incident response, and ownership boundaries. The model becomes one component in a larger socio-technical system.",
           "references": [
@@ -5456,6 +5590,7 @@ window.STUDY_DATA = {
           "focus": "observability"
         },
         {
+          "category": "General",
           "question": "What is training/serving skew?",
           "answer": "It happens when data preprocessing, features, or assumptions differ between training and inference. Prevent it with shared transformation code, versioned features, schema validation, parity tests, and reproducible pipelines.",
           "references": [
@@ -5471,6 +5606,7 @@ window.STUDY_DATA = {
           "focus": "pipelines"
         },
         {
+          "category": "General",
           "question": "Batch vs online inference?",
           "answer": "Batch inference processes large datasets asynchronously and optimizes throughput; online inference serves interactive requests and optimizes latency, availability, and cost per request. Many systems use both.",
           "references": [
@@ -5482,6 +5618,7 @@ window.STUDY_DATA = {
           "focus": "serving"
         },
         {
+          "category": "General",
           "question": "Why use layered service architecture for AI?",
           "answer": "Separating API, domain logic, and model adapters prevents vendor lock-in, isolates prompt/model changes, simplifies testing, and lets teams scale or replace inference independently.",
           "references": [
@@ -5497,6 +5634,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "What belongs in a model artifact?",
           "answer": "The serialized model or adapter, preprocessing/postprocessing code contract, dependency lock, training data digest, evaluation report, schema, commit reference, license, and immutable content hash.",
           "references": [
@@ -5512,6 +5650,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "How do you make LLM calls reliable?",
           "answer": "Use timeouts, bounded retries with jitter, circuit breakers, request IDs, structured logging, fallback models or cached responses, and graceful degradation. Retry only idempotent or safe operations.",
           "references": [
@@ -5527,6 +5666,7 @@ window.STUDY_DATA = {
           "focus": "pipelines"
         },
         {
+          "category": "General",
           "question": "REST vs gRPC for AI serving?",
           "answer": "REST is simple and interoperable; gRPC offers typed contracts, efficient binary transport, and streaming. Choose based on client ecosystem, latency, payload shape, observability, and team maturity.",
           "references": [
@@ -5538,6 +5678,7 @@ window.STUDY_DATA = {
           "focus": "serving"
         },
         {
+          "category": "General",
           "question": "Why use streaming responses?",
           "answer": "Streaming reduces perceived latency by exposing tokens as they are generated, especially long outputs. It does not necessarily reduce total inference latency and adds connection-management complexity.",
           "references": [
@@ -5549,6 +5690,7 @@ window.STUDY_DATA = {
           "focus": "serving"
         },
         {
+          "category": "General",
           "question": "What is hybrid retrieval?",
           "answer": "Hybrid retrieval combines sparse keyword search with dense vector retrieval and often reranking. It improves robustness across exact identifiers, paraphrases, and domain terminology.",
           "references": [
@@ -5560,6 +5702,7 @@ window.STUDY_DATA = {
           "focus": "vectors"
         },
         {
+          "category": "General",
           "question": "Prompting vs RAG vs fine-tuning?",
           "answer": "Prompting shapes behavior, RAG supplies fresh/private evidence, and fine-tuning changes model behavior. Production systems often combine them; choose based on the failure you are actually fixing.",
           "references": [
@@ -5575,6 +5718,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "What is reproducibility in ML?",
           "answer": "The ability to rebuild the same artifact and explain the result from immutable code, data digests, environment locks, configuration, seed, and artifact references. Experiment tracking alone is not enough.",
           "references": [
@@ -5590,6 +5734,7 @@ window.STUDY_DATA = {
           "focus": "experiments"
         },
         {
+          "category": "General",
           "question": "What are prefill and decode in LLM inference?",
           "answer": "Prefill processes the input prompt and builds the KV cache; decode generates output tokens one step at a time. Prefill is usually compute-heavy; decode is often memory-bandwidth-heavy because the KV cache is repeatedly read.",
           "references": [
@@ -5605,6 +5750,7 @@ window.STUDY_DATA = {
           "focus": "serving"
         },
         {
+          "category": "General",
           "question": "What is continuous batching?",
           "answer": "A serving scheduler dynamically groups active requests at token-generation granularity, keeping GPUs utilized while requests enter and leave. It improves throughput compared with static batching for variable-length generation.",
           "references": [
@@ -5616,6 +5762,7 @@ window.STUDY_DATA = {
           "focus": "serving"
         },
         {
+          "category": "General",
           "question": "Why use semantic caching?",
           "answer": "It reuses answers for meaning-equivalent requests, reducing cost and latency. It must be scoped by tenant/permissions and tuned carefully because false cache hits can return incorrect or unauthorized data.",
           "references": [
@@ -5627,6 +5774,7 @@ window.STUDY_DATA = {
           "focus": "sources"
         },
         {
+          "category": "General",
           "question": "Quantization vs distillation?",
           "answer": "Quantization reduces numeric precision to save memory and increase speed; distillation trains a smaller student to imitate a stronger teacher. Quantization is usually cheaper to apply; distillation can produce a fundamentally smaller model but requires training and eval.",
           "references": [
@@ -5642,6 +5790,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "What is speculative decoding?",
           "answer": "A small draft model proposes several tokens and a larger target model verifies them in parallel. Accepted tokens reduce sequential decode steps, but the benefit depends on acceptance rate and implementation overhead.",
           "references": [
@@ -5653,6 +5802,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "What belongs in an AI eval harness?",
           "answer": "Versioned datasets, task prompts, expected outputs or rubrics, graders, repeated trials, adversarial cases, regression baselines, cost/latency capture, and release thresholds.",
           "references": [
@@ -5668,6 +5818,7 @@ window.STUDY_DATA = {
           "focus": "release"
         },
         {
+          "category": "General",
           "question": "Precision vs recall for fraud or risk models?",
           "answer": "Precision measures how many predicted positives are correct; recall measures how many real positives are found. Thresholds should be selected from the cost of false positives versus false negatives, not by convention.",
           "references": [
@@ -5679,6 +5830,7 @@ window.STUDY_DATA = {
           "focus": "humans"
         },
         {
+          "category": "General",
           "question": "Why calibrate model probabilities?",
           "answer": "A score is useful for decisions only if its confidence matches observed frequency. Calibration methods include Platt scaling and isotonic regression; reliability diagrams and Brier score help evaluate calibration.",
           "references": [
@@ -5690,6 +5842,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "What is LLM-as-judge and what is its risk?",
           "answer": "It uses a model to grade outputs against a rubric. It scales evaluation but can be biased, inconsistent, or correlated with the system under test, so it must be calibrated against human labels.",
           "references": [
@@ -5705,6 +5858,7 @@ window.STUDY_DATA = {
           "focus": "humans"
         },
         {
+          "category": "General",
           "question": "What types of drift affect production AI?",
           "answer": "Data drift, concept drift, embedding drift, prompt drift, tool drift, and user behavior drift. Detect drift with input distributions, outcome metrics, retrieval quality, and eval replay.",
           "references": [
@@ -5720,6 +5874,7 @@ window.STUDY_DATA = {
           "focus": "experiments"
         },
         {
+          "category": "General",
           "question": "What is progressive delivery for AI?",
           "answer": "Release through shadow, canary, and full rollout with automatic metric gates and rollback. For generative systems, gates must include quality and safety signals, not only latency and errors.",
           "references": [
@@ -5735,6 +5890,7 @@ window.STUDY_DATA = {
           "focus": "release"
         },
         {
+          "category": "General",
           "question": "What is a prompt registry?",
           "answer": "A versioned repository for prompts and policies with ownership, review, offline evaluation, release status, rollback, and audit history. It treats prompts as production artifacts.",
           "references": [
@@ -5750,6 +5906,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "How do you secure enterprise RAG?",
           "answer": "Authenticate users, enforce tenant and document-level authorization before retrieval, redact sensitive data, isolate vector indexes where needed, encrypt data, log access, and test prompt-injection paths.",
           "references": [
@@ -5765,6 +5922,7 @@ window.STUDY_DATA = {
           "focus": "vectors"
         },
         {
+          "category": "General",
           "question": "What is OWASP LLM Top 10?",
           "answer": "A community-maintained list of major LLM application risks such as prompt injection, sensitive information disclosure, supply-chain risk, data poisoning, improper output handling, excessive agency, and misinformation.",
           "references": [
@@ -5776,6 +5934,7 @@ window.STUDY_DATA = {
           "focus": "sources"
         },
         {
+          "category": "General",
           "question": "When add human approval to an agent?",
           "answer": "For high-impact, irreversible, regulated, financial, security-sensitive, or externally visible actions. The approval gate should show intent, diff/action payload, risk, cost, and rollback path.",
           "references": [
@@ -5791,6 +5950,7 @@ window.STUDY_DATA = {
           "focus": "humans"
         },
         {
+          "category": "General",
           "question": "Self-host vs managed model API?",
           "answer": "Managed APIs reduce operational burden and often provide stronger models; self-hosting can improve control, data residency, customization, and high-volume unit economics. Compare total cost of ownership, not token price alone.",
           "references": [
@@ -5806,6 +5966,7 @@ window.STUDY_DATA = {
           "focus": "registry"
         },
         {
+          "category": "General",
           "question": "How do you set AI SLOs?",
           "answer": "Use user-centered SLIs such as successful task completion, groundedness pass rate, p95 latency, cost per completed task, unsafe-output rate, and fallback rate. Error budgets control release pace.",
           "references": [
@@ -6152,6 +6313,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/ai-cost-control-loop.html",
       "questions": [
         {
+          "category": "General",
           "question": "What are the core cost meters for LLM applications?",
           "answer": "Input tokens, output tokens, cached tokens, batch-discounted tokens, reasoning tokens, embeddings, multimodal inputs, tool/service calls, and infrastructure. Output tokens often dominate because generation is serial.",
           "references": [
@@ -6167,6 +6329,7 @@ window.STUDY_DATA = {
           "focus": "obs"
         },
         {
+          "category": "General",
           "question": "Why are output tokens expensive operationally?",
           "answer": "Each output token requires another decode step, so long outputs increase provider cost, GPU time, latency, and timeout risk. Controlling output length is often higher ROI than micro-optimizing input prompts.",
           "references": [
@@ -6182,6 +6345,7 @@ window.STUDY_DATA = {
           "focus": "obs"
         },
         {
+          "category": "General",
           "question": "What is cost per successful task?",
           "answer": "Total model, retrieval, tool, infrastructure, and orchestration cost divided by successfully completed tasks. It is more meaningful than cost per request because retries and failures are included.",
           "references": [
@@ -6197,6 +6361,7 @@ window.STUDY_DATA = {
           "focus": "analytics"
         },
         {
+          "category": "General",
           "question": "What is an LLM gateway?",
           "answer": "A control point in front of model providers that handles routing, authentication, budgets, caching, telemetry, fallback, policy enforcement, and cost attribution.",
           "references": [
@@ -6212,6 +6377,7 @@ window.STUDY_DATA = {
           "focus": "gateway"
         },
         {
+          "category": "General",
           "question": "Build vs buy an AI gateway?",
           "answer": "Build when requirements are simple or deeply custom; buy/adopt when you need mature multi-provider routing, observability integrations, governance, and faster time to value. Evaluate lock-in, data handling, latency, and extensibility.",
           "references": [
@@ -6227,6 +6393,7 @@ window.STUDY_DATA = {
           "focus": "gateway"
         },
         {
+          "category": "General",
           "question": "What telemetry should every LLM call emit?",
           "answer": "Trace/span IDs, feature, tenant, user or session class, model, prompt version, input/output/cached tokens, latency, TTFT, cost estimate, cache status, tool count, finish reason, and outcome labels. Avoid logging raw sensitive content by default.",
           "references": [
@@ -6242,6 +6409,7 @@ window.STUDY_DATA = {
           "focus": "gateway"
         },
         {
+          "category": "General",
           "question": "What is context rot?",
           "answer": "As context grows, stale, duplicated, contradictory, or low-value content dilutes attention and increases cost while degrading behavior. It is both a quality and cost problem.",
           "references": [
@@ -6257,6 +6425,7 @@ window.STUDY_DATA = {
           "focus": "compress"
         },
         {
+          "category": "General",
           "question": "Exact cache vs semantic cache?",
           "answer": "Exact cache hits only identical requests; semantic cache uses embeddings/ANN similarity to reuse responses for meaning-equivalent requests. Semantic cache has higher hit potential but higher false-hit risk.",
           "references": [
@@ -6268,6 +6437,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "How do you tune a semantic cache?",
           "answer": "Sweep similarity thresholds against labeled pairs, scope keys by tenant/permissions/model/prompt version, verify borderline hits, measure precision/recall of cache hits, and monitor downstream quality.",
           "references": [
@@ -6279,6 +6449,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "What breaks provider prompt caching?",
           "answer": "Changing content near the beginning of a prompt, inserting volatile timestamps or request IDs before stable content, reordering sections, or failing to meet provider-specific minimums/cache placement rules. Put stable content before volatile content.",
           "references": [
@@ -6294,6 +6465,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "Compaction vs caching?",
           "answer": "Caching reuses prior responses or prompt prefixes; compaction reduces the context carried forward by summarizing, pruning, or externalizing state. They solve different problems and are complementary.",
           "references": [
@@ -6309,6 +6481,7 @@ window.STUDY_DATA = {
           "focus": "compress"
         },
         {
+          "category": "General",
           "question": "What tool output should be pruned first?",
           "answer": "Stale, verbose, duplicated, or superseded tool output that is no longer decision-relevant. Preserve errors, constraints, identifiers, commitments, and the latest authoritative state.",
           "references": [
@@ -6324,6 +6497,7 @@ window.STUDY_DATA = {
           "focus": "compress"
         },
         {
+          "category": "General",
           "question": "What is model distillation?",
           "answer": "Train a smaller student on teacher outputs or soft labels so the student handles a narrow high-volume task more cheaply. It requires representative data, evals, drift monitoring, and retraining when policies change.",
           "references": [
@@ -6335,6 +6509,7 @@ window.STUDY_DATA = {
           "focus": "cheap"
         },
         {
+          "category": "General",
           "question": "What is prompt/context distillation?",
           "answer": "Replace repeated long instructions or examples with a shorter representation, a fine-tuned behavior, or a smaller specialized model. The danger is losing rare constraints that were present only in the long prompt.",
           "references": [
@@ -6350,6 +6525,7 @@ window.STUDY_DATA = {
           "focus": "compress"
         },
         {
+          "category": "General",
           "question": "What is a model cascade?",
           "answer": "Send requests to a cheaper model first and escalate only when confidence, verification, or difficulty prediction indicates the expensive model is needed. FrugalGPT is a canonical example of cost-aware cascades.",
           "references": [
@@ -6361,6 +6537,7 @@ window.STUDY_DATA = {
           "focus": "router"
         },
         {
+          "category": "General",
           "question": "What is predictive model routing?",
           "answer": "A router predicts task difficulty or required capability before calling a model, then chooses the cheapest model expected to satisfy quality. It must be evaluated on cost-quality trade-offs, not demo accuracy.",
           "references": [
@@ -6372,6 +6549,7 @@ window.STUDY_DATA = {
           "focus": "router"
         },
         {
+          "category": "General",
           "question": "How evaluate a model router?",
           "answer": "Use golden sets, replay matrices across candidate models, cost-quality curves, calibration, shadow scoring, canary rollout, and online monitoring. Metrics include performance gap recovered and cost reduction at fixed quality.",
           "references": [
@@ -6383,6 +6561,7 @@ window.STUDY_DATA = {
           "focus": "router"
         },
         {
+          "category": "General",
           "question": "Why do agents amplify cost?",
           "answer": "Agents repeatedly include history, tool schemas, tool outputs, and intermediate reasoning in context; branches and retries multiply calls. A small per-step cost can explode across long trajectories.",
           "references": [
@@ -6398,6 +6577,7 @@ window.STUDY_DATA = {
           "focus": "analytics"
         },
         {
+          "category": "General",
           "question": "What is a retry spiral?",
           "answer": "A loop where the agent repeatedly retries the same failing tool or prompt without changing state or strategy. Detect with counters, repeated state hashes, semantic similarity, and watchdog budgets.",
           "references": [
@@ -6413,6 +6593,7 @@ window.STUDY_DATA = {
           "focus": "gateway"
         },
         {
+          "category": "General",
           "question": "How stop runaway agents?",
           "answer": "Set max steps, max cost, max elapsed time, tool retry limits, semantic repetition detection, progress checks, circuit breakers, and human escalation. Persist state externally so a fresh restart is possible.",
           "references": [
@@ -6428,6 +6609,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "ReAct vs plan-then-execute for cost?",
           "answer": "ReAct can adapt locally but may carry growing context at every step. Plan-then-execute creates a budgeting and pruning boundary, but may require expensive replanning when assumptions fail.",
           "references": [
@@ -6443,6 +6625,7 @@ window.STUDY_DATA = {
           "focus": "obs"
         },
         {
+          "category": "General",
           "question": "What is semantic convergence?",
           "answer": "The point where new iterations no longer add meaningful information, measurable through embedding similarity, edit distance, evaluator score deltas, or progress metrics. Stop or summarize when marginal progress approaches zero.",
           "references": [
@@ -6458,6 +6641,7 @@ window.STUDY_DATA = {
           "focus": "cache"
         },
         {
+          "category": "General",
           "question": "When not optimize cost?",
           "answer": "When quality, safety, compliance, or user trust dominate; when traffic is too small to justify engineering time; or when measurement quality is too poor to know whether optimization helped.",
           "references": [
@@ -6748,6 +6932,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/agentic-engineering-loop.html",
       "questions": [
         {
+          "category": "General",
           "question": "What is the agentic loop?",
           "answer": "The agent gathers context, chooses and executes an action, observes the result, verifies it, and repeats or stops. Quality depends as much on context and validation as on the model.",
           "references": [
@@ -6763,6 +6948,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "Why is context engineering important for coding agents?",
           "answer": "A coding agent has finite working memory. Relevant conventions, architecture, commands, and constraints must be supplied at the right time; irrelevant or contradictory context increases cost and errors.",
           "references": [
@@ -6778,6 +6964,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "What belongs in a `CLAUDE.md`?",
           "answer": "Stable project facts: architecture, commands, coding conventions, forbidden actions, verification steps, ownership boundaries, and examples. Keep it concise and current; do not paste the whole repository.",
           "references": [
@@ -6793,6 +6980,7 @@ window.STUDY_DATA = {
           "focus": "repo"
         },
         {
+          "category": "General",
           "question": "What is the “fresh and condensed” principle?",
           "answer": "Give the agent a fresh, compact representation of the state it needs rather than an ever-growing transcript. Summarize durable facts, remove stale noise, and preserve unresolved constraints.",
           "references": [
@@ -6808,6 +6996,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "What is lazy loading in agent context?",
           "answer": "Load detailed documentation or domain knowledge only when the current task requires it, rather than filling the context window upfront. This improves signal-to-noise and reduces cost.",
           "references": [
@@ -6823,6 +7012,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "What is a skill in an agentic coding system?",
           "answer": "A reusable workflow packaged with instructions, examples, resources, and invocation metadata so the agent can perform a repeatable task consistently. Skills are operational procedures, not just prompts.",
           "references": [
@@ -6838,6 +7028,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "When should you create a skill?",
           "answer": "When a workflow is repeated, has a stable definition of done, benefits from project-specific knowledge, and can be verified. One-off exploratory work usually does not need a skill.",
           "references": [
@@ -6853,6 +7044,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "What is MCP?",
           "answer": "Model Context Protocol is an open protocol for connecting AI applications to external tools, resources, and prompts through a standardized client-server interface.",
           "references": [
@@ -6864,6 +7056,7 @@ window.STUDY_DATA = {
           "focus": "tools"
         },
         {
+          "category": "General",
           "question": "When should you not use MCP?",
           "answer": "When a simple CLI/API call is sufficient, when the server returns noisy or oversized output, when token cost outweighs value, or when security/scoping cannot be controlled properly.",
           "references": [
@@ -6879,6 +7072,7 @@ window.STUDY_DATA = {
           "focus": "tools"
         },
         {
+          "category": "General",
           "question": "What is a self-correcting chain?",
           "answer": "A loop in which the agent builds, inspects evidence such as screenshots or console output, detects a mismatch, repairs it, and verifies again without requiring a human to paste errors manually.",
           "references": [
@@ -6894,6 +7088,7 @@ window.STUDY_DATA = {
           "focus": "evidence"
         },
         {
+          "category": "General",
           "question": "Why use hooks with coding agents?",
           "answer": "Hooks enforce deterministic validation or policy at lifecycle points: before/after tool use, on stop, on notification, or after subagent completion. They turn validation into infrastructure rather than memory.",
           "references": [
@@ -6909,6 +7104,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "How do permissions reduce agent risk?",
           "answer": "Permissions restrict which tools and actions the agent can perform autonomously. High-risk actions should require approval, be isolated, or be blocked entirely.",
           "references": [
@@ -6924,6 +7120,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "Subagents vs separate agent instances?",
           "answer": "Subagents are centrally managed and usually cheaper/simpler; separate instances or agent teams provide stronger isolation and parallelism but increase coordination, merge, and cost overhead.",
           "references": [
@@ -6939,6 +7136,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "Why use git worktrees for parallel agents?",
           "answer": "Worktrees isolate concurrent changes in separate working directories, reducing interference. They still require clear ownership boundaries, integration, conflict resolution, and validation.",
           "references": [
@@ -6954,6 +7152,7 @@ window.STUDY_DATA = {
           "focus": "agent"
         },
         {
+          "category": "General",
           "question": "What is the review bottleneck?",
           "answer": "If agents generate changes faster than humans can understand and validate them, review becomes the constraint. The solution is smaller scoped diffs, automated checks, evidence, and clear ownership—not more unreviewed output.",
           "references": [
@@ -6969,6 +7168,7 @@ window.STUDY_DATA = {
           "focus": "review"
         },
         {
+          "category": "General",
           "question": "What are the Five Pillars of agentic engineering?",
           "answer": "Public summaries describe them as context engineering, agentic validation, agentic tooling, agentic codebases, and compound engineering. Treat this as a framework for designing the environment around the agent, not as a model feature.",
           "references": [
@@ -6980,6 +7180,7 @@ window.STUDY_DATA = {
           "focus": "engineer"
         },
         {
+          "category": "General",
           "question": "What is compound engineering?",
           "answer": "Each completed task improves the system for the next task: better rules, tests, skills, docs, harnesses, and reusable context. The output is not only code; it is increased future leverage.",
           "references": [
@@ -6995,6 +7196,7 @@ window.STUDY_DATA = {
           "focus": "compound"
         },
         {
+          "category": "General",
           "question": "How audit a codebase for AI-readiness?",
           "answer": "Check whether architecture is documented, commands are discoverable, tests are fast and reliable, conventions are consistent, boundaries are clear, and verification can run unattended.",
           "references": [
@@ -7010,6 +7212,7 @@ window.STUDY_DATA = {
           "focus": "hooks"
         },
         {
+          "category": "General",
           "question": "What is a validation harness?",
           "answer": "The automated combination of tests, lint, type checks, build, security checks, browser verification, fixtures, and hooks that lets agents validate work without a human manually reconstructing feedback.",
           "references": [
@@ -7025,6 +7228,7 @@ window.STUDY_DATA = {
           "focus": "hooks"
         },
         {
+          "category": "General",
           "question": "What is the human role in agentic engineering?",
           "answer": "Humans define intent, constraints, architecture, acceptance criteria, risk boundaries, and final review. Agents execute and self-check; responsibility does not disappear.",
           "references": [
@@ -7295,6 +7499,7 @@ window.STUDY_DATA = {
       "diagram": "../diagrams/ai-video-product-architecture.html",
       "questions": [
         {
+          "category": "General",
           "question": "How would you scope a YouTube clone MVP?",
           "answer": "Start with a small set of surfaces: home feed, watch page, channel page, search, upload, and basic auth. Defer ads, live streaming, full recommendations, monetization, and large-scale transcoding.",
           "references": [
@@ -7310,6 +7515,7 @@ window.STUDY_DATA = {
           "focus": "users"
         },
         {
+          "category": "General",
           "question": "Why use Next.js/React for this MVP?",
           "answer": "They provide fast product iteration, server/client rendering options, a large ecosystem, and straightforward deployment. Real YouTube uses different internal systems, but the MVP optimizes learning and shipping speed.",
           "references": [
@@ -7325,6 +7531,7 @@ window.STUDY_DATA = {
           "focus": "web"
         },
         {
+          "category": "General",
           "question": "How decompose work for AI coding agents?",
           "answer": "Create small, independently verifiable tasks with explicit acceptance criteria, file ownership, and validation commands. Each task should produce a reviewable diff and a runnable check.",
           "references": [
@@ -7340,6 +7547,7 @@ window.STUDY_DATA = {
           "focus": "auth"
         },
         {
+          "category": "General",
           "question": "What is the AI-assisted implementation loop?",
           "answer": "Plan → implement → run → inspect diff/behavior → fix or rollback → commit. Every successful increment is captured in git so recovery is cheap.",
           "references": [
@@ -7355,6 +7563,7 @@ window.STUDY_DATA = {
           "focus": "generation"
         },
         {
+          "category": "General",
           "question": "Rollback vs fix forward?",
           "answer": "Roll back when the current direction corrupts architecture or debugging cost exceeds restart cost; fix forward when the defect is localized and evidence shows a clear repair path.",
           "references": [
@@ -7366,6 +7575,7 @@ window.STUDY_DATA = {
           "focus": "upload"
         },
         {
+          "category": "General",
           "question": "Why Postgres for the product database?",
           "answer": "It supports relational modeling, transactions, JSON, full-text search, extensions, and pgvector for embeddings—useful for an MVP that wants fewer moving parts.",
           "references": [
@@ -7381,6 +7591,7 @@ window.STUDY_DATA = {
           "focus": "search"
         },
         {
+          "category": "General",
           "question": "Prisma vs Drizzle vs Kysely vs TypeORM?",
           "answer": "They differ in typing, schema ownership, migration workflow, abstraction level, and operational transparency. The interview answer should justify trade-offs rather than name a default.",
           "references": [
@@ -7396,6 +7607,7 @@ window.STUDY_DATA = {
           "focus": "auth"
         },
         {
+          "category": "General",
           "question": "What belongs in a video data model?",
           "answer": "Users, channels, videos, media assets, upload status, visibility, thumbnails, durations, view events, likes, subscriptions, comments, and embedding vectors. Keep generated pipeline state separate from published content state.",
           "references": [
@@ -7411,6 +7623,7 @@ window.STUDY_DATA = {
           "focus": "generation"
         },
         {
+          "category": "General",
           "question": "Why separate user and channel?",
           "answer": "A user is an identity; a channel is a public content-owning surface. Separating them supports multiple channels per user and cleaner authorization/branding semantics.",
           "references": [
@@ -7426,6 +7639,7 @@ window.STUDY_DATA = {
           "focus": "auth"
         },
         {
+          "category": "General",
           "question": "What is the generated content pipeline?",
           "answer": "Use an LLM to plan concepts, generate consistent keyframes/images, generate or assemble video, store artifacts, write metadata, then index embeddings for discovery. Every artifact needs cost, provenance, and status tracking.",
           "references": [
@@ -7441,6 +7655,7 @@ window.STUDY_DATA = {
           "focus": "generation"
         },
         {
+          "category": "General",
           "question": "Why use multimodal embeddings?",
           "answer": "They place text, images, and sometimes video-related representations in a shared vector space, enabling semantic search and related-content retrieval across modalities.",
           "references": [
@@ -7456,6 +7671,7 @@ window.STUDY_DATA = {
           "focus": "embeddings"
         },
         {
+          "category": "General",
           "question": "What is pgvector?",
           "answer": "A PostgreSQL extension that adds vector storage and similarity search, allowing embeddings to live beside relational metadata in an MVP.",
           "references": [
@@ -7467,6 +7683,7 @@ window.STUDY_DATA = {
           "focus": "db"
         },
         {
+          "category": "General",
           "question": "How implement search with embeddings?",
           "answer": "Embed the query at request time, perform nearest-neighbor search over indexed content vectors, join results to metadata/permissions, rank or blend with lexical signals, and return explainable results.",
           "references": [
@@ -7482,6 +7699,7 @@ window.STUDY_DATA = {
           "focus": "search"
         },
         {
+          "category": "General",
           "question": "How implement related videos?",
           "answer": "Use a video's embedding or aggregated multimodal representation to find nearest neighbors, then mix in freshness, channel diversity, popularity, and user signals. Pure nearest neighbors are only a baseline.",
           "references": [
@@ -7497,6 +7715,7 @@ window.STUDY_DATA = {
           "focus": "search"
         },
         {
+          "category": "General",
           "question": "Why are real recommenders different?",
           "answer": "Production recommenders use multi-stage retrieval/ranking, user history, contextual features, exploration, feedback loops, and explicit objectives—not just static nearest neighbors.",
           "references": [
@@ -7512,6 +7731,7 @@ window.STUDY_DATA = {
           "focus": "db"
         },
         {
+          "category": "General",
           "question": "How use likes as recommendation signals?",
           "answer": "Aggregate embeddings of liked videos into a user taste vector or cluster profile, then retrieve nearby candidates. This is a simple personalization baseline but vulnerable to sparse and noisy signals.",
           "references": [
@@ -7527,6 +7747,7 @@ window.STUDY_DATA = {
           "focus": "search"
         },
         {
+          "category": "General",
           "question": "Why use a CDN for media?",
           "answer": "Media objects are large and latency-sensitive. A CDN caches them near users, reduces origin bandwidth, and improves startup time. Video-specific services may also handle packaging/streaming.",
           "references": [
@@ -7542,6 +7763,7 @@ window.STUDY_DATA = {
           "focus": "storage"
         },
         {
+          "category": "General",
           "question": "What is the upload pipeline?",
           "answer": "Authenticated upload → virus/content validation → object storage → metadata row → processing/transcoding/package → thumbnails → publish/index → CDN invalidation or cache population.",
           "references": [
@@ -7557,6 +7779,7 @@ window.STUDY_DATA = {
           "focus": "upload"
         },
         {
+          "category": "General",
           "question": "Why deploy MVPs on Vercel?",
           "answer": "It provides git-connected deployment, environment management, previews, and low operational overhead for Next.js. Alternatives may be better for custom networking, long-running jobs, or cost/control at scale.",
           "references": [
@@ -7572,6 +7795,7 @@ window.STUDY_DATA = {
           "focus": "web"
         },
         {
+          "category": "General",
           "question": "How test AI-built features?",
           "answer": "Combine unit tests, integration tests, contract tests, and browser-driven end-to-end checks. AI-driven Playwright testing can generate or maintain tests, but assertions must still encode real acceptance criteria.",
           "references": [
@@ -7587,6 +7811,7 @@ window.STUDY_DATA = {
           "focus": "tests"
         },
         {
+          "category": "General",
           "question": "What production features are missing from a clone?",
           "answer": "Large-scale transcoding, content moderation, copyright systems, ads/monetization, abuse detection, notifications, live streaming, sophisticated recommendations, multi-region resilience, and deep analytics.",
           "references": [
@@ -7602,6 +7827,7 @@ window.STUDY_DATA = {
           "focus": "analytics"
         },
         {
+          "category": "General",
           "question": "How track watch time?",
           "answer": "Emit heartbeat/progress events from the player, batch them client-side, ingest asynchronously, validate session/user/video, and aggregate in an analytics store or dashboard.",
           "references": [
@@ -7898,6 +8124,1808 @@ window.STUDY_DATA = {
           "sublabel": "unit, integration, Playwright",
           "explanation": "Automated tests verify rendering, upload, search, permissions, analytics events, and browser behavior.",
           "type": "security"
+        }
+      ]
+    },
+    {
+      "id": "food-delivery-technical-interview",
+      "title": "Food Delivery Technical Interviews",
+      "category": "company",
+      "summary": "Evidence-backed backend concepts for iFood, Uber Eats, and DoorDash-style interviews: JVM, data, messaging, distributed systems, cloud, APIs, and production depth.",
+      "sourcePath": "../food-delivery-technical-interview.md",
+      "diagram": "../diagrams/system-design-lab-food-delivery-platform.html",
+      "questions": [
+        {
+          "category": "Interview evidence",
+          "question": "What does public evidence suggest about iFood backend interviews?",
+          "answer": "Candidates report variations of recruiter screening, technical depth, coding or HackerRank-style assessment, architecture/system design, and culture fit. Senior loops emphasize justification of trade-offs more than a single correct diagram.",
+          "references": [
+            {
+              "label": "iFood backend interview reports",
+              "url": "https://www.glassdoor.com.br/Entrevista/iFood-Backend-Software-Engineer-Perguntas-entrevista-EI_IE1396166.0,5_KO6,31.htm"
+            },
+            {
+              "label": "iFood process synthesis",
+              "url": "https://entrevia.app/pt/entrevistas/ifood"
+            }
+          ],
+          "focus": "gateway"
+        },
+        {
+          "category": "Interview evidence",
+          "question": "Which topics are explicit in iFood senior backend job posts?",
+          "answer": "Public posts emphasize object-oriented and functional programming, automated tests, distributed systems, security, relational and NoSQL databases, data modeling, queues and topics, Java, Kotlin or Rust, AWS, scalability, Linux, infrastructure as code, Kubernetes, Docker, and production analysis.",
+          "references": [
+            {
+              "label": "iFood senior backend job post",
+              "url": "https://job-boards.greenhouse.io/ifoodcarreiras/jobs/8892993002"
+            }
+          ],
+          "focus": "gateway"
+        },
+        {
+          "category": "Backend",
+          "question": "Java vs Kotlin for high-throughput backend services?",
+          "answer": "Both run on the JVM and share the ecosystem. Kotlin reduces boilerplate and gives null-safety plus coroutines; Java has a larger legacy base and explicit syntax. Choose based on team fluency, libraries, latency, memory, and operability rather than language fashion.",
+          "references": [
+            {
+              "label": "iFood Rust and JVM trade-offs",
+              "url": "https://medium.com/ifood-tech/nossa-jornada-em-rust-d64d1975f05e"
+            },
+            {
+              "label": "Kotlin docs",
+              "url": "https://kotlinlang.org/docs/home.html"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Backend",
+          "question": "Why do null safety and immutability matter in production services?",
+          "answer": "They move entire classes of defects from runtime surprises to compile-time or local reasoning. In concurrent and event-driven services, immutable events and explicit nullability reduce hidden coupling, race conditions, and defensive null checks.",
+          "references": [
+            {
+              "label": "Kotlin null safety",
+              "url": "https://kotlinlang.org/docs/null-safety.html"
+            },
+            {
+              "label": "Java immutable objects",
+              "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/immutable.html"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Backend",
+          "question": "How design automated tests for a distributed service?",
+          "answer": "Use fast unit tests for domain rules, integration tests for database and broker contracts, consumer-driven or schema contract tests at service boundaries, and a small number of end-to-end smoke tests. Test behavior and failure handling, not implementation details.",
+          "references": [
+            {
+              "label": "Test pyramid",
+              "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+            },
+            {
+              "label": "Schema Registry",
+              "url": "https://docs.confluent.io/platform/current/schema-registry/index.html"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Data",
+          "question": "SQL vs NoSQL in a food delivery backend?",
+          "answer": "Choose by access pattern and consistency requirement. Orders, payments, and ledger-like state usually need relational transactions; high-volume lookups, sessions, carts, and projections may fit key-value or document stores. Do not choose NoSQL only for scale.",
+          "references": [
+            {
+              "label": "PostgreSQL",
+              "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+            },
+            {
+              "label": "DynamoDB best practices",
+              "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+            }
+          ],
+          "focus": "orderdb"
+        },
+        {
+          "category": "Data",
+          "question": "How model order and payment data?",
+          "answer": "Keep the authoritative write model normalized enough to protect invariants: order, items, status transitions, payment authorization, capture, refund, and audit events. Build denormalized read projections for search, history, and customer-facing queries.",
+          "references": [
+            {
+              "label": "iFood CQRS transaction history",
+              "url": "https://medium.com/ifood-tech/hist%C3%B3rico-de-transa%C3%A7%C3%B5es-das-escolhas-arquiteturais-ao-processo-de-constru%C3%A7%C3%A3o-71ebb0218d2a"
+            }
+          ],
+          "focus": "orderdb"
+        },
+        {
+          "category": "Data",
+          "question": "How choose indexes for high-volume queries?",
+          "answer": "Start from the exact query shape: equality predicates first, range or sort columns later, high selectivity, and covering columns only when worth the write cost. Validate with execution plans and production-like cardinality rather than guessing.",
+          "references": [
+            {
+              "label": "PostgreSQL indexes",
+              "url": "https://www.postgresql.org/docs/current/indexes.html"
+            },
+            {
+              "label": "PostgreSQL EXPLAIN",
+              "url": "https://www.postgresql.org/docs/current/using-explain.html"
+            }
+          ],
+          "focus": "orderdb"
+        },
+        {
+          "category": "Data",
+          "question": "Why do isolation levels matter in order placement?",
+          "answer": "Isolation defines which concurrent anomalies are possible. Inventory, payment, and state-transition writes need explicit transactional boundaries, unique constraints, optimistic or pessimistic concurrency control, and retry handling for serialization or deadlock failures.",
+          "references": [
+            {
+              "label": "PostgreSQL isolation",
+              "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+            }
+          ],
+          "focus": "orderdb"
+        },
+        {
+          "category": "Data",
+          "question": "What causes database connection pool exhaustion?",
+          "answer": "Slow queries, missing timeouts, synchronous downstream calls while holding connections, oversized transactions, or too-small pools. Fix by bounding concurrency, setting timeouts, shortening transactions, tuning pool size, and measuring wait time and active connections.",
+          "references": [
+            {
+              "label": "HikariCP",
+              "url": "https://github.com/brettwooldridge/HikariCP"
+            }
+          ],
+          "focus": "orderdb"
+        },
+        {
+          "category": "Messaging",
+          "question": "SQS vs SNS vs Kafka?",
+          "answer": "SNS fans notifications out to subscribers, SQS is a pull queue for competing consumers, and Kafka is a durable partitioned event log with replay and consumer groups. Use the simplest primitive that matches ordering, replay, fan-out, throughput, and operational needs.",
+          "references": [
+            {
+              "label": "AWS SQS",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+            },
+            {
+              "label": "AWS SNS",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+            },
+            {
+              "label": "Kafka design",
+              "url": "https://kafka.apache.org/documentation/#design"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Messaging",
+          "question": "Why assume at-least-once delivery?",
+          "answer": "Brokers can redeliver after consumer failure, timeout, retry, or rebalance. Even when the transport offers stronger semantics, business effects can still duplicate across boundaries, so consumers need idempotency keys, deduplication, or transactional state transitions.",
+          "references": [
+            {
+              "label": "Kafka semantics",
+              "url": "https://kafka.apache.org/documentation/#semantics"
+            },
+            {
+              "label": "SQS visibility timeout",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Messaging",
+          "question": "How implement an idempotent consumer?",
+          "answer": "Give each event a stable ID, atomically record processing state or apply a unique constraint, make state transitions conditional, and only then acknowledge the message. Store enough audit data to replay or repair without double effects.",
+          "references": [
+            {
+              "label": "Kafka semantics",
+              "url": "https://kafka.apache.org/documentation/#semantics"
+            },
+            {
+              "label": "Stripe idempotent requests",
+              "url": "https://docs.stripe.com/api/idempotent_requests"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Messaging",
+          "question": "How handle event ordering?",
+          "answer": "Do not assume global ordering. Kafka preserves order within a partition, so key related events by aggregate ID when needed. Use sequence numbers, version checks, state machines, or reorder buffers when ordering matters.",
+          "references": [
+            {
+              "label": "Kafka design",
+              "url": "https://kafka.apache.org/documentation/#design"
+            },
+            {
+              "label": "iFood order state machine",
+              "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Messaging",
+          "question": "What do you do when a consumer falls behind?",
+          "answer": "Measure lag, scale consumer partitions or instances, reduce per-message work, batch downstream operations, apply backpressure, and use replay or catch-up mode deliberately. If poison messages block progress, isolate them in a DLQ with observability.",
+          "references": [
+            {
+              "label": "Kafka consumer lag",
+              "url": "https://kafka.apache.org/documentation/#consumerconfigs"
+            },
+            {
+              "label": "SQS DLQ",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Messaging",
+          "question": "How evolve event schemas safely?",
+          "answer": "Use a schema registry or explicit contract, prefer additive backward-compatible changes, version breaking changes, keep consumer tolerance for unknown fields, and coordinate rollout order: producer compatibility first, then consumers, or the reverse depending on compatibility direction.",
+          "references": [
+            {
+              "label": "Schema Registry compatibility",
+              "url": "https://docs.confluent.io/platform/current/schema-registry/avro.html"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Distributed systems",
+          "question": "Synchronous vs asynchronous service communication?",
+          "answer": "Synchronous calls are simple and immediate but propagate latency and failures; asynchronous events decouple availability and absorb spikes but add ordering, duplication, schema, and observability complexity. Choose per consistency and user-facing latency requirements.",
+          "references": [
+            {
+              "label": "AWS iFood event-driven modernization",
+              "url": "https://aws.amazon.com/blogs/industries/ifood-modernizes-its-financial-middleware-to-event-driven-architecture/"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Distributed systems",
+          "question": "How combine timeouts, retries, and circuit breakers?",
+          "answer": "Every network call needs a deadline. Retry only idempotent operations with exponential backoff and jitter, and cap total retry time below the caller deadline. Circuit breakers stop cascading failure when a dependency is unhealthy; bulkheads isolate resource pools.",
+          "references": [
+            {
+              "label": "AWS reliability pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+            },
+            {
+              "label": "Resilience4j",
+              "url": "https://resilience4j.readme.io/docs"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Distributed systems",
+          "question": "How handle distributed race conditions?",
+          "answer": "First identify the invariant. Then use a single-writer boundary, database constraints, conditional updates, optimistic locking, idempotency keys, or a state machine. Locks across services are a last resort because they add availability and deadlock risk.",
+          "references": [
+            {
+              "label": "PostgreSQL concurrency control",
+              "url": "https://www.postgresql.org/docs/current/mvcc.html"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Distributed systems",
+          "question": "Strong vs eventual consistency in food delivery?",
+          "answer": "Money, order state transitions, inventory reservation, and assignment commitments need strong local consistency. Search, ratings aggregates, analytics, recommendations, and customer-facing projections can often tolerate bounded staleness if freshness is measured.",
+          "references": [
+            {
+              "label": "CAP theorem paper",
+              "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf"
+            },
+            {
+              "label": "iFood CQRS transaction history",
+              "url": "https://medium.com/ifood-tech/hist%C3%B3rico-de-transa%C3%A7%C3%B5es-das-escolhas-arquiteturais-ao-processo-de-constru%C3%A7%C3%A3o-71ebb0218d2a"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Cloud and runtime",
+          "question": "Horizontal vs vertical scaling in practice?",
+          "answer": "Horizontal scaling increases fault tolerance and capacity but requires statelessness and distributed-state handling. Vertical scaling can be pragmatic for hot legacy services or memory-bound workloads. iFood public engineering posts describe using both when horizontal scaling alone did not solve performance.",
+          "references": [
+            {
+              "label": "iFood Rust trade-offs",
+              "url": "https://medium.com/ifood-tech/nossa-jornada-em-rust-d64d1975f05e"
+            },
+            {
+              "label": "AWS reliability pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "Cloud and runtime",
+          "question": "Readiness vs liveness probes in Kubernetes?",
+          "answer": "Readiness controls whether a pod receives traffic; liveness controls whether Kubernetes restarts it. A slow dependency should usually affect readiness, not liveness. Incorrect probes turn partial degradation into restart loops or blackhole traffic.",
+          "references": [
+            {
+              "label": "Kubernetes probes",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "Cloud and runtime",
+          "question": "How autoscale event-driven services?",
+          "answer": "Use CPU or memory as a baseline, but scale workers on backlog or lag when throughput is queue-bound. Keep max replicas bounded, protect downstream databases, and test scale-down behavior so in-flight messages are not dropped.",
+          "references": [
+            {
+              "label": "Kubernetes HPA",
+              "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+            },
+            {
+              "label": "iFood Kubernetes scale migration",
+              "url": "https://medium.com/ifood-engineering/the-challenge-of-scale-nonstop-growth-with-kubernetes-and-helm-7a1b0ea2666f"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "Observability",
+          "question": "What belongs in production observability?",
+          "answer": "RED or USE metrics per service, consumer lag, latency percentiles, saturation, error rate, distributed traces with correlation IDs, structured logs, business-level order funnel metrics, dashboards, and SLO-burn alerts. Logging alone is not observability.",
+          "references": [
+            {
+              "label": "Google SRE monitoring",
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+            },
+            {
+              "label": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "API design",
+          "question": "How design stable service API contracts?",
+          "answer": "Use explicit resource semantics, validation errors, pagination, consistent error shapes, idempotency keys for unsafe retries, backward-compatible evolution, version only for breaking changes, and contract tests. Timeouts and ownership must be part of the contract discussion.",
+          "references": [
+            {
+              "label": "Microsoft REST API guidelines",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+            },
+            {
+              "label": "OpenAPI",
+              "url": "https://www.openapis.org/"
+            }
+          ],
+          "focus": "gateway"
+        },
+        {
+          "category": "Security",
+          "question": "What security topics matter in backend interviews?",
+          "answer": "Authentication proves identity; authorization proves permission. Protect tokens, validate input, scope service-to-service permissions, encrypt sensitive data, avoid leaking PII in logs, rate-limit abuse, and audit money-moving actions.",
+          "references": [
+            {
+              "label": "OWASP API Security",
+              "url": "https://owasp.org/API-Security/"
+            },
+            {
+              "label": "OAuth 2.0",
+              "url": "https://datatracker.ietf.org/doc/html/rfc6749"
+            }
+          ],
+          "focus": "payment"
+        },
+        {
+          "category": "Production depth",
+          "question": "How prepare the project deep-dive question?",
+          "answer": "Choose one production system and explain context, scale, architecture, your personal decision, rejected alternatives, failure modes, metrics, incident learning, and what you would change now. Senior interviewers probe causality and ownership, not a polished story.",
+          "references": [
+            {
+              "label": "Uber design and architecture interview guidance",
+              "url": "https://www.uber.com/blog/how-to-rock-an-engineering-manager-interview/"
+            },
+            {
+              "label": "DoorDash interview preparation",
+              "url": "https://careersatdoordash.com/blog/how-to-prepare-for-a-technical-interview/"
+            }
+          ],
+          "focus": "observability"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Evidence Map",
+          "body": "### Candidate-reported evidence\n\n| Evidence | Source type | What to extract |\n|---|---|---|\n| iFood candidates report recruiter screening, technical interview, system design, coding or HackerRank-style stages, database knowledge, and culture fit. | Public interview reports | Treat as a distribution of formats, not a guarantee. |\n| A senior backend candidate reported SQS/messaging questions in the system design stage. | Public interview report | Prepare SQS, SNS, Kafka, retries, DLQ, ordering, and consumer lag. |\n| A staff-level candidate reported questions about high-availability and high-scalability systems. | Public interview report | Prepare concrete availability math, failover, bottleneck analysis, and incident stories. |\n| An iFood system design report describes a restaurant-rating microservice with listing, restaurant average, and creation after delivered orders. | Public interview report | Practice API contracts, asynchronous ingestion, aggregates, partitioning, cache, and consistency. |\n| DoorDash candidates report practical implementation, dispatch, real-time tracking, payment flows, debugging, idempotency, and project deep dives. | Public interview reports | Use DoorDash as transfer practice for marketplace operations, even if your interview is iFood. |\n| Uber candidates report Uber Eats search, homepage/feed, geo-indexing, caching, and high-scale design. | Public interview reports | Use Uber Eats as transfer practice for discovery, ranking, geo, and latency. |\n\n### Official or engineering-derived evidence\n\n| Evidence | Source type | What it means for study |\n|---|---|---|\n| iFood job posts list Java, Kotlin or Rust, AWS, Kubernetes, Docker, relational and NoSQL databases, queues/topics, testing, security, distributed systems, scalability, and production troubleshooting. | Official job posts | These are high-confidence concept areas even when not literal interview questions. |\n| iFood uses asynchronous events, state machines, SQS/SNS, polling, fallback paths, and in-memory indexing in restaurant order delivery. | iFood/Movile engineering publication | Expect event-driven reasoning, at-least-once delivery, failure isolation, and operational fallback. |\n| iFood modernized financial middleware toward event-driven microservices, DDD bounded contexts, BFF, EventBridge, and measurable availability/MTTR improvements. | AWS customer story | Know why decomposition helps and what it costs. |\n| iFood search historically used PostgreSQL logical replication, full-text search, pg_trgm, PostGIS, range types, replicas, and load balancing for a geo-located high-TPS search API. | PostgreSQL conference abstract | Do not assume every search problem requires Elasticsearch; justify storage from access patterns. |\n| Uber publishes H3, DeepETA, real-time geospatial analytics, and delivery search architecture. | Uber engineering | Use these as authoritative reference points for geo, ETA, and search trade-offs. |\n| DoorDash publishes dispatch optimization, experimentation, simulation, feature stores, and distributed dispatch architecture. | DoorDash engineering | Use these for assignment timing, batching, marketplace optimization, and safe rollout. |"
+        },
+        {
+          "title": "Study System",
+          "body": "Use evidence-based study techniques rather than passive reading.\n\n| Technique | How to apply here |\n|---|---|\n| Active recall | Read only the question. Speak a complete answer before revealing the preview. |\n| Spaced repetition | Review missed questions after 1 day, 3 days, and 7 days. The app Review mode is the queue. |\n| Interleaving | Rotate data, messaging, cloud, API, and production-depth questions in one session. |\n| Feynman explanation | Explain one answer as if to a junior engineer, then re-add the precise technical terms. |\n| Concrete production anchor | Attach each concept to one real project you operated. Interviewers probe depth through follow-ups. |\n| Error log | Keep a personal list of questions where your first answer missed a trade-off or failure mode. |\n\n### Two-round preparation sequence\n\n1. **Round 1, technical concepts:** start with data, messaging, distributed systems, cloud, and observability.\n2. **Round 2, system design:** move to `food-delivery-system-design.md` and the System Design Lab food-delivery scenario.\n3. **Final review:** answer mixed questions from both files without notes, then draw the food-delivery platform from memory."
+        },
+        {
+          "title": "Backend and Language Fundamentals",
+          "body": "### What interviewers are really testing\n\nSenior backend interviews rarely reward syntax trivia. Language questions become production judgment questions:\n\n- Can you choose Java, Kotlin, Rust, or another language using explicit trade-offs?\n- Do you understand memory, concurrency, nullability, error handling, and operability?\n- Can you write code that is testable, observable, and safe to evolve?\n- Can you explain why a language or framework fits the team and workload?\n\niFood's public Rust adoption article is a useful model: the decision criteria were resilience, team productivity, learning curve, and efficient resource usage. That is stronger than saying a language is \"fast\" or \"modern\".\n\n### High-quality answer shape\n\n```text\nContext: workload and constraints\nDecision: technology chosen\nTrade-offs: productivity, memory, latency, hiring, ecosystem, migration cost\nFailure modes: what can go wrong in production\nMeasurement: latency, memory, CPU, errors, deploy/rollback behavior\n```"
+        },
+        {
+          "title": "Databases and Data Modeling",
+          "body": "### Decision order\n\n1. Identify the write invariant.\n2. Identify dominant reads.\n3. Decide consistency and freshness.\n4. Choose storage and indexes.\n5. Decide what becomes an asynchronous projection.\n\nExamples:\n\n- **Order state:** strong local invariant, state machine, transactional writes.\n- **Payment ledger:** strong consistency and auditability.\n- **Order history/search:** asynchronous projection, optimized read schema, bounded staleness.\n- **Restaurant rating average:** eventually consistent aggregate if a few seconds of lag is acceptable.\n- **Courier latest location:** ephemeral high-write key-value or in-memory state, with durable events downstream.\n\n### Common traps\n\n| Trap | Better answer |\n|---|---|\n| “NoSQL because scale” | Name the access pattern, partition key, consistency requirement, and operational cost. |\n| “Add an index” | Show predicate order, cardinality, write amplification, and execution-plan validation. |\n| “Use a transaction everywhere” | Keep transactions short; do not hold them across network calls. |\n| “Cache everything” | Define invalidation, staleness budget, hot-key behavior, and failure mode. |"
+        },
+        {
+          "title": "Messaging and Event-Driven Architecture",
+          "body": "### Core mental model\n\nMessaging is not only a performance optimization. It is a consistency, availability, and coupling decision.\n\n- **Queue:** work distribution; one consumer group processes each item.\n- **Topic or pub/sub:** fan-out notification to independent subscribers.\n- **Event log:** durable ordered records that can be replayed by independent consumer groups.\n\n### Production checklist\n\n- Stable event ID and aggregate ID.\n- Schema version and compatibility policy.\n- Ordering requirement by key or aggregate.\n- Idempotency and deduplication strategy.\n- Retry count, backoff, visibility timeout, DLQ.\n- Consumer lag and backlog alerts.\n- Replay and disaster-recovery procedure.\n- PII and data-retention constraints.\n\n### iFood-specific anchor\n\nPublic iFood architecture material describes order events validated through a state machine, propagated through SNS, indexed for polling, and backed by fallback services. The senior-level insight is the combination: state machine plus fan-out plus polling plus circuit-breaker fallback. Do not reduce it to “we use queues”."
+        },
+        {
+          "title": "Distributed Systems and Resilience",
+          "body": "### Failure-first thinking\n\nA strong answer starts from what fails:\n\n- downstream service slow or unavailable\n- duplicate event delivery\n- out-of-order events\n- partial writes\n- clock skew\n- consumer rebalance\n- database failover and replication lag\n- hot partition or hot key\n- deployment regression\n\nThen connect the control to the failure:\n\n| Failure | Control |\n|---|---|\n| Slow dependency | timeout, bounded concurrency, circuit breaker, fallback |\n| Duplicate event | idempotency key, unique constraint, conditional state transition |\n| Retry storm | exponential backoff, jitter, retry budget, deadline |\n| Backlog growth | autoscale consumers, batch work, shed load, backpressure |\n| Partial write | transaction, outbox, reconciliation job |\n| Split brain | leader election with quorum, fencing, single-writer discipline |"
+        },
+        {
+          "title": "Cloud, Kubernetes, and Observability",
+          "body": "### Kubernetes production answers\n\n- Readiness is traffic admission; liveness is process health.\n- HPA must scale on the real bottleneck. Queue workers often need lag/backlog metrics, not only CPU.\n- Resource requests affect scheduling; limits affect throttling and eviction behavior.\n- Rolling deployments need backward-compatible schema and API changes.\n- Autoscaling does not fix downstream saturation. Protect the database with bounded concurrency and backpressure.\n\n### Observability answer frame\n\nFor a food-ordering service, measure at three levels:\n\n1. **Infrastructure:** CPU, memory, pod restarts, network, disk, database connections.\n2. **Service:** request rate, error rate, latency percentiles, dependency latency, saturation.\n3. **Business:** checkout success, restaurant acceptance, dispatch assignment, delivery completion, cancellation, refund lag.\n\nAlert on user impact or SLO burn. Use traces and correlation IDs to connect API calls and asynchronous event processing."
+        },
+        {
+          "title": "API Design and Security",
+          "body": "### Contract checklist\n\n- Resource naming and ownership are clear.\n- Unsafe operations accept an idempotency key or natural idempotency constraint.\n- Errors are machine-readable and consistent.\n- Pagination uses cursors when datasets are large or mutable.\n- Versioning is reserved for breaking changes.\n- Timeouts, rate limits, and payload limits are documented.\n- Contract tests protect producer and consumer rollout.\n\n### Security checklist\n\n- Validate authorization at the service, not only the gateway.\n- Use least-privilege service identities.\n- Never log tokens, full payment data, or unnecessary PII.\n- Protect webhooks with signatures and replay defenses.\n- Rate-limit credential stuffing, card testing, and expensive public endpoints.\n- Audit financial and administrative actions."
+        },
+        {
+          "title": "Project Deep-Dive Preparation",
+          "body": "Prepare one project using this compressed structure:\n\n```text\n1. Business problem and scale\n2. Architecture before/after\n3. Your personal decision, not the team's vague decision\n4. Alternatives rejected and why\n5. Production incident or bottleneck\n6. Metrics before/after\n7. What you would simplify now\n```\n\nPractice these follow-ups:\n\n- Why did you choose that database?\n- What consistency did users actually need?\n- What happens when the broker is down?\n- How did you know the bottleneck was the database?\n- What was the rollback plan?\n- Which metric proved success?\n- What did you personally own?"
+        }
+      ],
+      "references": [
+        {
+          "label": "iFood backend interview reports",
+          "url": "https://www.glassdoor.com.br/Entrevista/iFood-Backend-Software-Engineer-Perguntas-entrevista-EI_IE1396166.0,5_KO6,31.htm"
+        },
+        {
+          "label": "iFood process synthesis",
+          "url": "https://entrevia.app/pt/entrevistas/ifood"
+        },
+        {
+          "label": "iFood senior backend job post",
+          "url": "https://job-boards.greenhouse.io/ifoodcarreiras/jobs/8892993002"
+        },
+        {
+          "label": "iFood Rust and JVM trade-offs",
+          "url": "https://medium.com/ifood-tech/nossa-jornada-em-rust-d64d1975f05e"
+        },
+        {
+          "label": "Kotlin docs",
+          "url": "https://kotlinlang.org/docs/home.html"
+        },
+        {
+          "label": "Kotlin null safety",
+          "url": "https://kotlinlang.org/docs/null-safety.html"
+        },
+        {
+          "label": "Java immutable objects",
+          "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/immutable.html"
+        },
+        {
+          "label": "Test pyramid",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        },
+        {
+          "label": "Schema Registry",
+          "url": "https://docs.confluent.io/platform/current/schema-registry/index.html"
+        },
+        {
+          "label": "PostgreSQL",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        },
+        {
+          "label": "DynamoDB best practices",
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+        },
+        {
+          "label": "iFood CQRS transaction history",
+          "url": "https://medium.com/ifood-tech/hist%C3%B3rico-de-transa%C3%A7%C3%B5es-das-escolhas-arquiteturais-ao-processo-de-constru%C3%A7%C3%A3o-71ebb0218d2a"
+        },
+        {
+          "label": "PostgreSQL indexes",
+          "url": "https://www.postgresql.org/docs/current/indexes.html"
+        },
+        {
+          "label": "PostgreSQL EXPLAIN",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html"
+        },
+        {
+          "label": "PostgreSQL isolation",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "label": "HikariCP",
+          "url": "https://github.com/brettwooldridge/HikariCP"
+        },
+        {
+          "label": "AWS SQS",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+        },
+        {
+          "label": "AWS SNS",
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+        },
+        {
+          "label": "Kafka design",
+          "url": "https://kafka.apache.org/documentation/#design"
+        },
+        {
+          "label": "Kafka semantics",
+          "url": "https://kafka.apache.org/documentation/#semantics"
+        },
+        {
+          "label": "SQS visibility timeout",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+        },
+        {
+          "label": "Stripe idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "label": "iFood order state machine",
+          "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+        },
+        {
+          "label": "Kafka consumer lag",
+          "url": "https://kafka.apache.org/documentation/#consumerconfigs"
+        },
+        {
+          "label": "SQS DLQ",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+        },
+        {
+          "label": "Schema Registry compatibility",
+          "url": "https://docs.confluent.io/platform/current/schema-registry/avro.html"
+        },
+        {
+          "label": "AWS iFood event-driven modernization",
+          "url": "https://aws.amazon.com/blogs/industries/ifood-modernizes-its-financial-middleware-to-event-driven-architecture/"
+        },
+        {
+          "label": "AWS reliability pillar",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+        },
+        {
+          "label": "Resilience4j",
+          "url": "https://resilience4j.readme.io/docs"
+        },
+        {
+          "label": "PostgreSQL concurrency control",
+          "url": "https://www.postgresql.org/docs/current/mvcc.html"
+        },
+        {
+          "label": "CAP theorem paper",
+          "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf"
+        },
+        {
+          "label": "iFood Rust trade-offs",
+          "url": "https://medium.com/ifood-tech/nossa-jornada-em-rust-d64d1975f05e"
+        },
+        {
+          "label": "Kubernetes probes",
+          "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+        },
+        {
+          "label": "Kubernetes HPA",
+          "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+        },
+        {
+          "label": "iFood Kubernetes scale migration",
+          "url": "https://medium.com/ifood-engineering/the-challenge-of-scale-nonstop-growth-with-kubernetes-and-helm-7a1b0ea2666f"
+        },
+        {
+          "label": "Google SRE monitoring",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": "OpenTelemetry",
+          "url": "https://opentelemetry.io/docs/"
+        },
+        {
+          "label": "Microsoft REST API guidelines",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+        },
+        {
+          "label": "OpenAPI",
+          "url": "https://www.openapis.org/"
+        },
+        {
+          "label": "OWASP API Security",
+          "url": "https://owasp.org/API-Security/"
+        },
+        {
+          "label": "OAuth 2.0",
+          "url": "https://datatracker.ietf.org/doc/html/rfc6749"
+        },
+        {
+          "label": "Uber design and architecture interview guidance",
+          "url": "https://www.uber.com/blog/how-to-rock-an-engineering-manager-interview/"
+        },
+        {
+          "label": "DoorDash interview preparation",
+          "url": "https://careersatdoordash.com/blog/how-to-prepare-for-a-technical-interview/"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Food Delivery Technical Interviews visual model",
+          "diagram": "../diagrams/system-design-lab-food-delivery-platform.html",
+          "nodes": [
+            {
+              "id": "customer",
+              "label": "Customer",
+              "sublabel": "browses + orders",
+              "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+              "type": "external"
+            },
+            {
+              "id": "restaurant",
+              "label": "Restaurant",
+              "sublabel": "accepts + prepares",
+              "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+              "type": "external"
+            },
+            {
+              "id": "courier",
+              "label": "Courier",
+              "sublabel": "moves + delivers",
+              "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+              "type": "external"
+            },
+            {
+              "id": "gateway",
+              "label": "API Gateway",
+              "sublabel": "auth + routing",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "backend"
+            },
+            {
+              "id": "catalog",
+              "label": "Catalog Service",
+              "sublabel": "menus + availability",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "backend"
+            },
+            {
+              "id": "searchidx",
+              "label": "Search Index",
+              "sublabel": "geo + lexical + vector",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "database"
+            },
+            {
+              "id": "geoindex",
+              "label": "Geo Index",
+              "sublabel": "H3/cells + distance",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "database"
+            },
+            {
+              "id": "orderapi",
+              "label": "Order Service",
+              "sublabel": "state machine owner",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "backend"
+            },
+            {
+              "id": "orderdb",
+              "label": "Order DB",
+              "sublabel": "canonical order state",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "database"
+            },
+            {
+              "id": "payment",
+              "label": "Payment Service",
+              "sublabel": "authorize/capture/refund",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "external"
+            },
+            {
+              "id": "ledger",
+              "label": "Payment Ledger",
+              "sublabel": "auditable money facts",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "cloud"
+            },
+            {
+              "id": "bus",
+              "label": "Event Bus",
+              "sublabel": "order/payment events",
+              "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+              "type": "messagebus"
+            },
+            {
+              "id": "cache",
+              "label": "Read Projections",
+              "sublabel": "status + history + cache",
+              "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+              "type": "database"
+            },
+            {
+              "id": "dispatch",
+              "label": "Dispatch Engine",
+              "sublabel": "match + batch + optimize",
+              "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+              "type": "backend"
+            },
+            {
+              "id": "eta",
+              "label": "ETA Service",
+              "sublabel": "prep + travel prediction",
+              "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+              "type": "backend"
+            },
+            {
+              "id": "tracking",
+              "label": "Tracking Service",
+              "sublabel": "live courier positions",
+              "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+              "type": "backend"
+            },
+            {
+              "id": "notify",
+              "label": "Notification Service",
+              "sublabel": "push/SMS/email updates",
+              "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+              "type": "backend"
+            },
+            {
+              "id": "observability",
+              "label": "Observability",
+              "sublabel": "SLOs + funnel + lag",
+              "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+              "type": "cloud"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "sublabel": "browses + orders",
+          "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+          "type": "external"
+        },
+        {
+          "id": "restaurant",
+          "label": "Restaurant",
+          "sublabel": "accepts + prepares",
+          "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+          "type": "external"
+        },
+        {
+          "id": "courier",
+          "label": "Courier",
+          "sublabel": "moves + delivers",
+          "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+          "type": "external"
+        },
+        {
+          "id": "gateway",
+          "label": "API Gateway",
+          "sublabel": "auth + routing",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "backend"
+        },
+        {
+          "id": "catalog",
+          "label": "Catalog Service",
+          "sublabel": "menus + availability",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "backend"
+        },
+        {
+          "id": "searchidx",
+          "label": "Search Index",
+          "sublabel": "geo + lexical + vector",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "database"
+        },
+        {
+          "id": "geoindex",
+          "label": "Geo Index",
+          "sublabel": "H3/cells + distance",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "database"
+        },
+        {
+          "id": "orderapi",
+          "label": "Order Service",
+          "sublabel": "state machine owner",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "backend"
+        },
+        {
+          "id": "orderdb",
+          "label": "Order DB",
+          "sublabel": "canonical order state",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "database"
+        },
+        {
+          "id": "payment",
+          "label": "Payment Service",
+          "sublabel": "authorize/capture/refund",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "external"
+        },
+        {
+          "id": "ledger",
+          "label": "Payment Ledger",
+          "sublabel": "auditable money facts",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "cloud"
+        },
+        {
+          "id": "bus",
+          "label": "Event Bus",
+          "sublabel": "order/payment events",
+          "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+          "type": "messagebus"
+        },
+        {
+          "id": "cache",
+          "label": "Read Projections",
+          "sublabel": "status + history + cache",
+          "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+          "type": "database"
+        },
+        {
+          "id": "dispatch",
+          "label": "Dispatch Engine",
+          "sublabel": "match + batch + optimize",
+          "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+          "type": "backend"
+        },
+        {
+          "id": "eta",
+          "label": "ETA Service",
+          "sublabel": "prep + travel prediction",
+          "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+          "type": "backend"
+        },
+        {
+          "id": "tracking",
+          "label": "Tracking Service",
+          "sublabel": "live courier positions",
+          "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+          "type": "backend"
+        },
+        {
+          "id": "notify",
+          "label": "Notification Service",
+          "sublabel": "push/SMS/email updates",
+          "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+          "type": "backend"
+        },
+        {
+          "id": "observability",
+          "label": "Observability",
+          "sublabel": "SLOs + funnel + lag",
+          "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+          "type": "cloud"
+        }
+      ]
+    },
+    {
+      "id": "food-delivery-system-design",
+      "title": "Food Delivery System Design",
+      "category": "company",
+      "summary": "Marketplace architecture scenarios covering ordering, discovery, geo search, dispatch, ETA, tracking, payments, reliability, and company-specific practice prompts.",
+      "sourcePath": "../food-delivery-system-design.md",
+      "diagram": "../diagrams/system-design-lab-food-delivery-platform.html",
+      "questions": [
+        {
+          "category": "Interview evidence",
+          "question": "What does public evidence suggest about the iFood system design round?",
+          "answer": "Candidate reports describe a live scenario, two interviewers challenging decisions, and pressure to justify service boundaries, data consistency, messaging, scalability, and operational trade-offs. Treat this as a conversational architecture review, not a whiteboard-only exercise.",
+          "references": [
+            {
+              "label": "iFood backend interview reports",
+              "url": "https://www.glassdoor.com.br/Entrevista/iFood-Backend-Software-Engineer-Perguntas-entrevista-EI_IE1396166.0,5_KO6,31.htm"
+            },
+            {
+              "label": "iFood process synthesis",
+              "url": "https://entrevia.app/pt/entrevistas/ifood"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Interview evidence",
+          "question": "Which iFood system design question is specifically reported publicly?",
+          "answer": "A public report asks for the architecture and API contracts of a restaurant-rating microservice: list reviews, expose restaurant average, and create a review from a delivered order. Strong answers cover endpoints, validation, event ingestion, aggregate consistency, cache, pagination, scale, and failure modes.",
+          "references": [
+            {
+              "label": "Restaurant-rating question report",
+              "url": "https://www.glassdoor.com.br/Entrevista/Desenhe-a-arquitetura-e-os-contratos-de-API-do-microsservi%C3%A7o-de-avalia%C3%A7%C3%B5es-contemplando-listagem-de-avalia%C3%A7%C3%B5es-m%C3%A9dia-do-r-QTN_9045417.htm"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Framework",
+          "question": "How should you structure a senior system design answer?",
+          "answer": "Clarify actors and scale, define functional and nonfunctional requirements, sketch APIs and core entities, design the write path and read path, then deep-dive consistency, failure, scaling, and observability. Make trade-offs explicit as you draw.",
+          "references": [
+            {
+              "label": "Uber design interview guidance",
+              "url": "https://www.uber.com/blog/how-to-rock-an-engineering-manager-interview/"
+            },
+            {
+              "label": "DoorDash interview preparation",
+              "url": "https://careersatdoordash.com/blog/how-to-prepare-for-a-technical-interview/"
+            }
+          ],
+          "focus": "gateway"
+        },
+        {
+          "category": "Ordering core",
+          "question": "Design the end-to-end food delivery ordering system.",
+          "answer": "Separate discovery, checkout, order state machine, restaurant acceptance, dispatch, payment, tracking, notification, and settlement. Keep order state authoritative, use events for integration, and design read paths for customer, restaurant, and courier views.",
+          "references": [
+            {
+              "label": "iFood connection architecture",
+              "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+            },
+            {
+              "label": "AWS iFood event-driven modernization",
+              "url": "https://aws.amazon.com/blogs/industries/ifood-modernizes-its-financial-middleware-to-event-driven-architecture/"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Ordering core",
+          "question": "How do you model the order state machine?",
+          "answer": "Define states such as created, payment pending, placed, accepted, preparing, ready, courier assigned, picked up, delivered, cancelled, and refunded. Reject illegal transitions in one authoritative service and emit immutable events after committed state changes.",
+          "references": [
+            {
+              "label": "iFood Gateway Core state machine",
+              "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Ordering core",
+          "question": "What happens when a restaurant does not accept an order?",
+          "answer": "Start an acceptance timeout after order placement, notify through the restaurant channel, use fallback contact or cancellation policy, and keep retry/fallback state visible. Do not silently let the customer wait.",
+          "references": [
+            {
+              "label": "iFood connection architecture",
+              "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+            }
+          ],
+          "focus": "orderapi"
+        },
+        {
+          "category": "Discovery",
+          "question": "Design nearby restaurant search.",
+          "answer": "Pre-filter candidates by geospatial cell or distance, opening hours, delivery radius, availability, and fulfillment type; retrieve lexical and semantic matches; rank with relevance, ETA, price, quality, and personalization. Cache short-lived results and invalidate availability quickly.",
+          "references": [
+            {
+              "label": "Uber Delivery Search platform",
+              "url": "https://www.uber.com/us/en/blog/evolution-and-scale-of-ubers-delivery-search-platform/"
+            },
+            {
+              "label": "iFood PostgreSQL search",
+              "url": "https://www.postgresql.eu/events/pgconfeu2019/schedule/session/2795-building-ifoods-content-search-platform-with-postgresql/"
+            }
+          ],
+          "focus": "searchidx"
+        },
+        {
+          "category": "Discovery",
+          "question": "Design the Uber Eats-style home feed.",
+          "answer": "Treat feed as a read composition problem: candidate generation, ranking, diversity, inventory filtering, promotion modules, and presentation hydration. Use short-TTL caches for stable pieces, but keep availability and delivery promises fresh.",
+          "references": [
+            {
+              "label": "Uber delivery search",
+              "url": "https://www.uber.com/us/en/blog/evolution-and-scale-of-ubers-delivery-search-platform/"
+            },
+            {
+              "label": "Uber Eats recommendations",
+              "url": "https://www.uber.com/us/en/blog/uber-eats-recommending-marketplace/"
+            }
+          ],
+          "focus": "searchidx"
+        },
+        {
+          "category": "Discovery",
+          "question": "How do you keep restaurant availability fresh in search?",
+          "answer": "Availability changes are high-churn operational facts. Emit menu/store status events, update a low-latency availability index or cache, use short TTLs for derived views, and filter closed or unavailable candidates before expensive ranking.",
+          "references": [
+            {
+              "label": "iFood order-notification scale",
+              "url": "https://www.gridgain.com/resources/summit/what-we-learned-supporting-1m-rpm-10-ms-latency-using-apache-ignite-ifood"
+            },
+            {
+              "label": "Uber delivery search",
+              "url": "https://www.uber.com/us/en/blog/evolution-and-scale-of-ubers-delivery-search-platform/"
+            }
+          ],
+          "focus": "searchidx"
+        },
+        {
+          "category": "Dispatch",
+          "question": "Design courier-order assignment.",
+          "answer": "Candidate generation selects nearby eligible couriers, prediction services estimate pickup time, travel time, acceptance probability, and delivery impact, then an assignment or optimization layer chooses single or batched matches under fairness and latency constraints.",
+          "references": [
+            {
+              "label": "DoorDash DeepRed",
+              "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+            },
+            {
+              "label": "DoorDash next-generation dispatch",
+              "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+            }
+          ],
+          "focus": "dispatch"
+        },
+        {
+          "category": "Dispatch",
+          "question": "When should you dispatch a courier?",
+          "answer": "Dispatching too early increases courier idle time; too late increases customer wait. Use predicted food-ready time, courier travel time, acceptance probability, and preparation uncertainty to minimize total delivery cost rather than assigning immediately.",
+          "references": [
+            {
+              "label": "DoorDash dispatch timing research",
+              "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+            },
+            {
+              "label": "DoorDash DeepRed",
+              "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+            }
+          ],
+          "focus": "dispatch"
+        },
+        {
+          "category": "Dispatch",
+          "question": "How does order batching change dispatch?",
+          "answer": "Batching can reduce courier cost and increase throughput, but creates coupling: one delayed pickup can hurt two customers. Model pickup order, travel order, preparation uncertainty, customer impact, and courier feasibility as an optimization problem with real-time constraints.",
+          "references": [
+            {
+              "label": "DoorDash next-generation dispatch",
+              "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+            },
+            {
+              "label": "DoorDash reinforcement learning dispatch",
+              "url": "https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/"
+            }
+          ],
+          "focus": "dispatch"
+        },
+        {
+          "category": "ETA",
+          "question": "How do you compute delivery ETA?",
+          "answer": "ETA is a pipeline: food preparation prediction, restaurant wait, courier assignment and travel, pickup, delivery travel, and dropoff. Use routing data plus machine-learning corrections, expose confidence ranges internally, and update continuously as events arrive.",
+          "references": [
+            {
+              "label": "Uber DeepETA",
+              "url": "https://www.uber.com/us/en/blog/deepeta-how-uber-predicts-arrival-times/"
+            },
+            {
+              "label": "DoorDash dispatch ML",
+              "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+            }
+          ],
+          "focus": "eta"
+        },
+        {
+          "category": "ETA",
+          "question": "What matters more in ETA: correctness or latency?",
+          "answer": "Both, but their roles differ. Initial checkout ETA must be fast and conservative enough to set expectations; in-flight ETA can spend more computation and improve with observed events. Define staleness and decision latency for each consumer.",
+          "references": [
+            {
+              "label": "Uber DeepETA",
+              "url": "https://www.uber.com/us/en/blog/deepeta-how-uber-predicts-arrival-times/"
+            }
+          ],
+          "focus": "eta"
+        },
+        {
+          "category": "Real-time",
+          "question": "Design live courier tracking.",
+          "answer": "Couriers publish location updates through a mobile ingestion path; validate, throttle, and store latest position in a low-latency spatial or key-value store; fan out filtered updates through WebSocket or push channels to authorized consumers. Persist useful events asynchronously.",
+          "references": [
+            {
+              "label": "DoorDash real-time tracking interview reports",
+              "url": "https://www.glassdoor.com/Interview/DoorDash-Software-Engineer-Interview-Questions-EI_IE813138.0,8_KO9,27.htm"
+            },
+            {
+              "label": "Redis geospatial",
+              "url": "https://redis.io/docs/latest/develop/data-types/geospatial/"
+            }
+          ],
+          "focus": "tracking"
+        },
+        {
+          "category": "Real-time",
+          "question": "WebSocket vs polling for customer tracking?",
+          "answer": "WebSockets reduce repeated request overhead and support push updates, but require connection state, scaling, heartbeat, and reconnection design. Polling is simpler and horizontally stateless but increases latency and load. Use push notification as a degraded/offline fallback.",
+          "references": [
+            {
+              "label": "WebSocket RFC",
+              "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+            },
+            {
+              "label": "Firebase Cloud Messaging",
+              "url": "https://firebase.google.com/docs/cloud-messaging"
+            }
+          ],
+          "focus": "tracking"
+        },
+        {
+          "category": "Notifications",
+          "question": "Design order-status notifications.",
+          "answer": "Consume order state events, select channels by urgency and user preference, deduplicate notifications, localize and personalize content, respect quiet hours, and monitor delivery latency and failure by provider. Notification is a projection, not the order authority.",
+          "references": [
+            {
+              "label": "iFood order event architecture",
+              "url": "https://www.gridgain.com/resources/summit/what-we-learned-supporting-1m-rpm-10-ms-latency-using-apache-ignite-ifood"
+            },
+            {
+              "label": "Amazon SNS",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+            }
+          ],
+          "focus": "notify"
+        },
+        {
+          "category": "Payments",
+          "question": "How prevent duplicate orders from double-tap or retries?",
+          "answer": "Require a client-generated idempotency key, enforce uniqueness atomically in the order service, make payment authorization idempotent, return the original order for repeated keys, and never rely on UI debounce as the only defense.",
+          "references": [
+            {
+              "label": "Stripe idempotent requests",
+              "url": "https://docs.stripe.com/api/idempotent_requests"
+            },
+            {
+              "label": "DoorDash payment/idempotency interview reports",
+              "url": "https://www.glassdoor.com/Interview/DoorDash-Software-Engineer-Interview-Questions-EI_IE813138.0,8_KO9,27.htm"
+            }
+          ],
+          "focus": "payment"
+        },
+        {
+          "category": "Payments",
+          "question": "Design courier payout calculation.",
+          "answer": "Treat delivery events as facts, normalize them into assignments and completion records, deduplicate by event ID, calculate payout rules by time window and market, produce an immutable ledger, and expose corrections as compensating entries rather than mutations.",
+          "references": [
+            {
+              "label": "DoorDash payout interview reports",
+              "url": "https://www.glassdoor.com/Interview/DoorDash-Software-Engineer-Interview-Questions-EI_IE813138.0,8_KO9,27.htm"
+            },
+            {
+              "label": "DoorDash feature platform",
+              "url": "https://careersatdoordash.com/blog/building-a-gigascale-ml-feature-store-with-redis/"
+            }
+          ],
+          "focus": "payment"
+        },
+        {
+          "category": "Payments",
+          "question": "How handle cancellation and refund consistency?",
+          "answer": "Cancellation is a business state transition, not just a payment reversal. Evaluate order state, restaurant preparation, courier assignment, customer policy, and payment authorization/capture status. Execute payment compensation through idempotent commands and reconcile asynchronously.",
+          "references": [
+            {
+              "label": "AWS iFood financial middleware",
+              "url": "https://aws.amazon.com/blogs/industries/ifood-modernizes-its-financial-middleware-to-event-driven-architecture/"
+            },
+            {
+              "label": "Stripe payment lifecycle",
+              "url": "https://docs.stripe.com/payments/paymentintents/lifecycle"
+            }
+          ],
+          "focus": "payment"
+        },
+        {
+          "category": "Scale",
+          "question": "How handle a dinner-time traffic spike?",
+          "answer": "Scale stateless read paths horizontally, cache stable discovery data, protect checkout write throughput, use queues for downstream work, degrade nonessential recommendations, and preserve payment/order correctness. Measure p95/p99 and backlog, not only CPU.",
+          "references": [
+            {
+              "label": "iFood Kubernetes scale migration",
+              "url": "https://medium.com/ifood-engineering/the-challenge-of-scale-nonstop-growth-with-kubernetes-and-helm-7a1b0ea2666f"
+            },
+            {
+              "label": "iFood 1M RPM order events",
+              "url": "https://www.gridgain.com/resources/summit/what-we-learned-supporting-1m-rpm-10-ms-latency-using-apache-ignite-ifood"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Scale",
+          "question": "How shard or partition a food delivery platform?",
+          "answer": "Geography is the natural first boundary: city, region, or spatial cell. Partition courier assignment and dispatch state by region; keep user and order identities globally addressable; avoid cross-region synchronous calls in the hot path.",
+          "references": [
+            {
+              "label": "Uber H3",
+              "url": "https://www.uber.com/us/en/blog/h3/"
+            },
+            {
+              "label": "DoorDash dispatch sharding",
+              "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+            }
+          ],
+          "focus": "bus"
+        },
+        {
+          "category": "Reliability",
+          "question": "What happens if restaurant connectivity is degraded?",
+          "answer": "The platform cannot depend on perfect merchant connectivity. Use asynchronous event delivery, retry and polling fallbacks, circuit breakers, staleness signals, timeout policies, and clear customer-visible degradation rather than treating missing acknowledgments as success.",
+          "references": [
+            {
+              "label": "iFood connection architecture",
+              "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "Reliability",
+          "question": "What happens if dispatch falls behind?",
+          "answer": "Treat matching backlog as a production SLO problem. Measure time-to-assign and assignment queue depth, scale compute, simplify expensive optimization under load, prioritize at-risk orders, and fall back to bounded greedy assignment if needed.",
+          "references": [
+            {
+              "label": "DoorDash next-generation dispatch",
+              "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "Observability",
+          "question": "Which metrics prove the platform is healthy?",
+          "answer": "Business funnel: checkout success, restaurant acceptance time, cancellation rate, time-to-assign, pickup wait, delivery ETA error, completion rate. Technical: p99 latency, saturation, consumer lag, dispatch solver latency, cache hit rate, payment failure, provider errors.",
+          "references": [
+            {
+              "label": "Google SRE monitoring",
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+            },
+            {
+              "label": "DoorDash dispatch metrics",
+              "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+            }
+          ],
+          "focus": "observability"
+        },
+        {
+          "category": "Experimentation",
+          "question": "How safely test a new dispatch or ranking algorithm?",
+          "answer": "Use offline replay and simulation first, then shadow mode, then small controlled experiments by region or cohort. Guardrail metrics include cancellations, lateness, courier utilization, customer conversion, fairness, latency, and solver cost.",
+          "references": [
+            {
+              "label": "DoorDash experiment interaction effects",
+              "url": "https://careersatdoordash.com/blog/the-4-principles-doordash-used-to-increase-its-logistics-experiment-capacity-by-1000/"
+            },
+            {
+              "label": "DoorDash OWA-RL",
+              "url": "https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/"
+            }
+          ],
+          "focus": "dispatch"
+        },
+        {
+          "category": "Abuse and integrity",
+          "question": "How design fraud and abuse controls without blocking good users?",
+          "answer": "Use layered risk evaluation: real-time features for checkout and payment decisions, asynchronous deeper analysis, adaptive friction, manual review for edge cases, and feedback loops for model quality. Optimize both fraud loss and false-positive customer impact.",
+          "references": [
+            {
+              "label": "iFood fraud feature platform",
+              "url": "https://medium.com/ifood-tech/como-o-ifood-aprimorou-a-gest%C3%A3o-de-features-para-combater-a-fraude-4d378cfe796f"
+            },
+            {
+              "label": "DoorDash feature store",
+              "url": "https://careersatdoordash.com/blog/building-a-gigascale-ml-feature-store-with-redis/"
+            }
+          ],
+          "focus": "payment"
+        },
+        {
+          "category": "Multi-region",
+          "question": "How evolve toward multi-region resilience?",
+          "answer": "Start with regional failure isolation by geography and cell-based routing. Keep hot-path dependencies local, replicate critical read data, use asynchronous cross-region replication where acceptable, and explicitly define whether orders can move regions mid-flight.",
+          "references": [
+            {
+              "label": "AWS reliability pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+            },
+            {
+              "label": "Uber H3",
+              "url": "https://www.uber.com/us/en/blog/h3/"
+            }
+          ],
+          "focus": "geoindex"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Evidence Map",
+          "body": "### Confidence levels\n\n| Label | Meaning |\n|---|---|\n| Reported | A candidate report or public interview aggregation mentions the question or round shape. It may be biased or outdated. |\n| Official process | Company-published interview guidance or job requirements. |\n| Engineering-derived | Not necessarily asked verbatim, but strongly relevant because the company publicly operates this architecture. |\n\n### Company-specific synthesis\n\n| Company | Strongest public signals | Best preparation emphasis |\n|---|---|---|\n| iFood | Reported live architecture review, database and distributed-system depth, restaurant-rating microservice report, public event-driven and Kubernetes architecture. | Justify service boundaries, consistency, messaging, scale, failure handling, and production metrics. |\n| Uber Eats | Reported search/feed/geo questions; official H3, DeepETA, search, ranking, and real-time analytics publications. | Geo indexing, retrieval, ranking, latency, ETA, caching, freshness, and experimentation. |\n| DoorDash | Reported dispatch, tracking, payment/idempotency, practical coding/working sessions; official dispatch and feature-store publications. | Marketplace optimization, batching, real-time operations, simulation, idempotency, and safe rollout. |\n\nUse the company evidence as transfer learning. Do not assume iFood will ask a DoorDash-specific prompt, but the same marketplace primitives recur."
+        },
+        {
+          "title": "Study System",
+          "body": "### 7-day plan\n\n| Day | Focus | Output |\n|---|---|---|\n| 1 | Ordering core and state machine | Draw end-to-end flow from memory |\n| 2 | Search, feed, geo, availability | Explain pre-filtering, indexing, ranking, freshness |\n| 3 | Dispatch and batching | Explain candidates, predictions, optimization, fallback |\n| 4 | ETA and real-time tracking | Draw data path and update loop |\n| 5 | Payments, payouts, refunds, idempotency | Explain duplicate protection and compensation |\n| 6 | Scaling, reliability, observability | Prepare dinner-spike and degraded-mode stories |\n| 7 | Mock interview | 45-minute full design with strict timeboxing |\n\n### Practice scoring rubric\n\nScore each answer from 0-2 on:\n\n- requirement clarification\n- API/data-model precision\n- consistency and idempotency\n- failure handling\n- scalability reasoning\n- operational observability\n- trade-off quality\n- communication structure\n\nA total below 12/16 means redo the scenario after reviewing the relevant section."
+        },
+        {
+          "title": "Food Delivery Design Framework",
+          "body": "### Step 1: clarify the marketplace role\n\nFood delivery is a three-sided marketplace:\n\n```mermaid\nflowchart LR\n    Customer[Customer] -->|demand| Platform\n    Restaurant[Restaurant] -->|supply: food| Platform\n    Courier[Courier] -->|supply: logistics| Platform\n    Platform -->|order + ETA| Customer\n    Platform -->|order ticket| Restaurant\n    Platform -->|assignment| Courier\n```\n\nAsk:\n\n- Are we designing customer ordering, restaurant operations, courier logistics, payment, or the entire platform?\n- Which market/city scale? Peak orders per second? Couriers online? Restaurants?\n- Which latency and consistency requirements are strict?\n- Is this mobile-first? What offline/degraded behavior matters?\n\n### Step 2: state nonfunctional requirements\n\nA strong baseline:\n\n- checkout p95 under a few hundred milliseconds excluding payment-provider variance\n- order state transitions correct under retries and duplicate events\n- search/feed available even if personalization is degraded\n- dispatch decisions in seconds, with bounded solver latency\n- location tracking updated every few seconds while active\n- payment and payout operations auditable and idempotent\n- observable business funnel and technical health\n\n### Step 3: draw write path before read path\n\nThe write path protects correctness:\n\n```text\ncheckout -> authorize payment -> create order -> place with restaurant\n       -> accept/prepare -> assign courier -> pickup -> deliver -> settle\n```\n\nRead paths can be specialized:\n\n- customer order status projection\n- restaurant active-order projection\n- courier assignment projection\n- search/discovery index\n- analytics and ML feature pipelines"
+        },
+        {
+          "title": "Domain Model and Order State Machine",
+          "body": "### Core entities\n\n| Entity | Important fields |\n|---|---|\n| Customer | identity, addresses, payment instruments, preferences |\n| Restaurant | location, hours, menu, capacity, preparation profile, status |\n| Courier | location, vehicle type, availability, active assignments |\n| Order | customer, restaurant, items, price, state, timestamps, cancellation policy |\n| Assignment | order or batch, courier, state, timestamps, route constraints |\n| Payment | authorization, capture, refund, provider references, ledger entries |\n| Payout | courier ledger entries, adjustments, settlement period |\n\n### State machine\n\n```mermaid\nstateDiagram-v2\n    [*] --> Created\n    Created --> PaymentPending\n    PaymentPending --> Placed: authorized\n    PaymentPending --> Cancelled: payment failed\n    Placed --> Accepted: restaurant accepts\n    Placed --> Cancelled: timeout or rejection\n    Accepted --> Preparing\n    Preparing --> ReadyForPickup\n    ReadyForPickup --> CourierAssigned\n    CourierAssigned --> PickedUp\n    PickedUp --> Delivered\n    Accepted --> Cancelled: policy-dependent\n    Preparing --> Cancelled: exceptional compensation\n    CourierAssigned --> Cancelled: exceptional compensation\n    Delivered --> Refunded: partial or full\n```\n\nSenior-level points:\n\n- The exact state names matter less than explicit ownership and legal transitions.\n- Events are facts after committed transitions, not commands that bypass validation.\n- Cancellation and refund are compensating workflows, not simple boolean flags.\n- Batching may require assignment states that span multiple orders."
+        },
+        {
+          "title": "End-to-End Ordering Architecture",
+          "body": "```mermaid\nflowchart LR\n    C[Customer app] --> GW[API gateway/BFF]\n    R[Restaurant app/device] --> GW\n    D[Courier app] --> GW\n    GW --> DIS[Discovery/read APIs]\n    GW --> ORD[Order service]\n    GW --> PAY[Payment service]\n    GW --> DSP[Dispatch service]\n    ORD --> DB[(Order database)]\n    PAY --> PDB[(Payment ledger)]\n    ORD --> BUS[[Event bus]]\n    PAY --> BUS\n    DSP --> BUS\n    BUS --> PROJ[Read projections]\n    BUS --> NT[Notification workers]\n    BUS --> AN[Analytics/ML pipelines]\n    DSP --> GEO[Geo/location index]\n    DSP --> ETA[ETA/ML services]\n    PROJ --> CACHE[(Low-latency cache/read store)]\n```\n\n### Key boundary decisions\n\n| Boundary | Why separate? | Main risk |\n|---|---|---|\n| Order vs Payment | Order state and money movement have different consistency and provider-integration concerns. | distributed transaction complexity |\n| Order vs Dispatch | Assignment has optimization, location, and courier-state concerns. | circular dependency if dispatch commands order state directly |\n| Write model vs read projection | Reads need denormalization, search, caching, and latency. | stale or inconsistent user-facing projections |\n| Notification vs order | Notification is fan-out and provider integration. | duplicate or misleading notifications |"
+        },
+        {
+          "title": "Restaurant Search, Home Feed, and Availability",
+          "body": "### Retrieval architecture\n\nA production retrieval path usually has stages:\n\n1. **Hard filters:** geography, open/closed, delivery radius, fulfillment type, catalog availability.\n2. **Candidate retrieval:** lexical inverted index and/or vector nearest-neighbor retrieval.\n3. **Ranking:** relevance, conversion, quality, price, ETA, personalization, diversity.\n4. **Business logic:** promotions, ads, operational constraints, fairness, experimentation.\n5. **Hydration/presentation:** menu snippets, images, badges, delivery fee, final ETA.\n\nUber's delivery-search publication is useful because it separates query/document embedding generation, versioned offline artifacts, vector indexes, lexical fields, boolean pre-filters, approximate-nearest-neighbor tuning, and micro-ranking. The interview takeaway: semantic search is a serving system, not just a model.\n\n### Geospatial indexing\n\nUse H3 or equivalent spatial cells as a canonical interview reference:\n\n- index restaurant and courier locations into cells\n- query neighboring rings for nearby candidates\n- choose resolution based on density and delivery radius\n- combine spatial filtering with exact distance/travel-time refinement\n\nH3 is not a complete search architecture. It is a partitioning and indexing primitive.\n\n### Feed design\n\nThe home feed differs from search:\n\n- search has explicit intent\n- feed needs candidate generation and ranking without a query\n- feed must balance relevance, diversity, conversion, delivery time, promotions, and supply health\n- availability and ETA must remain fresh even if personalization is cached"
+        },
+        {
+          "title": "Dispatch, Courier Assignment, and ETA",
+          "body": "### Dispatch pipeline\n\n```mermaid\nflowchart TB\n    O[New or updated orders] --> CG[Candidate generation]\n    C[Available couriers] --> CG\n    CG --> PRED[Prediction layer]\n    PRED --> OPT[Assignment optimization]\n    OPT --> OFFER[Courier offer/assignment]\n    OFFER --> MON[Monitoring and reoptimization]\n    PRED --> Fstore[Feature store / real-time state]\n    GEO[Spatial index] --> CG\n```\n\n### Decision variables\n\n- predicted food-ready time\n- courier travel time to restaurant\n- courier acceptance probability\n- wait time at restaurant\n- delivery travel time\n- batching compatibility\n- courier utilization and fairness\n- customer lateness cost\n\n### Why not simple nearest courier?\n\nNearest courier ignores preparation time, direction, batching, acceptance behavior, vehicle type, order value, and downstream marketplace effects. Greedy assignment can be a fallback, but mature dispatch usually uses prediction plus optimization or learning-based policies.\n\n### ETA architecture\n\nETA should be treated as a versioned data product:\n\n- inputs: distance, route, historical travel, restaurant preparation, time-of-day, courier state\n- outputs: point estimate plus uncertainty or range internally\n- consumers: checkout promise, dispatch optimization, customer tracking, support automation\n- feedback: observed actual events train and evaluate future predictions"
+        },
+        {
+          "title": "Real-Time Tracking and Notifications",
+          "body": "### Location pipeline\n\n```text\ncourier app -> location ingestion -> validation/throttle\n            -> latest-position store -> tracking fan-out\n            -> event stream -> ETA updates + analytics\n```\n\nImportant decisions:\n\n- update frequency adaptive to movement and battery\n- privacy and authorization for who can view location\n- interpolation and stale-location indicators\n- reconnection and missed-update recovery\n- WebSocket connection sharding and heartbeat\n- push notification fallback for background/offline customers\n\n### Notification consistency\n\nDo not make notification delivery part of the order-state transaction. Emit committed state events, then a notification service deduplicates and fans out. Track provider errors and end-to-end delay. If notifications fail, order state still must be correct in the app/API."
+        },
+        {
+          "title": "Payments, Payouts, Refunds, and Idempotency",
+          "body": "### Duplicate order defense\n\n```mermaid\nsequenceDiagram\n    participant App\n    participant OrderAPI\n    participant DB\n    participant Payment\n    App->>OrderAPI: POST /orders + Idempotency-Key\n    OrderAPI->>DB: insert unique idempotency record\n    alt first attempt\n        OrderAPI->>Payment: authorize idempotently\n        Payment-->>OrderAPI: authorization result\n        OrderAPI-->>App: order created\n    else retry with same key\n        OrderAPI->>DB: load original result\n        OrderAPI-->>App: original order response\n    end\n```\n\n### Payout design principles\n\n- source events immutable and deduplicated\n- payout calculations deterministic and replayable\n- ledger entries immutable; corrections are compensating entries\n- market-specific rules versioned by effective time\n- disputes/audits traceable to source events\n- settlement batch and real-time balance projection separated"
+        },
+        {
+          "title": "Scaling, Reliability, and Observability",
+          "body": "### Bottleneck ladder\n\n| Layer | Typical bottleneck | Control |\n|---|---|---|\n| Edge/BFF | connection count, payload hydration, auth overhead | horizontal scale, caching, compression, rate limits |\n| Search/feed | retrieval latency, index size, ranking cost | pre-filters, quantization, short TTL cache, degraded ranking |\n| Checkout write | database contention, payment latency | idempotency, bounded concurrency, async downstream work |\n| Event pipeline | backlog, hot partitions, poison messages | partitioning by aggregate/region, lag alerts, DLQ, replay |\n| Dispatch | solver latency, candidate explosion | regional shards, bounded candidates, simplified fallback |\n| Database | write hotspots, connection exhaustion | schema/index design, partitioning, pool tuning, read replicas |\n\n### Degradation strategy\n\nPreserve, in order:\n\n1. payment/order correctness\n2. active order tracking and support visibility\n3. restaurant and courier operations\n4. new checkout availability\n5. personalized search/feed quality\n6. nonessential analytics and recommendations\n\nNever silently sacrifice money correctness to preserve throughput.\n\n### Incident metrics\n\n- checkout conversion and failure rate\n- payment authorization/capture mismatch\n- restaurant acceptance latency\n- time-to-assign couriers\n- pickup wait and delivery lateness\n- cancellation/refund rate and reason\n- event lag and projection freshness\n- tracking staleness\n- p95/p99 API and solver latency"
+        },
+        {
+          "title": "Company-Specific Practice Prompts",
+          "body": "### iFood practice set\n\n1. Design the restaurant-rating microservice reported publicly.\n2. Design restaurant order notification and acceptance under unreliable merchant connectivity.\n3. Design order event processing at very high request volume.\n4. Modernize a financial middleware monolith into event-driven services without losing auditability.\n5. Design PostgreSQL-backed restaurant/menu search with geo filters and high TPS.\n\n### Uber Eats practice set\n\n1. Design food search across stores, dishes, and grocery items.\n2. Design the home feed under strict latency and freshness constraints.\n3. Design geo indexing for restaurants, customers, and couriers.\n4. Design ETA prediction and continuous updates.\n5. Design real-time analytics for marketplace supply/demand.\n\n### DoorDash practice set\n\n1. Design courier-order matching with batching.\n2. Decide when to dispatch a courier using predicted ready time.\n3. Design live courier tracking and customer updates.\n4. Design duplicate-safe checkout, cancellation, refund, and payout.\n5. Evolve dispatch from a monolithic greedy implementation to a scalable optimization platform."
+        }
+      ],
+      "references": [
+        {
+          "label": "iFood backend interview reports",
+          "url": "https://www.glassdoor.com.br/Entrevista/iFood-Backend-Software-Engineer-Perguntas-entrevista-EI_IE1396166.0,5_KO6,31.htm"
+        },
+        {
+          "label": "iFood process synthesis",
+          "url": "https://entrevia.app/pt/entrevistas/ifood"
+        },
+        {
+          "label": "Restaurant-rating question report",
+          "url": "https://www.glassdoor.com.br/Entrevista/Desenhe-a-arquitetura-e-os-contratos-de-API-do-microsservi%C3%A7o-de-avalia%C3%A7%C3%B5es-contemplando-listagem-de-avalia%C3%A7%C3%B5es-m%C3%A9dia-do-r-QTN_9045417.htm"
+        },
+        {
+          "label": "Uber design interview guidance",
+          "url": "https://www.uber.com/blog/how-to-rock-an-engineering-manager-interview/"
+        },
+        {
+          "label": "DoorDash interview preparation",
+          "url": "https://careersatdoordash.com/blog/how-to-prepare-for-a-technical-interview/"
+        },
+        {
+          "label": "iFood connection architecture",
+          "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+        },
+        {
+          "label": "AWS iFood event-driven modernization",
+          "url": "https://aws.amazon.com/blogs/industries/ifood-modernizes-its-financial-middleware-to-event-driven-architecture/"
+        },
+        {
+          "label": "iFood Gateway Core state machine",
+          "url": "https://medium.com/movile-tech/conectando-60k-restaurantes-a-saga-arquitetural-do-ifood-7d1a42edd835"
+        },
+        {
+          "label": "Uber Delivery Search platform",
+          "url": "https://www.uber.com/us/en/blog/evolution-and-scale-of-ubers-delivery-search-platform/"
+        },
+        {
+          "label": "iFood PostgreSQL search",
+          "url": "https://www.postgresql.eu/events/pgconfeu2019/schedule/session/2795-building-ifoods-content-search-platform-with-postgresql/"
+        },
+        {
+          "label": "Uber delivery search",
+          "url": "https://www.uber.com/us/en/blog/evolution-and-scale-of-ubers-delivery-search-platform/"
+        },
+        {
+          "label": "Uber Eats recommendations",
+          "url": "https://www.uber.com/us/en/blog/uber-eats-recommending-marketplace/"
+        },
+        {
+          "label": "iFood order-notification scale",
+          "url": "https://www.gridgain.com/resources/summit/what-we-learned-supporting-1m-rpm-10-ms-latency-using-apache-ignite-ifood"
+        },
+        {
+          "label": "DoorDash DeepRed",
+          "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+        },
+        {
+          "label": "DoorDash next-generation dispatch",
+          "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+        },
+        {
+          "label": "DoorDash dispatch timing research",
+          "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+        },
+        {
+          "label": "DoorDash reinforcement learning dispatch",
+          "url": "https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/"
+        },
+        {
+          "label": "Uber DeepETA",
+          "url": "https://www.uber.com/us/en/blog/deepeta-how-uber-predicts-arrival-times/"
+        },
+        {
+          "label": "DoorDash dispatch ML",
+          "url": "https://careersatdoordash.com/blog/using-ml-and-optimization-to-solve-doordashs-dispatch-problem/"
+        },
+        {
+          "label": "DoorDash real-time tracking interview reports",
+          "url": "https://www.glassdoor.com/Interview/DoorDash-Software-Engineer-Interview-Questions-EI_IE813138.0,8_KO9,27.htm"
+        },
+        {
+          "label": "Redis geospatial",
+          "url": "https://redis.io/docs/latest/develop/data-types/geospatial/"
+        },
+        {
+          "label": "WebSocket RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+        },
+        {
+          "label": "Firebase Cloud Messaging",
+          "url": "https://firebase.google.com/docs/cloud-messaging"
+        },
+        {
+          "label": "iFood order event architecture",
+          "url": "https://www.gridgain.com/resources/summit/what-we-learned-supporting-1m-rpm-10-ms-latency-using-apache-ignite-ifood"
+        },
+        {
+          "label": "Amazon SNS",
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+        },
+        {
+          "label": "Stripe idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "label": "DoorDash payment/idempotency interview reports",
+          "url": "https://www.glassdoor.com/Interview/DoorDash-Software-Engineer-Interview-Questions-EI_IE813138.0,8_KO9,27.htm"
+        },
+        {
+          "label": "DoorDash payout interview reports",
+          "url": "https://www.glassdoor.com/Interview/DoorDash-Software-Engineer-Interview-Questions-EI_IE813138.0,8_KO9,27.htm"
+        },
+        {
+          "label": "DoorDash feature platform",
+          "url": "https://careersatdoordash.com/blog/building-a-gigascale-ml-feature-store-with-redis/"
+        },
+        {
+          "label": "AWS iFood financial middleware",
+          "url": "https://aws.amazon.com/blogs/industries/ifood-modernizes-its-financial-middleware-to-event-driven-architecture/"
+        },
+        {
+          "label": "Stripe payment lifecycle",
+          "url": "https://docs.stripe.com/payments/paymentintents/lifecycle"
+        },
+        {
+          "label": "iFood Kubernetes scale migration",
+          "url": "https://medium.com/ifood-engineering/the-challenge-of-scale-nonstop-growth-with-kubernetes-and-helm-7a1b0ea2666f"
+        },
+        {
+          "label": "iFood 1M RPM order events",
+          "url": "https://www.gridgain.com/resources/summit/what-we-learned-supporting-1m-rpm-10-ms-latency-using-apache-ignite-ifood"
+        },
+        {
+          "label": "Uber H3",
+          "url": "https://www.uber.com/us/en/blog/h3/"
+        },
+        {
+          "label": "DoorDash dispatch sharding",
+          "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+        },
+        {
+          "label": "Google SRE monitoring",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": "DoorDash dispatch metrics",
+          "url": "https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/"
+        },
+        {
+          "label": "DoorDash experiment interaction effects",
+          "url": "https://careersatdoordash.com/blog/the-4-principles-doordash-used-to-increase-its-logistics-experiment-capacity-by-1000/"
+        },
+        {
+          "label": "DoorDash OWA-RL",
+          "url": "https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/"
+        },
+        {
+          "label": "iFood fraud feature platform",
+          "url": "https://medium.com/ifood-tech/como-o-ifood-aprimorou-a-gest%C3%A3o-de-features-para-combater-a-fraude-4d378cfe796f"
+        },
+        {
+          "label": "DoorDash feature store",
+          "url": "https://careersatdoordash.com/blog/building-a-gigascale-ml-feature-store-with-redis/"
+        },
+        {
+          "label": "AWS reliability pillar",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "default",
+          "title": "Food Delivery System Design visual model",
+          "diagram": "../diagrams/system-design-lab-food-delivery-platform.html",
+          "nodes": [
+            {
+              "id": "customer",
+              "label": "Customer",
+              "sublabel": "browses + orders",
+              "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+              "type": "external"
+            },
+            {
+              "id": "restaurant",
+              "label": "Restaurant",
+              "sublabel": "accepts + prepares",
+              "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+              "type": "external"
+            },
+            {
+              "id": "courier",
+              "label": "Courier",
+              "sublabel": "moves + delivers",
+              "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+              "type": "external"
+            },
+            {
+              "id": "gateway",
+              "label": "API Gateway",
+              "sublabel": "auth + routing",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "backend"
+            },
+            {
+              "id": "catalog",
+              "label": "Catalog Service",
+              "sublabel": "menus + availability",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "backend"
+            },
+            {
+              "id": "searchidx",
+              "label": "Search Index",
+              "sublabel": "geo + lexical + vector",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "database"
+            },
+            {
+              "id": "geoindex",
+              "label": "Geo Index",
+              "sublabel": "H3/cells + distance",
+              "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+              "type": "database"
+            },
+            {
+              "id": "orderapi",
+              "label": "Order Service",
+              "sublabel": "state machine owner",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "backend"
+            },
+            {
+              "id": "orderdb",
+              "label": "Order DB",
+              "sublabel": "canonical order state",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "database"
+            },
+            {
+              "id": "payment",
+              "label": "Payment Service",
+              "sublabel": "authorize/capture/refund",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "external"
+            },
+            {
+              "id": "ledger",
+              "label": "Payment Ledger",
+              "sublabel": "auditable money facts",
+              "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+              "type": "cloud"
+            },
+            {
+              "id": "bus",
+              "label": "Event Bus",
+              "sublabel": "order/payment events",
+              "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+              "type": "messagebus"
+            },
+            {
+              "id": "cache",
+              "label": "Read Projections",
+              "sublabel": "status + history + cache",
+              "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+              "type": "database"
+            },
+            {
+              "id": "dispatch",
+              "label": "Dispatch Engine",
+              "sublabel": "match + batch + optimize",
+              "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+              "type": "backend"
+            },
+            {
+              "id": "eta",
+              "label": "ETA Service",
+              "sublabel": "prep + travel prediction",
+              "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+              "type": "backend"
+            },
+            {
+              "id": "tracking",
+              "label": "Tracking Service",
+              "sublabel": "live courier positions",
+              "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+              "type": "backend"
+            },
+            {
+              "id": "notify",
+              "label": "Notification Service",
+              "sublabel": "push/SMS/email updates",
+              "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+              "type": "backend"
+            },
+            {
+              "id": "observability",
+              "label": "Observability",
+              "sublabel": "SLOs + funnel + lag",
+              "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+              "type": "cloud"
+            }
+          ]
+        }
+      ],
+      "diagramNodes": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "sublabel": "browses + orders",
+          "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+          "type": "external"
+        },
+        {
+          "id": "restaurant",
+          "label": "Restaurant",
+          "sublabel": "accepts + prepares",
+          "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+          "type": "external"
+        },
+        {
+          "id": "courier",
+          "label": "Courier",
+          "sublabel": "moves + delivers",
+          "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+          "type": "external"
+        },
+        {
+          "id": "gateway",
+          "label": "API Gateway",
+          "sublabel": "auth + routing",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "backend"
+        },
+        {
+          "id": "catalog",
+          "label": "Catalog Service",
+          "sublabel": "menus + availability",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "backend"
+        },
+        {
+          "id": "searchidx",
+          "label": "Search Index",
+          "sublabel": "geo + lexical + vector",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "database"
+        },
+        {
+          "id": "geoindex",
+          "label": "Geo Index",
+          "sublabel": "H3/cells + distance",
+          "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+          "type": "database"
+        },
+        {
+          "id": "orderapi",
+          "label": "Order Service",
+          "sublabel": "state machine owner",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "backend"
+        },
+        {
+          "id": "orderdb",
+          "label": "Order DB",
+          "sublabel": "canonical order state",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "database"
+        },
+        {
+          "id": "payment",
+          "label": "Payment Service",
+          "sublabel": "authorize/capture/refund",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "external"
+        },
+        {
+          "id": "ledger",
+          "label": "Payment Ledger",
+          "sublabel": "auditable money facts",
+          "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+          "type": "cloud"
+        },
+        {
+          "id": "bus",
+          "label": "Event Bus",
+          "sublabel": "order/payment events",
+          "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+          "type": "messagebus"
+        },
+        {
+          "id": "cache",
+          "label": "Read Projections",
+          "sublabel": "status + history + cache",
+          "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+          "type": "database"
+        },
+        {
+          "id": "dispatch",
+          "label": "Dispatch Engine",
+          "sublabel": "match + batch + optimize",
+          "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+          "type": "backend"
+        },
+        {
+          "id": "eta",
+          "label": "ETA Service",
+          "sublabel": "prep + travel prediction",
+          "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+          "type": "backend"
+        },
+        {
+          "id": "tracking",
+          "label": "Tracking Service",
+          "sublabel": "live courier positions",
+          "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+          "type": "backend"
+        },
+        {
+          "id": "notify",
+          "label": "Notification Service",
+          "sublabel": "push/SMS/email updates",
+          "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+          "type": "backend"
+        },
+        {
+          "id": "observability",
+          "label": "Observability",
+          "sublabel": "SLOs + funnel + lag",
+          "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+          "type": "cloud"
         }
       ]
     }

@@ -22,6 +22,8 @@ TOPICS = [
  ('ai/ai-cost-optimization.md','ai','AI Cost Optimization','Token economics, observability, caching, context control, routing, and agent cost loops.'),
  ('ai/agentic-engineering-claude-code.md','ai','Agentic Engineering with Claude Code','Agentic loops, memory, skills, MCP, hooks, worktrees, validation, and parallel agents.'),
  ('ai/ai-product-engineering-youtube.md','ai','AI Product Engineering: YouTube','AI-assisted product decomposition, full-stack implementation, media pipelines, and verification.'),
+ ('food-delivery-technical-interview.md','company','Food Delivery Technical Interviews','Evidence-backed backend concepts for iFood, Uber Eats, and DoorDash-style interviews: JVM, data, messaging, distributed systems, cloud, APIs, and production depth.'),
+ ('food-delivery-system-design.md','company','Food Delivery System Design','Marketplace architecture scenarios covering ordering, discovery, geo search, dispatch, ETA, tracking, payments, reliability, and company-specific practice prompts.'),
 ]
 
 def split_row(line):
@@ -51,6 +53,19 @@ SYSTEM_DESIGN_FOCUS={
  'url shortener':'api','rate limiting':'algo','notification':'router','chat system':'msg','request latency':'trace','l4 vs l7':'lb',
  'horizontal vs vertical':'lb','cache-aside':'cache','consistent hashing':'hash','shard key':'router','replication':'primary','unique ids':'ids',
  'consensus':'leader','at-least-once':'queue','websockets':'gw1','news feed':'fanout','observability':'slo'}
+
+
+COMPANY_TOPIC_FOCUS={
+ 'food-delivery-technical-interview':{
+  'Interview evidence':'gateway','Backend':'orderapi','Data':'orderdb','Messaging':'bus','Distributed systems':'bus','Cloud and runtime':'observability','Observability':'observability','API design':'gateway','Security':'payment','Production depth':'observability'},
+ 'food-delivery-system-design':{
+  'Interview evidence':'orderapi','Framework':'gateway','Ordering core':'orderapi','Discovery':'searchidx','Dispatch':'dispatch','ETA':'eta','Real-time':'tracking','Notifications':'notify','Payments':'payment','Scale':'bus','Reliability':'observability','Observability':'observability','Experimentation':'dispatch','Abuse and integrity':'payment','Multi-region':'geoindex'}
+}
+
+def company_focus(topic_id,question,nodes):
+    wanted=COMPANY_TOPIC_FOCUS.get(topic_id,{}).get(question.get('category',''))
+    if wanted and any(n.get('id')==wanted for n in nodes): return wanted
+    return ''
 
 SYSTEM_DESIGN_VISUALS=[
  ('url shortener','url-shortener'),('rate limiting','rate-limiter'),('notification','notification-system'),('chat system','chat-system'),
@@ -123,13 +138,22 @@ def parse_topic(path, category, title, summary):
     questions=[]; table_end=len(lines)
     if start is not None:
         i=start+1
-        while i<len(lines) and not lines[i].startswith('| Question |'): i+=1
+        header=[]
+        while i<len(lines):
+            if lines[i].startswith('| Question |') or lines[i].startswith('| Category |'):
+                header=split_row(lines[i]) or []
+                break
+            i+=1
         if i<len(lines):
+            categorized=bool(header and header[0].strip().lower()=='category')
             i+=2
             while i<len(lines) and lines[i].strip().startswith('|'):
                 parts=split_row(lines[i])
-                if parts and len(parts)>=3 and not set(parts[0])<=set('-: '):
-                    questions.append({'question':parts[0], 'answer':parts[1], 'references':refs_from_cell(parts[2],refmap)})
+                if parts and not set(parts[0])<=set('-: '):
+                    if categorized and len(parts)>=4:
+                        questions.append({'category':parts[0], 'question':parts[1], 'answer':parts[2], 'references':refs_from_cell(parts[3],refmap)})
+                    elif not categorized and len(parts)>=3:
+                        questions.append({'category':'General', 'question':parts[0], 'answer':parts[1], 'references':refs_from_cell(parts[2],refmap)})
                 i+=1
             table_end=i
     sections=[]
@@ -166,7 +190,7 @@ def parse_topic(path, category, title, summary):
                     visuals[slug]={'id':slug,'title':system_design_scene_titles().get(slug,slug.replace('-',' ').title()),'diagram':diag,'nodes':load_diagram_nodes(diag)}
     for q in questions:
         visual=visuals.get(q.get('visual','default'),visuals.get('default',{'nodes':[]}))
-        q['focus']=infer_focus(q['question'],q['answer'],visual.get('nodes',[]))
+        q['focus']=company_focus(topic['id'],q,visual.get('nodes',[])) or infer_focus(q['question'],q['answer'],visual.get('nodes',[]))
         if topic['id']=='system-design':
             lower=q['question'].lower()
             for needle,node_id in SYSTEM_DESIGN_FOCUS.items():

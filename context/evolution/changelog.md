@@ -1,5 +1,36 @@
 # Changelog
 
+## [2026-11-30] - Food Delivery Company Interview Preparation
+
+### Summary
+
+Added an evidence-backed company interview-preparation track for food-delivery marketplaces, focused on iFood technical and system-design rounds with public Uber Eats and DoorDash transfer evidence.
+
+### Added
+
+- `food-delivery-technical-interview.md` with 27 categorized questions covering interview evidence, backend languages, testing, databases, messaging, distributed systems, Kubernetes/cloud, observability, API design, security, and project deep dives.
+- `food-delivery-system-design.md` with 28 categorized questions covering public process evidence, the reported iFood restaurant-rating microservice, ordering, discovery, geo search, feed, dispatch, batching, ETA, tracking, notifications, payments, payouts, refunds, scale, reliability, experimentation, fraud, and multi-region design.
+- Source-confidence framing that distinguishes candidate-reported evidence, official process/job evidence, and engineering-derived transfer evidence.
+- `food-delivery-platform` System Design Lab scenario with 18 nodes, 25 edges, 6 guided steps, and an execution checklist.
+- Validated Archify artifact `diagrams/system-design-lab-food-delivery-platform.html` and canonical IR `archify/system-design-lab-food-delivery-platform.json`.
+- Company Interview Prep track in the study app, including category-grouped question lists for the new modules.
+
+### Changed
+
+- `tools/build_study_data.py` now parses optional question-bank category columns.
+- `app/assets/study.js` groups categorized questions visually, includes categories in search, displays category context in practice mode, and adds the Company Interview Prep track.
+- `app/assets/design.js` resolves scenario answer previews across all topic modules, allowing company-specific scenarios to use their canonical question banks.
+- `tools/build_design_archify.py` now classifies marketplace actors and data/service components more accurately when generating Archify candidates.
+- README, project intent, feature documentation, and repository structure documentation were updated.
+
+### Validation
+
+- `python3 tools/build_study_data.py` generated 19 topics, 281 questions, and 185 sections.
+- `python3 tools/build_design_data.py` generated 17 scenarios, 180 nodes, and 86 steps.
+- Archify `finalize architecture` passed validate, deliver, check, and browser-check gates for the food-delivery marketplace artifact and for the nine existing scenario artifacts affected by component-type corrections.
+- Headless Chrome smoke tests verified the Company Interview Prep roadmap, category-grouped practice mode, question-focused visual mode, and the food-delivery System Design Lab deep links.
+
+
 ## [2026-11-27] - Q&A Answer Reveal Usability Fix
 
 ### Fixed

@@ -27,7 +27,7 @@
     },
     {
       "id": "algo",
-      "type": "database",
+      "type": "backend",
       "label": "Limiter Logic",
       "sublabel": "bucket / window",
       "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."

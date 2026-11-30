@@ -3069,6 +3069,354 @@ window.DESIGN_SCENARIOS = {
         "celebrity",
         "metrics"
       ]
+    },
+    {
+      "id": "food-delivery-platform",
+      "title": "Food Delivery Marketplace",
+      "summary": "End-to-end ordering, discovery, dispatch, tracking, payment, and operational reliability for iFood/Uber Eats/DoorDash-style marketplaces.",
+      "questionKey": "Design the end-to-end food delivery ordering system.",
+      "nodes": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "sub": "browses + orders",
+          "x": 45,
+          "y": 115,
+          "step": 0
+        },
+        {
+          "id": "restaurant",
+          "label": "Restaurant",
+          "sub": "accepts + prepares",
+          "x": 45,
+          "y": 285,
+          "step": 0
+        },
+        {
+          "id": "courier",
+          "label": "Courier",
+          "sub": "moves + delivers",
+          "x": 45,
+          "y": 455,
+          "step": 0
+        },
+        {
+          "id": "gateway",
+          "label": "API Gateway",
+          "sub": "auth + routing",
+          "x": 215,
+          "y": 285,
+          "step": 1
+        },
+        {
+          "id": "catalog",
+          "label": "Catalog Service",
+          "sub": "menus + availability",
+          "x": 385,
+          "y": 75,
+          "step": 1
+        },
+        {
+          "id": "searchidx",
+          "label": "Search Index",
+          "sub": "geo + lexical + vector",
+          "x": 560,
+          "y": 55,
+          "step": 1
+        },
+        {
+          "id": "geoindex",
+          "label": "Geo Index",
+          "sub": "H3/cells + distance",
+          "x": 560,
+          "y": 155,
+          "step": 1
+        },
+        {
+          "id": "orderapi",
+          "label": "Order Service",
+          "sub": "state machine owner",
+          "x": 385,
+          "y": 285,
+          "step": 2
+        },
+        {
+          "id": "orderdb",
+          "label": "Order DB",
+          "sub": "canonical order state",
+          "x": 560,
+          "y": 285,
+          "step": 2
+        },
+        {
+          "id": "payment",
+          "label": "Payment Service",
+          "sub": "authorize/capture/refund",
+          "x": 385,
+          "y": 435,
+          "step": 2
+        },
+        {
+          "id": "ledger",
+          "label": "Payment Ledger",
+          "sub": "auditable money facts",
+          "x": 560,
+          "y": 435,
+          "step": 2
+        },
+        {
+          "id": "bus",
+          "label": "Event Bus",
+          "sub": "order/payment events",
+          "x": 730,
+          "y": 285,
+          "step": 3
+        },
+        {
+          "id": "cache",
+          "label": "Read Projections",
+          "sub": "status + history + cache",
+          "x": 730,
+          "y": 165,
+          "step": 3
+        },
+        {
+          "id": "dispatch",
+          "label": "Dispatch Engine",
+          "sub": "match + batch + optimize",
+          "x": 895,
+          "y": 285,
+          "step": 4
+        },
+        {
+          "id": "eta",
+          "label": "ETA Service",
+          "sub": "prep + travel prediction",
+          "x": 895,
+          "y": 455,
+          "step": 4
+        },
+        {
+          "id": "tracking",
+          "label": "Tracking Service",
+          "sub": "live courier positions",
+          "x": 730,
+          "y": 455,
+          "step": 4
+        },
+        {
+          "id": "notify",
+          "label": "Notification Service",
+          "sub": "push/SMS/email updates",
+          "x": 730,
+          "y": 65,
+          "step": 5
+        },
+        {
+          "id": "observability",
+          "label": "Observability",
+          "sub": "SLOs + funnel + lag",
+          "x": 900,
+          "y": 65,
+          "step": 5
+        }
+      ],
+      "edges": [
+        {
+          "from": "customer",
+          "to": "gateway",
+          "label": "browse / checkout",
+          "step": 1
+        },
+        {
+          "from": "restaurant",
+          "to": "gateway",
+          "label": "accept / status",
+          "step": 1
+        },
+        {
+          "from": "courier",
+          "to": "gateway",
+          "label": "assignments / location",
+          "step": 1
+        },
+        {
+          "from": "gateway",
+          "to": "catalog",
+          "label": "discovery reads",
+          "step": 1
+        },
+        {
+          "from": "catalog",
+          "to": "searchidx",
+          "label": "index menus",
+          "step": 1
+        },
+        {
+          "from": "catalog",
+          "to": "geoindex",
+          "label": "availability by area",
+          "step": 1
+        },
+        {
+          "from": "gateway",
+          "to": "orderapi",
+          "label": "create order",
+          "step": 2
+        },
+        {
+          "from": "orderapi",
+          "to": "orderdb",
+          "label": "commit transitions",
+          "step": 2
+        },
+        {
+          "from": "orderapi",
+          "to": "payment",
+          "label": "authorize/capture",
+          "step": 2
+        },
+        {
+          "from": "payment",
+          "to": "ledger",
+          "label": "money events",
+          "step": 2
+        },
+        {
+          "from": "orderapi",
+          "to": "bus",
+          "label": "publish committed events",
+          "step": 3
+        },
+        {
+          "from": "payment",
+          "to": "bus",
+          "label": "payment facts",
+          "step": 3
+        },
+        {
+          "from": "bus",
+          "to": "cache",
+          "label": "project read models",
+          "step": 3
+        },
+        {
+          "from": "bus",
+          "to": "restaurant",
+          "label": "order ticket events",
+          "step": 3
+        },
+        {
+          "from": "restaurant",
+          "to": "bus",
+          "label": "accept/preparing facts",
+          "step": 3
+        },
+        {
+          "from": "bus",
+          "to": "dispatch",
+          "label": "eligible orders",
+          "step": 4
+        },
+        {
+          "from": "geoindex",
+          "to": "dispatch",
+          "label": "nearby courier candidates",
+          "step": 4
+        },
+        {
+          "from": "dispatch",
+          "to": "eta",
+          "label": "timing predictions",
+          "step": 4
+        },
+        {
+          "from": "courier",
+          "to": "tracking",
+          "label": "location stream",
+          "step": 4
+        },
+        {
+          "from": "tracking",
+          "to": "geoindex",
+          "label": "latest positions",
+          "step": 4
+        },
+        {
+          "from": "bus",
+          "to": "notify",
+          "label": "status updates",
+          "step": 5
+        },
+        {
+          "from": "notify",
+          "to": "customer",
+          "label": "push + fallback",
+          "step": 5
+        },
+        {
+          "from": "orderapi",
+          "to": "observability",
+          "label": "RED + order funnel",
+          "step": 5
+        },
+        {
+          "from": "dispatch",
+          "to": "observability",
+          "label": "solver latency + backlog",
+          "step": 5
+        },
+        {
+          "from": "bus",
+          "to": "observability",
+          "label": "consumer lag",
+          "step": 5
+        }
+      ],
+      "steps": [
+        {
+          "title": "Frame the marketplace",
+          "body": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+        },
+        {
+          "title": "Design discovery reads",
+          "body": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+        },
+        {
+          "title": "Protect checkout correctness",
+          "body": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+        },
+        {
+          "title": "Integrate through events",
+          "body": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly."
+        },
+        {
+          "title": "Dispatch and track in real time",
+          "body": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+        },
+        {
+          "title": "Operate for peak and failure",
+          "body": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures."
+        }
+      ],
+      "checklist": [
+        "Clarified actors, geography, scale, latency, and consistency boundaries",
+        "Separated order write authority from specialized read projections",
+        "Protected checkout and payment retries with idempotency",
+        "Explained event ordering, duplicates, replay, and consumer lag",
+        "Covered geo filtering, availability freshness, and retrieval/ranking",
+        "Explained courier candidates, dispatch timing, batching, and fallback",
+        "Designed ETA and live tracking as continuously updated feedback loops",
+        "Defined degradation priorities and business/technical health metrics"
+      ],
+      "focus": [
+        "customer",
+        "searchidx",
+        "orderapi",
+        "bus",
+        "dispatch",
+        "observability"
+      ]
     }
   ]
 };

@@ -55,7 +55,7 @@
     },
     {
       "id": "presence",
-      "type": "database",
+      "type": "backend",
       "label": "Presence Service",
       "sublabel": "online state",
       "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting."

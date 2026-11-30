@@ -34,7 +34,7 @@
     },
     {
       "id": "pool",
-      "type": "database",
+      "type": "backend",
       "label": "Instance Pool",
       "sublabel": "stateless services",
       "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."

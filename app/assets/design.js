@@ -1,8 +1,8 @@
 (function(){
 'use strict';
-const data=window.STUDY_DATA||{topics:[]};const sys=data.topics.find(t=>t.id==='system-design')||{questions:[],sections:[]};
+const data=window.STUDY_DATA||{topics:[]};const allQuestions=(data.topics||[]).flatMap(t=>(t.questions||[]).map(q=>({...q,topic:t.id})));
 const $=id=>document.getElementById(id);
-function qmatch(text){text=String(text||'').toLowerCase();return sys.questions.find(q=>q.question.toLowerCase().includes(text)||text.includes(q.question.toLowerCase()))||sys.questions[0]||{question:'',answer:'',references:[]}}
+function qmatch(text){text=String(text||'').toLowerCase();const exact=allQuestions.find(q=>q.question.toLowerCase()===text);if(exact)return exact;const sysQuestions=allQuestions.filter(q=>q.topic==='system-design');const match=q=>q.question.toLowerCase().includes(text)||text.includes(q.question.toLowerCase());return sysQuestions.find(match)||allQuestions.find(match)||sysQuestions[0]||allQuestions[0]||{question:'',answer:'',references:[]}}
 const scenarios=((window.DESIGN_SCENARIOS||{}).scenarios||[]).map(s=>({...s,question:qmatch(s.questionKey||s.title)}));
 const storeKey='interview-lab-design-progress-v1';let progress=JSON.parse(localStorage.getItem(storeKey)||'{}');
 const params=new URLSearchParams(location.search);const hashMatch=location.hash.match(/^#\/([^/]+)\/(\d+)/);const initialId=hashMatch?decodeURIComponent(hashMatch[1]):params.get('scenario');const initialScenario=Math.max(0,scenarios.findIndex(s=>s.id===initialId));const initialStep=hashMatch?parseInt(hashMatch[2],10):parseInt(params.get('step')||'1',10);const state={scenario:initialScenario,step:Math.max(0,initialStep-1),search:''};function save(){localStorage.setItem(storeKey,JSON.stringify(progress))}
@@ -15,7 +15,7 @@ function renderList(){
 function renderMeta(){
  const s=cur();$('scenarioTitle').textContent=s.title;$('scenarioSummary').textContent=s.summary;
  $('scenarioStats').innerHTML='<span class="stat"><b>'+s.steps.length+'</b> guided steps</span><span class="stat"><b>'+s.checklist.length+'</b> interview checks</span><span class="stat"><b>'+s.nodes.length+'</b> architecture nodes</span>';
- $('scenarioSource').href='../system-design.md';
+ $('scenarioSource').href=cur().question.topic==='food-delivery-system-design'?'../food-delivery-system-design.md':'../system-design.md';
  $('scenarioAnswer').textContent=s.question.answer||'';
  $('scenarioRefs').innerHTML=(s.question.references||[]).map(r=>r.url?'<a class="ref" target="_blank" rel="noreferrer" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>':'<span class="ref">'+esc(r.label)+'</span>').join('')
 }

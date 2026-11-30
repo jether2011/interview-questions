@@ -41,7 +41,7 @@
     },
     {
       "id": "svc",
-      "type": "database",
+      "type": "backend",
       "label": "App Service",
       "sublabel": "state changes",
       "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
@@ -62,7 +62,7 @@
     },
     {
       "id": "presence",
-      "type": "database",
+      "type": "backend",
       "label": "Presence",
       "sublabel": "ephemeral online state",
       "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling."

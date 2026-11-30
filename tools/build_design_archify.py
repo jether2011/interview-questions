@@ -8,25 +8,28 @@ source=ROOT/'data/system-design-scenes.json'
 outdir=ROOT/'archify'
 
 def kind(node):
+    node_id=node['id'].lower()
     text=(node['id']+' '+node['label']+' '+node.get('sub','')).lower()
+    if node_id in {'customer','restaurant','courier','dasher','rider','merchant'}: return 'external'
     if any(x in text for x in ['user','client','author','reader','writer']): return 'external'
     if any(x in text for x in ['dns','cdn','edge','cloud','observability','metrics','tracing','telemetry']): return 'cloud'
-    if any(x in text for x in ['auth','abuse','security','secret']): return 'security'
+    if any(x in text for x in ['abuse','security','secret','auth provider','identity']): return 'security'
     if any(x in text for x in ['queue','stream','bus','pub/sub','topic','dlq','retry']): return 'messagebus'
-    if any(x in text for x in ['db','database','store','cache','redis','shard','replica','log','metadata','state','backup','index']): return 'database'
+    if node_id.endswith('db') or any(x in text for x in ['database','store','cache','redis','shard','replica','ledger','metadata','backup','index','projection']): return 'database'
     return 'backend'
 
 def build(scenario):
     components=[]
     for node in scenario['nodes']:
         step=min(max(node.get('step',0),0),len(scenario['steps'])-1)
-        components.append({
+        item={
             'id':node['id'],
             'type':kind(node),
             'label':node['label'],
             'sublabel':node.get('sub',''),
             'explanation':scenario['steps'][step]['body']
-        })
+        }
+        components.append(item)
     connections=[]
     for edge in scenario['edges']:
         item={'from':edge['from'],'to':edge['to'],'label':edge.get('label','')}
