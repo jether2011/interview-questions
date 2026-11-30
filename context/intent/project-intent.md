@@ -61,6 +61,7 @@ The AI expansion exists because senior backend interviews increasingly include L
 - `app/index.html` — JInterview Lab guided-roadmap experience with portrait-derived branding, orientation cards, collapsible navigation, topic states, search, progress, keyboard navigation, canonical deep-dives, concise answer-depth frames, Q&A practice, mock rehearsal timing, local spaced repetition, guided step-through Archify visual lessons, and review queues.
 - `app/system-design.html` — progressive visual system-design scenarios with collapsible scenario navigation, guided delivery steps, step-synchronized Archify references, and per-scenario Excalidraw whiteboards.
 - [JInterview Lab Interactive Learning Platform](feature-interactive-platform.md) — interaction, brand, visual-design, visual-lesson, spaced-repetition, and optional video-authoring intent.
+- [SaaS Platform Transformation](feature-saas-platform.md) — planned multitenant commercial product: Next.js/NestJS/MongoDB/Redis/Stripe/Resend on Hostinger, implemented story by story per `docs/saas/stories.md`.
 - `diagrams/` — validated standalone Archify artifacts.
 - `tools/build_study_data.py` — regenerates the static app data catalog from canonical Markdown.
 - `tools/build_design_data.py` — compiles the canonical system-design scenario dataset.

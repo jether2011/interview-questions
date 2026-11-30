@@ -168,6 +168,11 @@ node --check app/assets/excalidraw-loader.js
 ```
 
 
+
+## SaaS Transformation (Planned)
+
+A complete architecture and story-by-story implementation plan exists for turning JInterview Lab into a commercial multitenant SaaS: Next.js + NestJS + MongoDB + Redis + Remotion + Stripe + Resend behind a security-hardened Caddy/NGINX edge chain on a Hostinger VPS. See [docs/saas/](docs/saas/README.md), [ADR-009](context/decisions/009-saas-platform-transformation.md), and the interactive [target architecture diagram](diagrams/saas-target-architecture.html).
+
 ## Optional Remotion Video Pilot
 
 The `video/` directory contains an isolated Remotion authoring workspace used to render the branded food-delivery motion recap. It is not part of the deployed app runtime. To inspect or regenerate it:

@@ -1,5 +1,27 @@
 # Changelog
 
+## [2026-11-30] - SaaS Platform Transformation Plan (Multitenant Commercial Product)
+
+### Summary
+
+Complete architecture and implementation plan for transforming JInterview Lab into a commercial multitenant SaaS — Next.js + NestJS + MongoDB + Redis + Remotion + Stripe + Resend, deployed with Docker on a Hostinger VPS behind a Caddy/NGINX security-hardened edge chain modeled on the audited paw-motion-ai reference.
+
+### Added
+
+- ADR `context/decisions/009-saas-platform-transformation.md` — master decision: monorepo layout, NestJS, document-level multitenancy (global + private scopes), volatile Redis, edge chain with exact /32 trust, Argon2id + rotating refresh tokens, feature-flagged Stripe/Resend/AI, Remotion player+worker, API-first dynamic content.
+- `docs/saas/architecture.md` — system context, container, request-flow, sequence, multitenancy ERD, API surface, security summary, and deployment diagrams in Mermaid.
+- `docs/saas/infrastructure.md` — concrete docker-compose dev/prod with fixed subnet and `!reset` port discipline, Caddyfile with security headers, NGINX gateway/backend-proxy templates, `.env.example`, Hostinger VPS runbook.
+- `docs/saas/security.md` — threat model (10 threat classes) mapped to testable controls, secret management, verification gates.
+- `docs/saas/stories.md` — 13 epics (E0–E12) broken into sized stories with acceptance criteria and dependency graph; implementation attacks one story at a time starting with E0-S1.
+- `context/intent/feature-saas-platform.md` — feature intent and migration invariants.
+- `diagrams/saas-target-architecture.html` — validated interactive Archify artifact of the target deployment architecture (all gates passed).
+
+### Notes
+
+- No runtime code changed; the static platform remains the production application until the SaaS parity cutover story.
+- Reference security posture analyzed from `github.com/i3focus/paw-motion-ai` (edge chain, port discipline, trust chain, feature-flag patterns, Hostinger runbook).
+
+
 ## [2026-11-30] - Hipsters-Style Flat Avatar Brand
 
 ### Summary
