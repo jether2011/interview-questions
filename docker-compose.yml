@@ -1,0 +1,120 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: jinterview-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-jinterview}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD in .env}
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "127.0.0.1:27017:27017"
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ping:1}).ok' | grep 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    container_name: jinterview-redis
+    # Volatile cache: no volume, no persistence. allkeys-lru evicts under pressure.
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    container_name: jinterview-api
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      MONGO_URL: mongodb://${MONGO_USER:-jinterview}:${MONGO_PASSWORD}@mongo:27017/jinterview?authSource=admin
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (openssl rand -base64 48)}
+      JWT_ISSUER: ${JWT_ISSUER:-https://api.jinterviewlab.com}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-jinterview-api}
+      # Trust ONLY the backend-proxy fixed IP. Never wide ranges.
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-172.28.0.11/32}"
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-true}
+      RATE_LIMIT_MODE: ${RATE_LIMIT_MODE:-shadow}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-none}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks:
+      default:
+        ipv4_address: 172.28.0.5
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:4000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+    container_name: jinterview-web
+    expose:
+      - "3000"
+    networks:
+      default:
+        ipv4_address: 172.28.0.10
+    depends_on:
+      - backend-proxy
+
+  backend-proxy:
+    image: nginx:1.28-alpine
+    container_name: jinterview-backend-proxy
+    volumes:
+      - ./infra/nginx/backend-proxy.conf.template:/etc/nginx/templates/default.conf.template:ro
+    expose:
+      - "80"
+    networks:
+      default:
+        ipv4_address: 172.28.0.11
+    depends_on:
+      api:
+        condition: service_healthy
+
+  gateway:
+    image: nginx:1.28-alpine
+    container_name: jinterview-gateway
+    environment:
+      GATEWAY_TRUSTED_PROXY_CIDR: ${GATEWAY_TRUSTED_PROXY_CIDR:-127.0.0.1/32}
+    volumes:
+      - ./infra/nginx/gateway.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      default:
+        ipv4_address: 172.28.0.3
+    depends_on:
+      - web
+      - backend-proxy
+
+networks:
+  # Fixed subnet: exact-IP proxy trust. Dynamic IPs (mongo, redis) come from
+  # ip_range and can never collide with the fixed proxy IPs.
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+          ip_range: 172.28.0.128/25
+
+volumes:
+  mongo-data:

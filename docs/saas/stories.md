@@ -10,19 +10,19 @@ Legend: **[S]** small · **[M]** medium · **[L]** large. Every story ends green
 
 Goal: restructure without breaking the live static app.
 
-### E0-S1 — Monorepo skeleton [S]
+### E0-S1 — Monorepo skeleton [S] ✅ done
 Create `apps/`, `packages/`, `infra/` layout; move nothing yet. Root `package.json` with npm workspaces, TypeScript base config, eslint+prettier shared in `packages/config`.
 **Acceptance:** `npm install` at root works; static app still deploys unchanged from `app/`; CI workflow exists running lint/typecheck stubs.
 
-### E0-S2 — Shared content contracts [M]
+### E0-S2 — Shared content contracts [M] ✅ done
 `packages/content-types`: zod schemas for Topic, Question, DeepDiveSection, VisualLesson, LessonStep, Scenario, ScenarioStep, MediaRef — mirroring today's generated `data.js` shapes.
 **Acceptance:** schemas parse the existing generated catalog without errors (script proves it: 281 questions, 19 topics, 17 scenarios validate).
 
-### E0-S3 — Next.js app shell [M]
+### E0-S3 — Next.js app shell [M] ✅ done
 `apps/web`: Next.js App Router + TypeScript + Tailwind tokens ported from `redesign.css`; brand assets copied; renders a styled placeholder home with the avatar/logo, dark/light theme tokens.
 **Acceptance:** `npm run dev` serves the shell; visual tokens match the current brand; build passes.
 
-### E0-S4 — NestJS api shell [M]
+### E0-S4 — NestJS api shell [M] ✅ done
 `apps/api`: NestJS bootstrap, `/health` endpoint, config module with fail-fast env validation, helmet-equivalent headers, request-id middleware.
 **Acceptance:** boots with the compose stack env; `/health` returns 200; missing required env crashes fast with clear error.
 
