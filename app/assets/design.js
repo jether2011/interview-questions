@@ -45,5 +45,12 @@ $('themeToggle').onclick=()=>{const h=document.documentElement;h.dataset.theme=h
 $('resetProgress').onclick=()=>{if(confirm('Reset system-design progress?')){progress={};save();renderList()}};
 $('clearDesignBoard').onclick=()=>{const s=cur();if(!confirm('Clear the local whiteboard for '+s.title+'?'))return;localStorage.removeItem('interview-lab-excalidraw-system-design-'+s.id);if(window.__excalidrawRoot)window.__excalidrawRoot.unmount();const host=$('designExcalidrawHost');delete host.dataset.scenario;host.innerHTML='<div class="lx-loading">Loading Excalidraw…</div>';mountDesignBoard()};
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key.toLowerCase()==='c')$('completeScenario').click();if(e.key.toLowerCase()==='d')$('archifyFrame').scrollIntoView({behavior:'smooth',block:'start'})});
+const designRailKey='interview-lab-design-rail-collapsed-v1';
+const storedDesignRailCollapsed=localStorage.getItem(designRailKey);
+let designRailCollapsed=storedDesignRailCollapsed===null?window.matchMedia('(max-width: 760px)').matches:storedDesignRailCollapsed==='1';
+function applyDesignRailCollapsed(){document.querySelector('.design-app').classList.toggle('rail-collapsed',designRailCollapsed);const btn=document.getElementById('designRailToggle');if(btn)btn.title=designRailCollapsed?'Expand sidebar':'Collapse sidebar'}
+const designRailBtn=document.getElementById('designRailToggle');
+if(designRailBtn)designRailBtn.onclick=()=>{designRailCollapsed=!designRailCollapsed;localStorage.setItem(designRailKey,designRailCollapsed?'1':'0');applyDesignRailCollapsed()};
+applyDesignRailCollapsed();
 renderAll();
 })();

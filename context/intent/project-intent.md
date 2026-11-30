@@ -58,8 +58,9 @@ The AI expansion exists because senior backend interviews increasingly include L
 
 ### Interactive Platform
 
-- `app/index.html` — index-first roadmap experience with topic states, search, progress, keyboard navigation, canonical deep-dives, Q&A practice, question-synchronized Archify visual models, and review queues.
-- `app/system-design.html` — progressive visual system-design scenarios with guided delivery steps, step-synchronized Archify references, and per-scenario Excalidraw whiteboards.
+- `app/index.html` — index-first guided-roadmap experience with collapsible navigation, topic states, search, progress, keyboard navigation, canonical deep-dives, concise answer-depth frames, Q&A practice, pannable question-synchronized Archify visual models, and review queues.
+- `app/system-design.html` — progressive visual system-design scenarios with collapsible scenario navigation, guided delivery steps, step-synchronized Archify references, and per-scenario Excalidraw whiteboards.
+- [Interactive Platform UX and Guided Roadmaps](feature-interactive-platform.md) — interaction and visual-design intent for the guided roadmaps, collapsible navigation, answer-depth frames, and pannable visual models.
 - `diagrams/` — validated standalone Archify artifacts.
 - `tools/build_study_data.py` — regenerates the static app data catalog from canonical Markdown.
 - `tools/build_design_data.py` — compiles the canonical system-design scenario dataset.
