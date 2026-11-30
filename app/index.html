@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Interview Lab — Learning Roadmap</title>
+  <title>JInterview Lab — Learning Roadmap</title>
+  <meta name="description" content="A guided interview rehearsal system for senior engineering interviews.">
+  <meta name="theme-color" content="#ff6a2b">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/brand/jinterview-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/app.css">
   <link rel="stylesheet" href="assets/redesign.css">
 </head>
@@ -11,7 +18,7 @@
 <div class="lx-app">
   <header class="lx-topbar">
     <button id="railToggle" class="lx-icon lx-rail-toggle" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
-    <a class="lx-brand" href="#/"><span class="lx-brand-mark"></span><span>Interview Lab</span><small>interactive roadmap</small></a>
+    <a class="lx-brand" href="#/"><img class="lx-brand-mark" src="assets/brand/jinterview-icon-64.png" alt="JInterview Lab portrait mark"><span><b>J</b>Interview Lab</span><small>learning system</small></a>
     <nav class="lx-nav"><a class="active" href="index.html">Roadmap</a><a href="system-design.html">System Design Lab</a></nav>
     <label class="lx-global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search topics, questions, concepts…"></label>
     <div class="lx-actions"><button id="continueBtn" class="lx-primary">Continue</button><button id="themeToggle" class="lx-icon" title="Toggle theme">◐</button></div>
@@ -27,12 +34,13 @@
         <div class="lx-hero">
           <div>
             <div class="lx-kicker">Public interview preparation roadmap</div>
-            <h1>Learn the system, practice the answer, draw the architecture.</h1>
-            <p>A clean interactive index for senior backend, distributed systems, system design, blockchain, Kotlin, and AI engineering interviews.</p>
+            <h1>Learn the system, practice the answer, <em>draw the architecture.</em></h1>
+            <p>A guided interview rehearsal system for senior backend, distributed systems, system design, blockchain, Kotlin, AI engineering, and company-specific interview preparation.</p>
             <div class="lx-hero-actions"><button id="startBtn" class="lx-primary large">Start learning path</button><a class="lx-secondary large" href="system-design.html">Open System Design Lab</a></div>
           </div>
           <div class="lx-progress-card"><span id="overallPercent">0%</span><small>overall completion</small><div class="lx-progress-track"><div id="overallBar"></div></div><p id="overallText"></p></div>
         </div>
+        <div id="homeOrientation" class="lx-orientation-grid"></div>
         <div id="homeStats" class="lx-metric-grid"></div>
         <section><div class="lx-section-head"><div><span class="lx-kicker">Learning paths</span><h2>Choose a track</h2></div><p>Mark topics as learning or complete. Progress is saved locally in this browser.</p></div><div id="trackCards" class="lx-track-grid"></div></section>
         <section><div class="lx-section-head"><div><span class="lx-kicker">Roadmap index</span><h2>All topics</h2></div><p>Open a topic, then move through content, questions, visual models, and review.</p></div><div id="topicCards" class="lx-topic-grid"></div></section>
@@ -47,14 +55,47 @@
         <div class="lx-topic-head"><div><button id="backBtn" class="lx-back">← Roadmap</button><div id="topicKicker" class="lx-kicker"></div><h1 id="topicTitle"></h1><p id="topicSummary"></p></div><div class="lx-topic-actions"><a id="sourceLink" target="_blank" rel="noreferrer" class="lx-secondary">Canonical Markdown ↗</a><button id="topicStatusBtn" class="lx-secondary">Mark learning</button></div></div>
         <nav class="lx-modebar" aria-label="Study modes"><button data-mode="learn" class="active">01 · Content</button><button data-mode="practice">02 · Q&A practice</button><button data-mode="visual">03 · Visual model</button><button data-mode="review">04 · Review</button></nav>
         <section id="mode-learn" class="lx-mode"><div class="lx-learn-layout"><aside id="sectionNav" class="lx-section-nav"></aside><article class="lx-article"><div id="articleBody"></div></article></div></section>
-        <section id="mode-practice" class="lx-mode" hidden><div class="lx-practice-layout"><aside class="lx-question-list"><header><b>Question bank</b><span id="practiceProgress"></span></header><div id="questionList"></div></aside><article class="lx-practice-card"><div class="lx-practice-top"><div><span id="questionKicker" class="lx-kicker"></span><h2 id="questionTitle"></h2></div><div class="lx-card-actions"><button id="revealBtn" class="lx-primary">Reveal answer</button><button id="visualFocusBtn" class="lx-secondary">Visual focus →</button><button id="markBtn" class="lx-secondary">Mark complete</button></div></div><div id="answerBox" class="lx-answer hidden"><button id="coverReveal" class="lx-primary">Reveal answer preview</button><div class="lx-answer-content"><span>Core answer</span><p id="answerText"></p><div id="answerDepth" class="lx-answer-depth"></div><div id="questionRefs" class="lx-refs"></div></div></div><div class="lx-practice-nav"><button id="prevQuestion" class="lx-secondary">← Previous</button><button id="nextQuestion" class="lx-primary">Next question →</button></div></article></div></section>
-        <section id="mode-visual" class="lx-mode" hidden><div class="lx-panel-head"><div><span class="lx-kicker">Interactive architecture</span><h2 id="visualTitle">Explore the system boundary</h2><p id="visualCaption">Choose a question focus and inspect the matching architectural component.</p></div><a id="diagramLink" target="_blank" rel="noreferrer" class="lx-secondary">Open full screen ↗</a></div><div class="lx-visual-layout"><aside class="lx-visual-nav"><header><b>Question focus</b><span id="visualCount"></span></header><div id="visualQuestionList"></div></aside><div class="lx-visual-stage"><div class="lx-visual-toolbar"><button id="panModeBtn" class="lx-secondary active" title="Drag the diagram with the mouse">✋ Pan mode</button><button id="zoomOutBtn" class="lx-icon" title="Zoom out">−</button><span id="zoomLabel" class="lx-zoom-label">120%</span><button id="zoomInBtn" class="lx-icon" title="Zoom in">+</button><button id="zoomResetBtn" class="lx-secondary">Reset</button><span class="lx-visual-hint">Drag with the mouse; turn pan off to interact inside the diagram.</span></div><div id="visualViewport" class="lx-visual-viewport"><div id="visualCanvas" class="lx-visual-canvas"><iframe id="diagramFrame" class="lx-diagram" title="Interactive architecture diagram"></iframe><div id="panOverlay" class="lx-pan-overlay" aria-hidden="true"></div></div></div></div></div></section>
-        <section id="mode-review" class="lx-mode" hidden><div class="lx-review-grid"><article class="lx-review-card"><span class="lx-kicker">Recall checklist</span><h2>Can you explain these aloud?</h2><ul id="reviewChecklist"></ul></article><article class="lx-review-card"><span class="lx-kicker">Unfinished rehearsal</span><h2>Question queue</h2><div id="reviewQueue"></div></article><article class="lx-review-card"><span class="lx-kicker">References</span><h2>Primary sources</h2><div id="topicReferences" class="lx-refs vertical"></div></article></div></section>
+        <section id="mode-practice" class="lx-mode" hidden><div class="lx-practice-layout"><aside class="lx-question-list"><header><b>Question bank</b><span id="practiceProgress"></span></header><div id="questionList"></div></aside><article class="lx-practice-card"><div class="lx-practice-top"><div><span id="questionKicker" class="lx-kicker"></span><h2 id="questionTitle"></h2></div><div class="lx-card-actions"><button id="revealBtn" class="lx-primary">Reveal answer</button><button id="visualFocusBtn" class="lx-secondary">Visual focus →</button><button id="mockBtn" class="lx-secondary">Mock 2:00</button><button id="markBtn" class="lx-secondary">Mark complete</button></div></div><div id="answerBox" class="lx-answer hidden"><button id="coverReveal" class="lx-primary">Reveal answer preview</button><div class="lx-answer-content"><span>Core answer</span><p id="answerText"></p><div id="answerDepth" class="lx-answer-depth"></div><div id="questionRefs" class="lx-refs"></div><div id="reviewRating" class="lx-review-rating"></div></div></div><div class="lx-practice-nav"><button id="prevQuestion" class="lx-secondary">← Previous</button><button id="nextQuestion" class="lx-primary">Next question →</button></div></article></div></section>
+        <section id="mode-visual" class="lx-mode" hidden>
+          <div class="lx-panel-head lx-visual-lesson-head"><div><span class="lx-kicker">Guided visual lesson</span><h2 id="visualTitle">Learn how to read the architecture</h2><p id="visualCaption">Move through the system as an interview explanation, not as a static picture.</p></div><a id="diagramLink" target="_blank" rel="noreferrer" class="lx-secondary">Open full screen ↗</a></div>
+          <div class="lx-visual-thesis"><span class="lx-kicker">Visual thesis</span><p id="visualThesis"></p><div id="visualScope" class="lx-visual-scope"></div></div>
+          <div class="lx-visual-lesson-grid">
+            <aside class="lx-visual-steps">
+              <header><b>Step-through explanation</b><span id="visualStepCount"></span></header>
+              <div id="visualStepList" class="lx-visual-step-list"></div>
+              <div class="lx-visual-question-lens"><header><b>Question lens</b><span id="visualCount"></span></header><div id="visualQuestionList"></div></div>
+            </aside>
+            <div class="lx-visual-stage">
+              <div class="lx-visual-toolbar">
+                <button id="lessonPrevBtn" class="lx-secondary">← Step</button>
+                <button id="lessonPlayBtn" class="lx-primary">Play lesson</button>
+                <button id="lessonNextBtn" class="lx-secondary">Next step →</button>
+                <span class="lx-toolbar-separator"></span>
+                <button id="panModeBtn" class="lx-secondary active" title="Drag the diagram with the mouse">✋ Pan mode</button>
+                <button id="zoomOutBtn" class="lx-icon" title="Zoom out">−</button><span id="zoomLabel" class="lx-zoom-label">120%</span><button id="zoomInBtn" class="lx-icon" title="Zoom in">+</button><button id="zoomResetBtn" class="lx-secondary">Reset</button>
+                <span class="lx-visual-hint">Use ←/→ for steps; drag the canvas or turn pan off to inspect details.</span>
+              </div>
+              <div id="visualViewport" class="lx-visual-viewport"><div id="visualCanvas" class="lx-visual-canvas"><iframe id="diagramFrame" class="lx-diagram" title="Interactive architecture diagram"></iframe><div id="panOverlay" class="lx-pan-overlay" aria-hidden="true"></div></div></div>
+            </div>
+          </div>
+          <div class="lx-visual-detail-grid">
+            <article><span class="lx-depth-label">Current step</span><h3 id="visualStepTitle"></h3><p id="visualStepExplain"></p></article>
+            <article><span class="lx-depth-label">Interview prompt</span><p id="visualInterviewPrompt"></p><span class="lx-depth-label">Senior nuance</span><p id="visualSeniorNuance"></p></article>
+            <article><span class="lx-depth-label">Production check</span><p id="visualProductionCheck"></p></article>
+          </div>
+          <div class="lx-visual-analysis-grid">
+            <article><span class="lx-depth-label">Trade-off table</span><div id="visualTradeoffs"></div></article>
+            <article><span class="lx-depth-label">Failure modes</span><ul id="visualFailures"></ul></article>
+            <article><span class="lx-depth-label">Canonical depth</span><div id="visualDepth"></div></article>
+          </div>
+        </section>
+        <section id="mode-review" class="lx-mode" hidden><div class="lx-review-grid"><article class="lx-review-card"><span class="lx-kicker">Recall checklist</span><h2>Can you explain these aloud?</h2><ul id="reviewChecklist"></ul></article><article class="lx-review-card"><span class="lx-kicker">Unfinished rehearsal</span><h2>Question queue</h2><div id="reviewQueue"></div></article><article class="lx-review-card"><span class="lx-kicker">Spaced repetition</span><h2>Due recall</h2><div id="dueReviewList"></div></article><article class="lx-review-card"><span class="lx-kicker">References</span><h2>Primary sources</h2><div id="topicReferences" class="lx-refs vertical"></div></article></div></section>
       </section>
     </main>
   </div>
 </div>
 <script src="assets/data.js"></script>
+<script src="assets/visual-lessons.js"></script>
 <script src="assets/study.js"></script>
 </body>
 </html>
