@@ -44,12 +44,17 @@ The AI expansion exists because senior backend interviews increasingly include L
 ### System Design
 
 - [System Design](feature-system-design.md)
-- Interactive System Design Lab with sixteen progressive architecture scenarios covering foundational primitives and end-to-end interview designs.
+- Interactive System Design Lab with seventeen progressive architecture scenarios covering foundational primitives, end-to-end interview designs, and food-delivery marketplace architecture.
 
 ### AI Engineering
 
 - [AI Engineering Track](feature-ai-engineering.md)
 - Five modules: AI engineering foundations, production AI systems, AI cost optimization, agentic engineering with Claude Code, and AI product engineering through a YouTube-like product case.
+
+### Company Interview Preparation
+
+- [Food Delivery Company Interview Preparation](feature-food-delivery-interviews.md)
+- Two modules: evidence-backed technical concepts and food-delivery marketplace system design, focused on iFood with Uber Eats and DoorDash transfer practice.
 
 ### Interactive Platform
 
@@ -77,5 +82,5 @@ The written explanations are original study notes and cite primary documentation
 ## Status
 
 - **Status**: Active
-- **Last updated**: 2026-11-27
+- **Last updated**: 2026-11-30
 - **Format**: Markdown, dependency-free static HTML/CSS/JS, Archify HTML artifacts, GitHub Pages static deployment

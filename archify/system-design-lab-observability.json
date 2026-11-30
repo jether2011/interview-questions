@@ -27,7 +27,7 @@
     },
     {
       "id": "svc",
-      "type": "database",
+      "type": "backend",
       "label": "Services",
       "sublabel": "spans + logs",
       "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context."
@@ -48,7 +48,7 @@
     },
     {
       "id": "logs",
-      "type": "database",
+      "type": "backend",
       "label": "Logs",
       "sublabel": "structured events",
       "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."

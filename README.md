@@ -1,6 +1,6 @@
 # Interview Lab: Senior Backend, System Design, and AI Engineering
 
-An interview-ready study platform for senior Java/backend engineers expanding into distributed systems, system design, blockchain, Kotlin, and modern AI engineering.
+An interview-ready study platform for senior Java/backend engineers expanding into distributed systems, system design, blockchain, Kotlin, modern AI engineering, and evidence-backed company-specific food-delivery interview preparation.
 
 The repository now has three layers:
 
@@ -38,9 +38,9 @@ The site is a project page, so internal links intentionally use relative paths t
 
 `app/index.html` now opens directly on a roadmap-style study index rather than a sparse landing screen. It provides:
 
-- 17 topic modules grouped into Backend Engineering, System Design, and AI Engineering tracks
+- 19 topic modules grouped into Backend Engineering, System Design, AI Engineering, and Company Interview Prep tracks
 - roadmap states (`start`, `learning`, `done`) with local progress
-- 226 interview questions
+- 281 interview questions
 - four study modes per topic: **Content**, **Q&A practice**, **Visual model**, and **Review**
 - hidden/revealable answer previews
 - authoritative reference links
@@ -55,10 +55,10 @@ The site is a project page, so internal links intentionally use relative paths t
 
 `app/system-design.html` provides a Designed-to-Scale-inspired visual workflow:
 
-- 16 progressive node/edge architecture scenarios
+- 17 progressive node/edge architecture scenarios
 - guided interview steps
 - scenario briefings and execution checklists
-- scaling, request lifecycle, load balancing, caching/CDN, replication/failover, sharding/consistent hashing, unique IDs, consensus, queues/events, realtime updates, observability, URL shortener, rate limiter, notification system, chat system, and news feed
+- scaling, request lifecycle, load balancing, caching/CDN, replication/failover, sharding/consistent hashing, unique IDs, consensus, queues/events, realtime updates, observability, URL shortener, rate limiter, notification system, chat system, news feed, and food-delivery marketplaces
 - answer previews and references
 - scenario-specific Archify references that focus the component associated with the current guided step
 - integrated Excalidraw whiteboards saved locally per scenario
@@ -88,6 +88,14 @@ The site is a project page, so internal links intentionally use relative paths t
 |---|---|---|
 | System Design | [system-design.md](./system-design.md) | Interview framework, CAP/PACELC, scaling, caching, sharding, REST API design, URL shortener, rate limiter, notification system, chat system, news feed |
 
+
+### Company Interview Prep Track
+
+| Topic | File | Key Areas |
+|---|---|---|
+| Food Delivery Technical Interviews | [food-delivery-technical-interview.md](./food-delivery-technical-interview.md) | iFood/Uber Eats/DoorDash evidence, JVM, tests, data modeling, messaging, resilience, Kubernetes, observability, API security |
+| Food Delivery System Design | [food-delivery-system-design.md](./food-delivery-system-design.md) | Ordering, restaurant acceptance, geo search, feed, dispatch, batching, ETA, tracking, payments, payouts, reliability |
+
 ### AI Engineering Track
 
 The AI track is in [ai/README.md](./ai/README.md). It contains original study material organized from the public topic outlines of five ByteByteGo live courses; it does not copy proprietary course content.
@@ -109,6 +117,7 @@ Validated standalone interactive diagrams live in [diagrams/](./diagrams/). Majo
 - [AI cost-control loop](diagrams/ai-cost-control-loop.html)
 - [Agentic engineering loop](diagrams/agentic-engineering-loop.html)
 - [AI video product architecture](diagrams/ai-video-product-architecture.html)
+- [Food delivery marketplace](diagrams/system-design-lab-food-delivery-platform.html)
 - [System design scaling path](diagrams/system-design-scaling-path.html)
 - [Microservices runtime](diagrams/microservices-runtime.html)
 - [Kubernetes runtime](diagrams/kubernetes-runtime.html)

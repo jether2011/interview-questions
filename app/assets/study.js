@@ -35,7 +35,7 @@ function renderMarkdown(md){
 }
 function counts(t){const done=t.questions.filter(q=>progress[key(t,q)]).length;return{done,total:t.questions.length,pct:t.questions.length?Math.round(done/t.questions.length*100):0}}
 function effectiveStatus(t){const c=counts(t);return topicStatus[t.id]||(c.total&&c.done===c.total?'done':c.done?'learning':'')}
-function filteredTopics(){const q=state.search.toLowerCase();return topics.map((t,i)=>({t,i})).filter(({t})=>!q||t.title.toLowerCase().includes(q)||t.summary.toLowerCase().includes(q)||t.questions.some(x=>x.question.toLowerCase().includes(q)||x.answer.toLowerCase().includes(q)))}
+function filteredTopics(){const q=state.search.toLowerCase();return topics.map((t,i)=>({t,i})).filter(({t})=>!q||t.title.toLowerCase().includes(q)||t.summary.toLowerCase().includes(q)||t.questions.some(x=>x.question.toLowerCase().includes(q)||x.answer.toLowerCase().includes(q)||String(x.category||'').toLowerCase().includes(q)))}
 function parseHash(){
  const parts=location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
  if(!parts.length){state.view='home';return}
@@ -48,7 +48,7 @@ function parseHash(){
 }
 function clampState(){const t=topics[state.topic];if(!t)return;state.question=Math.max(0,Math.min(t.questions.length-1,state.question));state.section=Math.max(0,Math.min((t.sections.length||1)-1,state.section))}
 function syncHash(){if(state.view==='home'){history.replaceState(null,'','#/');return}const t=topics[state.topic];let suffix='/'+encodeURIComponent(t.id)+'/'+state.mode;if(state.mode==='practice'||state.mode==='visual')suffix+='/'+(state.question+1);if(state.mode==='learn')suffix+='/'+(state.section+1);history.replaceState(null,'','#'+suffix)}
-function groupName(t){return t.category==='ai'?'AI engineering':t.category==='design'?'System design':'Backend engineering'}
+function groupName(t){return t.category==='ai'?'AI engineering':t.category==='design'?'System design':t.category==='company'?'Company interview prep':'Backend engineering'}
 function renderRail(){
  const groups={};for(const {t,i} of filteredTopics()){(groups[groupName(t)] ||= []).push({t,i})}
  $('railGroups').innerHTML=Object.entries(groups).map(([name,items])=>'<section class="lx-rail-group"><h3>'+esc(name)+'</h3>'+items.map(({t,i})=>{const c=counts(t),st=effectiveStatus(t);return '<button class="lx-rail-item'+(state.view==='topic'&&i===state.topic?' active':'')+'" data-topic="'+i+'"><span class="lx-status-dot '+st+'"></span><span class="lx-rail-title">'+esc(t.title)+'</span><span class="lx-rail-count">'+c.done+'/'+c.total+'</span><span class="lx-mini-bar"><span style="width:'+c.pct+'%"></span></span></button>'}).join('')+'</section>').join('');
@@ -58,7 +58,7 @@ function renderHome(){
  const totalQ=topics.reduce((a,t)=>a+t.questions.length,0),done=topics.reduce((a,t)=>a+counts(t).done,0),pct=totalQ?Math.round(done/totalQ*100):0;
  $('overallPercent').textContent=pct+'%';$('overallBar').style.width=pct+'%';$('overallText').textContent=done+' of '+totalQ+' questions completed';
  $('homeStats').innerHTML=[[topics.length,'interactive topics'],[totalQ,'interview questions'],[topics.reduce((a,t)=>a+t.sections.length,0),'deep-dive sections'],[topics.filter(t=>t.diagram).length,'Archify diagrams']].map(x=>'<div class="lx-metric"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
- const tracks=[['Backend engineering','Java, Kotlin, Spring, microservices, distributed systems, data, messaging, Kubernetes, and blockchain.'],['AI engineering','LLM systems, production AI, cost control, agentic engineering, and AI product architecture.'],['System design','A dedicated visual lab for progressive architecture scenarios and interview delivery.']];
+ const tracks=[['Backend engineering','Java, Kotlin, Spring, microservices, distributed systems, data, messaging, Kubernetes, and blockchain.'],['AI engineering','LLM systems, production AI, cost control, agentic engineering, and AI product architecture.'],['System design','A dedicated visual lab for progressive architecture scenarios and interview delivery.'],['Company interview prep','Food-delivery marketplace technical concepts and system design patterns reported or inferred from public iFood, Uber Eats, and DoorDash evidence.']];
  $('trackCards').innerHTML=tracks.map(([name,desc])=>{const items=topics.filter(t=>groupName(t)===name);const q=items.reduce((a,t)=>a+t.questions.length,0),d=items.reduce((a,t)=>a+counts(t).done,0),p=q?Math.round(d/q*100):0;return '<article class="lx-track-card"><h3>'+name+'</h3><p>'+desc+'</p><div class="lx-progress-track"><div style="width:'+p+'%"></div></div><div class="lx-track-meta"><span>'+items.length+' topics</span><span>'+p+'% complete</span></div></article>'}).join('');
  $('topicCards').innerHTML=filteredTopics().map(({t,i})=>{const c=counts(t),st=effectiveStatus(t);return '<article class="lx-topic-card" data-topic="'+i+'"><div class="lx-card-top"><span class="lx-badge '+t.category+'">'+esc(groupName(t))+'</span><span class="lx-rail-count">'+c.pct+'%</span></div><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p><div class="lx-topic-progress"><div class="lx-progress-track"><div style="width:'+c.pct+'%"></div></div><small><span>'+c.done+'/'+c.total+' questions</span><span>'+t.sections.length+' sections</span></small></div><div class="lx-topic-actions"><button class="lx-status-btn '+(st==='learning'?'active':'')+'" data-status="learning">Learning</button><button class="lx-status-btn '+(st==='done'?'active':'')+'" data-status="done">Done</button></div></article>'}).join('');
  document.querySelectorAll('.lx-topic-card').forEach(card=>{
@@ -84,14 +84,23 @@ function renderLearn(t){
 function renderPractice(t){
  const q=t.questions[state.question],c=counts(t);if(!q)return;
  $('practiceProgress').textContent=c.done+'/'+c.total+' complete';
- $('questionList').innerHTML=t.questions.map((item,i)=>'<button class="lx-question-item '+(i===state.question?'active':'')+'" data-question="'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="q">'+esc(item.question)+'</span><span class="done">'+(progress[key(t,item)]?'✓':'')+'</span></button>').join('');
+ $('questionList').innerHTML=questionItemsHtml(t);
  $('questionList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.question=+b.dataset.question;state.revealed=false;renderAll()});
- $('questionKicker').textContent='Question '+(state.question+1)+' of '+t.questions.length;
+ $('questionKicker').textContent=(q.category&&q.category!=='General'?q.category+' · ':'')+'Question '+(state.question+1)+' of '+t.questions.length;
  $('questionTitle').textContent=q.question;$('answerText').textContent=q.answer;
  $('questionRefs').innerHTML=q.references.map(r=>r.url?'<a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a>':'<span>'+esc(r.label)+'</span>').join('');
  $('answerBox').classList.toggle('hidden',!state.revealed);$('coverReveal').hidden=state.revealed;$('revealBtn').textContent=state.revealed?'Hide answer':'Reveal answer';
  $('markBtn').textContent=progress[key(t,q)]?'Completed ✓':'Mark complete';
 }
+
+function questionItemsHtml(t){
+ const categories=[];for(const q of t.questions){const c=q.category||'General';if(!categories.includes(c))categories.push(c)}
+ if(categories.length<2)return t.questions.map((item,i)=>questionButtonHtml(t,item,i)).join('');
+ let out='';for(const c of categories){out+='<div class="lx-question-group">'+esc(c)+'</div>';t.questions.forEach((item,i)=>{if((item.category||'General')===c)out+=questionButtonHtml(t,item,i)})}
+ return out;
+}
+function questionButtonHtml(t,item,i){return '<button class="lx-question-item '+(i===state.question?'active':'')+'" data-question="'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="q">'+esc(item.question)+'</span><span class="done">'+(progress[key(t,item)]?'✓':'')+'</span></button>'}
+
 function visualFor(t,q){const visuals=t.visuals||[];const id=(q&&q.visual)||'default';return visuals.find(v=>v.id===id)||visuals.find(v=>v.id==='default')||visuals[0]||{id:'default',title:t.title+' visual model',diagram:t.diagram,nodes:t.diagramNodes||[]}}
 function focusLabel(visual,focus){const n=(visual.nodes||[]).find(x=>x.id===focus);return n?n.label:''}
 function setDiagramFocus(frame,diagram,focus){const base=diagram.split('#')[0];const hash=focus?'focus='+encodeURIComponent(focus):'';const url=base+'?embed=1'+(hash?'#'+hash:'');if(frame.dataset.diagram!==diagram){frame.dataset.diagram=diagram;frame.dataset.focus=focus||'';frame.src=url;return}if(frame.dataset.focus===(focus||''))return;frame.dataset.focus=focus||'';if(!hash)return;try{frame.contentWindow.location.hash=hash}catch(_){frame.src=url}}
@@ -101,7 +110,7 @@ function renderVisual(t){
  const label=focusLabel(visual,focus);
  $('visualCaption').textContent=q?'Focus for “'+q.question+'”'+(label?': '+label:''):'Choose a question focus and inspect the matching architectural component.';
  $('visualCount').textContent=t.questions.length+' questions';
- $('visualQuestionList').innerHTML=t.questions.map((item,i)=>'<button class="lx-question-item '+(i===state.question?'active':'')+'" data-question="'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="q">'+esc(item.question)+'</span><span class="done">'+(progress[key(t,item)]?'✓':'')+'</span></button>').join('');
+ $('visualQuestionList').innerHTML=questionItemsHtml(t);
  $('visualQuestionList').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.question=+b.dataset.question;renderAll()});
  const frame=$('diagramFrame');setDiagramFocus(frame,visual.diagram||t.diagram,focus);
  $('diagramLink').href=(visual.diagram||t.diagram)+(focus?'#focus='+encodeURIComponent(focus):'');

@@ -34,14 +34,14 @@
     },
     {
       "id": "api1",
-      "type": "database",
+      "type": "backend",
       "label": "API A",
       "sublabel": "stateless",
       "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
     },
     {
       "id": "api2",
-      "type": "database",
+      "type": "backend",
       "label": "API B",
       "sublabel": "stateless",
       "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."

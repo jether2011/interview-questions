@@ -34,7 +34,7 @@
     },
     {
       "id": "range",
-      "type": "database",
+      "type": "backend",
       "label": "Range Allocator",
       "sublabel": "DB sequences",
       "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
