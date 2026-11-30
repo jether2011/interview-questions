@@ -9,3 +9,14 @@ video/output/
 .remotion/
 video/.cache/
 video/.remotion/
+
+# monorepo
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
