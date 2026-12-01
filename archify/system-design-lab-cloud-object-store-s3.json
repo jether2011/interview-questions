@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Cloud Object Store (S3-like)",
+    "output": "diagrams/system-design-lab-cloud-object-store-s3.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "SDK + multipart",
+      "explanation": "Object stores separate two planes with wildly different profiles: the metadata plane (object index, bucket namespace, ACLs — small, hot, strongly consistent) and the data plane (bulk bytes — massive, throughput-bound). Quantify the scale honestly: exabytes of data, trillions of objects, millions of requests per second. The metadata store is the scaling bottleneck by design necessity — it is the only strongly consistent component in the system.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "endpoint fleet",
+      "explanation": "Object stores separate two planes with wildly different profiles: the metadata plane (object index, bucket namespace, ACLs — small, hot, strongly consistent) and the data plane (bulk bytes — massive, throughput-bound). Quantify the scale honestly: exabytes of data, trillions of objects, millions of requests per second. The metadata store is the scaling bottleneck by design necessity — it is the only strongly consistent component in the system.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "frontdoor",
+      "type": "backend",
+      "label": "Front Door",
+      "sublabel": "auth + routing",
+      "explanation": "Naive 3x replication costs 200% overhead; erasure coding (e.g., k-of-n fragments) cuts storage overhead to ~40-50% at equal or better durability. The placement service spreads fragments across failure domains — nodes, racks, availability zones — because durability math only holds when failures are independent. The interview probe: durability is a probability over time, computed from fragment count, failure rates, and repair speed — know why repair speed dominates the equation.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "metastore",
+      "type": "database",
+      "label": "Metadata Store",
+      "sublabel": "bucket + object index",
+      "explanation": "Naive 3x replication costs 200% overhead; erasure coding (e.g., k-of-n fragments) cuts storage overhead to ~40-50% at equal or better durability. The placement service spreads fragments across failure domains — nodes, racks, availability zones — because durability math only holds when failures are independent. The interview probe: durability is a probability over time, computed from fragment count, failure rates, and repair speed — know why repair speed dominates the equation.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "dataplane",
+      "type": "backend",
+      "label": "Storage Nodes",
+      "sublabel": "blob data plane",
+      "explanation": "Naive 3x replication costs 200% overhead; erasure coding (e.g., k-of-n fragments) cuts storage overhead to ~40-50% at equal or better durability. The placement service spreads fragments across failure domains — nodes, racks, availability zones — because durability math only holds when failures are independent. The interview probe: durability is a probability over time, computed from fragment count, failure rates, and repair speed — know why repair speed dominates the equation.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "erasure",
+      "type": "backend",
+      "label": "Erasure Coding",
+      "sublabel": "fragment + stripe",
+      "explanation": "Large objects upload as independent parts in parallel: parts commit separately, the client assembles a manifest, and completion is a single metadata operation. This gives resumability, parallel throughput, and retry granularity for free. Failed or abandoned uploads leave orphan fragments — garbage collection reclaims them asynchronously because the data plane is deliberately decoupled from metadata consistency.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "placement",
+      "type": "backend",
+      "label": "Placement Service",
+      "sublabel": "failure-domain spread",
+      "explanation": "Large objects upload as independent parts in parallel: parts commit separately, the client assembles a manifest, and completion is a single metadata operation. This gives resumability, parallel throughput, and retry granularity for free. Failed or abandoned uploads leave orphan fragments — garbage collection reclaims them asynchronously because the data plane is deliberately decoupled from metadata consistency.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "multipart",
+      "type": "backend",
+      "label": "Multipart Upload",
+      "sublabel": "parallel parts",
+      "explanation": "Large objects upload as independent parts in parallel: parts commit separately, the client assembles a manifest, and completion is a single metadata operation. This gives resumability, parallel throughput, and retry granularity for free. Failed or abandoned uploads leave orphan fragments — garbage collection reclaims them asynchronously because the data plane is deliberately decoupled from metadata consistency.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "gc",
+      "type": "backend",
+      "label": "Garbage Collection",
+      "sublabel": "unreferenced fragments",
+      "explanation": "Modern object stores offer strong read-after-write consistency for new objects — but reaching it required the metadata plane to serialize index updates. Listings and versioning semantics are the hard parts: listing is a range scan over the index, versioning chains object generations immutably. Discuss the trade-off era honestly: eventual consistency was once accepted for performance; strong consistency is now expected, and the architecture pays for it in the metadata plane.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "repair",
+      "type": "database",
+      "label": "Repair Workers",
+      "sublabel": "re-replicate loss",
+      "explanation": "Modern object stores offer strong read-after-write consistency for new objects — but reaching it required the metadata plane to serialize index updates. Listings and versioning semantics are the hard parts: listing is a range scan over the index, versioning chains object generations immutably. Discuss the trade-off era honestly: eventual consistency was once accepted for performance; strong consistency is now expected, and the architecture pays for it in the metadata plane.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "versioning",
+      "type": "backend",
+      "label": "Versioning + ACL",
+      "sublabel": "object semantics",
+      "explanation": "Continuous background repair is what makes durability real: workers detect lost or corrupt fragments and rebuild stripes before redundancy degrades — the system assumes permanent ongoing failure. Metering records every byte stored and transferred because billing is a correctness requirement at this scale. Close with the operational truth: object stores are capacity-planning businesses — placement, rebalancing, and repair bandwidth determine whether durability math survives real growth.",
+      "pos": [
+        1189,
+        261
+      ]
+    },
+    {
+      "id": "metering",
+      "type": "backend",
+      "label": "Metering",
+      "sublabel": "usage billing",
+      "explanation": "Continuous background repair is what makes durability real: workers detect lost or corrupt fragments and rebuild stripes before redundancy degrades — the system assumes permanent ongoing failure. Metering records every byte stored and transferred because billing is a correctness requirement at this scale. Close with the operational truth: object stores are capacity-planning businesses — placement, rebalancing, and repair bandwidth determine whether durability math survives real growth.",
+      "pos": [
+        1189,
+        102
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "PUT/GET"
+    },
+    {
+      "from": "lb",
+      "to": "frontdoor",
+      "label": "terminate"
+    },
+    {
+      "from": "frontdoor",
+      "to": "metastore",
+      "label": "object lookup"
+    },
+    {
+      "from": "frontdoor",
+      "to": "dataplane",
+      "label": "byte path"
+    },
+    {
+      "from": "dataplane",
+      "to": "erasure",
+      "label": "stripe fragments"
+    },
+    {
+      "from": "placement",
+      "to": "erasure",
+      "label": "assign nodes"
+    },
+    {
+      "from": "client",
+      "to": "multipart",
+      "label": "parallel upload"
+    },
+    {
+      "from": "erasure",
+      "to": "gc",
+      "label": "unreferenced frags"
+    },
+    {
+      "from": "repair",
+      "to": "dataplane",
+      "label": "rebuild stripes"
+    },
+    {
+      "from": "metastore",
+      "to": "versioning",
+      "label": "version chain"
+    },
+    {
+      "from": "frontdoor",
+      "to": "metering",
+      "label": "usage records"
+    }
+  ]
+}

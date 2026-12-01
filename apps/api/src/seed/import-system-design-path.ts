@@ -87,22 +87,24 @@ async function main() {
       const references = url.startsWith('http')
         ? [{ label: 'System design interview video walkthrough', url }]
         : [];
+      // graduation-safe: never clobber interactive geometry — a scenario that
+      // already carries nodes (canonical import) keeps nodes/edges/steps/checklist
+      // and its maturity; this spreadsheet lane only refreshes outline metadata.
+      const existing: any = await content.scenarios.findBySlug({ tenantId: 'admin', isAdmin: true }, slug).catch(() => null);
+      const graduated = Array.isArray(existing?.nodes) && existing.nodes.length > 0;
       await content.scenarios.upsertGlobal(slug, {
         title,
         summary: `${label}: practice ${title.toLowerCase()} — key concepts: ${concepts || 'n/a'}.`,
-        nodes: [],
-        edges: [],
-        steps: [],
-        checklist: [],
+        ...(graduated ? {} : { nodes: [], edges: [], steps: [], checklist: [] }),
         focus: keyConcepts,
         level,
         levelLabel: label,
         keyConcepts,
         references,
-        maturity: 'outline'
+        ...(graduated ? {} : { maturity: 'outline' })
       } as any);
       scenarioCount += 1;
-      console.log(`  scenario [L${level}] ${slug}`);
+      console.log(`  scenario [L${level}] ${slug}${graduated ? ' (geometry preserved)' : ''}`);
     }
   }
 

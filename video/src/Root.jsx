@@ -3,8 +3,12 @@ import {FoodDeliveryVisualLesson} from './FoodDeliveryVisualLesson.jsx';
 import {ScenarioRecap, scenarioRecapFrames} from './ScenarioRecap.jsx';
 import scenes from '../../data/system-design-scenes.json';
 
+/**
+ * Every scenario in the canonical catalog gets a recap composition automatically:
+ * id `ScenarioRecap-<id>`, driven purely by its JSON geometry. Rendering one is
+ * `npx remotion render src/index.js ScenarioRecap-<id> output/<id>.mp4`.
+ */
 const scenario = (id) => scenes.scenarios.find((s) => s.id === id);
-const scalingPath = scenario('scaling-path');
 
 export const Root = () => {
   return (
@@ -17,15 +21,20 @@ export const Root = () => {
         width={1280}
         height={720}
       />
-      <Composition
-        id="ScenarioRecap-scaling-path"
-        component={ScenarioRecap}
-        durationInFrames={scenarioRecapFrames(scalingPath)}
-        fps={30}
-        width={1280}
-        height={720}
-        defaultProps={{scenario: scalingPath}}
-      />
+      {scenes.scenarios
+        .filter((sc) => sc.nodes?.length && sc.steps?.length)
+        .map((sc) => (
+          <Composition
+            key={sc.id}
+            id={`ScenarioRecap-${sc.id}`}
+            component={ScenarioRecap}
+            durationInFrames={scenarioRecapFrames(sc)}
+            fps={30}
+            width={1280}
+            height={720}
+            defaultProps={{scenario: sc}}
+          />
+        ))}
     </>
   );
 };

@@ -4,6 +4,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import { Test } from '@nestjs/testing';
 import { MongooseModule } from '@nestjs/mongoose';
 import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { ContentModule } from '../src/content/content.module';
 import { ContentService } from '../src/content/content.service';
 import { ContentScope } from '../src/content/content.schemas';
@@ -91,7 +92,10 @@ describe('E3 multitenancy + seed acceptance', () => {
     expect(first.topics).toBe(19);
     expect(first.questions).toBe(281);
     expect(first.sections).toBe(185);
-    expect(first.scenarios).toBe(17);
+    // scenario count tracks the canonical catalog (data/system-design-scenes.json),
+    // which grows as outline scenarios graduate — derive rather than hardcode
+    const canonical = JSON.parse(readFileSync(resolve(webRoot, 'data/system-design-scenes.json'), 'utf8'));
+    expect(first.scenarios).toBe(canonical.scenarios.length);
     expect(first.visualLessons).toBe(1);
 
     // re-running is idempotent — same counts, no duplicates

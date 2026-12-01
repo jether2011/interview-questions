@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Payment System",
+    "output": "diagrams/system-design-lab-payment-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "merchant",
+      "type": "external",
+      "label": "Merchants",
+      "sublabel": "payment requests",
+      "explanation": "Payments are the canonical correctness-first system: money movement must be exactly accounted, never duplicated, never lost, and always explainable after the fact. The double-entry ledger is the non-negotiable foundation — every movement is balanced debits and credits, so the books always reconcile to zero. Clarify scope: authorization/capture/refund flows, settlement timing, multi-currency, and what exactly the merchants integrating the API are promised.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Payments API",
+      "sublabel": "public surface",
+      "explanation": "Clients retry — networks fail, timeouts lie, and a timed-out payment may or may not have executed. The idempotency layer keys mutations: same key returns the stored outcome instead of re-executing. The deep interview point: idempotency must survive process crashes mid-flight, so the key and the outcome persist atomically with the state transition — deduplicating in memory is worthless.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "idempotency",
+      "type": "backend",
+      "label": "Idempotency Layer",
+      "sublabel": "key dedup",
+      "explanation": "Clients retry — networks fail, timeouts lie, and a timed-out payment may or may not have executed. The idempotency layer keys mutations: same key returns the stored outcome instead of re-executing. The deep interview point: idempotency must survive process crashes mid-flight, so the key and the outcome persist atomically with the state transition — deduplicating in memory is worthless.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "cloud",
+      "label": "Ledger",
+      "sublabel": "double-entry truth",
+      "explanation": "Clients retry — networks fail, timeouts lie, and a timed-out payment may or may not have executed. The idempotency layer keys mutations: same key returns the stored outcome instead of re-executing. The deep interview point: idempotency must survive process crashes mid-flight, so the key and the outcome persist atomically with the state transition — deduplicating in memory is worthless.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "fsm",
+      "type": "backend",
+      "label": "Payment FSM",
+      "sublabel": "state machine",
+      "explanation": "Clients retry — networks fail, timeouts lie, and a timed-out payment may or may not have executed. The idempotency layer keys mutations: same key returns the stored outcome instead of re-executing. The deep interview point: idempotency must survive process crashes mid-flight, so the key and the outcome persist atomically with the state transition — deduplicating in memory is worthless.",
+      "pos": [
+        377,
+        580
+      ]
+    },
+    {
+      "id": "psp",
+      "type": "backend",
+      "label": "PSP/Bank Rail",
+      "sublabel": "external networks",
+      "explanation": "Payment lifecycle is an explicit FSM: initiated, authorized, captured, failed, refunded — with transitions triggered by external networks that are slow, unreliable, and sometimes contradictory. Synchronous user-facing responses only commit to safe states; everything uncertain goes to async workers that poll, confirm, and drive transitions to completion. Never delete or mutate history — corrections are reversal entries, because the ledger is append-only truth.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "async",
+      "type": "backend",
+      "label": "Async Workers",
+      "sublabel": "confirm + settle",
+      "explanation": "Payment lifecycle is an explicit FSM: initiated, authorized, captured, failed, refunded — with transitions triggered by external networks that are slow, unreliable, and sometimes contradictory. Synchronous user-facing responses only commit to safe states; everything uncertain goes to async workers that poll, confirm, and drive transitions to completion. Never delete or mutate history — corrections are reversal entries, because the ledger is append-only truth.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "webhook",
+      "type": "backend",
+      "label": "Webhook Service",
+      "sublabel": "event notify",
+      "explanation": "Payment lifecycle is an explicit FSM: initiated, authorized, captured, failed, refunded — with transitions triggered by external networks that are slow, unreliable, and sometimes contradictory. Synchronous user-facing responses only commit to safe states; everything uncertain goes to async workers that poll, confirm, and drive transitions to completion. Never delete or mutate history — corrections are reversal entries, because the ledger is append-only truth.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "recon",
+      "type": "cloud",
+      "label": "Reconciliation",
+      "sublabel": "external vs ledger",
+      "explanation": "The ledger says what we believe happened; the external network knows what actually happened — reconciliation matches them continuously. Breaks — mismatches — queue for investigation with automated repair where safe. Fraud screening slots into the flow at the risk-appropriate point: pre-authorization for blocking decisions, post-authorization for review queues. The interview probe: what happens when the PSP confirms capture but our system crashed before recording it — reconciliation must catch it.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "fraud",
+      "type": "backend",
+      "label": "Fraud Checks",
+      "sublabel": "risk scoring",
+      "explanation": "The ledger says what we believe happened; the external network knows what actually happened — reconciliation matches them continuously. Breaks — mismatches — queue for investigation with automated repair where safe. Fraud screening slots into the flow at the risk-appropriate point: pre-authorization for blocking decisions, post-authorization for review queues. The interview probe: what happens when the PSP confirms capture but our system crashed before recording it — reconciliation must catch it.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "audit",
+      "type": "backend",
+      "label": "Audit Trail",
+      "sublabel": "immutable money events",
+      "explanation": "Every money movement produces immutable audit events — regulators, merchants, and internal ops all depend on the same trail. The ops console handles the irreducible human portion: manual review of fraud queues, reconciliation breaks, and edge states the FSM cannot self-resolve. Close with the engineering culture statement: payment systems measure correctness in basis points and treat every alert as a potential money-loss bug.",
+      "pos": [
+        1189,
+        261
+      ]
+    },
+    {
+      "id": "ops",
+      "type": "backend",
+      "label": "Ops Console",
+      "sublabel": "manual review",
+      "explanation": "Every money movement produces immutable audit events — regulators, merchants, and internal ops all depend on the same trail. The ops console handles the irreducible human portion: manual review of fraud queues, reconciliation breaks, and edge states the FSM cannot self-resolve. Close with the engineering culture statement: payment systems measure correctness in basis points and treat every alert as a potential money-loss bug.",
+      "pos": [
+        1189,
+        102
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "merchant",
+      "to": "api",
+      "label": "create payment"
+    },
+    {
+      "from": "api",
+      "to": "idempotency",
+      "label": "dedup by key"
+    },
+    {
+      "from": "api",
+      "to": "fsm",
+      "label": "initiate state"
+    },
+    {
+      "from": "fsm",
+      "to": "ledger",
+      "label": "post entries"
+    },
+    {
+      "from": "fsm",
+      "to": "psp",
+      "label": "authorize/capture"
+    },
+    {
+      "from": "async",
+      "to": "psp",
+      "label": "poll/confirm"
+    },
+    {
+      "from": "async",
+      "to": "webhook",
+      "label": "notify merchants"
+    },
+    {
+      "from": "recon",
+      "to": "psp",
+      "label": "fetch statements"
+    },
+    {
+      "from": "recon",
+      "to": "ledger",
+      "label": "match entries"
+    },
+    {
+      "from": "fraud",
+      "to": "fsm",
+      "label": "risk decision"
+    },
+    {
+      "from": "ledger",
+      "to": "audit",
+      "label": "money movement log"
+    },
+    {
+      "from": "recon",
+      "to": "ops",
+      "label": "breaks queue"
+    }
+  ]
+}

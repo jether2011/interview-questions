@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Search System",
+    "output": "diagrams/system-design-lab-search-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "queries",
+      "explanation": "The query path and the indexing path share almost nothing operationally: one is latency-critical and read-only, the other is throughput-critical and write-heavy. Clarify the corpus scale, query rate, freshness requirement, and whether search is exact-match document retrieval or ranked discovery — the answers change everything downstream.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Query API",
+      "sublabel": "parse + rewrite",
+      "explanation": "The core data structure: term → postings list of documents, built offline and served read-only. A query is parsed, rewritten (synonyms, normalization, typo tolerance), then fanned out across index partitions; partial results merge at the planner. Partitioning is by document, not by term — the interview-critical reason being that a term-partitioned index requires scatter-gather for every multi-term query.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "planner",
+      "type": "backend",
+      "label": "Query Planner",
+      "sublabel": "fan-out + merge",
+      "explanation": "The core data structure: term → postings list of documents, built offline and served read-only. A query is parsed, rewritten (synonyms, normalization, typo tolerance), then fanned out across index partitions; partial results merge at the planner. Partitioning is by document, not by term — the interview-critical reason being that a term-partitioned index requires scatter-gather for every multi-term query.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Inverted Index",
+      "sublabel": "term → postings",
+      "explanation": "The core data structure: term → postings list of documents, built offline and served read-only. A query is parsed, rewritten (synonyms, normalization, typo tolerance), then fanned out across index partitions; partial results merge at the planner. Partitioning is by document, not by term — the interview-critical reason being that a term-partitioned index requires scatter-gather for every multi-term query.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "docstore",
+      "type": "database",
+      "label": "Doc Store",
+      "sublabel": "fields + snippets",
+      "explanation": "The core data structure: term → postings list of documents, built offline and served read-only. A query is parsed, rewritten (synonyms, normalization, typo tolerance), then fanned out across index partitions; partial results merge at the planner. Partitioning is by document, not by term — the interview-critical reason being that a term-partitioned index requires scatter-gather for every multi-term query.",
+      "pos": [
+        377,
+        580
+      ]
+    },
+    {
+      "id": "crawler",
+      "type": "backend",
+      "label": "Ingestion",
+      "sublabel": "crawl + events",
+      "explanation": "Documents enter through crawl or event streams, get analyzed — tokenized, stemmed, normalized — and build into immutable index segments that merge into the serving index. Freshness is a spectrum: segment replication lag defines how new content becomes searchable, typically seconds to minutes. Discuss exactly-once indexing honestly: dedupe by document id and make re-indexing idempotent, because the pipeline will reprocess.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "pipeline",
+      "type": "database",
+      "label": "Index Pipeline",
+      "sublabel": "tokenize + analyze",
+      "explanation": "Documents enter through crawl or event streams, get analyzed — tokenized, stemmed, normalized — and build into immutable index segments that merge into the serving index. Freshness is a spectrum: segment replication lag defines how new content becomes searchable, typically seconds to minutes. Discuss exactly-once indexing honestly: dedupe by document id and make re-indexing idempotent, because the pipeline will reprocess.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "partition",
+      "type": "database",
+      "label": "Index Partitions",
+      "sublabel": "sharded by doc",
+      "explanation": "Documents enter through crawl or event streams, get analyzed — tokenized, stemmed, normalized — and build into immutable index segments that merge into the serving index. Freshness is a spectrum: segment replication lag defines how new content becomes searchable, typically seconds to minutes. Discuss exactly-once indexing honestly: dedupe by document id and make re-indexing idempotent, because the pipeline will reprocess.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "rank",
+      "type": "backend",
+      "label": "Ranking Service",
+      "sublabel": "features + model",
+      "explanation": "Retrieval finds candidates; ranking orders them. The ranking service combines textual features, static quality signals, and behavioral feedback — keep it behind the retrieval stage so ranking iteration never touches index correctness. Result caching absorbs the Zipfian head: a small fraction of queries dominates volume, so caching full result pages for hot queries is disproportionately effective.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Result Cache",
+      "sublabel": "hot queries",
+      "explanation": "Retrieval finds candidates; ranking orders them. The ranking service combines textual features, static quality signals, and behavioral feedback — keep it behind the retrieval stage so ranking iteration never touches index correctness. Result caching absorbs the Zipfian head: a small fraction of queries dominates volume, so caching full result pages for hot queries is disproportionately effective.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "suggest",
+      "type": "backend",
+      "label": "Autocomplete",
+      "sublabel": "prefix service",
+      "explanation": "Autocomplete is a separate system with a much tighter latency budget — a prefix-optimized structure serving from memory, updated on a slower cadence. Close with the metrics that define search quality: click-through on results, time-to-first-click, zero-result rate, and explicit relevance judgments. A search system without a quality measurement loop cannot be improved, only changed.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Relevance Metrics",
+      "sublabel": "CTR + quality",
+      "explanation": "Autocomplete is a separate system with a much tighter latency budget — a prefix-optimized structure serving from memory, updated on a slower cadence. Close with the metrics that define search quality: click-through on results, time-to-first-click, zero-result rate, and explicit relevance judgments. A search system without a quality measurement loop cannot be improved, only changed.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "api",
+      "label": "query text"
+    },
+    {
+      "from": "api",
+      "to": "planner",
+      "label": "rewritten query"
+    },
+    {
+      "from": "planner",
+      "to": "index",
+      "label": "term lookup"
+    },
+    {
+      "from": "planner",
+      "to": "docstore",
+      "label": "hydrate results"
+    },
+    {
+      "from": "crawler",
+      "to": "pipeline",
+      "label": "new documents"
+    },
+    {
+      "from": "pipeline",
+      "to": "partition",
+      "label": "build segments"
+    },
+    {
+      "from": "partition",
+      "to": "index",
+      "label": "merge segments"
+    },
+    {
+      "from": "planner",
+      "to": "rank",
+      "label": "score candidates"
+    },
+    {
+      "from": "api",
+      "to": "cache",
+      "label": "repeat queries"
+    },
+    {
+      "from": "user",
+      "to": "suggest",
+      "label": "keystrokes"
+    },
+    {
+      "from": "rank",
+      "to": "obs",
+      "label": "quality signals"
+    }
+  ]
+}

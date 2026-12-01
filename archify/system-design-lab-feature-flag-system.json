@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Feature Flag System",
+    "output": "diagrams/system-design-lab-feature-flag-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "dev",
+      "type": "external",
+      "label": "Developers",
+      "sublabel": "flag authors",
+      "explanation": "Where flags evaluate determines the architecture: server-side evaluation in the application via SDK is the default — fast, consistent, works for backend logic. Client-side evaluation for browser/mobile pushes rules to the edge and accepts that rules are visible to users. Clarify scale: flag count, evaluations per second (potentially millions), propagation latency requirements — how fast must a flag change reach production?",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "backend",
+      "label": "Admin Console",
+      "sublabel": "flag management",
+      "explanation": "Where flags evaluate determines the architecture: server-side evaluation in the application via SDK is the default — fast, consistent, works for backend logic. Client-side evaluation for browser/mobile pushes rules to the edge and accepts that rules are visible to users. Clarify scale: flag count, evaluations per second (potentially millions), propagation latency requirements — how fast must a flag change reach production?",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Flag API",
+      "sublabel": "CRUD + audit",
+      "explanation": "Flags are configuration with rules: target segments, percentage rollouts, prerequisites. The store versions every change — because rollback must be instant and audits must reconstruct who saw what and why. Every mutation writes an audit record; in regulated environments this is not optional. The API layer is low-traffic but high-consequence: correctness and access control matter more than throughput here.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Flag Store",
+      "sublabel": "rules + versions",
+      "explanation": "Flags are configuration with rules: target segments, percentage rollouts, prerequisites. The store versions every change — because rollback must be instant and audits must reconstruct who saw what and why. Every mutation writes an audit record; in regulated environments this is not optional. The API layer is low-traffic but high-consequence: correctness and access control matter more than throughput here.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "audit",
+      "type": "backend",
+      "label": "Audit Log",
+      "sublabel": "who changed what",
+      "explanation": "Flags are configuration with rules: target segments, percentage rollouts, prerequisites. The store versions every change — because rollback must be instant and audits must reconstruct who saw what and why. Every mutation writes an audit record; in regulated environments this is not optional. The API layer is low-traffic but high-consequence: correctness and access control matter more than throughput here.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "stream",
+      "type": "messagebus",
+      "label": "Config Stream",
+      "sublabel": "propagation",
+      "explanation": "The performance-critical insight: evaluation must never be a network call in the hot path. SDKs stream config updates and evaluate locally in microseconds — the propagation layer pushes diffs to thousands of SDK instances in near-real-time. Design for disconnection honestly: an SDK that loses its stream keeps evaluating the last known config — stale flags are survivable, unevaluable flags are not.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "sdk",
+      "type": "backend",
+      "label": "Server SDKs",
+      "sublabel": "in-app evaluation",
+      "explanation": "The performance-critical insight: evaluation must never be a network call in the hot path. SDKs stream config updates and evaluate locally in microseconds — the propagation layer pushes diffs to thousands of SDK instances in near-real-time. Design for disconnection honestly: an SDK that loses its stream keeps evaluating the last known config — stale flags are survivable, unevaluable flags are not.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "external",
+      "label": "Edge Evaluation",
+      "sublabel": "client-side flags",
+      "explanation": "The performance-critical insight: evaluation must never be a network call in the hot path. SDKs stream config updates and evaluate locally in microseconds — the propagation layer pushes diffs to thousands of SDK instances in near-real-time. Design for disconnection honestly: an SDK that loses its stream keeps evaluating the last known config — stale flags are survivable, unevaluable flags are not.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "target",
+      "type": "backend",
+      "label": "Targeting Engine",
+      "sublabel": "rules + percentage",
+      "explanation": "The targeting engine resolves rules deterministically: user attributes match segments, percentage rollouts hash user+flag to a stable bucket — the same user always gets the same answer, and ramping 5% to 25% keeps the original 5% inside. Exposure events record every evaluation outcome, which powers both debugging (\"why did this user see this?\") and experiment analysis. Deterministic bucketing is the interview probe — random-per-request splitting breaks user experience consistency.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "analytics",
+      "type": "backend",
+      "label": "Exposure Events",
+      "sublabel": "who saw what",
+      "explanation": "The targeting engine resolves rules deterministically: user attributes match segments, percentage rollouts hash user+flag to a stable bucket — the same user always gets the same answer, and ramping 5% to 25% keeps the original 5% inside. Exposure events record every evaluation outcome, which powers both debugging (\"why did this user see this?\") and experiment analysis. Deterministic bucketing is the interview probe — random-per-request splitting breaks user experience consistency.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "kill",
+      "type": "backend",
+      "label": "Kill Switch",
+      "sublabel": "instant disable",
+      "explanation": "The operational reason flags exist: decouple deploy from release, and make mitigation instant. The kill switch is the highest-priority path in the system — a flag disable must propagate in seconds even under incident conditions. Guardrail metrics close the loop: compare error rates and latency between exposed and control populations, auto-alert or auto-halt when a rollout degrades them. Close with lifecycle hygiene: flags are debt, and the system should surface stale flags for removal.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "metrics",
+      "type": "cloud",
+      "label": "Guardrail Metrics",
+      "sublabel": "rollout health",
+      "explanation": "The operational reason flags exist: decouple deploy from release, and make mitigation instant. The kill switch is the highest-priority path in the system — a flag disable must propagate in seconds even under incident conditions. Guardrail metrics close the loop: compare error rates and latency between exposed and control populations, auto-alert or auto-halt when a rollout degrades them. Close with lifecycle hygiene: flags are debt, and the system should surface stale flags for removal.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "dev",
+      "to": "admin",
+      "label": "manage flags"
+    },
+    {
+      "from": "admin",
+      "to": "api",
+      "label": "write rules"
+    },
+    {
+      "from": "api",
+      "to": "store",
+      "label": "versioned config"
+    },
+    {
+      "from": "api",
+      "to": "audit",
+      "label": "change records"
+    },
+    {
+      "from": "store",
+      "to": "stream",
+      "label": "publish updates",
+      "variant": "dashed"
+    },
+    {
+      "from": "stream",
+      "to": "sdk",
+      "label": "push config"
+    },
+    {
+      "from": "stream",
+      "to": "edge",
+      "label": "edge rules"
+    },
+    {
+      "from": "sdk",
+      "to": "target",
+      "label": "evaluate locally"
+    },
+    {
+      "from": "sdk",
+      "to": "analytics",
+      "label": "exposure events",
+      "variant": "dashed"
+    },
+    {
+      "from": "admin",
+      "to": "kill",
+      "label": "emergency off"
+    },
+    {
+      "from": "analytics",
+      "to": "metrics",
+      "label": "rollout analysis"
+    }
+  ]
+}

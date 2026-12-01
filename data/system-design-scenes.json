@@ -611,6 +611,17 @@
         "redis",
         "redis",
         "backup"
+      ],
+      "level": 1,
+      "levelLabel": "Core Interview Systems",
+      "keyConcepts": [
+        "Token bucket / leaky bucket"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=FU4WlwfS3G0"
+        }
       ]
     },
     {
@@ -812,6 +823,17 @@
         "router",
         "workers",
         "dlq"
+      ],
+      "level": 1,
+      "levelLabel": "Core Interview Systems",
+      "keyConcepts": [
+        "Email / push / SMS"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=J-5JozlYIqI"
+        }
       ]
     },
     {
@@ -3416,6 +3438,3351 @@
         "bus",
         "dispatch",
         "observability"
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "title": "Design an API Gateway",
+      "summary": "Practice the full interview arc for an API gateway: routing, auth termination, throttling, and the boundary between edge and service logic.",
+      "questionKey": "api gateway",
+      "level": 1,
+      "levelLabel": "Core Interview Systems",
+      "keyConcepts": [
+        "Auth",
+        "throttling",
+        "routing"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=7-6F3b14baA"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Clients",
+          "sub": "web / mobile / partners",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "dns",
+          "label": "DNS + CDN",
+          "sub": "edge termination",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "gw",
+          "label": "API Gateway",
+          "sub": "single entry point",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "authn",
+          "label": "Auth Service",
+          "sub": "token verify + identity",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "ratelimit",
+          "label": "Rate Limiter",
+          "sub": "quota enforcement",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "router",
+          "label": "Routing Layer",
+          "sub": "path + version dispatch",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "usersvc",
+          "label": "User Service",
+          "sub": "domain backend",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "ordersvc",
+          "label": "Order Service",
+          "sub": "domain backend",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "transform",
+          "label": "Aggregation",
+          "sub": "response composition",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "cache",
+          "label": "Response Cache",
+          "sub": "cacheable reads",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "obs",
+          "label": "Observability",
+          "sub": "metrics + traces",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "abuse",
+          "label": "Abuse Detection",
+          "sub": "WAF + bot rules",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "dns",
+          "label": "resolve + edge",
+          "step": 0
+        },
+        {
+          "from": "dns",
+          "to": "gw",
+          "label": "TLS terminate",
+          "step": 1
+        },
+        {
+          "from": "gw",
+          "to": "authn",
+          "label": "verify token",
+          "step": 1
+        },
+        {
+          "from": "gw",
+          "to": "ratelimit",
+          "label": "check quota",
+          "step": 1
+        },
+        {
+          "from": "gw",
+          "to": "router",
+          "label": "route by path",
+          "step": 2
+        },
+        {
+          "from": "router",
+          "to": "usersvc",
+          "label": "/users/*",
+          "step": 2
+        },
+        {
+          "from": "router",
+          "to": "ordersvc",
+          "label": "/orders/*",
+          "step": 2
+        },
+        {
+          "from": "usersvc",
+          "to": "transform",
+          "label": "domain data",
+          "step": 3
+        },
+        {
+          "from": "ordersvc",
+          "to": "transform",
+          "label": "domain data",
+          "step": 3
+        },
+        {
+          "from": "transform",
+          "to": "cache",
+          "label": "read-through",
+          "step": 3
+        },
+        {
+          "from": "gw",
+          "to": "obs",
+          "label": "request telemetry",
+          "step": 4
+        },
+        {
+          "from": "gw",
+          "to": "abuse",
+          "label": "threat signals",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Clarify the boundary",
+          "body": "Start with what the gateway is NOT: it is not a service mesh and not a place for business logic. Quantify the surface — thousands of requests per second, multiple client types, public internet exposure. The requirement list drives everything: routing, auth termination, throttling, and composition are the core; service discovery and protocol translation are secondary."
+        },
+        {
+          "title": "Terminate and authenticate at the edge",
+          "body": "TLS ends at the gateway, and every request carries a credential the gateway verifies — either by calling the auth service or validating a signed token locally. Rate limiting sits in the same critical path: reject abusive load before it touches any backend. Both checks must be fast because they run on every single request — local token validation and in-memory or Redis-backed quota counters."
+        },
+        {
+          "title": "Route without owning logic",
+          "body": "The routing layer dispatches by path, version, and method to independent backend services. The key interview point: the gateway knows WHERE requests go, never WHAT they mean. Routing rules are configuration, deployable independently of service releases. Discuss canary routing and versioned APIs as the reason routing deserves its own layer."
+        },
+        {
+          "title": "Compose and cache carefully",
+          "body": "Aggregation is the sharpest trade-off: composing multiple backend calls into one client response saves round trips but couples the gateway to domain shapes. Draw the line explicitly — thin composition for latency-critical client views is acceptable, business logic is not. Cacheable reads go through a shared cache with explicit TTLs; personalized or write-path traffic never does."
+        },
+        {
+          "title": "Operate the front door",
+          "body": "The gateway is the best observation point in the system: every request passes through it, so golden signals per route live here. Abuse detection — WAF rules, bot mitigation, anomaly flags — layers on top of the same traffic stream. Close with failure behavior: the gateway itself must be horizontally scalable and stateless, because everything behind it depends on it."
+        }
+      ],
+      "checklist": [
+        "Gateway-vs-mesh distinction articulated",
+        "Auth termination decision reasoned (local verify vs call)",
+        "Rate limiting placement justified before backends",
+        "Routing kept free of business logic",
+        "Aggregation trade-off drawn explicitly",
+        "Gateway itself horizontally scalable and stateless",
+        "Observability leverage of the edge position"
+      ],
+      "focus": [
+        "dns",
+        "authn",
+        "router",
+        "transform",
+        "obs"
+      ]
+    },
+    {
+      "id": "cache-system",
+      "title": "Design a Cache System",
+      "summary": "Practice the full interview arc for a distributed cache: cache-aside flow, eviction, consistency, hot keys, and failure behavior.",
+      "questionKey": "cache system",
+      "level": 1,
+      "levelLabel": "Core Interview Systems",
+      "keyConcepts": [
+        "Eviction",
+        "TTLs",
+        "cache consistency"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=iuqZvajTOyA"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Service Instances",
+          "sub": "read-heavy callers",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "lb",
+          "label": "Load Balancer",
+          "sub": "service entry",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "app",
+          "label": "Application",
+          "sub": "cache-aside logic",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "cache",
+          "label": "Cache Cluster",
+          "sub": "redis-compatible",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "db",
+          "label": "Database",
+          "sub": "system of record",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "shard",
+          "label": "Consistent Hashing",
+          "sub": "key partitioning",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "replica",
+          "label": "Cache Replicas",
+          "sub": "read scaling + failover",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "invalid",
+          "label": "Invalidation",
+          "sub": "writes propagate",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "bus",
+          "label": "Event Bus",
+          "sub": "write events",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "hotkey",
+          "label": "Hot Key Handling",
+          "sub": "local cache + replication",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "obs",
+          "label": "Observability",
+          "sub": "hit rate + latency",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "read traffic",
+          "step": 0
+        },
+        {
+          "from": "lb",
+          "to": "app",
+          "label": "forward",
+          "step": 1
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "GET first",
+          "step": 1
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "miss → load",
+          "step": 1
+        },
+        {
+          "from": "app",
+          "to": "shard",
+          "label": "route by key",
+          "step": 2
+        },
+        {
+          "from": "shard",
+          "to": "replica",
+          "label": "partition spread",
+          "step": 2
+        },
+        {
+          "from": "db",
+          "to": "bus",
+          "label": "commit events",
+          "step": 3
+        },
+        {
+          "from": "bus",
+          "to": "invalid",
+          "label": "invalidate keys",
+          "step": 3
+        },
+        {
+          "from": "invalid",
+          "to": "cache",
+          "label": "purge stale",
+          "step": 3
+        },
+        {
+          "from": "app",
+          "to": "hotkey",
+          "label": "celebrity keys",
+          "step": 4
+        },
+        {
+          "from": "cache",
+          "to": "obs",
+          "label": "hit/miss metrics",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Quantify the read problem",
+          "body": "Start with numbers: read/write ratio, working set size, acceptable staleness, and latency budget. The cache exists because the database cannot serve the read volume at the required latency — say 100k reads/second at single-digit milliseconds. Establish the cardinal rule early: the cache is never the system of record; losing it must never lose data."
+        },
+        {
+          "title": "Cache-aside as the baseline flow",
+          "body": "The application reads cache first, falls through to the database on a miss, and populates the cache on the way back. This is the pattern to defend first because it is simple, resilient to cache failure (the database is always the fallback), and only caches what is actually read. Name the costs honestly: a miss costs a round trip plus a write, and first-time reads are always slow."
+        },
+        {
+          "title": "Partition and replicate the cache tier",
+          "body": "A single cache node cannot hold the working set or the throughput, so keys partition across a cluster with consistent hashing — the interview-critical property being minimal key movement when nodes join or leave. Replication serves two purposes at once: read scaling for hot partitions and failover continuity. Discuss the replication lag window explicitly: a replica can serve a slightly stale value even by cache standards."
+        },
+        {
+          "title": "Keep data honest with invalidation",
+          "body": "Writes go to the database first; invalidation events propagate through the bus and purge or update the affected keys. The classic failure to discuss: write-through vs write-around vs write-behind, and why cache-aside plus evented invalidation hits the practical sweet spot. TTLs are the safety net — every key expires eventually, bounding worst-case staleness even if invalidation loses an event."
+        },
+        {
+          "title": "Survive hot keys and measure everything",
+          "body": "A celebrity key can concentrate enormous load on one partition — mitigation layers are in-memory local caching in the application, key replication across multiple slots, and request coalescing so concurrent misses collapse into one database load. Close with the operational contract: hit rate, eviction rate, and p99 latency are the metrics that prove the cache is helping rather than hiding a problem."
+        }
+      ],
+      "checklist": [
+        "Cache-aside flow drawn before variants",
+        "System-of-record boundary explicit",
+        "Consistent hashing rationale correct",
+        "Invalidation path covers writes end-to-end",
+        "TTL as staleness safety net",
+        "Hot key mitigation layered",
+        "Hit rate treated as the health metric"
+      ],
+      "focus": [
+        "lb",
+        "cache",
+        "shard",
+        "invalid",
+        "hotkey"
+      ]
+    },
+    {
+      "id": "file-storage-system",
+      "title": "Design a File Storage System",
+      "summary": "Practice the full interview arc for file storage: upload/download paths, chunking, dedup, metadata vs blob separation, and sync semantics.",
+      "questionKey": "file storage system",
+      "level": 2,
+      "levelLabel": "User-Facing Distributed Systems",
+      "keyConcepts": [
+        "Chunking",
+        "Deduplication"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=_UZ1ngy-kOI"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Clients",
+          "sub": "desktop + mobile",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "cdn",
+          "label": "CDN",
+          "sub": "edge download",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "api",
+          "label": "API Service",
+          "sub": "metadata + auth",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "meta",
+          "label": "Metadata DB",
+          "sub": "files + versions",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "blob",
+          "label": "Object Storage",
+          "sub": "blob payloads",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "chunk",
+          "label": "Chunking Service",
+          "sub": "split + dedup",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "upload",
+          "label": "Upload Workers",
+          "sub": "resumable sessions",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "index",
+          "label": "Metadata Index",
+          "sub": "lookup + listing",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "sync",
+          "label": "Sync Engine",
+          "sub": "delta propagation",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "queue",
+          "label": "Event Queue",
+          "sub": "change events",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "share",
+          "label": "Sharing Service",
+          "sub": "links + permissions",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "obs",
+          "label": "Observability",
+          "sub": "transfer success rates",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "api",
+          "label": "metadata ops",
+          "step": 1
+        },
+        {
+          "from": "client",
+          "to": "cdn",
+          "label": "download blobs",
+          "step": 0
+        },
+        {
+          "from": "api",
+          "to": "meta",
+          "label": "file records",
+          "step": 1
+        },
+        {
+          "from": "client",
+          "to": "upload",
+          "label": "upload stream",
+          "step": 2
+        },
+        {
+          "from": "upload",
+          "to": "chunk",
+          "label": "split blocks",
+          "step": 2
+        },
+        {
+          "from": "chunk",
+          "to": "blob",
+          "label": "store unique blocks",
+          "step": 2
+        },
+        {
+          "from": "meta",
+          "to": "index",
+          "label": "listings",
+          "step": 2
+        },
+        {
+          "from": "api",
+          "to": "queue",
+          "label": "change events",
+          "step": 3
+        },
+        {
+          "from": "queue",
+          "to": "sync",
+          "label": "fan out deltas",
+          "step": 3
+        },
+        {
+          "from": "sync",
+          "to": "client",
+          "label": "push updates",
+          "step": 3
+        },
+        {
+          "from": "api",
+          "to": "share",
+          "label": "share links",
+          "step": 4
+        },
+        {
+          "from": "upload",
+          "to": "obs",
+          "label": "transfer metrics",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Separate metadata from payloads",
+          "body": "The foundational move: file metadata — names, versions, permissions, sizes — lives in a relational or document store designed for queries, while blob payloads live in object storage designed for large sequential bytes at low cost. Never store blobs in the metadata database. Quantify first: average file size, distribution skew, total storage growth, and the read/write ratio between metadata operations and byte transfers."
+        },
+        {
+          "title": "Design the upload path for failure",
+          "body": "Uploads are long-lived transfers over unreliable networks, so they are chunked and resumable: the client negotiates an upload session, sends blocks independently, and commits the file only when all blocks land. Each block is content-hashed, which gives deduplication for free — identical blocks across files or versions are stored once. This is where the interview tests you: resume-after-crash, retry idempotency, and concurrent upload of the same content."
+        },
+        {
+          "title": "Scale reads through the edge",
+          "body": "Downloads dominate traffic, and popular content dominates downloads. Blobs serve through the CDN with cacheable URLs; the API layer only mints short-lived signed URLs that authorize the download — bytes never proxy through application servers. The metadata index handles the query patterns: list a folder, resolve a path, page through versions."
+        },
+        {
+          "title": "Propagate changes as events",
+          "body": "Multi-device sync is an event problem: every committed change publishes an event, and the sync engine fans deltas out to the user's other devices. Clients reconcile with a version vector or server-assigned sequence number — pull what changed since my last cursor. Name the conflict policy explicitly: last-writer-wins with conflict copies is the pragmatic baseline for file sync."
+        },
+        {
+          "title": "Share safely and measure transfer health",
+          "body": "Sharing adds a permission dimension to every path: shared links are capabilities with expiry and access control enforced at URL-signing time, not just in the UI. Close with operations: upload success rate, resumability recovery rate, dedup ratio, and CDN offload percentage are the numbers that prove the design. A Dropbox-class system lives or dies on transfer reliability metrics, not on storage cost."
+        }
+      ],
+      "checklist": [
+        "Metadata/blob separation drawn first",
+        "Chunked resumable upload with idempotent commits",
+        "Content-hash dedup benefit articulated",
+        "Signed URLs keep bytes off app servers",
+        "Sync conflict policy named explicitly",
+        "Version/cursor reconciliation sketched",
+        "Transfer reliability metrics identified"
+      ],
+      "focus": [
+        "cdn",
+        "blob",
+        "cdn",
+        "sync",
+        "share"
+      ]
+    },
+    {
+      "id": "search-system",
+      "title": "Design a Search System",
+      "summary": "Practice the full interview arc for search: inverted index, indexing pipeline, ranking, query fan-out, and freshness trade-offs.",
+      "questionKey": "search system",
+      "level": 2,
+      "levelLabel": "User-Facing Distributed Systems",
+      "keyConcepts": [
+        "Indexing",
+        "Query pipelines"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=l38XL9914fs"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Users",
+          "sub": "queries",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "api",
+          "label": "Query API",
+          "sub": "parse + rewrite",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "planner",
+          "label": "Query Planner",
+          "sub": "fan-out + merge",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "index",
+          "label": "Inverted Index",
+          "sub": "term → postings",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "docstore",
+          "label": "Doc Store",
+          "sub": "fields + snippets",
+          "step": 1,
+          "x": 260,
+          "y": 400
+        },
+        {
+          "id": "crawler",
+          "label": "Ingestion",
+          "sub": "crawl + events",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "pipeline",
+          "label": "Index Pipeline",
+          "sub": "tokenize + analyze",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "partition",
+          "label": "Index Partitions",
+          "sub": "sharded by doc",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "rank",
+          "label": "Ranking Service",
+          "sub": "features + model",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "cache",
+          "label": "Result Cache",
+          "sub": "hot queries",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "suggest",
+          "label": "Autocomplete",
+          "sub": "prefix service",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "obs",
+          "label": "Relevance Metrics",
+          "sub": "CTR + quality",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "api",
+          "label": "query text",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "planner",
+          "label": "rewritten query",
+          "step": 1
+        },
+        {
+          "from": "planner",
+          "to": "index",
+          "label": "term lookup",
+          "step": 1
+        },
+        {
+          "from": "planner",
+          "to": "docstore",
+          "label": "hydrate results",
+          "step": 1
+        },
+        {
+          "from": "crawler",
+          "to": "pipeline",
+          "label": "new documents",
+          "step": 2
+        },
+        {
+          "from": "pipeline",
+          "to": "partition",
+          "label": "build segments",
+          "step": 2
+        },
+        {
+          "from": "partition",
+          "to": "index",
+          "label": "merge segments",
+          "step": 2
+        },
+        {
+          "from": "planner",
+          "to": "rank",
+          "label": "score candidates",
+          "step": 3
+        },
+        {
+          "from": "api",
+          "to": "cache",
+          "label": "repeat queries",
+          "step": 3
+        },
+        {
+          "from": "user",
+          "to": "suggest",
+          "label": "keystrokes",
+          "step": 4
+        },
+        {
+          "from": "rank",
+          "to": "obs",
+          "label": "quality signals",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Frame search as two independent systems",
+          "body": "The query path and the indexing path share almost nothing operationally: one is latency-critical and read-only, the other is throughput-critical and write-heavy. Clarify the corpus scale, query rate, freshness requirement, and whether search is exact-match document retrieval or ranked discovery — the answers change everything downstream."
+        },
+        {
+          "title": "Inverted index and query fan-out",
+          "body": "The core data structure: term → postings list of documents, built offline and served read-only. A query is parsed, rewritten (synonyms, normalization, typo tolerance), then fanned out across index partitions; partial results merge at the planner. Partitioning is by document, not by term — the interview-critical reason being that a term-partitioned index requires scatter-gather for every multi-term query."
+        },
+        {
+          "title": "Indexing pipeline and freshness",
+          "body": "Documents enter through crawl or event streams, get analyzed — tokenized, stemmed, normalized — and build into immutable index segments that merge into the serving index. Freshness is a spectrum: segment replication lag defines how new content becomes searchable, typically seconds to minutes. Discuss exactly-once indexing honestly: dedupe by document id and make re-indexing idempotent, because the pipeline will reprocess."
+        },
+        {
+          "title": "Ranking as a separate stage",
+          "body": "Retrieval finds candidates; ranking orders them. The ranking service combines textual features, static quality signals, and behavioral feedback — keep it behind the retrieval stage so ranking iteration never touches index correctness. Result caching absorbs the Zipfian head: a small fraction of queries dominates volume, so caching full result pages for hot queries is disproportionately effective."
+        },
+        {
+          "title": "Autocomplete and measuring relevance",
+          "body": "Autocomplete is a separate system with a much tighter latency budget — a prefix-optimized structure serving from memory, updated on a slower cadence. Close with the metrics that define search quality: click-through on results, time-to-first-click, zero-result rate, and explicit relevance judgments. A search system without a quality measurement loop cannot be improved, only changed."
+        }
+      ],
+      "checklist": [
+        "Query/index path separation explicit",
+        "Inverted index structure correct",
+        "Document partitioning justified over term",
+        "Freshness lag quantified and accepted",
+        "Retrieval vs ranking stages separated",
+        "Result cache Zipfian rationale",
+        "Relevance measurement loop present"
+      ],
+      "focus": [
+        "user",
+        "index",
+        "pipeline",
+        "rank",
+        "suggest"
+      ]
+    },
+    {
+      "id": "video-streaming-platform",
+      "title": "Design a Video Streaming Platform",
+      "summary": "Practice the full interview arc for video streaming: upload/transcode pipeline, adaptive bitrate, CDN delivery, and playback metrics.",
+      "questionKey": "video streaming platform",
+      "level": 2,
+      "levelLabel": "User-Facing Distributed Systems",
+      "keyConcepts": [
+        "CDN",
+        "Adaptive bitrate"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=jPKTo1iGQiE"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "creator",
+          "label": "Creators",
+          "sub": "upload",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "viewer",
+          "label": "Viewers",
+          "sub": "playback",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "api",
+          "label": "API Service",
+          "sub": "metadata + sessions",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "blob",
+          "label": "Raw Storage",
+          "sub": "original uploads",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "cdn",
+          "label": "CDN",
+          "sub": "segment delivery",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "transcode",
+          "label": "Transcode Workers",
+          "sub": "rendition ladder",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "queue",
+          "label": "Job Queue",
+          "sub": "pipeline stages",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "packaged",
+          "label": "Packaged Segments",
+          "sub": "HLS/DASH store",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "meta",
+          "label": "Metadata DB",
+          "sub": "catalog + status",
+          "step": 2,
+          "x": 460,
+          "y": 400
+        },
+        {
+          "id": "manifest",
+          "label": "Manifest Service",
+          "sub": "playback URLs",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "recommend",
+          "label": "Discovery",
+          "sub": "personalized rows",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "analytics",
+          "label": "QoE Analytics",
+          "sub": "playback events",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "obs",
+          "label": "Pipeline Ops",
+          "sub": "transcode lag + cost",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "creator",
+          "to": "api",
+          "label": "initiate upload",
+          "step": 1
+        },
+        {
+          "from": "creator",
+          "to": "blob",
+          "label": "upload original",
+          "step": 1
+        },
+        {
+          "from": "viewer",
+          "to": "cdn",
+          "label": "stream segments",
+          "step": 1
+        },
+        {
+          "from": "blob",
+          "to": "queue",
+          "label": "upload complete",
+          "step": 2
+        },
+        {
+          "from": "queue",
+          "to": "transcode",
+          "label": "render jobs",
+          "step": 2
+        },
+        {
+          "from": "transcode",
+          "to": "packaged",
+          "label": "write renditions",
+          "step": 2
+        },
+        {
+          "from": "transcode",
+          "to": "meta",
+          "label": "update status",
+          "step": 2
+        },
+        {
+          "from": "packaged",
+          "to": "cdn",
+          "label": "origin fill",
+          "step": 2
+        },
+        {
+          "from": "viewer",
+          "to": "manifest",
+          "label": "start playback",
+          "step": 3
+        },
+        {
+          "from": "viewer",
+          "to": "recommend",
+          "label": "browse rows",
+          "step": 3
+        },
+        {
+          "from": "viewer",
+          "to": "analytics",
+          "label": "QoE beacons",
+          "step": 4
+        },
+        {
+          "from": "transcode",
+          "to": "obs",
+          "label": "pipeline metrics",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Split the upload and playback universes",
+          "body": "They differ by orders of magnitude in traffic, latency tolerance, and failure semantics — uploads are rare, heavy, and retryable; playback is massive, latency-sensitive, and unforgiving. Quantify both: uploads per day with size distribution, concurrent viewers with watch-time distribution. The architecture mirrors the split: an asynchronous pipeline on one side, a CDN-first delivery path on the other."
+        },
+        {
+          "title": "Transcode as an asynchronous pipeline",
+          "body": "The original upload lands in raw storage; a job queue drives the transcode pipeline: probe, transcode into the rendition ladder (multiple resolution/bitrate pairs), package into segmented formats (HLS/DASH), and publish. Workers scale horizontally and jobs are idempotent — any stage can retry without corrupting output. The interview probe: what happens when transcoding a 2-hour video fails at minute 110 — answer with per-segment or per-rendition checkpointing."
+        },
+        {
+          "title": "Adaptive bitrate delivery through the CDN",
+          "body": "Playback is segment delivery: the client fetches a manifest, then pulls small video segments, switching renditions as bandwidth changes. The CDN carries essentially all of this traffic — origin fill happens once per segment per edge location. Cache efficiency depends on URL design: segments must be immutable and content-addressed in practice. Discuss live vs VOD briefly: live tightens segment latency requirements but reuses the same primitives."
+        },
+        {
+          "title": "Playback sessions and discovery",
+          "body": "The manifest service authorizes and personalizes playback start — entitlements, DRM license negotiation, and CDN URL signing happen here, not in the segment path. Discovery is a separate read-optimized system: personalized rows computed offline or near-line, because homepage generation cannot afford per-request heavy computation."
+        },
+        {
+          "title": "Quality of experience is the product metric",
+          "body": "Streaming systems are operated on QoE: startup time, rebuffering ratio, bitrate distribution, and playback failure rate, all beaconed from clients. Pipeline operations matter too — transcode lag (upload to publishable) and cost per minute of content. Close by connecting the two: QoE analytics drive rendition ladder and CDN decisions, which is why measurement is part of the architecture, not an afterthought."
+        }
+      ],
+      "checklist": [
+        "Upload/playback split quantified",
+        "Transcode pipeline idempotent + resumable",
+        "Rendition ladder + ABR explained",
+        "CDN URL immutability for cache efficiency",
+        "Auth/DRM at manifest time not segment time",
+        "QoE metrics named precisely",
+        "Pipeline lag acknowledged as ops metric"
+      ],
+      "focus": [
+        "viewer",
+        "cdn",
+        "cdn",
+        "manifest",
+        "analytics"
+      ]
+    },
+    {
+      "id": "distributed-locking-system",
+      "title": "Design a Distributed Locking System",
+      "summary": "Practice the full interview arc for distributed locking: correctness properties, fencing tokens, lease expiry, and consensus-backed state.",
+      "questionKey": "distributed locking system",
+      "level": 3,
+      "levelLabel": "Infra & Scalability",
+      "keyConcepts": [
+        "Leader election",
+        "Failure handling"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=Lp8oITg0MiI"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Lock Clients",
+          "sub": "services needing exclusion",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "lb",
+          "label": "Load Balancer",
+          "sub": "client entry",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "locksvc",
+          "label": "Lock Service",
+          "sub": "acquire/release API",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "consensus",
+          "label": "Consensus Group",
+          "sub": "replicated state machine",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "store",
+          "label": "Lock Table",
+          "sub": "holder + fence + lease",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "lease",
+          "label": "Lease Manager",
+          "sub": "expiry enforcement",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "watch",
+          "label": "Watch/Notify",
+          "sub": "waiter wakeups",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "fence",
+          "label": "Fencing Tokens",
+          "sub": "monotonic ordering",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "resource",
+          "label": "Protected Resource",
+          "sub": "storage / workers",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "health",
+          "label": "Client Health",
+          "sub": "session liveness",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        },
+        {
+          "id": "obs",
+          "label": "Observability",
+          "sub": "contention metrics",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "acquire request",
+          "step": 0
+        },
+        {
+          "from": "lb",
+          "to": "locksvc",
+          "label": "forward",
+          "step": 1
+        },
+        {
+          "from": "locksvc",
+          "to": "consensus",
+          "label": "replicate decision",
+          "step": 1
+        },
+        {
+          "from": "consensus",
+          "to": "store",
+          "label": "committed state",
+          "step": 1
+        },
+        {
+          "from": "lease",
+          "to": "store",
+          "label": "expire dead leases",
+          "step": 2
+        },
+        {
+          "from": "watch",
+          "to": "client",
+          "label": "wake on release",
+          "step": 2
+        },
+        {
+          "from": "locksvc",
+          "to": "fence",
+          "label": "issue token",
+          "step": 3
+        },
+        {
+          "from": "client",
+          "to": "resource",
+          "label": "write with token",
+          "step": 3
+        },
+        {
+          "from": "resource",
+          "to": "fence",
+          "label": "reject stale token",
+          "step": 3
+        },
+        {
+          "from": "health",
+          "to": "lease",
+          "label": "liveness input",
+          "step": 4
+        },
+        {
+          "from": "locksvc",
+          "to": "obs",
+          "label": "contention stats",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Nail the correctness properties first",
+          "body": "A distributed lock sells exactly two properties: mutual exclusion — at most one holder believes it holds the lock — and liveness — the system keeps granting locks despite failures. Everything else is engineering. Clarify usage: coarse scheduling locks, fine-grained resource locks, or leader election; contention rate and hold duration drive the design. State the hard part out loud: in an asynchronous network you cannot distinguish a slow client from a dead one."
+        },
+        {
+          "title": "Consensus-backed lock state",
+          "body": "Lock state must survive node failure, so the lock table lives in a consensus-replicated state machine — acquire/release are committed operations, not local memory. This makes correctness independent of any single server crash. The lease manager enforces expiry: every lock carries a lease duration, and a holder that stops heartbeating loses the lock automatically. Expiry is the liveness half of the contract — without it a crashed holder deadlocks everyone forever."
+        },
+        {
+          "title": "Wake waiters without thundering herds",
+          "body": "Clients waiting on a contended lock should not poll: they register watches and get woken on release. The service must bound wakeup storms — wake one or a few waiters, or use fair queueing, because a herd of simultaneous acquire attempts just moves contention into the lock service itself. Discuss fairness honestly: strict FIFO ordering costs throughput; most systems accept approximate fairness."
+        },
+        {
+          "title": "Fencing tokens — the answer to the hard question",
+          "body": "The classic failure: a holder pauses (GC, network), its lease expires, another client acquires the lock — then the first client wakes and writes as if still holding it. Expiry alone cannot prevent this. Fencing tokens fix it: every acquisition carries a monotonically increasing token, and the protected resource rejects operations with stale tokens. The interview-critical insight: correctness is a partnership — the resource must enforce the fence; the lock service cannot do it alone."
+        },
+        {
+          "title": "Operate for contention, not just correctness",
+          "body": "Lock services are measured on contention behavior: acquisition latency under load, waiter queue depth, lease-expiry frequency (a sign of too-short leases or slow clients), and false-expiry incidents. Keep the blast radius small — separate lock namespaces per use case, because one hot lock can dominate the consensus group. Close with the honest guidance: many designs that reach for distributed locks are better served by idempotency, compare-and-swap in the datastore, or single-owner partitioning."
+        }
+      ],
+      "checklist": [
+        "Mutual exclusion vs liveness separated",
+        "Async failure detection impossibility stated",
+        "Lease expiry justified as liveness mechanism",
+        "Fencing token flow drawn end-to-end",
+        "Resource-side enforcement understood",
+        "Wakeup storm mitigation present",
+        "Alternatives to locks honestly considered"
+      ],
+      "focus": [
+        "lb",
+        "consensus",
+        "watch",
+        "fence",
+        "obs"
+      ]
+    },
+    {
+      "id": "distributed-queue",
+      "title": "Design a Distributed Queue",
+      "summary": "Practice the full interview arc for a distributed queue: partitioning, delivery semantics, consumer groups, ordering, and replay.",
+      "questionKey": "distributed queue",
+      "level": 3,
+      "levelLabel": "Infra & Scalability",
+      "keyConcepts": [
+        "Delivery semantics",
+        "ordering",
+        "backpressure"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=iJLL-KPqBpM"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "producer",
+          "label": "Producers",
+          "sub": "event sources",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "lb",
+          "label": "Load Balancer",
+          "sub": "write entry",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "broker",
+          "label": "Broker Cluster",
+          "sub": "append + serve",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "partition",
+          "label": "Partitions",
+          "sub": "ordered logs",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "replica",
+          "label": "Replication",
+          "sub": "follower copies",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "consumer",
+          "label": "Consumer Groups",
+          "sub": "parallel readers",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "offset",
+          "label": "Offset Store",
+          "sub": "progress tracking",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "router",
+          "label": "Key Router",
+          "sub": "partition assignment",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "dlq",
+          "label": "Dead Letter Queue",
+          "sub": "poison messages",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "retry",
+          "label": "Retry Policy",
+          "sub": "backoff + redrive",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "replay",
+          "label": "Replay/Compaction",
+          "sub": "reprocessing",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        },
+        {
+          "id": "obs",
+          "label": "Lag Metrics",
+          "sub": "consumer lag",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer",
+          "to": "lb",
+          "label": "publish",
+          "step": 0
+        },
+        {
+          "from": "lb",
+          "to": "broker",
+          "label": "append",
+          "step": 1
+        },
+        {
+          "from": "broker",
+          "to": "partition",
+          "label": "write to log",
+          "step": 1
+        },
+        {
+          "from": "partition",
+          "to": "replica",
+          "label": "replicate",
+          "step": 1
+        },
+        {
+          "from": "consumer",
+          "to": "partition",
+          "label": "poll records",
+          "step": 2
+        },
+        {
+          "from": "consumer",
+          "to": "offset",
+          "label": "commit progress",
+          "step": 2
+        },
+        {
+          "from": "router",
+          "to": "partition",
+          "label": "key placement",
+          "step": 2
+        },
+        {
+          "from": "consumer",
+          "to": "retry",
+          "label": "failed handling",
+          "step": 3
+        },
+        {
+          "from": "retry",
+          "to": "dlq",
+          "label": "poison messages",
+          "step": 3
+        },
+        {
+          "from": "replay",
+          "to": "partition",
+          "label": "re-read history",
+          "step": 4
+        },
+        {
+          "from": "consumer",
+          "to": "obs",
+          "label": "lag beacons",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Define the semantics before the boxes",
+          "body": "Queues are specified by guarantees, not components: delivery semantics (at-most-once, at-least-once, effectively-once), ordering scope, retention policy, and latency targets. Quantify throughput — messages per second, average size, peak fan-in. Establish the foundational choice: a log-based queue (append-only, replayable, pull-based) versus a traditional broker (ack-and-delete, push-based) — the interview expects the log-based answer for scale with a justification."
+        },
+        {
+          "title": "The partitioned log is the scalability unit",
+          "body": "The broker stores messages in partitions — independent ordered logs spread across machines. Producers append; ordering is guaranteed only within a partition, which is the crucial honesty point: global ordering does not scale. Replication copies each partition to followers for durability; a write is acknowledged when enough replicas confirm. This is where availability-vs-latency trade-offs live: more acknowledgments means safer but slower writes."
+        },
+        {
+          "title": "Scale consumption with groups and keys",
+          "body": "Consumer groups parallelize reads: each partition is owned by exactly one consumer in the group, so adding consumers scales throughput up to the partition count — partition count is the parallelism ceiling, sized at design time. Ordering-sensitive flows route by key: same key always lands in the same partition, preserving per-entity ordering. Offsets track progress per group, making consumers stateless and independently reprocessable."
+        },
+        {
+          "title": "Failure handling is the design, not a detail",
+          "body": "At-least-once delivery means duplicates are normal — consumers must be idempotent, full stop. Failed messages retry with backoff; repeated failures go to the dead-letter queue with enough context to diagnose and redrive. The interview probes poison-message handling: a message that crashes every consumer must not block the partition forever — max retry counts plus DLQ redrive tooling is the answer."
+        },
+        {
+          "title": "Replay and lag as operational superpowers",
+          "body": "Log retention turns the queue into a time machine: new consumers can bootstrap from history, bugs can be fixed by rewinding offsets and reprocessing. Retention compaction supports changelog-style use cases. Operate on consumer lag — the delta between production and consumption positions — because lag is the single metric that captures queue health. Alert on lag growth rate, not just absolute lag: growth means consumption cannot keep up, whatever the current number."
+        }
+      ],
+      "checklist": [
+        "Delivery semantics explicitly chosen",
+        "Partition-scoped ordering stated honestly",
+        "Replication/ack trade-off reasoned",
+        "Key routing preserves per-entity ordering",
+        "Consumer idempotency non-negotiable",
+        "DLQ + redrive flow drawn",
+        "Lag identified as the health metric"
+      ],
+      "focus": [
+        "lb",
+        "broker",
+        "consumer",
+        "dlq",
+        "replay"
+      ]
+    },
+    {
+      "id": "feature-flag-system",
+      "title": "Design a Feature Flag System",
+      "summary": "Practice the full interview arc for feature flags: evaluation paths, targeting rules, config propagation, and safe rollout mechanics.",
+      "questionKey": "feature flag system",
+      "level": 3,
+      "levelLabel": "Infra & Scalability",
+      "keyConcepts": [
+        "Real‑time config",
+        "safety",
+        "rollout"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=VBCYqp8l3Lc"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dev",
+          "label": "Developers",
+          "sub": "flag authors",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "admin",
+          "label": "Admin Console",
+          "sub": "flag management",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "api",
+          "label": "Flag API",
+          "sub": "CRUD + audit",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "store",
+          "label": "Flag Store",
+          "sub": "rules + versions",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "audit",
+          "label": "Audit Log",
+          "sub": "who changed what",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "stream",
+          "label": "Config Stream",
+          "sub": "propagation",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "sdk",
+          "label": "Server SDKs",
+          "sub": "in-app evaluation",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "edge",
+          "label": "Edge Evaluation",
+          "sub": "client-side flags",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "target",
+          "label": "Targeting Engine",
+          "sub": "rules + percentage",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "analytics",
+          "label": "Exposure Events",
+          "sub": "who saw what",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "kill",
+          "label": "Kill Switch",
+          "sub": "instant disable",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "metrics",
+          "label": "Guardrail Metrics",
+          "sub": "rollout health",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "dev",
+          "to": "admin",
+          "label": "manage flags",
+          "step": 0
+        },
+        {
+          "from": "admin",
+          "to": "api",
+          "label": "write rules",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "store",
+          "label": "versioned config",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "audit",
+          "label": "change records",
+          "step": 1
+        },
+        {
+          "from": "store",
+          "to": "stream",
+          "label": "publish updates",
+          "step": 2
+        },
+        {
+          "from": "stream",
+          "to": "sdk",
+          "label": "push config",
+          "step": 2
+        },
+        {
+          "from": "stream",
+          "to": "edge",
+          "label": "edge rules",
+          "step": 2
+        },
+        {
+          "from": "sdk",
+          "to": "target",
+          "label": "evaluate locally",
+          "step": 3
+        },
+        {
+          "from": "sdk",
+          "to": "analytics",
+          "label": "exposure events",
+          "step": 3
+        },
+        {
+          "from": "admin",
+          "to": "kill",
+          "label": "emergency off",
+          "step": 4
+        },
+        {
+          "from": "analytics",
+          "to": "metrics",
+          "label": "rollout analysis",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Evaluation placement is the first decision",
+          "body": "Where flags evaluate determines the architecture: server-side evaluation in the application via SDK is the default — fast, consistent, works for backend logic. Client-side evaluation for browser/mobile pushes rules to the edge and accepts that rules are visible to users. Clarify scale: flag count, evaluations per second (potentially millions), propagation latency requirements — how fast must a flag change reach production?"
+        },
+        {
+          "title": "Versioned config as the source of truth",
+          "body": "Flags are configuration with rules: target segments, percentage rollouts, prerequisites. The store versions every change — because rollback must be instant and audits must reconstruct who saw what and why. Every mutation writes an audit record; in regulated environments this is not optional. The API layer is low-traffic but high-consequence: correctness and access control matter more than throughput here."
+        },
+        {
+          "title": "Propagate by streaming, evaluate locally",
+          "body": "The performance-critical insight: evaluation must never be a network call in the hot path. SDKs stream config updates and evaluate locally in microseconds — the propagation layer pushes diffs to thousands of SDK instances in near-real-time. Design for disconnection honestly: an SDK that loses its stream keeps evaluating the last known config — stale flags are survivable, unevaluable flags are not."
+        },
+        {
+          "title": "Targeting and percentage rollouts",
+          "body": "The targeting engine resolves rules deterministically: user attributes match segments, percentage rollouts hash user+flag to a stable bucket — the same user always gets the same answer, and ramping 5% to 25% keeps the original 5% inside. Exposure events record every evaluation outcome, which powers both debugging (\"why did this user see this?\") and experiment analysis. Deterministic bucketing is the interview probe — random-per-request splitting breaks user experience consistency."
+        },
+        {
+          "title": "Kill switches and guardrails complete the safety story",
+          "body": "The operational reason flags exist: decouple deploy from release, and make mitigation instant. The kill switch is the highest-priority path in the system — a flag disable must propagate in seconds even under incident conditions. Guardrail metrics close the loop: compare error rates and latency between exposed and control populations, auto-alert or auto-halt when a rollout degrades them. Close with lifecycle hygiene: flags are debt, and the system should surface stale flags for removal."
+        }
+      ],
+      "checklist": [
+        "Evaluation placement decided deliberately",
+        "Local evaluation in hot path (no network hop)",
+        "Versioned config enables instant rollback",
+        "Deterministic bucketing explained",
+        "Disconnected SDK behavior defined",
+        "Kill switch latency requirement stated",
+        "Exposure events power guardrails"
+      ],
+      "focus": [
+        "admin",
+        "store",
+        "stream",
+        "target",
+        "kill"
+      ]
+    },
+    {
+      "id": "logging-metrics-system",
+      "title": "Design a Logging and Metrics System",
+      "summary": "Practice the full interview arc for observability pipelines: high-cardinality ingestion, hot/cold storage tiers, and query-at-scale design.",
+      "questionKey": "logging and metrics system",
+      "level": 3,
+      "levelLabel": "Infra & Scalability",
+      "keyConcepts": [
+        "High‑volume ingestion",
+        "retention",
+        "querying"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=p_q-n09B8KA"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "apps",
+          "label": "Applications",
+          "sub": "telemetry sources",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "agent",
+          "label": "Collection Agents",
+          "sub": "node-level shipping",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "ingest",
+          "label": "Ingestion Tier",
+          "sub": "buffer + parse",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "bus",
+          "label": "Buffer Queue",
+          "sub": "absorb bursts",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "hotstore",
+          "label": "Hot Storage",
+          "sub": "recent, fast queries",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "index",
+          "label": "Log Index",
+          "sub": "inverted + columnar",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "tsdb",
+          "label": "Metrics TSDB",
+          "sub": "time series",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "coldstore",
+          "label": "Cold Storage",
+          "sub": "object archive",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "query",
+          "label": "Query Service",
+          "sub": "search + aggregation",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "alert",
+          "label": "Alerting",
+          "sub": "rules evaluation",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        },
+        {
+          "id": "retention",
+          "label": "Retention Tiers",
+          "sub": "lifecycle policy",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        }
+      ],
+      "edges": [
+        {
+          "from": "apps",
+          "to": "agent",
+          "label": "logs + metrics",
+          "step": 1
+        },
+        {
+          "from": "agent",
+          "to": "ingest",
+          "label": "forward batches",
+          "step": 1
+        },
+        {
+          "from": "ingest",
+          "to": "bus",
+          "label": "buffer writes",
+          "step": 1
+        },
+        {
+          "from": "bus",
+          "to": "hotstore",
+          "label": "index recent",
+          "step": 2
+        },
+        {
+          "from": "ingest",
+          "to": "index",
+          "label": "parse + index",
+          "step": 2
+        },
+        {
+          "from": "ingest",
+          "to": "tsdb",
+          "label": "metrics series",
+          "step": 2
+        },
+        {
+          "from": "hotstore",
+          "to": "coldstore",
+          "label": "age out",
+          "step": 3
+        },
+        {
+          "from": "query",
+          "to": "hotstore",
+          "label": "recent queries",
+          "step": 3
+        },
+        {
+          "from": "query",
+          "to": "coldstore",
+          "label": "historical scan",
+          "step": 3
+        },
+        {
+          "from": "tsdb",
+          "to": "alert",
+          "label": "rule evaluation",
+          "step": 4
+        },
+        {
+          "from": "retention",
+          "to": "coldstore",
+          "label": "expire/archive",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Quantify the firehose first",
+          "body": "Observability pipelines are sized by ingest volume, and the numbers are always surprising: log lines per second, metric series cardinality, bytes per day. Cardinality is the metrics-specific trap — labels like user-id explode series count multiplicatively, and the design must cap or dimension cardinality deliberately. Clarify the usage split: most data is never read; the system optimizes for write throughput with acceptable query latency on the recent tail."
+        },
+        {
+          "title": "Decouple producers from storage with buffering",
+          "body": "Collection agents on nodes batch and forward; the ingestion tier parses, enriches, and normalizes. Between ingestion and storage sits a buffer queue — the critical resilience piece: bursts and storage slowdowns absorb into the queue instead of dropping data or back-pressuring applications. Delivery is at-least-once; duplicates are accepted downstream because exactly-once at this volume costs more than dedup tolerance."
+        },
+        {
+          "title": "Hot storage optimized for the recent tail",
+          "body": "Logs and metrics diverge here. Logs index into inverted/columnar structures — inverted indexes for text search, columnar layout for aggregations over structured fields. Metrics go to a TSDB compressed for time-ordered numeric series. Both are sized for days of hot retention because interactive debugging queries overwhelmingly target recent data. The index-build cost at write time is the deliberate trade: write-heavy systems pay indexing cost once, not per query."
+        },
+        {
+          "title": "Cold tiers and the query federation",
+          "body": "Aged data migrates to object storage at a fraction of the cost — retention tiers are the economic core of the design. The query service federates: interactive queries hit hot storage, historical scans hit cold with explicit cost/latency expectations. Interview probe: how do you query a month-old incident? Answer honestly — cold queries are batch-latency operations, and that is acceptable because they are rare."
+        },
+        {
+          "title": "Alerting and retention as the operating loop",
+          "body": "Alerting evaluates rules against the metrics stream continuously — this is a streaming computation, not a query loop, at scale. Retention policy is a business decision encoded in the system: hot days, warm weeks, cold months, compliance archives years. Close with cost discipline: observability systems grow unboundedly unless sampling, cardinality limits, and retention tiers are enforced as first-class features — the system must expose its own cost per team per service."
+        }
+      ],
+      "checklist": [
+        "Ingest volume quantified before design",
+        "Cardinality trap named for metrics",
+        "Buffer queue resilience role clear",
+        "Hot/cold split justified by query patterns",
+        "Log vs metrics storage divergence correct",
+        "Alerting as streaming evaluation",
+        "Cost controls treated as first-class"
+      ],
+      "focus": [
+        "apps",
+        "bus",
+        "hotstore",
+        "query",
+        "alert"
+      ]
+    },
+    {
+      "id": "cloud-object-store-s3",
+      "title": "Design a Cloud Object Store (S3-like)",
+      "summary": "Practice the staff-level arc for object storage: metadata vs data planes, erasure coding, consistency model, and durability math.",
+      "questionKey": "cloud object store (s3-like)",
+      "level": 4,
+      "levelLabel": "FAANG / Staff-Level",
+      "keyConcepts": [
+        "Replication",
+        "Durability guarantees"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=RvaMHMxHjp4"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Clients",
+          "sub": "SDK + multipart",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "lb",
+          "label": "Load Balancer",
+          "sub": "endpoint fleet",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "frontdoor",
+          "label": "Front Door",
+          "sub": "auth + routing",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "metastore",
+          "label": "Metadata Store",
+          "sub": "bucket + object index",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "dataplane",
+          "label": "Storage Nodes",
+          "sub": "blob data plane",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "erasure",
+          "label": "Erasure Coding",
+          "sub": "fragment + stripe",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "placement",
+          "label": "Placement Service",
+          "sub": "failure-domain spread",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "multipart",
+          "label": "Multipart Upload",
+          "sub": "parallel parts",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "gc",
+          "label": "Garbage Collection",
+          "sub": "unreferenced fragments",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "repair",
+          "label": "Repair Workers",
+          "sub": "re-replicate loss",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "versioning",
+          "label": "Versioning + ACL",
+          "sub": "object semantics",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        },
+        {
+          "id": "metering",
+          "label": "Metering",
+          "sub": "usage billing",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "PUT/GET",
+          "step": 0
+        },
+        {
+          "from": "lb",
+          "to": "frontdoor",
+          "label": "terminate",
+          "step": 1
+        },
+        {
+          "from": "frontdoor",
+          "to": "metastore",
+          "label": "object lookup",
+          "step": 1
+        },
+        {
+          "from": "frontdoor",
+          "to": "dataplane",
+          "label": "byte path",
+          "step": 1
+        },
+        {
+          "from": "dataplane",
+          "to": "erasure",
+          "label": "stripe fragments",
+          "step": 2
+        },
+        {
+          "from": "placement",
+          "to": "erasure",
+          "label": "assign nodes",
+          "step": 2
+        },
+        {
+          "from": "client",
+          "to": "multipart",
+          "label": "parallel upload",
+          "step": 2
+        },
+        {
+          "from": "erasure",
+          "to": "gc",
+          "label": "unreferenced frags",
+          "step": 3
+        },
+        {
+          "from": "repair",
+          "to": "dataplane",
+          "label": "rebuild stripes",
+          "step": 3
+        },
+        {
+          "from": "metastore",
+          "to": "versioning",
+          "label": "version chain",
+          "step": 4
+        },
+        {
+          "from": "frontdoor",
+          "to": "metering",
+          "label": "usage records",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "The control/data plane split drives everything",
+          "body": "Object stores separate two planes with wildly different profiles: the metadata plane (object index, bucket namespace, ACLs — small, hot, strongly consistent) and the data plane (bulk bytes — massive, throughput-bound). Quantify the scale honestly: exabytes of data, trillions of objects, millions of requests per second. The metadata store is the scaling bottleneck by design necessity — it is the only strongly consistent component in the system."
+        },
+        {
+          "title": "Durability through erasure coding, not replication",
+          "body": "Naive 3x replication costs 200% overhead; erasure coding (e.g., k-of-n fragments) cuts storage overhead to ~40-50% at equal or better durability. The placement service spreads fragments across failure domains — nodes, racks, availability zones — because durability math only holds when failures are independent. The interview probe: durability is a probability over time, computed from fragment count, failure rates, and repair speed — know why repair speed dominates the equation."
+        },
+        {
+          "title": "Multipart upload as the write-path backbone",
+          "body": "Large objects upload as independent parts in parallel: parts commit separately, the client assembles a manifest, and completion is a single metadata operation. This gives resumability, parallel throughput, and retry granularity for free. Failed or abandoned uploads leave orphan fragments — garbage collection reclaims them asynchronously because the data plane is deliberately decoupled from metadata consistency."
+        },
+        {
+          "title": "Consistency model as a deliberate product choice",
+          "body": "Modern object stores offer strong read-after-write consistency for new objects — but reaching it required the metadata plane to serialize index updates. Listings and versioning semantics are the hard parts: listing is a range scan over the index, versioning chains object generations immutably. Discuss the trade-off era honestly: eventual consistency was once accepted for performance; strong consistency is now expected, and the architecture pays for it in the metadata plane."
+        },
+        {
+          "title": "Repair, metering, and the economics of durability",
+          "body": "Continuous background repair is what makes durability real: workers detect lost or corrupt fragments and rebuild stripes before redundancy degrades — the system assumes permanent ongoing failure. Metering records every byte stored and transferred because billing is a correctness requirement at this scale. Close with the operational truth: object stores are capacity-planning businesses — placement, rebalancing, and repair bandwidth determine whether durability math survives real growth."
+        }
+      ],
+      "checklist": [
+        "Control/data plane separation explicit",
+        "Erasure coding economics vs replication",
+        "Failure-domain independence in placement",
+        "Multipart commit semantics correct",
+        "Consistency model consciously chosen",
+        "Repair speed linked to durability math",
+        "Orphan fragment GC acknowledged"
+      ],
+      "focus": [
+        "lb",
+        "dataplane",
+        "erasure",
+        "repair",
+        "metering"
+      ]
+    },
+    {
+      "id": "global-analytics-platform",
+      "title": "Design a Global Analytics Platform",
+      "summary": "Practice the staff-level arc for analytics: event collection at scale, exactly-once-ish pipelines, columnar storage, and query federation.",
+      "questionKey": "global analytics platform",
+      "level": 4,
+      "levelLabel": "FAANG / Staff-Level",
+      "keyConcepts": [
+        "Real‑time config updates"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=kIcq1_pBQSY"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "sdk",
+          "label": "Event SDKs",
+          "sub": "client + server",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "edge",
+          "label": "Collection Edge",
+          "sub": "regional endpoints",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "bus",
+          "label": "Event Bus",
+          "sub": "durably buffered",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "stream",
+          "label": "Stream Processors",
+          "sub": "validate + enrich",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "lake",
+          "label": "Data Lake",
+          "sub": "raw immutable events",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "dedup",
+          "label": "Dedup/Identity",
+          "sub": "event identity",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "warehouse",
+          "label": "Columnar Warehouse",
+          "sub": "analytical scans",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "rollup",
+          "label": "Pre-aggregations",
+          "sub": "common rollups",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "query",
+          "label": "Query Layer",
+          "sub": "SQL federation",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "dash",
+          "label": "Dashboards",
+          "sub": "product surfaces",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "quality",
+          "label": "Data Quality",
+          "sub": "volume + schema checks",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "privacy",
+          "label": "Privacy Controls",
+          "sub": "retention + erasure",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "sdk",
+          "to": "edge",
+          "label": "batched events",
+          "step": 0
+        },
+        {
+          "from": "edge",
+          "to": "bus",
+          "label": "append",
+          "step": 1
+        },
+        {
+          "from": "bus",
+          "to": "stream",
+          "label": "consume",
+          "step": 1
+        },
+        {
+          "from": "stream",
+          "to": "lake",
+          "label": "write raw",
+          "step": 1
+        },
+        {
+          "from": "stream",
+          "to": "dedup",
+          "label": "identity check",
+          "step": 2
+        },
+        {
+          "from": "dedup",
+          "to": "warehouse",
+          "label": "load clean events",
+          "step": 2
+        },
+        {
+          "from": "warehouse",
+          "to": "rollup",
+          "label": "precompute",
+          "step": 2
+        },
+        {
+          "from": "dash",
+          "to": "query",
+          "label": "analytical queries",
+          "step": 3
+        },
+        {
+          "from": "query",
+          "to": "warehouse",
+          "label": "scan columns",
+          "step": 3
+        },
+        {
+          "from": "stream",
+          "to": "quality",
+          "label": "flow metrics",
+          "step": 4
+        },
+        {
+          "from": "privacy",
+          "to": "lake",
+          "label": "erasure workflows",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Frame the numbers and the semantics",
+          "body": "Analytics ingestion is a firehose with forgiving latency but unforgiving volume: billions of events daily, tolerating minutes of pipeline lag but zero tolerance for data loss. Clarify the query side: interactive dashboards need seconds-scale scans over huge tables, which dictates columnar storage. State the honesty principle early: exactly-once end-to-end is not achievable across network boundaries — the design targets effectively-once through deduplication and idempotent loads."
+        },
+        {
+          "title": "Ingest for durability before everything",
+          "body": "SDKs batch events; regional edge endpoints absorb them with minimal logic and append to the durable bus. The edge does almost nothing — validation and enrichment happen downstream — because the collection path optimizes for never losing data, not for correctness-at-write. The bus is the shock absorber: downstream failures never reach producers."
+        },
+        {
+          "title": "Stream processing with identity discipline",
+          "body": "Stream processors validate schemas, enrich with context, and route events. Deduplication uses event ids assigned at the source — retried submissions and consumer replays must not double-count. Identity resolution (which events belong to the same user) is a pipeline stage with explicit accuracy trade-offs. Raw immutable events land in the lake regardless of processing outcome — the lake is the reprocessing safety net."
+        },
+        {
+          "title": "Columnar storage and pre-aggregation economics",
+          "body": "The warehouse stores events in columnar format because analytical queries scan few columns over many rows — compression and vectorized execution do the rest. Interactive latency over billions of rows still does not come free: pre-aggregated rollups serve the common dashboard shapes, with raw tables as the fallback. Discuss the trade honestly: rollups cost pipeline complexity and freshness; the decision is which queries deserve them."
+        },
+        {
+          "title": "Quality and privacy as architectural citizens",
+          "body": "Data quality monitoring is part of the pipeline, not an afterthought: volume anomalies, schema drift, and late-arriving data are detected automatically because downstream decisions depend on them. Privacy constraints shape storage: retention policies expire raw data, and erasure requests must propagate through immutable files — typically handled by crypto-shredding keys or partition-level deletion. Close with the organizational truth: the platform succeeds by making correct data cheaper to consume than incorrect data."
+        }
+      ],
+      "checklist": [
+        "Effectively-once semantics honestly framed",
+        "Thin edge / durable bus pattern",
+        "Event-id dedup strategy explicit",
+        "Columnar rationale correct (few cols, many rows)",
+        "Rollup trade-off consciously scoped",
+        "Lake as reprocessing safety net",
+        "Erasure propagation addressed"
+      ],
+      "focus": [
+        "edge",
+        "stream",
+        "dedup",
+        "query",
+        "quality"
+      ]
+    },
+    {
+      "id": "google-docs-real-time-collaboration",
+      "title": "Design Real-Time Collaboration (Google Docs-like)",
+      "summary": "Practice the staff-level arc for collaborative editing: OT vs CRDT, presence, operation propagation, and snapshot/compaction strategy.",
+      "questionKey": "design real-time collaboration (google docs-like)",
+      "level": 4,
+      "levelLabel": "FAANG / Staff-Level",
+      "keyConcepts": [
+        "OT vs CRDT",
+        "Conflict resolution"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=YCjVIDv0zQY"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Editor Clients",
+          "sub": "collaborators",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "lb",
+          "label": "Realtime Gateway",
+          "sub": "websocket termination",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "session",
+          "label": "Session Service",
+          "sub": "document sessions",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "ot",
+          "label": "Transform Engine",
+          "sub": "operation ordering",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "opstore",
+          "label": "Operation Log",
+          "sub": "ordered ops",
+          "step": 1,
+          "x": 260,
+          "y": 400
+        },
+        {
+          "id": "broadcast",
+          "label": "Presence/Fanout",
+          "sub": "cursors + ops",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "snapshot",
+          "label": "Snapshot Service",
+          "sub": "materialized state",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "docstore",
+          "label": "Document Store",
+          "sub": "canonical content",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "history",
+          "label": "Version History",
+          "sub": "named versions",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "perm",
+          "label": "Permissions",
+          "sub": "access control",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "offline",
+          "label": "Offline Sync",
+          "sub": "reconnect merge",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "obs",
+          "label": "Collab Metrics",
+          "sub": "latency + conflicts",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "persistent socket",
+          "step": 0
+        },
+        {
+          "from": "lb",
+          "to": "session",
+          "label": "join document",
+          "step": 1
+        },
+        {
+          "from": "session",
+          "to": "ot",
+          "label": "submit operation",
+          "step": 1
+        },
+        {
+          "from": "ot",
+          "to": "opstore",
+          "label": "sequence ops",
+          "step": 1
+        },
+        {
+          "from": "ot",
+          "to": "broadcast",
+          "label": "fan out ops",
+          "step": 1
+        },
+        {
+          "from": "broadcast",
+          "to": "client",
+          "label": "live cursors + edits",
+          "step": 1
+        },
+        {
+          "from": "opstore",
+          "to": "snapshot",
+          "label": "compact state",
+          "step": 2
+        },
+        {
+          "from": "snapshot",
+          "to": "docstore",
+          "label": "persist content",
+          "step": 2
+        },
+        {
+          "from": "snapshot",
+          "to": "history",
+          "label": "version snapshots",
+          "step": 3
+        },
+        {
+          "from": "session",
+          "to": "perm",
+          "label": "access check",
+          "step": 3
+        },
+        {
+          "from": "client",
+          "to": "offline",
+          "label": "reconnect backlog",
+          "step": 4
+        },
+        {
+          "from": "ot",
+          "to": "obs",
+          "label": "transform latency",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "The concurrency model is the whole interview",
+          "body": "Two users typing simultaneously in the same document create the central problem: concurrent operations must converge to one consistent state on every client. Present both answers — OT (operational transformation: operations are rewritten against concurrent ones so they apply in any order) and CRDT (commutative data structures: operations commute by construction) — with the real trade-off: OT centralizes ordering complexity in the server, CRDT distributes it into metadata overhead. Google Docs is OT; know what you would choose and why."
+        },
+        {
+          "title": "The server orders everything",
+          "body": "In the OT shape, the transform engine is the sequencing authority: clients submit operations against a base revision; the server transforms concurrent operations against each other, assigns the canonical order, and broadcasts. Clients apply remote operations transformed against their local unconfirmed ones. This is genuinely subtle — the interview tests whether you understand that convergence depends on transformation correctness, not on luck or locking."
+        },
+        {
+          "title": "Operation log plus periodic snapshots",
+          "body": "Every operation persists in an ordered log — the log IS the document history and the recovery mechanism. But replaying a million operations to open a document is untenable, so snapshots materialize the document state periodically; loading means fetching the latest snapshot plus the log tail. Discuss sizing: snapshot frequency trades write amplification against load latency."
+        },
+        {
+          "title": "Presence, permissions, and the read path",
+          "body": "Presence — cursors, selections, who is online — rides the same fanout infrastructure but is ephemeral: it never touches durable storage. Permissions gate both read and write paths; sharing model changes (anyone-with-link) must revoke in near-real-time. Version history is a presentation over the operation log — named versions are markers, and time-travel is replay or reverse-computation."
+        },
+        {
+          "title": "Offline and reconnection complete the loop",
+          "body": "Real usage includes tunnels and laptops closing: clients queue operations offline and reconcile on reconnect — the same transformation machinery handles the backlog, since offline edits are just very-late concurrent operations. Measure what matters for collaboration quality: operation propagation latency (the time for my keystroke to appear on your screen) and transformation conflict rates. Close honestly: this system is among the hardest in the interview catalog because correctness is distributable neither to infrastructure nor to luck."
+        }
+      ],
+      "checklist": [
+        "OT vs CRDT compared with real trade-offs",
+        "Server as sequencing authority drawn",
+        "Client-side transform logic understood",
+        "Log + snapshot compaction correct",
+        "Presence kept ephemeral deliberately",
+        "Reconnect treated as late concurrency",
+        "Propagation latency identified as key metric"
+      ],
+      "focus": [
+        "lb",
+        "session",
+        "snapshot",
+        "perm",
+        "offline"
+      ]
+    },
+    {
+      "id": "payment-system",
+      "title": "Design a Payment System",
+      "summary": "Practice the staff-level arc for payments: ledger correctness, idempotency, exactly-once illusions, reconciliation, and failure-state machines.",
+      "questionKey": "payment system",
+      "level": 4,
+      "levelLabel": "FAANG / Staff-Level",
+      "keyConcepts": [
+        "Idempotency",
+        "Strong consistency"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=rT4sS4l51PY"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "merchant",
+          "label": "Merchants",
+          "sub": "payment requests",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "api",
+          "label": "Payments API",
+          "sub": "public surface",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "idempotency",
+          "label": "Idempotency Layer",
+          "sub": "key dedup",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "ledger",
+          "label": "Ledger",
+          "sub": "double-entry truth",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "fsm",
+          "label": "Payment FSM",
+          "sub": "state machine",
+          "step": 1,
+          "x": 260,
+          "y": 400
+        },
+        {
+          "id": "psp",
+          "label": "PSP/Bank Rail",
+          "sub": "external networks",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "async",
+          "label": "Async Workers",
+          "sub": "confirm + settle",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "webhook",
+          "label": "Webhook Service",
+          "sub": "event notify",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "recon",
+          "label": "Reconciliation",
+          "sub": "external vs ledger",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "fraud",
+          "label": "Fraud Checks",
+          "sub": "risk scoring",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "audit",
+          "label": "Audit Trail",
+          "sub": "immutable money events",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        },
+        {
+          "id": "ops",
+          "label": "Ops Console",
+          "sub": "manual review",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        }
+      ],
+      "edges": [
+        {
+          "from": "merchant",
+          "to": "api",
+          "label": "create payment",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "idempotency",
+          "label": "dedup by key",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "fsm",
+          "label": "initiate state",
+          "step": 1
+        },
+        {
+          "from": "fsm",
+          "to": "ledger",
+          "label": "post entries",
+          "step": 1
+        },
+        {
+          "from": "fsm",
+          "to": "psp",
+          "label": "authorize/capture",
+          "step": 2
+        },
+        {
+          "from": "async",
+          "to": "psp",
+          "label": "poll/confirm",
+          "step": 2
+        },
+        {
+          "from": "async",
+          "to": "webhook",
+          "label": "notify merchants",
+          "step": 2
+        },
+        {
+          "from": "recon",
+          "to": "psp",
+          "label": "fetch statements",
+          "step": 3
+        },
+        {
+          "from": "recon",
+          "to": "ledger",
+          "label": "match entries",
+          "step": 3
+        },
+        {
+          "from": "fraud",
+          "to": "fsm",
+          "label": "risk decision",
+          "step": 3
+        },
+        {
+          "from": "ledger",
+          "to": "audit",
+          "label": "money movement log",
+          "step": 4
+        },
+        {
+          "from": "recon",
+          "to": "ops",
+          "label": "breaks queue",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Correctness requirements dominate everything",
+          "body": "Payments are the canonical correctness-first system: money movement must be exactly accounted, never duplicated, never lost, and always explainable after the fact. The double-entry ledger is the non-negotiable foundation — every movement is balanced debits and credits, so the books always reconcile to zero. Clarify scope: authorization/capture/refund flows, settlement timing, multi-currency, and what exactly the merchants integrating the API are promised."
+        },
+        {
+          "title": "Idempotency is the API contract",
+          "body": "Clients retry — networks fail, timeouts lie, and a timed-out payment may or may not have executed. The idempotency layer keys mutations: same key returns the stored outcome instead of re-executing. The deep interview point: idempotency must survive process crashes mid-flight, so the key and the outcome persist atomically with the state transition — deduplicating in memory is worthless."
+        },
+        {
+          "title": "The state machine absorbs external chaos",
+          "body": "Payment lifecycle is an explicit FSM: initiated, authorized, captured, failed, refunded — with transitions triggered by external networks that are slow, unreliable, and sometimes contradictory. Synchronous user-facing responses only commit to safe states; everything uncertain goes to async workers that poll, confirm, and drive transitions to completion. Never delete or mutate history — corrections are reversal entries, because the ledger is append-only truth."
+        },
+        {
+          "title": "Reconciliation closes the correctness loop",
+          "body": "The ledger says what we believe happened; the external network knows what actually happened — reconciliation matches them continuously. Breaks — mismatches — queue for investigation with automated repair where safe. Fraud screening slots into the flow at the risk-appropriate point: pre-authorization for blocking decisions, post-authorization for review queues. The interview probe: what happens when the PSP confirms capture but our system crashed before recording it — reconciliation must catch it."
+        },
+        {
+          "title": "Audit and operations are first-class features",
+          "body": "Every money movement produces immutable audit events — regulators, merchants, and internal ops all depend on the same trail. The ops console handles the irreducible human portion: manual review of fraud queues, reconciliation breaks, and edge states the FSM cannot self-resolve. Close with the engineering culture statement: payment systems measure correctness in basis points and treat every alert as a potential money-loss bug."
+        }
+      ],
+      "checklist": [
+        "Double-entry ledger non-negotiable",
+        "Idempotency atomic with state transition",
+        "Append-only corrections via reversals",
+        "FSM handles uncertain external states",
+        "Reconciliation catches crash-losses",
+        "Fraud placement risk-reasoned",
+        "Timeout ambiguity articulated"
+      ],
+      "focus": [
+        "merchant",
+        "fsm",
+        "psp",
+        "recon",
+        "audit"
+      ]
+    },
+    {
+      "id": "recommendation-system",
+      "title": "Design a Recommendation System",
+      "summary": "Practice the staff-level arc for recommendations: candidate generation vs ranking, feature pipelines, online/offline split, and feedback loops.",
+      "questionKey": "recommendation system",
+      "level": 4,
+      "levelLabel": "FAANG / Staff-Level",
+      "keyConcepts": [
+        "Offline vs online inference"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=QrZTmiZSRcw"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Users",
+          "sub": "item consumption",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "api",
+          "label": "Serving API",
+          "sub": "recommendation requests",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "candidates",
+          "label": "Candidate Generation",
+          "sub": "retrieval stage",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "ranker",
+          "label": "Ranking Model",
+          "sub": "scoring stage",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "features",
+          "label": "Feature Store",
+          "sub": "consistent features",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "events",
+          "label": "Event Stream",
+          "sub": "impressions + actions",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "training",
+          "label": "Training Pipeline",
+          "sub": "batch learning",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "embed",
+          "label": "Embedding Index",
+          "sub": "nearest neighbors",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "explore",
+          "label": "Exploration",
+          "sub": "cold start + diversity",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "abtest",
+          "label": "Experimentation",
+          "sub": "A/B harness",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "metrics",
+          "label": "Quality Metrics",
+          "sub": "CTR + long-term",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "api",
+          "label": "session context",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "candidates",
+          "label": "retrieve ~1000",
+          "step": 1
+        },
+        {
+          "from": "candidates",
+          "to": "ranker",
+          "label": "score + order",
+          "step": 1
+        },
+        {
+          "from": "ranker",
+          "to": "features",
+          "label": "fetch features",
+          "step": 2
+        },
+        {
+          "from": "user",
+          "to": "events",
+          "label": "implicit feedback",
+          "step": 2
+        },
+        {
+          "from": "events",
+          "to": "training",
+          "label": "learning data",
+          "step": 2
+        },
+        {
+          "from": "training",
+          "to": "embed",
+          "label": "publish embeddings",
+          "step": 3
+        },
+        {
+          "from": "embed",
+          "to": "candidates",
+          "label": "ANN retrieval",
+          "step": 3
+        },
+        {
+          "from": "ranker",
+          "to": "explore",
+          "label": "diversify + explore",
+          "step": 3
+        },
+        {
+          "from": "events",
+          "to": "abtest",
+          "label": "experiment assignment",
+          "step": 4
+        },
+        {
+          "from": "abtest",
+          "to": "metrics",
+          "label": "compare arms",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "The two-stage architecture is the canonical answer",
+          "body": "Recommendation at scale separates retrieval from ranking: candidate generation cheaply narrows a million-item catalog to ~hundreds using embedding nearest-neighbors, collaborative filtering heuristics, or trend lists; the ranking model then expensively scores those few hundred with rich features. Clarify the product surface first — homepage feed, related items, search personalization — because objective and inventory differ fundamentally. Latency budget is the constraint that forces the split: ranking cannot score a million items in 100ms."
+        },
+        {
+          "title": "Features are a production system, not a notebook detail",
+          "body": "The feature store exists to kill training/serving skew: the same feature computation must feed offline training and online scoring, or the model silently degrades. Events — impressions, clicks, watch time, skips — stream continuously; labeling decisions (what counts as positive engagement) shape what the model actually optimizes. Discuss feedback loops honestly: the model influences what users see, which generates the data that trains the next model — degenerate loops narrow content diversity over time."
+        },
+        {
+          "title": "Retrieval quality bounds everything downstream",
+          "body": "Candidate generation is the recall ceiling: items never retrieved cannot be ranked. Embedding-based retrieval dominates: users and items embed into the same space, approximate nearest-neighbor indexes serve retrieval in milliseconds. Embeddings retrain and republish on a cadence — the index is immutable per version, swapped atomically. Cold start is a retrieval problem: new items lack interaction data, so content-based features and exploration traffic seed them."
+        },
+        {
+          "title": "Ranking balances objectives and exploration",
+          "body": "The ranker blends predicted engagement with business constraints: diversity, freshness, creator fairness, monetization. Pure exploitation of the current model degrades long-term quality — exploration deliberately allocates traffic to uncertain items, accepting short-term metric cost for learning. Position bias correction matters for training data: items ranked high get clicked partly because they were ranked high, not because they were better."
+        },
+        {
+          "title": "Measurement closes the loop honestly",
+          "body": "Experimentation is the only trustworthy evaluation: A/B harness assigns users durably, metrics compare arms on CTR, engagement time, and crucially long-term retention proxies. Offline metrics (AUC, NDCG) guide iteration but do not predict online impact reliably — say this explicitly in the interview. Guardrail metrics protect against local optimization: a feed that maximizes clicks while degrading retention is a failure the metrics system must catch."
+        }
+      ],
+      "checklist": [
+        "Two-stage split justified by latency",
+        "Training/serving skew addressed via feature store",
+        "Feedback loop degeneracy acknowledged",
+        "Retrieval as recall ceiling understood",
+        "Cold start strategy present",
+        "Position bias correction mentioned",
+        "Offline/online metric honesty"
+      ],
+      "focus": [
+        "user",
+        "ranker",
+        "features",
+        "explore",
+        "metrics"
+      ]
+    },
+    {
+      "id": "uber",
+      "title": "Design Uber (Ride Hailing)",
+      "summary": "Practice the staff-level arc for ride hailing: geo indexing, matching, state machines, surge, and real-time location pipelines.",
+      "questionKey": "design uber (ride hailing)",
+      "level": 4,
+      "levelLabel": "FAANG / Staff-Level",
+      "keyConcepts": [
+        "Geo‑sharding",
+        "Real‑time matching"
+      ],
+      "references": [
+        {
+          "label": "System design interview video walkthrough",
+          "url": "https://www.youtube.com/watch?v=DGtalg5efCw"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "rider",
+          "label": "Riders",
+          "sub": "request rides",
+          "step": 0,
+          "x": 60,
+          "y": 70
+        },
+        {
+          "id": "driver",
+          "label": "Drivers",
+          "sub": "supply + location",
+          "step": 0,
+          "x": 60,
+          "y": 180
+        },
+        {
+          "id": "api",
+          "label": "API Gateway",
+          "sub": "session entry",
+          "step": 1,
+          "x": 260,
+          "y": 70
+        },
+        {
+          "id": "geo",
+          "label": "Geo Index",
+          "sub": "H3/quadrant cells",
+          "step": 1,
+          "x": 260,
+          "y": 180
+        },
+        {
+          "id": "match",
+          "label": "Matching Engine",
+          "sub": "supply-demand pairing",
+          "step": 1,
+          "x": 260,
+          "y": 290
+        },
+        {
+          "id": "tripfsm",
+          "label": "Trip FSM",
+          "sub": "lifecycle states",
+          "step": 2,
+          "x": 460,
+          "y": 180
+        },
+        {
+          "id": "eta",
+          "label": "ETA Service",
+          "sub": "routing + prediction",
+          "step": 2,
+          "x": 460,
+          "y": 290
+        },
+        {
+          "id": "location",
+          "label": "Location Pipeline",
+          "sub": "high-freq GPS",
+          "step": 2,
+          "x": 460,
+          "y": 70
+        },
+        {
+          "id": "pricing",
+          "label": "Pricing/Surge",
+          "sub": "dynamic multipliers",
+          "step": 3,
+          "x": 660,
+          "y": 180
+        },
+        {
+          "id": "payment",
+          "label": "Payments",
+          "sub": "capture + payout",
+          "step": 3,
+          "x": 660,
+          "y": 70
+        },
+        {
+          "id": "dispatch",
+          "label": "Dispatch Optimizer",
+          "sub": "batch rebalancing",
+          "step": 4,
+          "x": 820,
+          "y": 70
+        },
+        {
+          "id": "analytics",
+          "label": "Marketplace Metrics",
+          "sub": "ETAs + utilization",
+          "step": 4,
+          "x": 820,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "rider",
+          "to": "api",
+          "label": "request",
+          "step": 1
+        },
+        {
+          "from": "driver",
+          "to": "api",
+          "label": "location updates",
+          "step": 1
+        },
+        {
+          "from": "api",
+          "to": "geo",
+          "label": "nearby query",
+          "step": 1
+        },
+        {
+          "from": "match",
+          "to": "geo",
+          "label": "candidate drivers",
+          "step": 1
+        },
+        {
+          "from": "match",
+          "to": "tripfsm",
+          "label": "create trip",
+          "step": 2
+        },
+        {
+          "from": "eta",
+          "to": "match",
+          "label": "pickup time",
+          "step": 2
+        },
+        {
+          "from": "driver",
+          "to": "location",
+          "label": "stream positions",
+          "step": 2
+        },
+        {
+          "from": "location",
+          "to": "tripfsm",
+          "label": "progress events",
+          "step": 2
+        },
+        {
+          "from": "pricing",
+          "to": "match",
+          "label": "surge multiplier",
+          "step": 3
+        },
+        {
+          "from": "tripfsm",
+          "to": "payment",
+          "label": "fare capture",
+          "step": 3
+        },
+        {
+          "from": "dispatch",
+          "to": "geo",
+          "label": "rebalance supply",
+          "step": 4
+        },
+        {
+          "from": "tripfsm",
+          "to": "analytics",
+          "label": "marketplace events",
+          "step": 4
+        }
+      ],
+      "steps": [
+        {
+          "title": "Frame it as a real-time marketplace",
+          "body": "Ride hailing is not CRUD — it is a continuous auction between geo-distributed, transient supply and demand. Quantify: concurrent trips per city, driver location update frequency (every few seconds per active driver — the write-heavy core), matching latency budget (seconds). The key entities: rider, driver, trip — with the trip lifecycle as a strict state machine from requested through completed or cancelled."
+        },
+        {
+          "title": "Geo indexing is the enabling primitive",
+          "body": "Nearby-driver queries execute thousands of times per second over constantly moving positions — a relational spatial query cannot carry this. The answer is a geo index: the map divides into cells (H3 or geohash), drivers bucket into cells, and nearby queries scan expanding rings of cells. Location data lives in memory-optimized stores with extreme write tolerance; persistence of positions is deliberately ephemeral because positions are only valuable fresh."
+        },
+        {
+          "title": "Matching and the trip state machine",
+          "body": "Matching pairs a request with the best nearby driver — scoring pickup ETA, driver direction, batching opportunities — then offers with a timeout, because drivers decline. Declines cascade to the next candidate: matching is asynchronous and retry-driven. The trip FSM tracks every transition — driver assigned, arrived, started, completed — with events driven by location updates. Interview probe: what if the driver never moves after accepting — timeouts and reassignment logic must exist."
+        },
+        {
+          "title": "Pricing and surge as marketplace control",
+          "body": "Surge pricing is feedback control, not a money grab: when demand exceeds supply in a cell, multipliers rise to attract drivers and ration demand; the system measures itself by whether surge actually restores equilibrium. Fare calculation combines distance, time, and multiplier at trip completion. Payments integrate capture and driver payout as separate flows with their own correctness requirements."
+        },
+        {
+          "title": "Dispatch optimization and marketplace health",
+          "body": "Beyond reactive matching, the dispatch optimizer proactively rebalances: repositioning idle drivers toward predicted demand — demand prediction is a forecasting problem fed by historical patterns. Marketplace metrics close the design: pickup ETA, driver utilization, cancellation rates, and surge coverage per cell. The honest close: the system is a control loop for a physical marketplace, and every component either senses the market or actuates it."
+        }
+      ],
+      "checklist": [
+        "Marketplace framing before services",
+        "Geo index necessity justified",
+        "Location ephemerality deliberate",
+        "Decline/retry matching cascade",
+        "Surge as feedback control explained",
+        "FSM covers stuck-driver failures",
+        "Utilization + ETA as health metrics"
+      ],
+      "focus": [
+        "driver",
+        "match",
+        "tripfsm",
+        "pricing",
+        "dispatch"
       ]
     }
   ]

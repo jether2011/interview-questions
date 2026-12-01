@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Video Streaming Platform",
+    "output": "diagrams/system-design-lab-video-streaming-platform.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "creator",
+      "type": "backend",
+      "label": "Creators",
+      "sublabel": "upload",
+      "explanation": "They differ by orders of magnitude in traffic, latency tolerance, and failure semantics — uploads are rare, heavy, and retryable; playback is massive, latency-sensitive, and unforgiving. Quantify both: uploads per day with size distribution, concurrent viewers with watch-time distribution. The architecture mirrors the split: an asynchronous pipeline on one side, a CDN-first delivery path on the other.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "viewer",
+      "type": "backend",
+      "label": "Viewers",
+      "sublabel": "playback",
+      "explanation": "They differ by orders of magnitude in traffic, latency tolerance, and failure semantics — uploads are rare, heavy, and retryable; playback is massive, latency-sensitive, and unforgiving. Quantify both: uploads per day with size distribution, concurrent viewers with watch-time distribution. The architecture mirrors the split: an asynchronous pipeline on one side, a CDN-first delivery path on the other.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "api",
+      "type": "database",
+      "label": "API Service",
+      "sublabel": "metadata + sessions",
+      "explanation": "The original upload lands in raw storage; a job queue drives the transcode pipeline: probe, transcode into the rendition ladder (multiple resolution/bitrate pairs), package into segmented formats (HLS/DASH), and publish. Workers scale horizontally and jobs are idempotent — any stage can retry without corrupting output. The interview probe: what happens when transcoding a 2-hour video fails at minute 110 — answer with per-segment or per-rendition checkpointing.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "blob",
+      "type": "backend",
+      "label": "Raw Storage",
+      "sublabel": "original uploads",
+      "explanation": "The original upload lands in raw storage; a job queue drives the transcode pipeline: probe, transcode into the rendition ladder (multiple resolution/bitrate pairs), package into segmented formats (HLS/DASH), and publish. Workers scale horizontally and jobs are idempotent — any stage can retry without corrupting output. The interview probe: what happens when transcoding a 2-hour video fails at minute 110 — answer with per-segment or per-rendition checkpointing.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "CDN",
+      "sublabel": "segment delivery",
+      "explanation": "The original upload lands in raw storage; a job queue drives the transcode pipeline: probe, transcode into the rendition ladder (multiple resolution/bitrate pairs), package into segmented formats (HLS/DASH), and publish. Workers scale horizontally and jobs are idempotent — any stage can retry without corrupting output. The interview probe: what happens when transcoding a 2-hour video fails at minute 110 — answer with per-segment or per-rendition checkpointing.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "transcode",
+      "type": "backend",
+      "label": "Transcode Workers",
+      "sublabel": "rendition ladder",
+      "explanation": "Playback is segment delivery: the client fetches a manifest, then pulls small video segments, switching renditions as bandwidth changes. The CDN carries essentially all of this traffic — origin fill happens once per segment per edge location. Cache efficiency depends on URL design: segments must be immutable and content-addressed in practice. Discuss live vs VOD briefly: live tightens segment latency requirements but reuses the same primitives.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Job Queue",
+      "sublabel": "pipeline stages",
+      "explanation": "Playback is segment delivery: the client fetches a manifest, then pulls small video segments, switching renditions as bandwidth changes. The CDN carries essentially all of this traffic — origin fill happens once per segment per edge location. Cache efficiency depends on URL design: segments must be immutable and content-addressed in practice. Discuss live vs VOD briefly: live tightens segment latency requirements but reuses the same primitives.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "packaged",
+      "type": "database",
+      "label": "Packaged Segments",
+      "sublabel": "HLS/DASH store",
+      "explanation": "Playback is segment delivery: the client fetches a manifest, then pulls small video segments, switching renditions as bandwidth changes. The CDN carries essentially all of this traffic — origin fill happens once per segment per edge location. Cache efficiency depends on URL design: segments must be immutable and content-addressed in practice. Discuss live vs VOD briefly: live tightens segment latency requirements but reuses the same primitives.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "meta",
+      "type": "database",
+      "label": "Metadata DB",
+      "sublabel": "catalog + status",
+      "explanation": "Playback is segment delivery: the client fetches a manifest, then pulls small video segments, switching renditions as bandwidth changes. The CDN carries essentially all of this traffic — origin fill happens once per segment per edge location. Cache efficiency depends on URL design: segments must be immutable and content-addressed in practice. Discuss live vs VOD briefly: live tightens segment latency requirements but reuses the same primitives.",
+      "pos": [
+        667,
+        580
+      ]
+    },
+    {
+      "id": "manifest",
+      "type": "backend",
+      "label": "Manifest Service",
+      "sublabel": "playback URLs",
+      "explanation": "The manifest service authorizes and personalizes playback start — entitlements, DRM license negotiation, and CDN URL signing happen here, not in the segment path. Discovery is a separate read-optimized system: personalized rows computed offline or near-line, because homepage generation cannot afford per-request heavy computation.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "recommend",
+      "type": "backend",
+      "label": "Discovery",
+      "sublabel": "personalized rows",
+      "explanation": "The manifest service authorizes and personalizes playback start — entitlements, DRM license negotiation, and CDN URL signing happen here, not in the segment path. Discovery is a separate read-optimized system: personalized rows computed offline or near-line, because homepage generation cannot afford per-request heavy computation.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "analytics",
+      "type": "backend",
+      "label": "QoE Analytics",
+      "sublabel": "playback events",
+      "explanation": "Streaming systems are operated on QoE: startup time, rebuffering ratio, bitrate distribution, and playback failure rate, all beaconed from clients. Pipeline operations matter too — transcode lag (upload to publishable) and cost per minute of content. Close by connecting the two: QoE analytics drive rendition ladder and CDN decisions, which is why measurement is part of the architecture, not an afterthought.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "backend",
+      "label": "Pipeline Ops",
+      "sublabel": "transcode lag + cost",
+      "explanation": "Streaming systems are operated on QoE: startup time, rebuffering ratio, bitrate distribution, and playback failure rate, all beaconed from clients. Pipeline operations matter too — transcode lag (upload to publishable) and cost per minute of content. Close by connecting the two: QoE analytics drive rendition ladder and CDN decisions, which is why measurement is part of the architecture, not an afterthought.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "creator",
+      "to": "api",
+      "label": "initiate upload"
+    },
+    {
+      "from": "creator",
+      "to": "blob",
+      "label": "upload original"
+    },
+    {
+      "from": "viewer",
+      "to": "cdn",
+      "label": "stream segments"
+    },
+    {
+      "from": "blob",
+      "to": "queue",
+      "label": "upload complete"
+    },
+    {
+      "from": "queue",
+      "to": "transcode",
+      "label": "render jobs"
+    },
+    {
+      "from": "transcode",
+      "to": "packaged",
+      "label": "write renditions"
+    },
+    {
+      "from": "transcode",
+      "to": "meta",
+      "label": "update status"
+    },
+    {
+      "from": "packaged",
+      "to": "cdn",
+      "label": "origin fill"
+    },
+    {
+      "from": "viewer",
+      "to": "manifest",
+      "label": "start playback"
+    },
+    {
+      "from": "viewer",
+      "to": "recommend",
+      "label": "browse rows"
+    },
+    {
+      "from": "viewer",
+      "to": "analytics",
+      "label": "QoE beacons"
+    },
+    {
+      "from": "transcode",
+      "to": "obs",
+      "label": "pipeline metrics"
+    }
+  ]
+}

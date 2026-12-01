@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-01 — P8: outline → interactive graduation — all 17 outlines graduated, zero remain
+
+- Authored full interactive geometry for all 15 remaining outline scenarios in the canonical `data/system-design-scenes.json` (L1: api-gateway, cache-system · L2: file-storage-system, search-system, video-streaming-platform · L3: distributed-locking-system, distributed-queue, feature-flag-system, logging-metrics-system · L4: cloud-object-store-s3, global-analytics-platform, google-docs-real-time-collaboration, payment-system, recommendation-system, uber). Each carries the complete shape: 11-12 nodes across 5 progressive steps, edges with per-step reveal, staff-level step narratives written to the interview-arc bar (quantify first, name the hard part, honest trade-offs), 7-item checklist, per-step focus, plus level/keyConcepts/references merged from the original outline metadata.
+- `tools/layer_scenes.py`: deterministic layered-position materializer — computes x/y from step rank + barycentric ordering for scenarios authored without coordinates and writes them back into the canonical file, so positions are curated data rather than per-render computation.
+- Canonical importer re-run: **32 graduated, 0 skipped — mongo now shows 32 interactive / 0 outline**. Focus indexing fixed to the canvas convention (step-1 focus must be a node visible from step 0); validation enforces it via `validate_study_platform.py`.
+- Archify batch: 32/32 artifacts finalized through the full gate chain. Operational lesson recorded: concurrent `finalize` invocations corrupt each other through hidden delivery locks (`.archify-delivery-lock.json`, `.archify-delivery-<rand>/` temp dirs) — batches must run strictly serially, and stale locks are recoverable reproducible state.
+- Remotion batch: `video/src/Root.jsx` now registers a `ScenarioRecap-<id>` composition per canonical scenario automatically — rendering any scenario is one CLI invocation, no hand authoring. Rendered recap videos for all 15 graduated scenarios (~1.5MB each) into `apps/web/public/media/scenarios/` and wired `media.mp4`/`compositionId` through the admin lane in batch (16/16 including the P7 pilot).
+- Seed acceptance test corrected to derive the scenario count from the canonical catalog instead of a hardcoded 17 — the count grows by design as scenarios graduate. Suite back to 39/39.
+- Deploy note: the web container must receive all three layers — standalone server output, `.next/static` chunks, and `public` assets — per the Dockerfile layout; copying public assets alone leaves a stale client bundle that silently drops data fields.
+
 ## 2026-12-01 — P7: Remotion scenario recap pilot + replace-vs-complement decision
 
 - `video/src/ScenarioRecap.jsx`: data-driven recap composition — a pure function of the scenario JSON (nodes/edges/steps/checklist imported from the canonical `data/system-design-scenes.json`), so video and canvas can never diverge. Branded intro → per-step scenes with progressive architecture reveal in the canvas's own viewBox geometry → close with the checklist. 1280×720 30fps h264, ~21s per 5-step scenario, ~1.2MB.

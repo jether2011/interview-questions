@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a File Storage System",
+    "output": "diagrams/system-design-lab-file-storage-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "desktop + mobile",
+      "explanation": "The foundational move: file metadata — names, versions, permissions, sizes — lives in a relational or document store designed for queries, while blob payloads live in object storage designed for large sequential bytes at low cost. Never store blobs in the metadata database. Quantify first: average file size, distribution skew, total storage growth, and the read/write ratio between metadata operations and byte transfers.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "CDN",
+      "sublabel": "edge download",
+      "explanation": "The foundational move: file metadata — names, versions, permissions, sizes — lives in a relational or document store designed for queries, while blob payloads live in object storage designed for large sequential bytes at low cost. Never store blobs in the metadata database. Quantify first: average file size, distribution skew, total storage growth, and the read/write ratio between metadata operations and byte transfers.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "api",
+      "type": "database",
+      "label": "API Service",
+      "sublabel": "metadata + auth",
+      "explanation": "Uploads are long-lived transfers over unreliable networks, so they are chunked and resumable: the client negotiates an upload session, sends blocks independently, and commits the file only when all blocks land. Each block is content-hashed, which gives deduplication for free — identical blocks across files or versions are stored once. This is where the interview tests you: resume-after-crash, retry idempotency, and concurrent upload of the same content.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "meta",
+      "type": "database",
+      "label": "Metadata DB",
+      "sublabel": "files + versions",
+      "explanation": "Uploads are long-lived transfers over unreliable networks, so they are chunked and resumable: the client negotiates an upload session, sends blocks independently, and commits the file only when all blocks land. Each block is content-hashed, which gives deduplication for free — identical blocks across files or versions are stored once. This is where the interview tests you: resume-after-crash, retry idempotency, and concurrent upload of the same content.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "blob",
+      "type": "backend",
+      "label": "Object Storage",
+      "sublabel": "blob payloads",
+      "explanation": "Uploads are long-lived transfers over unreliable networks, so they are chunked and resumable: the client negotiates an upload session, sends blocks independently, and commits the file only when all blocks land. Each block is content-hashed, which gives deduplication for free — identical blocks across files or versions are stored once. This is where the interview tests you: resume-after-crash, retry idempotency, and concurrent upload of the same content.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "chunk",
+      "type": "backend",
+      "label": "Chunking Service",
+      "sublabel": "split + dedup",
+      "explanation": "Downloads dominate traffic, and popular content dominates downloads. Blobs serve through the CDN with cacheable URLs; the API layer only mints short-lived signed URLs that authorize the download — bytes never proxy through application servers. The metadata index handles the query patterns: list a folder, resolve a path, page through versions.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "upload",
+      "type": "backend",
+      "label": "Upload Workers",
+      "sublabel": "resumable sessions",
+      "explanation": "Downloads dominate traffic, and popular content dominates downloads. Blobs serve through the CDN with cacheable URLs; the API layer only mints short-lived signed URLs that authorize the download — bytes never proxy through application servers. The metadata index handles the query patterns: list a folder, resolve a path, page through versions.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Metadata Index",
+      "sublabel": "lookup + listing",
+      "explanation": "Downloads dominate traffic, and popular content dominates downloads. Blobs serve through the CDN with cacheable URLs; the API layer only mints short-lived signed URLs that authorize the download — bytes never proxy through application servers. The metadata index handles the query patterns: list a folder, resolve a path, page through versions.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "Sync Engine",
+      "sublabel": "delta propagation",
+      "explanation": "Multi-device sync is an event problem: every committed change publishes an event, and the sync engine fans deltas out to the user's other devices. Clients reconcile with a version vector or server-assigned sequence number — pull what changed since my last cursor. Name the conflict policy explicitly: last-writer-wins with conflict copies is the pragmatic baseline for file sync.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Event Queue",
+      "sublabel": "change events",
+      "explanation": "Multi-device sync is an event problem: every committed change publishes an event, and the sync engine fans deltas out to the user's other devices. Clients reconcile with a version vector or server-assigned sequence number — pull what changed since my last cursor. Name the conflict policy explicitly: last-writer-wins with conflict copies is the pragmatic baseline for file sync.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "share",
+      "type": "backend",
+      "label": "Sharing Service",
+      "sublabel": "links + permissions",
+      "explanation": "Sharing adds a permission dimension to every path: shared links are capabilities with expiry and access control enforced at URL-signing time, not just in the UI. Close with operations: upload success rate, resumability recovery rate, dedup ratio, and CDN offload percentage are the numbers that prove the design. A Dropbox-class system lives or dies on transfer reliability metrics, not on storage cost.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "transfer success rates",
+      "explanation": "Sharing adds a permission dimension to every path: shared links are capabilities with expiry and access control enforced at URL-signing time, not just in the UI. Close with operations: upload success rate, resumability recovery rate, dedup ratio, and CDN offload percentage are the numbers that prove the design. A Dropbox-class system lives or dies on transfer reliability metrics, not on storage cost.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "api",
+      "label": "metadata ops"
+    },
+    {
+      "from": "client",
+      "to": "cdn",
+      "label": "download blobs"
+    },
+    {
+      "from": "api",
+      "to": "meta",
+      "label": "file records"
+    },
+    {
+      "from": "client",
+      "to": "upload",
+      "label": "upload stream"
+    },
+    {
+      "from": "upload",
+      "to": "chunk",
+      "label": "split blocks"
+    },
+    {
+      "from": "chunk",
+      "to": "blob",
+      "label": "store unique blocks"
+    },
+    {
+      "from": "meta",
+      "to": "index",
+      "label": "listings"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "change events",
+      "variant": "dashed"
+    },
+    {
+      "from": "queue",
+      "to": "sync",
+      "label": "fan out deltas"
+    },
+    {
+      "from": "sync",
+      "to": "client",
+      "label": "push updates"
+    },
+    {
+      "from": "api",
+      "to": "share",
+      "label": "share links"
+    },
+    {
+      "from": "upload",
+      "to": "obs",
+      "label": "transfer metrics"
+    }
+  ]
+}

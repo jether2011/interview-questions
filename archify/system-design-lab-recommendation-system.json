@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Recommendation System",
+    "output": "diagrams/system-design-lab-recommendation-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Users",
+      "sublabel": "item consumption",
+      "explanation": "Recommendation at scale separates retrieval from ranking: candidate generation cheaply narrows a million-item catalog to ~hundreds using embedding nearest-neighbors, collaborative filtering heuristics, or trend lists; the ranking model then expensively scores those few hundred with rich features. Clarify the product surface first — homepage feed, related items, search personalization — because objective and inventory differ fundamentally. Latency budget is the constraint that forces the split: ranking cannot score a million items in 100ms.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Serving API",
+      "sublabel": "recommendation requests",
+      "explanation": "The feature store exists to kill training/serving skew: the same feature computation must feed offline training and online scoring, or the model silently degrades. Events — impressions, clicks, watch time, skips — stream continuously; labeling decisions (what counts as positive engagement) shape what the model actually optimizes. Discuss feedback loops honestly: the model influences what users see, which generates the data that trains the next model — degenerate loops narrow content diversity over time.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "candidates",
+      "type": "backend",
+      "label": "Candidate Generation",
+      "sublabel": "retrieval stage",
+      "explanation": "The feature store exists to kill training/serving skew: the same feature computation must feed offline training and online scoring, or the model silently degrades. Events — impressions, clicks, watch time, skips — stream continuously; labeling decisions (what counts as positive engagement) shape what the model actually optimizes. Discuss feedback loops honestly: the model influences what users see, which generates the data that trains the next model — degenerate loops narrow content diversity over time.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "ranker",
+      "type": "backend",
+      "label": "Ranking Model",
+      "sublabel": "scoring stage",
+      "explanation": "The feature store exists to kill training/serving skew: the same feature computation must feed offline training and online scoring, or the model silently degrades. Events — impressions, clicks, watch time, skips — stream continuously; labeling decisions (what counts as positive engagement) shape what the model actually optimizes. Discuss feedback loops honestly: the model influences what users see, which generates the data that trains the next model — degenerate loops narrow content diversity over time.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "features",
+      "type": "database",
+      "label": "Feature Store",
+      "sublabel": "consistent features",
+      "explanation": "Candidate generation is the recall ceiling: items never retrieved cannot be ranked. Embedding-based retrieval dominates: users and items embed into the same space, approximate nearest-neighbor indexes serve retrieval in milliseconds. Embeddings retrain and republish on a cadence — the index is immutable per version, swapped atomically. Cold start is a retrieval problem: new items lack interaction data, so content-based features and exploration traffic seed them.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "events",
+      "type": "messagebus",
+      "label": "Event Stream",
+      "sublabel": "impressions + actions",
+      "explanation": "Candidate generation is the recall ceiling: items never retrieved cannot be ranked. Embedding-based retrieval dominates: users and items embed into the same space, approximate nearest-neighbor indexes serve retrieval in milliseconds. Embeddings retrain and republish on a cadence — the index is immutable per version, swapped atomically. Cold start is a retrieval problem: new items lack interaction data, so content-based features and exploration traffic seed them.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "training",
+      "type": "backend",
+      "label": "Training Pipeline",
+      "sublabel": "batch learning",
+      "explanation": "Candidate generation is the recall ceiling: items never retrieved cannot be ranked. Embedding-based retrieval dominates: users and items embed into the same space, approximate nearest-neighbor indexes serve retrieval in milliseconds. Embeddings retrain and republish on a cadence — the index is immutable per version, swapped atomically. Cold start is a retrieval problem: new items lack interaction data, so content-based features and exploration traffic seed them.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "embed",
+      "type": "database",
+      "label": "Embedding Index",
+      "sublabel": "nearest neighbors",
+      "explanation": "The ranker blends predicted engagement with business constraints: diversity, freshness, creator fairness, monetization. Pure exploitation of the current model degrades long-term quality — exploration deliberately allocates traffic to uncertain items, accepting short-term metric cost for learning. Position bias correction matters for training data: items ranked high get clicked partly because they were ranked high, not because they were better.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "explore",
+      "type": "backend",
+      "label": "Exploration",
+      "sublabel": "cold start + diversity",
+      "explanation": "The ranker blends predicted engagement with business constraints: diversity, freshness, creator fairness, monetization. Pure exploitation of the current model degrades long-term quality — exploration deliberately allocates traffic to uncertain items, accepting short-term metric cost for learning. Position bias correction matters for training data: items ranked high get clicked partly because they were ranked high, not because they were better.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "abtest",
+      "type": "backend",
+      "label": "Experimentation",
+      "sublabel": "A/B harness",
+      "explanation": "Experimentation is the only trustworthy evaluation: A/B harness assigns users durably, metrics compare arms on CTR, engagement time, and crucially long-term retention proxies. Offline metrics (AUC, NDCG) guide iteration but do not predict online impact reliably — say this explicitly in the interview. Guardrail metrics protect against local optimization: a feed that maximizes clicks while degrading retention is a failure the metrics system must catch.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "metrics",
+      "type": "cloud",
+      "label": "Quality Metrics",
+      "sublabel": "CTR + long-term",
+      "explanation": "Experimentation is the only trustworthy evaluation: A/B harness assigns users durably, metrics compare arms on CTR, engagement time, and crucially long-term retention proxies. Offline metrics (AUC, NDCG) guide iteration but do not predict online impact reliably — say this explicitly in the interview. Guardrail metrics protect against local optimization: a feed that maximizes clicks while degrading retention is a failure the metrics system must catch.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "api",
+      "label": "session context"
+    },
+    {
+      "from": "api",
+      "to": "candidates",
+      "label": "retrieve ~1000"
+    },
+    {
+      "from": "candidates",
+      "to": "ranker",
+      "label": "score + order"
+    },
+    {
+      "from": "ranker",
+      "to": "features",
+      "label": "fetch features"
+    },
+    {
+      "from": "user",
+      "to": "events",
+      "label": "implicit feedback"
+    },
+    {
+      "from": "events",
+      "to": "training",
+      "label": "learning data"
+    },
+    {
+      "from": "training",
+      "to": "embed",
+      "label": "publish embeddings",
+      "variant": "dashed"
+    },
+    {
+      "from": "embed",
+      "to": "candidates",
+      "label": "ANN retrieval"
+    },
+    {
+      "from": "ranker",
+      "to": "explore",
+      "label": "diversify + explore"
+    },
+    {
+      "from": "events",
+      "to": "abtest",
+      "label": "experiment assignment"
+    },
+    {
+      "from": "abtest",
+      "to": "metrics",
+      "label": "compare arms"
+    }
+  ]
+}

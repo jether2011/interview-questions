@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Logging and Metrics System",
+    "output": "diagrams/system-design-lab-logging-metrics-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "apps",
+      "type": "cloud",
+      "label": "Applications",
+      "sublabel": "telemetry sources",
+      "explanation": "Observability pipelines are sized by ingest volume, and the numbers are always surprising: log lines per second, metric series cardinality, bytes per day. Cardinality is the metrics-specific trap — labels like user-id explode series count multiplicatively, and the design must cap or dimension cardinality deliberately. Clarify the usage split: most data is never read; the system optimizes for write throughput with acceptable query latency on the recent tail.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "Collection Agents",
+      "sublabel": "node-level shipping",
+      "explanation": "Collection agents on nodes batch and forward; the ingestion tier parses, enriches, and normalizes. Between ingestion and storage sits a buffer queue — the critical resilience piece: bursts and storage slowdowns absorb into the queue instead of dropping data or back-pressuring applications. Delivery is at-least-once; duplicates are accepted downstream because exactly-once at this volume costs more than dedup tolerance.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "ingest",
+      "type": "backend",
+      "label": "Ingestion Tier",
+      "sublabel": "buffer + parse",
+      "explanation": "Collection agents on nodes batch and forward; the ingestion tier parses, enriches, and normalizes. Between ingestion and storage sits a buffer queue — the critical resilience piece: bursts and storage slowdowns absorb into the queue instead of dropping data or back-pressuring applications. Delivery is at-least-once; duplicates are accepted downstream because exactly-once at this volume costs more than dedup tolerance.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "bus",
+      "type": "messagebus",
+      "label": "Buffer Queue",
+      "sublabel": "absorb bursts",
+      "explanation": "Collection agents on nodes batch and forward; the ingestion tier parses, enriches, and normalizes. Between ingestion and storage sits a buffer queue — the critical resilience piece: bursts and storage slowdowns absorb into the queue instead of dropping data or back-pressuring applications. Delivery is at-least-once; duplicates are accepted downstream because exactly-once at this volume costs more than dedup tolerance.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "hotstore",
+      "type": "database",
+      "label": "Hot Storage",
+      "sublabel": "recent, fast queries",
+      "explanation": "Logs and metrics diverge here. Logs index into inverted/columnar structures — inverted indexes for text search, columnar layout for aggregations over structured fields. Metrics go to a TSDB compressed for time-ordered numeric series. Both are sized for days of hot retention because interactive debugging queries overwhelmingly target recent data. The index-build cost at write time is the deliberate trade: write-heavy systems pay indexing cost once, not per query.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Log Index",
+      "sublabel": "inverted + columnar",
+      "explanation": "Logs and metrics diverge here. Logs index into inverted/columnar structures — inverted indexes for text search, columnar layout for aggregations over structured fields. Metrics go to a TSDB compressed for time-ordered numeric series. Both are sized for days of hot retention because interactive debugging queries overwhelmingly target recent data. The index-build cost at write time is the deliberate trade: write-heavy systems pay indexing cost once, not per query.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "tsdb",
+      "type": "cloud",
+      "label": "Metrics TSDB",
+      "sublabel": "time series",
+      "explanation": "Logs and metrics diverge here. Logs index into inverted/columnar structures — inverted indexes for text search, columnar layout for aggregations over structured fields. Metrics go to a TSDB compressed for time-ordered numeric series. Both are sized for days of hot retention because interactive debugging queries overwhelmingly target recent data. The index-build cost at write time is the deliberate trade: write-heavy systems pay indexing cost once, not per query.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "coldstore",
+      "type": "database",
+      "label": "Cold Storage",
+      "sublabel": "object archive",
+      "explanation": "Aged data migrates to object storage at a fraction of the cost — retention tiers are the economic core of the design. The query service federates: interactive queries hit hot storage, historical scans hit cold with explicit cost/latency expectations. Interview probe: how do you query a month-old incident? Answer honestly — cold queries are batch-latency operations, and that is acceptable because they are rare.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "Query Service",
+      "sublabel": "search + aggregation",
+      "explanation": "Aged data migrates to object storage at a fraction of the cost — retention tiers are the economic core of the design. The query service federates: interactive queries hit hot storage, historical scans hit cold with explicit cost/latency expectations. Interview probe: how do you query a month-old incident? Answer honestly — cold queries are batch-latency operations, and that is acceptable because they are rare.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "alert",
+      "type": "backend",
+      "label": "Alerting",
+      "sublabel": "rules evaluation",
+      "explanation": "Alerting evaluates rules against the metrics stream continuously — this is a streaming computation, not a query loop, at scale. Retention policy is a business decision encoded in the system: hot days, warm weeks, cold months, compliance archives years. Close with cost discipline: observability systems grow unboundedly unless sampling, cardinality limits, and retention tiers are enforced as first-class features — the system must expose its own cost per team per service.",
+      "pos": [
+        1189,
+        261
+      ]
+    },
+    {
+      "id": "retention",
+      "type": "backend",
+      "label": "Retention Tiers",
+      "sublabel": "lifecycle policy",
+      "explanation": "Alerting evaluates rules against the metrics stream continuously — this is a streaming computation, not a query loop, at scale. Retention policy is a business decision encoded in the system: hot days, warm weeks, cold months, compliance archives years. Close with cost discipline: observability systems grow unboundedly unless sampling, cardinality limits, and retention tiers are enforced as first-class features — the system must expose its own cost per team per service.",
+      "pos": [
+        1189,
+        102
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "apps",
+      "to": "agent",
+      "label": "logs + metrics"
+    },
+    {
+      "from": "agent",
+      "to": "ingest",
+      "label": "forward batches"
+    },
+    {
+      "from": "ingest",
+      "to": "bus",
+      "label": "buffer writes"
+    },
+    {
+      "from": "bus",
+      "to": "hotstore",
+      "label": "index recent"
+    },
+    {
+      "from": "ingest",
+      "to": "index",
+      "label": "parse + index"
+    },
+    {
+      "from": "ingest",
+      "to": "tsdb",
+      "label": "metrics series"
+    },
+    {
+      "from": "hotstore",
+      "to": "coldstore",
+      "label": "age out"
+    },
+    {
+      "from": "query",
+      "to": "hotstore",
+      "label": "recent queries"
+    },
+    {
+      "from": "query",
+      "to": "coldstore",
+      "label": "historical scan"
+    },
+    {
+      "from": "tsdb",
+      "to": "alert",
+      "label": "rule evaluation"
+    },
+    {
+      "from": "retention",
+      "to": "coldstore",
+      "label": "expire/archive"
+    }
+  ]
+}

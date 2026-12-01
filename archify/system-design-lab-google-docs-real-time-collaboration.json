@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design Real-Time Collaboration (Google Docs-like)",
+    "output": "diagrams/system-design-lab-google-docs-real-time-collaboration.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Editor Clients",
+      "sublabel": "collaborators",
+      "explanation": "Two users typing simultaneously in the same document create the central problem: concurrent operations must converge to one consistent state on every client. Present both answers — OT (operational transformation: operations are rewritten against concurrent ones so they apply in any order) and CRDT (commutative data structures: operations commute by construction) — with the real trade-off: OT centralizes ordering complexity in the server, CRDT distributes it into metadata overhead. Google Docs is OT; know what you would choose and why.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Realtime Gateway",
+      "sublabel": "websocket termination",
+      "explanation": "Two users typing simultaneously in the same document create the central problem: concurrent operations must converge to one consistent state on every client. Present both answers — OT (operational transformation: operations are rewritten against concurrent ones so they apply in any order) and CRDT (commutative data structures: operations commute by construction) — with the real trade-off: OT centralizes ordering complexity in the server, CRDT distributes it into metadata overhead. Google Docs is OT; know what you would choose and why.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "session",
+      "type": "backend",
+      "label": "Session Service",
+      "sublabel": "document sessions",
+      "explanation": "In the OT shape, the transform engine is the sequencing authority: clients submit operations against a base revision; the server transforms concurrent operations against each other, assigns the canonical order, and broadcasts. Clients apply remote operations transformed against their local unconfirmed ones. This is genuinely subtle — the interview tests whether you understand that convergence depends on transformation correctness, not on luck or locking.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "ot",
+      "type": "backend",
+      "label": "Transform Engine",
+      "sublabel": "operation ordering",
+      "explanation": "In the OT shape, the transform engine is the sequencing authority: clients submit operations against a base revision; the server transforms concurrent operations against each other, assigns the canonical order, and broadcasts. Clients apply remote operations transformed against their local unconfirmed ones. This is genuinely subtle — the interview tests whether you understand that convergence depends on transformation correctness, not on luck or locking.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "opstore",
+      "type": "database",
+      "label": "Operation Log",
+      "sublabel": "ordered ops",
+      "explanation": "In the OT shape, the transform engine is the sequencing authority: clients submit operations against a base revision; the server transforms concurrent operations against each other, assigns the canonical order, and broadcasts. Clients apply remote operations transformed against their local unconfirmed ones. This is genuinely subtle — the interview tests whether you understand that convergence depends on transformation correctness, not on luck or locking.",
+      "pos": [
+        377,
+        580
+      ]
+    },
+    {
+      "id": "broadcast",
+      "type": "backend",
+      "label": "Presence/Fanout",
+      "sublabel": "cursors + ops",
+      "explanation": "In the OT shape, the transform engine is the sequencing authority: clients submit operations against a base revision; the server transforms concurrent operations against each other, assigns the canonical order, and broadcasts. Clients apply remote operations transformed against their local unconfirmed ones. This is genuinely subtle — the interview tests whether you understand that convergence depends on transformation correctness, not on luck or locking.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "snapshot",
+      "type": "backend",
+      "label": "Snapshot Service",
+      "sublabel": "materialized state",
+      "explanation": "Every operation persists in an ordered log — the log IS the document history and the recovery mechanism. But replaying a million operations to open a document is untenable, so snapshots materialize the document state periodically; loading means fetching the latest snapshot plus the log tail. Discuss sizing: snapshot frequency trades write amplification against load latency.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "docstore",
+      "type": "database",
+      "label": "Document Store",
+      "sublabel": "canonical content",
+      "explanation": "Every operation persists in an ordered log — the log IS the document history and the recovery mechanism. But replaying a million operations to open a document is untenable, so snapshots materialize the document state periodically; loading means fetching the latest snapshot plus the log tail. Discuss sizing: snapshot frequency trades write amplification against load latency.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "history",
+      "type": "backend",
+      "label": "Version History",
+      "sublabel": "named versions",
+      "explanation": "Presence — cursors, selections, who is online — rides the same fanout infrastructure but is ephemeral: it never touches durable storage. Permissions gate both read and write paths; sharing model changes (anyone-with-link) must revoke in near-real-time. Version history is a presentation over the operation log — named versions are markers, and time-travel is replay or reverse-computation.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "perm",
+      "type": "backend",
+      "label": "Permissions",
+      "sublabel": "access control",
+      "explanation": "Presence — cursors, selections, who is online — rides the same fanout infrastructure but is ephemeral: it never touches durable storage. Permissions gate both read and write paths; sharing model changes (anyone-with-link) must revoke in near-real-time. Version history is a presentation over the operation log — named versions are markers, and time-travel is replay or reverse-computation.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "offline",
+      "type": "backend",
+      "label": "Offline Sync",
+      "sublabel": "reconnect merge",
+      "explanation": "Real usage includes tunnels and laptops closing: clients queue operations offline and reconcile on reconnect — the same transformation machinery handles the backlog, since offline edits are just very-late concurrent operations. Measure what matters for collaboration quality: operation propagation latency (the time for my keystroke to appear on your screen) and transformation conflict rates. Close honestly: this system is among the hardest in the interview catalog because correctness is distributable neither to infrastructure nor to luck.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Collab Metrics",
+      "sublabel": "latency + conflicts",
+      "explanation": "Real usage includes tunnels and laptops closing: clients queue operations offline and reconcile on reconnect — the same transformation machinery handles the backlog, since offline edits are just very-late concurrent operations. Measure what matters for collaboration quality: operation propagation latency (the time for my keystroke to appear on your screen) and transformation conflict rates. Close honestly: this system is among the hardest in the interview catalog because correctness is distributable neither to infrastructure nor to luck.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "persistent socket"
+    },
+    {
+      "from": "lb",
+      "to": "session",
+      "label": "join document"
+    },
+    {
+      "from": "session",
+      "to": "ot",
+      "label": "submit operation"
+    },
+    {
+      "from": "ot",
+      "to": "opstore",
+      "label": "sequence ops"
+    },
+    {
+      "from": "ot",
+      "to": "broadcast",
+      "label": "fan out ops"
+    },
+    {
+      "from": "broadcast",
+      "to": "client",
+      "label": "live cursors + edits"
+    },
+    {
+      "from": "opstore",
+      "to": "snapshot",
+      "label": "compact state"
+    },
+    {
+      "from": "snapshot",
+      "to": "docstore",
+      "label": "persist content"
+    },
+    {
+      "from": "snapshot",
+      "to": "history",
+      "label": "version snapshots"
+    },
+    {
+      "from": "session",
+      "to": "perm",
+      "label": "access check"
+    },
+    {
+      "from": "client",
+      "to": "offline",
+      "label": "reconnect backlog"
+    },
+    {
+      "from": "ot",
+      "to": "obs",
+      "label": "transform latency"
+    }
+  ]
+}

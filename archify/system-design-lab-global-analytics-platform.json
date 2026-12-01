@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Global Analytics Platform",
+    "output": "diagrams/system-design-lab-global-analytics-platform.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "sdk",
+      "type": "external",
+      "label": "Event SDKs",
+      "sublabel": "client + server",
+      "explanation": "Analytics ingestion is a firehose with forgiving latency but unforgiving volume: billions of events daily, tolerating minutes of pipeline lag but zero tolerance for data loss. Clarify the query side: interactive dashboards need seconds-scale scans over huge tables, which dictates columnar storage. State the honesty principle early: exactly-once end-to-end is not achievable across network boundaries — the design targets effectively-once through deduplication and idempotent loads.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "Collection Edge",
+      "sublabel": "regional endpoints",
+      "explanation": "Analytics ingestion is a firehose with forgiving latency but unforgiving volume: billions of events daily, tolerating minutes of pipeline lag but zero tolerance for data loss. Clarify the query side: interactive dashboards need seconds-scale scans over huge tables, which dictates columnar storage. State the honesty principle early: exactly-once end-to-end is not achievable across network boundaries — the design targets effectively-once through deduplication and idempotent loads.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "bus",
+      "type": "messagebus",
+      "label": "Event Bus",
+      "sublabel": "durably buffered",
+      "explanation": "SDKs batch events; regional edge endpoints absorb them with minimal logic and append to the durable bus. The edge does almost nothing — validation and enrichment happen downstream — because the collection path optimizes for never losing data, not for correctness-at-write. The bus is the shock absorber: downstream failures never reach producers.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "stream",
+      "type": "messagebus",
+      "label": "Stream Processors",
+      "sublabel": "validate + enrich",
+      "explanation": "SDKs batch events; regional edge endpoints absorb them with minimal logic and append to the durable bus. The edge does almost nothing — validation and enrichment happen downstream — because the collection path optimizes for never losing data, not for correctness-at-write. The bus is the shock absorber: downstream failures never reach producers.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "lake",
+      "type": "backend",
+      "label": "Data Lake",
+      "sublabel": "raw immutable events",
+      "explanation": "SDKs batch events; regional edge endpoints absorb them with minimal logic and append to the durable bus. The edge does almost nothing — validation and enrichment happen downstream — because the collection path optimizes for never losing data, not for correctness-at-write. The bus is the shock absorber: downstream failures never reach producers.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "dedup",
+      "type": "security",
+      "label": "Dedup/Identity",
+      "sublabel": "event identity",
+      "explanation": "Stream processors validate schemas, enrich with context, and route events. Deduplication uses event ids assigned at the source — retried submissions and consumer replays must not double-count. Identity resolution (which events belong to the same user) is a pipeline stage with explicit accuracy trade-offs. Raw immutable events land in the lake regardless of processing outcome — the lake is the reprocessing safety net.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "warehouse",
+      "type": "backend",
+      "label": "Columnar Warehouse",
+      "sublabel": "analytical scans",
+      "explanation": "Stream processors validate schemas, enrich with context, and route events. Deduplication uses event ids assigned at the source — retried submissions and consumer replays must not double-count. Identity resolution (which events belong to the same user) is a pipeline stage with explicit accuracy trade-offs. Raw immutable events land in the lake regardless of processing outcome — the lake is the reprocessing safety net.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "rollup",
+      "type": "backend",
+      "label": "Pre-aggregations",
+      "sublabel": "common rollups",
+      "explanation": "Stream processors validate schemas, enrich with context, and route events. Deduplication uses event ids assigned at the source — retried submissions and consumer replays must not double-count. Identity resolution (which events belong to the same user) is a pipeline stage with explicit accuracy trade-offs. Raw immutable events land in the lake regardless of processing outcome — the lake is the reprocessing safety net.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "Query Layer",
+      "sublabel": "SQL federation",
+      "explanation": "The warehouse stores events in columnar format because analytical queries scan few columns over many rows — compression and vectorized execution do the rest. Interactive latency over billions of rows still does not come free: pre-aggregated rollups serve the common dashboard shapes, with raw tables as the fallback. Discuss the trade honestly: rollups cost pipeline complexity and freshness; the decision is which queries deserve them.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "dash",
+      "type": "backend",
+      "label": "Dashboards",
+      "sublabel": "product surfaces",
+      "explanation": "The warehouse stores events in columnar format because analytical queries scan few columns over many rows — compression and vectorized execution do the rest. Interactive latency over billions of rows still does not come free: pre-aggregated rollups serve the common dashboard shapes, with raw tables as the fallback. Discuss the trade honestly: rollups cost pipeline complexity and freshness; the decision is which queries deserve them.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "quality",
+      "type": "backend",
+      "label": "Data Quality",
+      "sublabel": "volume + schema checks",
+      "explanation": "Data quality monitoring is part of the pipeline, not an afterthought: volume anomalies, schema drift, and late-arriving data are detected automatically because downstream decisions depend on them. Privacy constraints shape storage: retention policies expire raw data, and erasure requests must propagate through immutable files — typically handled by crypto-shredding keys or partition-level deletion. Close with the organizational truth: the platform succeeds by making correct data cheaper to consume than incorrect data.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "privacy",
+      "type": "backend",
+      "label": "Privacy Controls",
+      "sublabel": "retention + erasure",
+      "explanation": "Data quality monitoring is part of the pipeline, not an afterthought: volume anomalies, schema drift, and late-arriving data are detected automatically because downstream decisions depend on them. Privacy constraints shape storage: retention policies expire raw data, and erasure requests must propagate through immutable files — typically handled by crypto-shredding keys or partition-level deletion. Close with the organizational truth: the platform succeeds by making correct data cheaper to consume than incorrect data.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "sdk",
+      "to": "edge",
+      "label": "batched events",
+      "variant": "dashed"
+    },
+    {
+      "from": "edge",
+      "to": "bus",
+      "label": "append"
+    },
+    {
+      "from": "bus",
+      "to": "stream",
+      "label": "consume"
+    },
+    {
+      "from": "stream",
+      "to": "lake",
+      "label": "write raw"
+    },
+    {
+      "from": "stream",
+      "to": "dedup",
+      "label": "identity check"
+    },
+    {
+      "from": "dedup",
+      "to": "warehouse",
+      "label": "load clean events",
+      "variant": "dashed"
+    },
+    {
+      "from": "warehouse",
+      "to": "rollup",
+      "label": "precompute"
+    },
+    {
+      "from": "dash",
+      "to": "query",
+      "label": "analytical queries"
+    },
+    {
+      "from": "query",
+      "to": "warehouse",
+      "label": "scan columns"
+    },
+    {
+      "from": "stream",
+      "to": "quality",
+      "label": "flow metrics"
+    },
+    {
+      "from": "privacy",
+      "to": "lake",
+      "label": "erasure workflows"
+    }
+  ]
+}

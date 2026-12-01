@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design Uber (Ride Hailing)",
+    "output": "diagrams/system-design-lab-uber.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "rider",
+      "type": "external",
+      "label": "Riders",
+      "sublabel": "request rides",
+      "explanation": "Ride hailing is not CRUD — it is a continuous auction between geo-distributed, transient supply and demand. Quantify: concurrent trips per city, driver location update frequency (every few seconds per active driver — the write-heavy core), matching latency budget (seconds). The key entities: rider, driver, trip — with the trip lifecycle as a strict state machine from requested through completed or cancelled.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "driver",
+      "type": "backend",
+      "label": "Drivers",
+      "sublabel": "supply + location",
+      "explanation": "Ride hailing is not CRUD — it is a continuous auction between geo-distributed, transient supply and demand. Quantify: concurrent trips per city, driver location update frequency (every few seconds per active driver — the write-heavy core), matching latency budget (seconds). The key entities: rider, driver, trip — with the trip lifecycle as a strict state machine from requested through completed or cancelled.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API Gateway",
+      "sublabel": "session entry",
+      "explanation": "Nearby-driver queries execute thousands of times per second over constantly moving positions — a relational spatial query cannot carry this. The answer is a geo index: the map divides into cells (H3 or geohash), drivers bucket into cells, and nearby queries scan expanding rings of cells. Location data lives in memory-optimized stores with extreme write tolerance; persistence of positions is deliberately ephemeral because positions are only valuable fresh.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "geo",
+      "type": "database",
+      "label": "Geo Index",
+      "sublabel": "H3/quadrant cells",
+      "explanation": "Nearby-driver queries execute thousands of times per second over constantly moving positions — a relational spatial query cannot carry this. The answer is a geo index: the map divides into cells (H3 or geohash), drivers bucket into cells, and nearby queries scan expanding rings of cells. Location data lives in memory-optimized stores with extreme write tolerance; persistence of positions is deliberately ephemeral because positions are only valuable fresh.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "match",
+      "type": "backend",
+      "label": "Matching Engine",
+      "sublabel": "supply-demand pairing",
+      "explanation": "Nearby-driver queries execute thousands of times per second over constantly moving positions — a relational spatial query cannot carry this. The answer is a geo index: the map divides into cells (H3 or geohash), drivers bucket into cells, and nearby queries scan expanding rings of cells. Location data lives in memory-optimized stores with extreme write tolerance; persistence of positions is deliberately ephemeral because positions are only valuable fresh.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "tripfsm",
+      "type": "backend",
+      "label": "Trip FSM",
+      "sublabel": "lifecycle states",
+      "explanation": "Matching pairs a request with the best nearby driver — scoring pickup ETA, driver direction, batching opportunities — then offers with a timeout, because drivers decline. Declines cascade to the next candidate: matching is asynchronous and retry-driven. The trip FSM tracks every transition — driver assigned, arrived, started, completed — with events driven by location updates. Interview probe: what if the driver never moves after accepting — timeouts and reassignment logic must exist.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "eta",
+      "type": "backend",
+      "label": "ETA Service",
+      "sublabel": "routing + prediction",
+      "explanation": "Matching pairs a request with the best nearby driver — scoring pickup ETA, driver direction, batching opportunities — then offers with a timeout, because drivers decline. Declines cascade to the next candidate: matching is asynchronous and retry-driven. The trip FSM tracks every transition — driver assigned, arrived, started, completed — with events driven by location updates. Interview probe: what if the driver never moves after accepting — timeouts and reassignment logic must exist.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "location",
+      "type": "backend",
+      "label": "Location Pipeline",
+      "sublabel": "high-freq GPS",
+      "explanation": "Matching pairs a request with the best nearby driver — scoring pickup ETA, driver direction, batching opportunities — then offers with a timeout, because drivers decline. Declines cascade to the next candidate: matching is asynchronous and retry-driven. The trip FSM tracks every transition — driver assigned, arrived, started, completed — with events driven by location updates. Interview probe: what if the driver never moves after accepting — timeouts and reassignment logic must exist.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "pricing",
+      "type": "backend",
+      "label": "Pricing/Surge",
+      "sublabel": "dynamic multipliers",
+      "explanation": "Surge pricing is feedback control, not a money grab: when demand exceeds supply in a cell, multipliers rise to attract drivers and ration demand; the system measures itself by whether surge actually restores equilibrium. Fare calculation combines distance, time, and multiplier at trip completion. Payments integrate capture and driver payout as separate flows with their own correctness requirements.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "payment",
+      "type": "backend",
+      "label": "Payments",
+      "sublabel": "capture + payout",
+      "explanation": "Surge pricing is feedback control, not a money grab: when demand exceeds supply in a cell, multipliers rise to attract drivers and ration demand; the system measures itself by whether surge actually restores equilibrium. Fare calculation combines distance, time, and multiplier at trip completion. Payments integrate capture and driver payout as separate flows with their own correctness requirements.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "dispatch",
+      "type": "backend",
+      "label": "Dispatch Optimizer",
+      "sublabel": "batch rebalancing",
+      "explanation": "Beyond reactive matching, the dispatch optimizer proactively rebalances: repositioning idle drivers toward predicted demand — demand prediction is a forecasting problem fed by historical patterns. Marketplace metrics close the design: pickup ETA, driver utilization, cancellation rates, and surge coverage per cell. The honest close: the system is a control loop for a physical marketplace, and every component either senses the market or actuates it.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "analytics",
+      "type": "cloud",
+      "label": "Marketplace Metrics",
+      "sublabel": "ETAs + utilization",
+      "explanation": "Beyond reactive matching, the dispatch optimizer proactively rebalances: repositioning idle drivers toward predicted demand — demand prediction is a forecasting problem fed by historical patterns. Marketplace metrics close the design: pickup ETA, driver utilization, cancellation rates, and surge coverage per cell. The honest close: the system is a control loop for a physical marketplace, and every component either senses the market or actuates it.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "rider",
+      "to": "api",
+      "label": "request"
+    },
+    {
+      "from": "driver",
+      "to": "api",
+      "label": "location updates"
+    },
+    {
+      "from": "api",
+      "to": "geo",
+      "label": "nearby query"
+    },
+    {
+      "from": "match",
+      "to": "geo",
+      "label": "candidate drivers"
+    },
+    {
+      "from": "match",
+      "to": "tripfsm",
+      "label": "create trip"
+    },
+    {
+      "from": "eta",
+      "to": "match",
+      "label": "pickup time"
+    },
+    {
+      "from": "driver",
+      "to": "location",
+      "label": "stream positions"
+    },
+    {
+      "from": "location",
+      "to": "tripfsm",
+      "label": "progress events",
+      "variant": "dashed"
+    },
+    {
+      "from": "pricing",
+      "to": "match",
+      "label": "surge multiplier"
+    },
+    {
+      "from": "tripfsm",
+      "to": "payment",
+      "label": "fare capture"
+    },
+    {
+      "from": "dispatch",
+      "to": "geo",
+      "label": "rebalance supply"
+    },
+    {
+      "from": "tripfsm",
+      "to": "analytics",
+      "label": "marketplace events",
+      "variant": "dashed"
+    }
+  ]
+}

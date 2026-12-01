@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design an API Gateway",
+    "output": "diagrams/system-design-lab-api-gateway.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Clients",
+      "sublabel": "web / mobile / partners",
+      "explanation": "Start with what the gateway is NOT: it is not a service mesh and not a place for business logic. Quantify the surface — thousands of requests per second, multiple client types, public internet exposure. The requirement list drives everything: routing, auth termination, throttling, and composition are the core; service discovery and protocol translation are secondary.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "dns",
+      "type": "cloud",
+      "label": "DNS + CDN",
+      "sublabel": "edge termination",
+      "explanation": "Start with what the gateway is NOT: it is not a service mesh and not a place for business logic. Quantify the surface — thousands of requests per second, multiple client types, public internet exposure. The requirement list drives everything: routing, auth termination, throttling, and composition are the core; service discovery and protocol translation are secondary.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "gw",
+      "type": "backend",
+      "label": "API Gateway",
+      "sublabel": "single entry point",
+      "explanation": "TLS ends at the gateway, and every request carries a credential the gateway verifies — either by calling the auth service or validating a signed token locally. Rate limiting sits in the same critical path: reject abusive load before it touches any backend. Both checks must be fast because they run on every single request — local token validation and in-memory or Redis-backed quota counters.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "authn",
+      "type": "security",
+      "label": "Auth Service",
+      "sublabel": "token verify + identity",
+      "explanation": "TLS ends at the gateway, and every request carries a credential the gateway verifies — either by calling the auth service or validating a signed token locally. Rate limiting sits in the same critical path: reject abusive load before it touches any backend. Both checks must be fast because they run on every single request — local token validation and in-memory or Redis-backed quota counters.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "ratelimit",
+      "type": "backend",
+      "label": "Rate Limiter",
+      "sublabel": "quota enforcement",
+      "explanation": "TLS ends at the gateway, and every request carries a credential the gateway verifies — either by calling the auth service or validating a signed token locally. Rate limiting sits in the same critical path: reject abusive load before it touches any backend. Both checks must be fast because they run on every single request — local token validation and in-memory or Redis-backed quota counters.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Routing Layer",
+      "sublabel": "path + version dispatch",
+      "explanation": "The routing layer dispatches by path, version, and method to independent backend services. The key interview point: the gateway knows WHERE requests go, never WHAT they mean. Routing rules are configuration, deployable independently of service releases. Discuss canary routing and versioned APIs as the reason routing deserves its own layer.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "usersvc",
+      "type": "external",
+      "label": "User Service",
+      "sublabel": "domain backend",
+      "explanation": "The routing layer dispatches by path, version, and method to independent backend services. The key interview point: the gateway knows WHERE requests go, never WHAT they mean. Routing rules are configuration, deployable independently of service releases. Discuss canary routing and versioned APIs as the reason routing deserves its own layer.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "ordersvc",
+      "type": "backend",
+      "label": "Order Service",
+      "sublabel": "domain backend",
+      "explanation": "The routing layer dispatches by path, version, and method to independent backend services. The key interview point: the gateway knows WHERE requests go, never WHAT they mean. Routing rules are configuration, deployable independently of service releases. Discuss canary routing and versioned APIs as the reason routing deserves its own layer.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "transform",
+      "type": "backend",
+      "label": "Aggregation",
+      "sublabel": "response composition",
+      "explanation": "Aggregation is the sharpest trade-off: composing multiple backend calls into one client response saves round trips but couples the gateway to domain shapes. Draw the line explicitly — thin composition for latency-critical client views is acceptable, business logic is not. Cacheable reads go through a shared cache with explicit TTLs; personalized or write-path traffic never does.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Response Cache",
+      "sublabel": "cacheable reads",
+      "explanation": "Aggregation is the sharpest trade-off: composing multiple backend calls into one client response saves round trips but couples the gateway to domain shapes. Draw the line explicitly — thin composition for latency-critical client views is acceptable, business logic is not. Cacheable reads go through a shared cache with explicit TTLs; personalized or write-path traffic never does.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "metrics + traces",
+      "explanation": "The gateway is the best observation point in the system: every request passes through it, so golden signals per route live here. Abuse detection — WAF rules, bot mitigation, anomaly flags — layers on top of the same traffic stream. Close with failure behavior: the gateway itself must be horizontally scalable and stateless, because everything behind it depends on it.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "abuse",
+      "type": "security",
+      "label": "Abuse Detection",
+      "sublabel": "WAF + bot rules",
+      "explanation": "The gateway is the best observation point in the system: every request passes through it, so golden signals per route live here. Abuse detection — WAF rules, bot mitigation, anomaly flags — layers on top of the same traffic stream. Close with failure behavior: the gateway itself must be horizontally scalable and stateless, because everything behind it depends on it.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "dns",
+      "label": "resolve + edge"
+    },
+    {
+      "from": "dns",
+      "to": "gw",
+      "label": "TLS terminate"
+    },
+    {
+      "from": "gw",
+      "to": "authn",
+      "label": "verify token"
+    },
+    {
+      "from": "gw",
+      "to": "ratelimit",
+      "label": "check quota"
+    },
+    {
+      "from": "gw",
+      "to": "router",
+      "label": "route by path"
+    },
+    {
+      "from": "router",
+      "to": "usersvc",
+      "label": "/users/*"
+    },
+    {
+      "from": "router",
+      "to": "ordersvc",
+      "label": "/orders/*"
+    },
+    {
+      "from": "usersvc",
+      "to": "transform",
+      "label": "domain data"
+    },
+    {
+      "from": "ordersvc",
+      "to": "transform",
+      "label": "domain data"
+    },
+    {
+      "from": "transform",
+      "to": "cache",
+      "label": "read-through"
+    },
+    {
+      "from": "gw",
+      "to": "obs",
+      "label": "request telemetry"
+    },
+    {
+      "from": "gw",
+      "to": "abuse",
+      "label": "threat signals"
+    }
+  ]
+}

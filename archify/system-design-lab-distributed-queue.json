@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Distributed Queue",
+    "output": "diagrams/system-design-lab-distributed-queue.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "producer",
+      "type": "backend",
+      "label": "Producers",
+      "sublabel": "event sources",
+      "explanation": "Queues are specified by guarantees, not components: delivery semantics (at-most-once, at-least-once, effectively-once), ordering scope, retention policy, and latency targets. Quantify throughput — messages per second, average size, peak fan-in. Establish the foundational choice: a log-based queue (append-only, replayable, pull-based) versus a traditional broker (ack-and-delete, push-based) — the interview expects the log-based answer for scale with a justification.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "write entry",
+      "explanation": "Queues are specified by guarantees, not components: delivery semantics (at-most-once, at-least-once, effectively-once), ordering scope, retention policy, and latency targets. Quantify throughput — messages per second, average size, peak fan-in. Establish the foundational choice: a log-based queue (append-only, replayable, pull-based) versus a traditional broker (ack-and-delete, push-based) — the interview expects the log-based answer for scale with a justification.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "broker",
+      "type": "backend",
+      "label": "Broker Cluster",
+      "sublabel": "append + serve",
+      "explanation": "The broker stores messages in partitions — independent ordered logs spread across machines. Producers append; ordering is guaranteed only within a partition, which is the crucial honesty point: global ordering does not scale. Replication copies each partition to followers for durability; a write is acknowledged when enough replicas confirm. This is where availability-vs-latency trade-offs live: more acknowledgments means safer but slower writes.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "partition",
+      "type": "backend",
+      "label": "Partitions",
+      "sublabel": "ordered logs",
+      "explanation": "The broker stores messages in partitions — independent ordered logs spread across machines. Producers append; ordering is guaranteed only within a partition, which is the crucial honesty point: global ordering does not scale. Replication copies each partition to followers for durability; a write is acknowledged when enough replicas confirm. This is where availability-vs-latency trade-offs live: more acknowledgments means safer but slower writes.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "replica",
+      "type": "database",
+      "label": "Replication",
+      "sublabel": "follower copies",
+      "explanation": "The broker stores messages in partitions — independent ordered logs spread across machines. Producers append; ordering is guaranteed only within a partition, which is the crucial honesty point: global ordering does not scale. Replication copies each partition to followers for durability; a write is acknowledged when enough replicas confirm. This is where availability-vs-latency trade-offs live: more acknowledgments means safer but slower writes.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "consumer",
+      "type": "external",
+      "label": "Consumer Groups",
+      "sublabel": "parallel readers",
+      "explanation": "Consumer groups parallelize reads: each partition is owned by exactly one consumer in the group, so adding consumers scales throughput up to the partition count — partition count is the parallelism ceiling, sized at design time. Ordering-sensitive flows route by key: same key always lands in the same partition, preserving per-entity ordering. Offsets track progress per group, making consumers stateless and independently reprocessable.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "offset",
+      "type": "database",
+      "label": "Offset Store",
+      "sublabel": "progress tracking",
+      "explanation": "Consumer groups parallelize reads: each partition is owned by exactly one consumer in the group, so adding consumers scales throughput up to the partition count — partition count is the parallelism ceiling, sized at design time. Ordering-sensitive flows route by key: same key always lands in the same partition, preserving per-entity ordering. Offsets track progress per group, making consumers stateless and independently reprocessable.",
+      "pos": [
+        667,
+        420
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Key Router",
+      "sublabel": "partition assignment",
+      "explanation": "Consumer groups parallelize reads: each partition is owned by exactly one consumer in the group, so adding consumers scales throughput up to the partition count — partition count is the parallelism ceiling, sized at design time. Ordering-sensitive flows route by key: same key always lands in the same partition, preserving per-entity ordering. Offsets track progress per group, making consumers stateless and independently reprocessable.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "dlq",
+      "type": "messagebus",
+      "label": "Dead Letter Queue",
+      "sublabel": "poison messages",
+      "explanation": "At-least-once delivery means duplicates are normal — consumers must be idempotent, full stop. Failed messages retry with backoff; repeated failures go to the dead-letter queue with enough context to diagnose and redrive. The interview probes poison-message handling: a message that crashes every consumer must not block the partition forever — max retry counts plus DLQ redrive tooling is the answer.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "retry",
+      "type": "messagebus",
+      "label": "Retry Policy",
+      "sublabel": "backoff + redrive",
+      "explanation": "At-least-once delivery means duplicates are normal — consumers must be idempotent, full stop. Failed messages retry with backoff; repeated failures go to the dead-letter queue with enough context to diagnose and redrive. The interview probes poison-message handling: a message that crashes every consumer must not block the partition forever — max retry counts plus DLQ redrive tooling is the answer.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "replay",
+      "type": "backend",
+      "label": "Replay/Compaction",
+      "sublabel": "reprocessing",
+      "explanation": "Log retention turns the queue into a time machine: new consumers can bootstrap from history, bugs can be fixed by rewinding offsets and reprocessing. Retention compaction supports changelog-style use cases. Operate on consumer lag — the delta between production and consumption positions — because lag is the single metric that captures queue health. Alert on lag growth rate, not just absolute lag: growth means consumption cannot keep up, whatever the current number.",
+      "pos": [
+        1189,
+        261
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Lag Metrics",
+      "sublabel": "consumer lag",
+      "explanation": "Log retention turns the queue into a time machine: new consumers can bootstrap from history, bugs can be fixed by rewinding offsets and reprocessing. Retention compaction supports changelog-style use cases. Operate on consumer lag — the delta between production and consumption positions — because lag is the single metric that captures queue health. Alert on lag growth rate, not just absolute lag: growth means consumption cannot keep up, whatever the current number.",
+      "pos": [
+        1189,
+        102
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "producer",
+      "to": "lb",
+      "label": "publish",
+      "variant": "dashed"
+    },
+    {
+      "from": "lb",
+      "to": "broker",
+      "label": "append"
+    },
+    {
+      "from": "broker",
+      "to": "partition",
+      "label": "write to log"
+    },
+    {
+      "from": "partition",
+      "to": "replica",
+      "label": "replicate"
+    },
+    {
+      "from": "consumer",
+      "to": "partition",
+      "label": "poll records"
+    },
+    {
+      "from": "consumer",
+      "to": "offset",
+      "label": "commit progress"
+    },
+    {
+      "from": "router",
+      "to": "partition",
+      "label": "key placement"
+    },
+    {
+      "from": "consumer",
+      "to": "retry",
+      "label": "failed handling"
+    },
+    {
+      "from": "retry",
+      "to": "dlq",
+      "label": "poison messages"
+    },
+    {
+      "from": "replay",
+      "to": "partition",
+      "label": "re-read history"
+    },
+    {
+      "from": "consumer",
+      "to": "obs",
+      "label": "lag beacons"
+    }
+  ]
+}

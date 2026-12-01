@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Distributed Locking System",
+    "output": "diagrams/system-design-lab-distributed-locking-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Lock Clients",
+      "sublabel": "services needing exclusion",
+      "explanation": "A distributed lock sells exactly two properties: mutual exclusion — at most one holder believes it holds the lock — and liveness — the system keeps granting locks despite failures. Everything else is engineering. Clarify usage: coarse scheduling locks, fine-grained resource locks, or leader election; contention rate and hold duration drive the design. State the hard part out loud: in an asynchronous network you cannot distinguish a slow client from a dead one.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "lb",
+      "type": "external",
+      "label": "Load Balancer",
+      "sublabel": "client entry",
+      "explanation": "A distributed lock sells exactly two properties: mutual exclusion — at most one holder believes it holds the lock — and liveness — the system keeps granting locks despite failures. Everything else is engineering. Clarify usage: coarse scheduling locks, fine-grained resource locks, or leader election; contention rate and hold duration drive the design. State the hard part out loud: in an asynchronous network you cannot distinguish a slow client from a dead one.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "locksvc",
+      "type": "backend",
+      "label": "Lock Service",
+      "sublabel": "acquire/release API",
+      "explanation": "Lock state must survive node failure, so the lock table lives in a consensus-replicated state machine — acquire/release are committed operations, not local memory. This makes correctness independent of any single server crash. The lease manager enforces expiry: every lock carries a lease duration, and a holder that stops heartbeating loses the lock automatically. Expiry is the liveness half of the contract — without it a crashed holder deadlocks everyone forever.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "consensus",
+      "type": "database",
+      "label": "Consensus Group",
+      "sublabel": "replicated state machine",
+      "explanation": "Lock state must survive node failure, so the lock table lives in a consensus-replicated state machine — acquire/release are committed operations, not local memory. This makes correctness independent of any single server crash. The lease manager enforces expiry: every lock carries a lease duration, and a holder that stops heartbeating loses the lock automatically. Expiry is the liveness half of the contract — without it a crashed holder deadlocks everyone forever.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Lock Table",
+      "sublabel": "holder + fence + lease",
+      "explanation": "Lock state must survive node failure, so the lock table lives in a consensus-replicated state machine — acquire/release are committed operations, not local memory. This makes correctness independent of any single server crash. The lease manager enforces expiry: every lock carries a lease duration, and a holder that stops heartbeating loses the lock automatically. Expiry is the liveness half of the contract — without it a crashed holder deadlocks everyone forever.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "lease",
+      "type": "backend",
+      "label": "Lease Manager",
+      "sublabel": "expiry enforcement",
+      "explanation": "Clients waiting on a contended lock should not poll: they register watches and get woken on release. The service must bound wakeup storms — wake one or a few waiters, or use fair queueing, because a herd of simultaneous acquire attempts just moves contention into the lock service itself. Discuss fairness honestly: strict FIFO ordering costs throughput; most systems accept approximate fairness.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "watch",
+      "type": "backend",
+      "label": "Watch/Notify",
+      "sublabel": "waiter wakeups",
+      "explanation": "Clients waiting on a contended lock should not poll: they register watches and get woken on release. The service must bound wakeup storms — wake one or a few waiters, or use fair queueing, because a herd of simultaneous acquire attempts just moves contention into the lock service itself. Discuss fairness honestly: strict FIFO ordering costs throughput; most systems accept approximate fairness.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "fence",
+      "type": "backend",
+      "label": "Fencing Tokens",
+      "sublabel": "monotonic ordering",
+      "explanation": "The classic failure: a holder pauses (GC, network), its lease expires, another client acquires the lock — then the first client wakes and writes as if still holding it. Expiry alone cannot prevent this. Fencing tokens fix it: every acquisition carries a monotonically increasing token, and the protected resource rejects operations with stale tokens. The interview-critical insight: correctness is a partnership — the resource must enforce the fence; the lock service cannot do it alone.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "resource",
+      "type": "backend",
+      "label": "Protected Resource",
+      "sublabel": "storage / workers",
+      "explanation": "The classic failure: a holder pauses (GC, network), its lease expires, another client acquires the lock — then the first client wakes and writes as if still holding it. Expiry alone cannot prevent this. Fencing tokens fix it: every acquisition carries a monotonically increasing token, and the protected resource rejects operations with stale tokens. The interview-critical insight: correctness is a partnership — the resource must enforce the fence; the lock service cannot do it alone.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "health",
+      "type": "external",
+      "label": "Client Health",
+      "sublabel": "session liveness",
+      "explanation": "Lock services are measured on contention behavior: acquisition latency under load, waiter queue depth, lease-expiry frequency (a sign of too-short leases or slow clients), and false-expiry incidents. Keep the blast radius small — separate lock namespaces per use case, because one hot lock can dominate the consensus group. Close with the honest guidance: many designs that reach for distributed locks are better served by idempotency, compare-and-swap in the datastore, or single-owner partitioning.",
+      "pos": [
+        1189,
+        261
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "contention metrics",
+      "explanation": "Lock services are measured on contention behavior: acquisition latency under load, waiter queue depth, lease-expiry frequency (a sign of too-short leases or slow clients), and false-expiry incidents. Keep the blast radius small — separate lock namespaces per use case, because one hot lock can dominate the consensus group. Close with the honest guidance: many designs that reach for distributed locks are better served by idempotency, compare-and-swap in the datastore, or single-owner partitioning.",
+      "pos": [
+        1189,
+        102
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "acquire request"
+    },
+    {
+      "from": "lb",
+      "to": "locksvc",
+      "label": "forward"
+    },
+    {
+      "from": "locksvc",
+      "to": "consensus",
+      "label": "replicate decision"
+    },
+    {
+      "from": "consensus",
+      "to": "store",
+      "label": "committed state"
+    },
+    {
+      "from": "lease",
+      "to": "store",
+      "label": "expire dead leases"
+    },
+    {
+      "from": "watch",
+      "to": "client",
+      "label": "wake on release"
+    },
+    {
+      "from": "locksvc",
+      "to": "fence",
+      "label": "issue token"
+    },
+    {
+      "from": "client",
+      "to": "resource",
+      "label": "write with token"
+    },
+    {
+      "from": "resource",
+      "to": "fence",
+      "label": "reject stale token"
+    },
+    {
+      "from": "health",
+      "to": "lease",
+      "label": "liveness input"
+    },
+    {
+      "from": "locksvc",
+      "to": "obs",
+      "label": "contention stats"
+    }
+  ]
+}

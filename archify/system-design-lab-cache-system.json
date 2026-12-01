@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Design a Cache System",
+    "output": "diagrams/system-design-lab-cache-system.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Service Instances",
+      "sublabel": "read-heavy callers",
+      "explanation": "Start with numbers: read/write ratio, working set size, acceptable staleness, and latency budget. The cache exists because the database cannot serve the read volume at the required latency — say 100k reads/second at single-digit milliseconds. Establish the cardinal rule early: the cache is never the system of record; losing it must never lose data.",
+      "pos": [
+        87,
+        102
+      ]
+    },
+    {
+      "id": "lb",
+      "type": "backend",
+      "label": "Load Balancer",
+      "sublabel": "service entry",
+      "explanation": "Start with numbers: read/write ratio, working set size, acceptable staleness, and latency budget. The cache exists because the database cannot serve the read volume at the required latency — say 100k reads/second at single-digit milliseconds. Establish the cardinal rule early: the cache is never the system of record; losing it must never lose data.",
+      "pos": [
+        87,
+        261
+      ]
+    },
+    {
+      "id": "app",
+      "type": "database",
+      "label": "Application",
+      "sublabel": "cache-aside logic",
+      "explanation": "The application reads cache first, falls through to the database on a miss, and populates the cache on the way back. This is the pattern to defend first because it is simple, resilient to cache failure (the database is always the fallback), and only caches what is actually read. Name the costs honestly: a miss costs a round trip plus a write, and first-time reads are always slow.",
+      "pos": [
+        377,
+        102
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Cache Cluster",
+      "sublabel": "redis-compatible",
+      "explanation": "The application reads cache first, falls through to the database on a miss, and populates the cache on the way back. This is the pattern to defend first because it is simple, resilient to cache failure (the database is always the fallback), and only caches what is actually read. Name the costs honestly: a miss costs a round trip plus a write, and first-time reads are always slow.",
+      "pos": [
+        377,
+        261
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Database",
+      "sublabel": "system of record",
+      "explanation": "The application reads cache first, falls through to the database on a miss, and populates the cache on the way back. This is the pattern to defend first because it is simple, resilient to cache failure (the database is always the fallback), and only caches what is actually read. Name the costs honestly: a miss costs a round trip plus a write, and first-time reads are always slow.",
+      "pos": [
+        377,
+        420
+      ]
+    },
+    {
+      "id": "shard",
+      "type": "database",
+      "label": "Consistent Hashing",
+      "sublabel": "key partitioning",
+      "explanation": "A single cache node cannot hold the working set or the throughput, so keys partition across a cluster with consistent hashing — the interview-critical property being minimal key movement when nodes join or leave. Replication serves two purposes at once: read scaling for hot partitions and failover continuity. Discuss the replication lag window explicitly: a replica can serve a slightly stale value even by cache standards.",
+      "pos": [
+        667,
+        102
+      ]
+    },
+    {
+      "id": "replica",
+      "type": "database",
+      "label": "Cache Replicas",
+      "sublabel": "read scaling + failover",
+      "explanation": "A single cache node cannot hold the working set or the throughput, so keys partition across a cluster with consistent hashing — the interview-critical property being minimal key movement when nodes join or leave. Replication serves two purposes at once: read scaling for hot partitions and failover continuity. Discuss the replication lag window explicitly: a replica can serve a slightly stale value even by cache standards.",
+      "pos": [
+        667,
+        261
+      ]
+    },
+    {
+      "id": "invalid",
+      "type": "backend",
+      "label": "Invalidation",
+      "sublabel": "writes propagate",
+      "explanation": "Writes go to the database first; invalidation events propagate through the bus and purge or update the affected keys. The classic failure to discuss: write-through vs write-around vs write-behind, and why cache-aside plus evented invalidation hits the practical sweet spot. TTLs are the safety net — every key expires eventually, bounding worst-case staleness even if invalidation loses an event.",
+      "pos": [
+        957,
+        102
+      ]
+    },
+    {
+      "id": "bus",
+      "type": "messagebus",
+      "label": "Event Bus",
+      "sublabel": "write events",
+      "explanation": "Writes go to the database first; invalidation events propagate through the bus and purge or update the affected keys. The classic failure to discuss: write-through vs write-around vs write-behind, and why cache-aside plus evented invalidation hits the practical sweet spot. TTLs are the safety net — every key expires eventually, bounding worst-case staleness even if invalidation loses an event.",
+      "pos": [
+        957,
+        261
+      ]
+    },
+    {
+      "id": "hotkey",
+      "type": "database",
+      "label": "Hot Key Handling",
+      "sublabel": "local cache + replication",
+      "explanation": "A celebrity key can concentrate enormous load on one partition — mitigation layers are in-memory local caching in the application, key replication across multiple slots, and request coalescing so concurrent misses collapse into one database load. Close with the operational contract: hit rate, eviction rate, and p99 latency are the metrics that prove the cache is helping rather than hiding a problem.",
+      "pos": [
+        1189,
+        102
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "cloud",
+      "label": "Observability",
+      "sublabel": "hit rate + latency",
+      "explanation": "A celebrity key can concentrate enormous load on one partition — mitigation layers are in-memory local caching in the application, key replication across multiple slots, and request coalescing so concurrent misses collapse into one database load. Close with the operational contract: hit rate, eviction rate, and p99 latency are the metrics that prove the cache is helping rather than hiding a problem.",
+      "pos": [
+        1189,
+        261
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "lb",
+      "label": "read traffic"
+    },
+    {
+      "from": "lb",
+      "to": "app",
+      "label": "forward"
+    },
+    {
+      "from": "app",
+      "to": "cache",
+      "label": "GET first"
+    },
+    {
+      "from": "app",
+      "to": "db",
+      "label": "miss → load"
+    },
+    {
+      "from": "app",
+      "to": "shard",
+      "label": "route by key"
+    },
+    {
+      "from": "shard",
+      "to": "replica",
+      "label": "partition spread"
+    },
+    {
+      "from": "db",
+      "to": "bus",
+      "label": "commit events",
+      "variant": "dashed"
+    },
+    {
+      "from": "bus",
+      "to": "invalid",
+      "label": "invalidate keys"
+    },
+    {
+      "from": "invalid",
+      "to": "cache",
+      "label": "purge stale"
+    },
+    {
+      "from": "app",
+      "to": "hotkey",
+      "label": "celebrity keys"
+    },
+    {
+      "from": "cache",
+      "to": "obs",
+      "label": "hit/miss metrics"
+    }
+  ]
+}
