@@ -28,4 +28,4 @@ The static app cannot be sold: no accounts, no plan gating, content baked into b
 ## Status
 
 - **Created**: 2026-11-30
-- **Status**: Planned — implementation starts at story E0-S1
+- **Status**: In progress — foundation/content/API epics are implemented; the dev compose stack and NGINX edge chain are live-verified; E5-S3 practice + recall is implemented and Docker-verified. Next frontend parity slice: E5-S4 visual lessons + Archify embedding.

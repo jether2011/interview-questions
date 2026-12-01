@@ -9,7 +9,10 @@
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "seed": "node dist/seed/run-seed.js",
+    "seed:build": "npm run build && npm run seed",
+    "import:sdpath": "node dist/seed/import-system-design-path.js"
   },
   "dependencies": {
     "@nestjs/common": "12.6.0",

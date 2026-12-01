@@ -32,11 +32,11 @@ Create `apps/`, `packages/`, `infra/` layout; move nothing yet. Root `package.js
 
 Depends on: E0.
 
-### E1-S1 — Development compose stack [M]
+### E1-S1 — Development compose stack [M] ✅ done
 Mongo 8 + Redis 8 + api + web with fixed subnet, healthchecks, localhost-only publishing per `infrastructure.md`.
 **Acceptance:** `docker compose up` green; api connects to mongo/redis; no port beyond 127.0.0.1.
 
-### E1-S2 — NGINX edge chain [M]
+### E1-S2 — NGINX edge chain [M] ✅ done
 Gateway + backend-proxy templates with exact /32 trust, fixed IPs, webhook route, 404 catch-all.
 **Acceptance:** `curl` through gateway reaches web and `/api/health`; direct container access bypassing the chain is impossible from outside the network; spoofed `X-Forwarded-For` from untrusted source is ignored (test proves real IP handling).
 
@@ -144,7 +144,7 @@ Login/register/reset pages, cookie session integration, route protection middlew
 Port the roadmap UI to React server+client components reading the API; orientation cards, track pages, progress states now server-backed.
 **Acceptance:** visual parity with static version; data comes from MongoDB via API.
 
-### E5-S3 — Practice + recall loop [L]
+### E5-S3 — Practice + recall loop [L] ✅ done
 Q&A practice with reveal, depth frames, confidence rating writing recall state to API, mock rehearsal timer.
 **Acceptance:** recall state persists across browsers/devices for the same account.
 

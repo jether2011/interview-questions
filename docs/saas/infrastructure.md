@@ -85,7 +85,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:4000/health >/dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:4000/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -116,8 +116,8 @@ services:
       dockerfile: infra/docker/web.Dockerfile
     container_name: jinterview-web
     environment:
-      # web trusts only the gateway
-      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-172.28.0.3/32}
+      # SSR and /api rewrites hit the backend-proxy inside the compose network.
+      API_INTERNAL_URL: http://backend-proxy
     expose:
       - "3000"
     networks:
@@ -252,8 +252,8 @@ Caddy handles Let's Encrypt issuance and renewal automatically — no certbot, n
 `infra/nginx/gateway.conf.template`:
 
 ```nginx
-# Gateway: single internal entry. Everything goes to web (Next.js);
-# only the Stripe webhook goes straight to the backend-proxy.
+# Gateway: single internal entry. Web pages go to web (Next.js);
+# /api/ branches directly to the backend-proxy, per the target edge chain.
 set_real_ip_from ${GATEWAY_TRUSTED_PROXY_CIDR};
 real_ip_header X-Forwarded-For;
 real_ip_recursive on;
@@ -274,6 +274,17 @@ server {
     proxy_set_header X-Forwarded-Proto $scheme;
   }
 
+  # API traffic branches here instead of passing through the Next.js server.
+  # The backend-proxy remains the only door into the API container.
+  location /api/ {
+    proxy_pass http://backend-proxy:80;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
   location / {
     proxy_pass http://web:3000;
     proxy_http_version 1.1;
@@ -281,7 +292,6 @@ server {
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
-    # Next.js websockets/hot reload in dev
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
   }
@@ -302,6 +312,17 @@ server {
   listen 80;
   server_name _;
   client_max_body_size 20m;
+
+  # Health is infrastructure-facing in the API (/health); expose it through the
+  # edge-compatible /api/health path without changing the application contract.
+  location = /api/health {
+    proxy_pass http://api:4000/health;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+  }
 
   location /api/ {
     proxy_pass http://api:4000;
@@ -328,7 +349,6 @@ DOMAIN=app.example.com
 
 # Proxy trust chain: exact /32 matching the fixed compose IPs. Do not widen.
 GATEWAY_TRUSTED_PROXY_CIDR=172.28.0.2/32
-TRUSTED_PROXY_CIDRS=172.28.0.3/32
 TRUSTED_PROXIES=172.28.0.11/32
 
 # Exact origins only, no wildcards
@@ -372,3 +392,20 @@ OPENAI_MODEL=gpt-4o-mini
 7. **Verify**: `curl -s https://$DOMAIN/api/health`, Caddy logs show certificate issuance, `docker compose ps` all healthy.
 8. **Backups**: nightly `mongodump` cron to volume + offsite copy; restore drill documented in ops runbook (E11).
 9. **Rate limits**: launch in `shadow`, inspect `ratelimit.shadow_violations` metrics for a week, then switch to `enforce`.
+10. **Content seed**: after first boot, run the migration seed once (see §6) — without it the catalog is empty and the home page renders nothing.
+
+## 6. Migration seed (required — the catalog is empty without it)
+
+The seed copies the generated static catalog (`app/assets/data.js`, `design-data.js`, `visual-lessons.js`) into MongoDB as global-scope content: 19 topics, 281 questions, 185 sections, 17 scenarios, visual lessons. It is idempotent (upsert by slug) and safe to re-run after content regeneration.
+
+```bash
+# build once, then seed against the running compose mongo (published on 127.0.0.1:27017)
+cd apps/api && npm run build
+MONGO_URL="mongodb://jinterview:${MONGO_PASSWORD}@127.0.0.1:27017/jinterview?authSource=admin" \
+SEED_WEB_ROOT="$(cd ../.. && pwd)" \
+JWT_SECRET=<any-32+-char-string> \
+npm run seed
+# expected: seed complete: 19 topics, 281 questions, 185 sections, 17 scenarios, 1 visual lessons
+```
+
+`SEED_WEB_ROOT` must point at the repository root — the extractor reads the generated JS catalogs from `app/assets/`, which are not inside the api Docker image. Re-run the seed whenever `tools/build_study_data.py` / `tools/build_design_data.py` regenerate the catalogs, and after any fresh database/volume creation.

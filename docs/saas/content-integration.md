@@ -1,0 +1,143 @@
+# Content automation integration guide
+
+How external automations — ChatGPT scheduled tasks ("Dots"-style), Claude/Devin agents, cron jobs, CI pipelines — create and update learning content in JInterview Lab automatically.
+
+Two lanes exist, with hard isolation between them:
+
+| Lane | Content scope | Mechanism | Who can write |
+|---|---|---|---|
+| **A. Integration API** | PRIVATE (your library only) | Scoped API keys + REST endpoints | Any authenticated user, via key |
+| **B. Catalog pipeline** | GLOBAL (curated catalog) | Markdown → generator → migration seed, via git PR | Repository maintainers |
+
+Global-scope writes through the integration API are **structurally impossible**: every write is forced through `createPrivate`/`updateOwned` with the key owner's tenant. This is a design invariant, not a configuration option (E4-S4).
+
+---
+
+## Lane A — private content automation via the integration API
+
+### 1. Mint an API key
+
+Keys are minted against your web session (cookie + CSRF), never through another key:
+
+```bash
+# 1. log in and capture cookies
+curl -c jar.txt -X POST https://app.example.com/api/auth/login \
+  -H 'content-type: application/json' \
+  -d '{"email":"you@example.com","password":"…"}'
+
+# 2. read the csrf cookie, then mint a write-capable key
+CSRF=$(grep jt_csrf jar.txt | awk '{print $NF}')
+curl -b jar.txt -X POST https://app.example.com/api/me/api-keys \
+  -H 'content-type: application/json' -H "x-csrf-token: $CSRF" \
+  -d '{"label":"chatgpt-content-bot","scopes":["read","write"]}'
+```
+
+Response (shown **once** — store it in your automation's secret store):
+
+```json
+{ "id": "665f…", "key": "jtk_…raw-secret…", "prefix": "jtk_ab12", "scopes": ["read","write"] }
+```
+
+Manage keys: `GET /api/me/api-keys` (inventory with usage counts) and `DELETE /api/me/api-keys/:id` (revoke — takes effect immediately).
+
+### 2. Write or update a topic
+
+All integration calls authenticate with the raw key in a single header — no cookies, no CSRF:
+
+```bash
+curl -X POST https://app.example.com/api/integration/content/topics \
+  -H 'content-type: application/json' \
+  -H 'x-api-key: jtk_…raw-secret…' \
+  -d @topic-payload.json
+```
+
+| Endpoint | Scope required | Behavior |
+|---|---|---|
+| `GET /api/integration/content/topics` | `read` | List your private topics (slug, title, questionCount) |
+| `GET /api/integration/content/topics/:slug` | `read` | Full topic document |
+| `POST /api/integration/content/topics` | `write` | Create a private topic (422 on validation failure) |
+| `PATCH /api/integration/content/topics/:slug` | `write` | Partial update — only supplied fields change |
+| `DELETE /api/integration/content/topics/:slug` | `write` | Permanently delete your private topic |
+
+### 3. Topic payload contract (zod-validated, 422 on violation)
+
+```json
+{
+  "slug": "aws-certified-networking",
+  "title": "AWS Networking Deep Dive",
+  "category": "core",
+  "summary": "VPC, ALB/NLB, Route 53, and hybrid connectivity for interview scenarios.",
+  "questions": [
+    {
+      "question": "When does an NLB preserve the client source IP?",
+      "answer": "By default NLB preserves the source IP…",
+      "category": "Load balancing",
+      "focus": "nlb",
+      "references": [{ "label": "AWS NLB docs", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/" }]
+    }
+  ],
+  "sections": [
+    { "title": "VPC routing fundamentals", "body": "Markdown body — tables, code fences and lists render in Content mode." }
+  ],
+  "references": [{ "label": "AWS VPC docs", "url": "https://docs.aws.amazon.com/vpc/" }]
+}
+```
+
+Field limits that matter for generators: `slug` lowercase-kebab `/^[a-z0-9][a-z0-9-]{1,120}$/`; ≤ 500 questions, ≤ 200 sections; question ≤ 2000 chars, answer ≤ 50000; section body ≤ 100000 (markdown). Optional fields `diagram`, `visuals`, `diagramNodes` follow the same shape as seeded catalog topics — omit them for plain Q&A topics; the study app renders an adaptive visual lesson without them.
+
+`category` drives the learning-path grouping in the rail and home: `core` → Backend engineering, `ai` → AI engineering, `design` → System design, `company` → Company interview prep. Unknown values fall back to Backend engineering.
+
+### 4. Automation recipe — ChatGPT scheduled task ("Dots"-style)
+
+ChatGPT tasks cannot hold secrets or run curl directly — the reliable pattern is **task produces the payload, a tiny runner ships it**. Two proven shapes:
+
+**Shape 1 — task writes, agent ships (recommended).** Schedule the task with a prompt like:
+
+> Every Monday 07:00, generate one interview-preparation topic about <rotating subject> as strict JSON matching this contract: {…paste the payload contract…}. Rules: slug lowercase-kebab, 8-12 questions with direct senior-level answers, 3-5 deep-dive sections in markdown, real documentation references only, no invented facts. Output JSON only, no prose.
+
+Then a scheduled runner (cron, GitHub Action, or an agent like Devin/Claude Code) takes the JSON and POSTs it. Minimal runner:
+
+```bash
+#!/usr/bin/env bash
+# ship-topic.sh — validate then upsert one topic payload
+set -euo pipefail
+PAYLOAD="$1"
+python3 -c "import json,sys; json.load(open('$PAYLOAD'))"   # JSON sanity
+curl -fS -X POST "$JINTERVIEW_BASE/api/integration/content/topics" \
+  -H 'content-type: application/json' \
+  -H "x-api-key: $JINTERVIEW_API_KEY" \
+  -d @"$PAYLOAD"
+```
+
+**Shape 2 — fully autonomous agent.** Give a scheduled Devin/Claude Code session this repository plus the key as a secret; the agent generates content *following this repo's content rules* (direct answers, minimal correct code, real references — see `AGENTS.md`) and calls the API itself. This produces better content because the agent can read existing topics and avoid duplication.
+
+Update semantics for recurring automation: prefer `PATCH` when enriching an existing topic — fetch with `GET`, merge new questions into the array, `PATCH` the whole `questions` field back. Arrays are replaced wholesale, not appended.
+
+### 5. What the learner sees
+
+Private topics appear in the study app immediately after creation: rail grouping by category, all four modes (Content / Q&A practice / Visual model / Review) work without any extra data — the adaptive visual lesson, answer depth frames, and spaced-repetition scheduling derive from questions and sections automatically.
+
+---
+
+## Lane B — global catalog contributions
+
+Global content (the shared 19-topic catalog) is curated and version-controlled. Automations contribute through git, not the API:
+
+1. Agent edits or adds the canonical Markdown (`java-fundamentals.md`, `ai/*.md`, …) on a branch, following `AGENTS.md` content rules.
+2. Regenerate the catalogs: `python3 tools/build_study_data.py` (and `build_design_data.py` / `build_design_archify.py` for scenarios).
+3. Validate: `python3 tools/validate_study_platform.py` + `python3 tools/smoke_static_app.py`.
+4. Open a PR — human review is the quality gate.
+5. After merge, re-run the migration seed (`docs/saas/infrastructure.md` §6). The seed is idempotent (upsert by slug).
+
+Scenarios and pilot visual lessons currently exist **only** in this lane — there is no integration endpoint for them yet.
+
+---
+
+## Reference architecture
+
+Validated interactive artifacts in `diagrams/`:
+
+- `integration-content-automation.sequence.html` — the Lane-A call chain: automation → key auth → validation → MongoDB → study app.
+- `content-collections.erd.html` — the content-domain MongoDB collections, fields, key roles, and relationships.
+
+Error surface for operators: `401` key missing/unknown/revoked · `403` scope insufficient (`read` key attempting writes) · `404` slug not owned · `422` zod validation with per-field `issues`.

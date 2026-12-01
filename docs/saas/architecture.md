@@ -1,6 +1,6 @@
 # SaaS Architecture — JInterview Lab Platform
 
-Target architecture for the multitenant SaaS transformation. Status: **planned** — implementation follows `stories.md` in dependency order. Conventions: ADR-009 is the master decision; this document is the structural view.
+Target architecture for the multitenant SaaS transformation. Status: **in progress** — implementation follows `stories.md` in dependency order; the dev compose chain and practice/recall slice are live-verified. Conventions: ADR-009 is the master decision; this document is the structural view.
 
 ## 1. System context
 
@@ -75,7 +75,7 @@ flowchart TB
     worker --> redis
 ```
 
-Trust chain (copied pattern from paw-motion-ai): each hop runs `set_real_ip_from` with **exactly one /32** — gateway trusts caddy `.2/32`, web trusts gateway `.3/32`, backend-proxy trusts `.3/32` and `.10/32`, api trusts backend-proxy `.11/32`. Fixed IPs are outside the docker `ip_range` (`172.28.0.128/25`) so recreation never collides.
+Trust chain (copied pattern from paw-motion-ai): gateway runs `set_real_ip_from` for caddy `.2/32` in production, backend-proxy accepts forwarded identity only from gateway `.3/32` and web SSR `.10/32`, and api trusts only backend-proxy `.11/32`. Web is not host-published; external traffic reaches it only through the gateway. Fixed IPs are outside the docker `ip_range` (`172.28.0.128/25`) so recreation never collides.
 
 ## 3. Request flows
 

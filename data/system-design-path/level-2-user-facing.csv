@@ -1,0 +1,9 @@
+LEVEL 2 - User‑Facing Distributed Systems,,,,
+,0%,,,
+,🔹 User-Facing System Design           ,,,
+,Problem,,Key Concepts,System Design Interview 
+,FALSE,Design a News Feed (Timeline),Fan‑out on write vs read,https://www.youtube.com/watch?v=Nfa-uUHuFHg
+,FALSE,Design a Real‑Time Messaging System,"WebSockets, Message ordering",https://www.youtube.com/watch?v=cr6p0n0N-VA
+,FALSE,Design a File Storage System,"Chunking, Deduplication",https://www.youtube.com/watch?v=_UZ1ngy-kOI
+,FALSE,Design a Search System,"Indexing, Query pipelines",https://www.youtube.com/watch?v=l38XL9914fs
+,FALSE,Design a Video Streaming Platform,"CDN, Adaptive bitrate",https://www.youtube.com/watch?v=jPKTo1iGQiE

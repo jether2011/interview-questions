@@ -1,0 +1,10 @@
+LEVEL 4 - FAANG / Staff‑Level,,,,
+,0%,,,
+,🔹 FAANG / Staff‑Level System Design              ,,,
+,Problem,,Concept,System Design Interview 	
+,FALSE,Design Google Docs (Real‑Time Collaboration),"OT vs CRDT, Conflict resolution",https://www.youtube.com/watch?v=YCjVIDv0zQY
+,FALSE,Design a Payment System,"Idempotency, Strong consistency",https://www.youtube.com/watch?v=rT4sS4l51PY
+,FALSE,Design Uber,"Geo‑sharding, Real‑time matching",https://www.youtube.com/watch?v=DGtalg5efCw
+,FALSE,Design a Global Analytics Platform,Real‑time config updates,https://www.youtube.com/watch?v=kIcq1_pBQSY
+,FALSE,Design a Cloud Object Store (S3),"Replication, Durability guarantees",https://www.youtube.com/watch?v=RvaMHMxHjp4
+,FALSE,Design a Recommendation System,Offline vs online inference,https://www.youtube.com/watch?v=QrZTmiZSRcw

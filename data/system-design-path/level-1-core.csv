@@ -1,0 +1,9 @@
+LEVEL 1 - Core Interview Systems (Must‑Know),,,,
+,0%,,,
+,🔹 High‑Leverage System Design Questions ,,,
+,Problem,,Key Concepts,System Design Interview 
+,FALSE,Design a URL Shortener (Bitly)  ,Hashing vs encoding,https://www.youtube.com/watch?v=iUU4O1sWtJA
+,FALSE,Design a Rate Limiter,Token bucket / leaky bucket,https://www.youtube.com/watch?v=FU4WlwfS3G0
+,FALSE,Design a Cache System,"Eviction, TTLs, cache consistency",https://www.youtube.com/watch?v=iuqZvajTOyA
+,FALSE,Design a Notification System,Email / push / SMS,https://www.youtube.com/watch?v=J-5JozlYIqI
+,FALSE,Design an API Gateway,"Auth, throttling, routing",https://www.youtube.com/watch?v=7-6F3b14baA

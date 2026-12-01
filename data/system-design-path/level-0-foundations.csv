@@ -1,0 +1,25 @@
+LEVEL 0 - System Design Foundations (Mandatory)                                                ,,,,
+,0%,,,
+,🔹 Tier 0 – Non‑Negotiable (Absolute Minimum Bar),,,
+,Concept,,Why it matters,Resource
+,FALSE,Scalability Basics,Everything breaks without scale thinking,https://youtu.be/EWS_CIxttVw?si=G-s60IuWa5aZGDAl
+,FALSE,Latency vs Throughput,Core tradeoff in every design,https://www.youtube.com/watch?v=84ZLMbHefJI
+,FALSE,"Load Balancing (L4/L7, Reverse Proxy)",Entry point to every large system,https://www.youtube.com/watch?v=LQuuoHTyYz8
+,FALSE,Backend Server (Monolith vs Microservices),Every system starts here,https://www.youtube.com/watch?v=NdeTGlZ__Do
+,FALSE,HTTP & REST Fundamentals,APIs are the contract,https://www.youtube.com/watch?v=-mN3VyJuCjM
+,FALSE,Databases: SQL vs NoSQL,Wrong DB = failed design,https://www.youtube.com/watch?v=ZS_kXvOeQ5Y
+,FALSE,Caching Fundamentals,Performance multiplier,https://www.youtube.com/watch?v=iuqZvajTOyA
+,🔹 Tier 1 – Distributed Systems Core,,,
+,Concept,,Why it matters,Resource
+,FALSE,CAP Theorem,Consistency tradeoffs show up everywhere,L16: The CAP Theorem
+,FALSE,Consistency Models,Interviewers love this,https://www.youtube.com/watch?v=gluIh8zd26I
+,FALSE,Sharding & Partitioning,Single DB doesn’t scale,https://www.youtube.com/watch?v=XP98YCr-iXQ
+,FALSE,Messaging & Queues,"Async systems, decoupling",https://www.youtube.com/watch?v=xErwDaOc-Gs
+,FALSE,API Gateway,"Auth, routing, throttling live here",https://www.youtube.com/watch?v=6ULyxuHKxg8
+,FALSE,Authentication & Authorization,Every real system needs it,https://www.youtube.com/watch?v=7ijBiXddB7w
+,🔹 Tier 2 – Distributed Systems Core,,,
+,Concept,,Why it matters,Resource
+,FALSE,CDN (Content Delivery Network),Latency at global scale,https://www.youtube.com/watch?v=RI9np1LWzqw
+,FALSE,WebSockets (Real-Time Communication),"Chats, feeds, notifications",https://www.youtube.com/watch?v=pnj3Jbho5Ck
+,FALSE,Object Storage (S3-style Buckets),"Files, images, videos live here",https://www.youtube.com/watch?v=RvaMHMxHjp4
+,FALSE,Back-of-the-Envelope Estimation,Interview differentiator,https://www.youtube.com/watch?v=UC5xf8FbdJc

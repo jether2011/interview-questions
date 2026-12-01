@@ -1,0 +1,8 @@
+LEVEL 3 - Infra & Scalability (High Signal),,,,
+,0%,,,
+,🔹 Infra & Scalability System Design              ,,,
+,Problem,,Concept,System Design Interview 	
+,FALSE,Design a Distributed Queue,"Delivery semantics, ordering, backpressure",https://www.youtube.com/watch?v=iJLL-KPqBpM
+,FALSE,Design a Logging & Metrics System,"High‑volume ingestion, retention, querying",https://www.youtube.com/watch?v=p_q-n09B8KA
+,FALSE,Design a Distributed Locking System,"Leader election, Failure handling",https://www.youtube.com/watch?v=Lp8oITg0MiI
+,FALSE,Design a Feature Flag System,"Real‑time config, safety, rollout",https://www.youtube.com/watch?v=VBCYqp8l3Lc

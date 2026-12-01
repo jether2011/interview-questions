@@ -104,6 +104,31 @@ export class Scenario {
 
   @Prop({ type: [String], default: [] })
   focus!: string[];
+
+  /** difficulty level from the system design path: 0=foundations 1=core 2=user-facing 3=infra 4=staff */
+  @Prop({ type: Number })
+  level?: number;
+
+  @Prop({ type: String })
+  levelLabel?: string;
+
+  /** key concepts the design must demonstrate, e.g. "Token bucket / leaky bucket" */
+  @Prop({ type: [String], default: [] })
+  keyConcepts!: string[];
+
+  @Prop({ type: [Object], default: [] })
+  references!: Array<{ label: string; url: string }>;
+
+  /**
+   * Content maturity: 'outline' = imported skeleton (title/concepts/refs only,
+   * no interactive canvas yet); 'interactive' = full nodes/edges/steps/checklist.
+   */
+  @Prop({ type: String, enum: ['outline', 'interactive'], default: 'interactive' })
+  maturity!: string;
+
+  /** per-scenario motion recap video (Remotion render), same shape as VisualLesson.media */
+  @Prop({ type: Object })
+  media?: { mp4?: string; poster?: string; compositionId?: string };
 }
 
 export type ScenarioDocument = HydratedDocument<Scenario>;

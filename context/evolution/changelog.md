@@ -1,5 +1,141 @@
 # Changelog
 
+## 2026-12-01 — Implementation plan for content automation + SD production
+
+- Created `docs/saas/implementation-plan.md`: 9 sequenced phases (P0 baseline commit, P1 archify-404-graceful, P2 scenario write surface with zod contracts + studio UI, P3 /platform meta tab, P4 deterministic Archify generator with layered-by-step layout + curated-override, P5 topic market-research enrichment, P6 animated canvas upgrade replicating the designed-to-scale technique, P7 Remotion per-scenario pilot + replace-vs-complement evaluation, P8 outline-to-interactive graduation of 17 scenarios).
+- Analyzed `designed-to-scale.vercel.app` animation technique: zero animation libraries — vanilla JS + SVG + CSS (14 keyframes, 38 transitions, rAF-driven edge packets). Confirmed replicable in the React/SVG canvas without new dependencies.
+- Product governance decision recorded: system design scenarios are developer-produced only (engagement quality bar); interview questions/topics may be student-created via the PRIVATE integration lane.
+
+## ## 2026-12-01 — System design path import + lab fixes
+
+- Fixed Archify reference iframe in System Design Lab (missing `ref` on the iframe element — effect never set `src`); verified live with headless browser evidence.
+- Fixed Excalidraw whiteboard: root cause was dual React copies (Next-bundled react vs esm.sh importmap react crashing with `useEffect` null). Whiteboard now runs iframe-isolated in `apps/web/public/excalidraw-host.html` using the same esm.sh importmap runtime as the static app; localStorage persistence keys unchanged (same origin).
+- Extended `Scenario` schema: `level`, `levelLabel`, `keyConcepts[]`, `references[]`, `maturity` ('outline'|'interactive'), `media` (per-scenario Remotion shape).
+- Imported the Challenger System Design Path spreadsheet (snapshot CSVs in `data/system-design-path/`): 20 system design problems at levels 1-4 as outline scenarios (3 merged onto existing interactive scenarios), `system-design-foundations` topic (3 tier sections, 16 references), `system-design-interview-simulation` topic (6 mock briefs). Importer: `apps/api/src/seed/import-system-design-path.ts` (`npm run import:sdpath`).
+- System Design Lab UI: outline scenarios render briefing/key-concepts/references + whiteboard without empty canvas; rail sorted interactive-first then by level with L badges.
+- Added `docs/saas/content-model-and-automation.md`: collection adequacy analysis, auto-Archify generation architecture, meta-platform tab proposal, Remotion per-scenario plan.
+
+## 2026-12-01 — Content automation integration guide + Archify collection docs
+
+### Added
+
+- `docs/saas/content-integration.md` — integration guide for agent-driven content automation. Documents the two real lanes: Lane A (integration API: minting scoped keys via `POST /api/me/api-keys`, `x-api-key` auth, CRUD on `/api/integration/content/topics`, zod payload contract, PATCH semantics, error surface) and Lane B (global catalog via markdown → generators → migration seed through git PRs). Includes the ChatGPT scheduled-task ("Dots"-style) recipe: task generates strict JSON, runner ships it, plus the fully-autonomous-agent shape. Verified against the actual controllers — nothing aspirational documented as real.
+- `diagrams/integration-content-automation.sequence.html` — validated Archify sequence (all gates incl. browser-check): automation → runner → edge chain → key auth → zod validation → forced PRIVATE scope → Mongo → study app.
+- `diagrams/content-collections.erd.html` — validated Archify ERD (all gates incl. browser-check): users, apikeys, topics, scenarios, visuallessons, recallstates with physical fields, key roles, tenancy model.
+- Both artifacts copied into the SaaS static surface (`apps/web/public/diagrams/`).
+
+## 2026-12-01 — Full UX parity port: static study platform → SaaS Next.js
+
+### Summary
+
+User feedback: the SaaS was an empty skeleton — none of the polished static-app UX existed. This change ports the entire dependency-free static platform (`app/index.html` + `app/system-design.html`) into the authenticated Next.js SaaS with faithful UX/DOM/CSS parity: same design system, same views, same interaction model, same keyboard shortcuts — now backed by the API catalog and server-authoritative recall instead of static JS data blobs.
+
+### Added
+
+- `apps/web/lib/study.ts` — TypeScript port of the static app core: verbatim markdown renderer, track/roadmap definitions (ROADMAPS verbatim), visual-lesson derivation, grouping, due formatting, localStorage keys (unchanged for continuity), catalog/scenario/visual-lesson API loaders, rating mutation.
+- `apps/web/components/study/study-app.tsx` — the study SPA: lx-topbar shell (rail toggle, brand, nav, global search `/`, Continue, theme ◐, sign out), collapsible grouped rail with progress, hash routing (`#/topic/mode/n`, `#/track/slug`), full keyboard parity (arrows, Esc, space, r, d, 1-4), home view (hero + progress card, orientation cards, metrics, track cards, topic cards with learning/done status), guided roadmap view with stage board and node progress.
+- `apps/web/components/study/topic-view.tsx` — topic view with the four modes: 01 Content (numbered section nav + markdown article), 02 Q&A practice (grouped question bank, reveal gate, senior-nuance/production-close depth frames, canonical-depth section links, references, recall-confidence rating wired to the server recall API, mock 2:00 timer, mark complete), 03 Visual model (step-through lesson with play/pause, pan/zoom viewport, Archify iframe with focus sync, question lens, interview prompt/senior nuance/production check cards, motion recap video, trade-off table, failure modes, canonical depth), 04 Review (recall checklist, unfinished queue, due recall from server, primary sources).
+- `apps/web/components/design/design-lab.tsx` — System Design Lab: scenario sidebar with search, progressive SVG architecture canvas (step-gated nodes/edges with active highlighting), interview briefing steps, execution checklist auto-progression, answer preview with references, Archify reference iframe with focus sync, Excalidraw whiteboard (esm.sh importmap approach, per-scenario localStorage persistence), reset progress, keyboard parity.
+- `apps/web/app/system-design/page.tsx` — auth-gated route hosting the lab.
+- `apps/web/public/assets/` — verbatim static design system (`app.css`, `redesign.css`), fonts, brand, media (motion recap video).
+- `apps/web/public/diagrams/` — all 35 validated Archify HTML artifacts (iframe targets).
+- `apps/web/public/canon/` — canonical markdown sources for the "Canonical Markdown ↗" links.
+- `app/layout.tsx` — pre-paint theme init, font preloads, vendor stylesheet links.
+- `/topics/[slug]` now redirects into the hash-routed study experience.
+
+### Fixed
+
+- Public asset file permissions (644/755) — `.md`/diagram files copied with restrictive modes previously caused 500s inside the container.
+
+### Notes
+
+- Progress marks and topic status use the same localStorage keys as the static app (continuity for migrating users); recall confidence is server-authoritative via the E5-S3 API (cross-device).
+- `/topics/[slug]/practice` route removed — practice lives in mode 02 of the topic view inside the study shell.
+
+### Validation
+
+- `next build` passed clean (10 routes).
+- Live Docker: `/` (authed) renders the lx-app shell; `/system-design` 200 authed / 307 anon; all asset families 200 (`/assets/*`, `/diagrams/*`, `/canon/*`, media).
+- API shapes verified live: 19 topics with visuals/sections/references, 17 scenarios with nodes/edges/steps/checklist/focus, visual-lessons pilot slug `food-delivery-system-design` with 8 steps + media.
+
+## 2026-11-30 — Content seed executed + logout fix
+
+### Summary
+
+User report: the SaaS rendered no content at all — empty home, no questions/answers, no system design, broken logout. Root causes were operational, not a bad merge (nothing was committed or merged; `main` local == `origin/main`): the E3-S3 migration seed had never been executed against the Docker MongoDB, so the catalog was empty; and the sign-out control was an anchor inside a form that never submitted, so sessions were never cleared.
+
+### Fixed
+
+- Ran the migration seed for the first time in the Docker environment: **19 topics, 281 questions, 185 sections, 17 scenarios, visual lessons** now exist as global-scope content. Home renders the full catalog; topic pages render question/answer content (~97 KB SSR for java-fundamentals).
+- `apps/web/components/sign-out-button.tsx` (new client component) replaces the dead anchor: POSTs `/api/auth/logout` with the double-submit CSRF header via `apiClient`, then redirects to `/login`. Verified live: `POST /api/auth/logout` → 200, all three cookies (`jt_access`, `jt_refresh`, `jt_csrf`) expire in the response, `/auth/me` afterwards → 401.
+- `apps/api/package.json`: added `seed` / `seed:build` scripts so the seed is discoverable and repeatable.
+- `docs/saas/infrastructure.md`: new §6 "Migration seed" with the exact command (env vars, `SEED_WEB_ROOT` requirement, expected output) and runbook step 10 — the seed is required after first boot and after any database reset.
+
+### Known remaining gaps (not regressions)
+
+- System-design scenarios and visual lessons are seeded in MongoDB and served by `GET /api/catalog/scenarios`, but have **no web UI yet** — that is the pending story E5-S4 (visual lessons + Archify embedding). The system-design *topic* with its 20 Q&As is visible in the catalog.
+- The web Docker image is still overlay-derived (canonical Dockerfiles unchanged) because of the Docker Desktop registry-pull hang noted in the previous entry.
+
+### Validation
+
+- `curl /` with session → 200, contains "global catalog" and all topic cards (19 topics, question counts present).
+- `POST /api/auth/logout` → 200 + expired Set-Cookie for all auth cookies; subsequent `/auth/me` → 401.
+- `GET /topics/java-fundamentals` → 200 with full Q&A content.
+- Web typecheck passed; web production build passed; overlay image rebuilt and redeployed.
+
+## 2026-11-30 — Docker edge verification + E5-S3 practice/recall loop
+
+### Summary
+
+Completed the first live Docker verification of the SaaS compose chain, fixed the runtime defects it exposed, and implemented story **E5-S3 — Practice + recall loop** end to end. Recall state is now server-authoritative, tenant-scoped, CSRF-protected, exposed through OpenAPI, and editable through a Next.js practice UI with reveal, canonical depth frames, confidence ratings, a due-recall queue, and a two-minute mock rehearsal timer.
+
+### Added
+
+- `apps/api/src/practice/`: Mongoose `RecallState` model, tenant-scoped practice service/controller/module, stable sha256 question keys, rating intervals (`again` 10m, `hard` ×1.2, `good` ×2, `easy` ×3), repetition/lapse counters, per-topic recall state, and cross-topic due queue.
+- `apps/api/test/practice.e2e.spec.ts`: acceptance coverage for persistence, spacing progression, cross-tenant invisibility, due-queue positioning, malformed ratings, and invalid question indexes.
+- `apps/web/app/topics/[slug]/practice/`: server-rendered practice page plus interactive client practice loop with grouped question bank, reveal gate, answer references, exact static-app depth-frame logic, canonical section deep links, confidence rating persistence, and mock timer.
+- `apps/web/app/practice/`: due-recall queue linking directly back to the correct topic/question.
+- `apps/web/lib/depth.ts`: TypeScript port of the static app's senior-nuance, production-close, and related-canonical-section selection logic.
+- `.dockerignore`: excludes build artifacts, dependency directories, env files, and accidental macOS ` 2`/` 3` duplicate artifacts from Docker contexts.
+
+### Changed
+
+- Docker/edge chain:
+  - api healthcheck uses `127.0.0.1` because Alpine `localhost` can resolve to IPv6 `::1` while Nest listens on IPv4 `0.0.0.0`.
+  - `API_INTERNAL_URL` is standardized as the internal API origin; compose sets it to `http://backend-proxy` so web SSR never resolves `localhost` to the web container itself.
+  - gateway now branches `/api/` directly to backend-proxy instead of proxying API traffic through Next.js.
+  - backend-proxy exposes exact `/api/health` by forwarding to the api root `/health` endpoint.
+- Next.js 16 migration: `middleware.ts` renamed/adjusted to the new `proxy.ts` convention; the deprecation warning is gone.
+- OpenAPI spec now documents the three practice endpoints and the `RecallState` schema.
+- `apps/web` home links to the recall queue; topic pages link into practice and expose stable section anchors for canonical-depth navigation.
+- Vitest config migrated from removed `poolOptions` to `fileParallelism: false`, restoring deterministic mongodb-memory-server execution under Vitest 5.
+- `docs/saas/infrastructure.md` and `docs/saas/architecture.md` updated to match the verified runtime topology; `docs/saas/stories.md` marks E1-S1, E1-S2, and E5-S3 done.
+
+### Validation
+
+- `npm run typecheck --workspace @jinterview/api` — passed.
+- `npm run typecheck --workspace @jinterview/web` — passed.
+- `npm run test --workspace @jinterview/api` — 7/7 files, 31/31 tests passed.
+- `npm run build --workspace @jinterview/web` — passed with no middleware deprecation warning.
+- `npm run build --workspace @jinterview/api` — passed.
+- `python3 tools/validate_study_platform.py`, `python3 tools/smoke_static_app.py`, and `node --check` for the static app entry scripts — passed.
+- Canonical Docker builds for api/web completed successfully during the session. A later Docker Desktop registry-metadata hang blocked fresh base-image pulls even after restart, so the final live verification images were rebuilt as local overlays from the just-built canonical images plus freshly compiled artifacts; canonical Dockerfiles remain unchanged. The final web container was verified to contain the exact-depth client bundle.
+- Live Docker evidence after restart/rebuild:
+  - `GET /api/health` through gateway → 200; `/` through gateway → 200.
+  - compose port bindings verified: only api/mongo/redis/gateway on `127.0.0.1`; web/backend-proxy internal-only.
+  - spoofed `X-Forwarded-For` login attempts produced rate-limit keys only for the real docker-network client IP, not the spoofed IPs.
+  - register/login/create private topic/rate recall through gateway → 201/200 as appropriate.
+  - mutation without CSRF → 403; mutation with CSRF → 201.
+  - same account in a second independent session saw identical recall state, satisfying cross-browser/device persistence.
+  - recall state survived Docker Desktop restart and container recreation; due queue and SSR practice pages rendered the persisted question.
+  - unauthenticated practice URL redirected to `/login?next=...`.
+
+### Known pending
+
+- E5-S4..S6 frontend parity slices (next: visual lessons + Archify embedding).
+- E9-S1 Remotion player embed and real headless render worker.
+- Separate cleanup decision for accidental macOS duplicate files/directories already present in the repo/worktree; Docker contexts now ignore them.
+
 ## 2026-11-30 — SaaS epics E4–E12 implemented (PRs #12–#15)
 
 - E4 content API: Redis cache-aside reads, admin studio CRUD with idempotency keys + audit log, private CRUD with plan limits, scoped API keys (hashed at rest), hand-written OpenAPI spec

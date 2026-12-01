@@ -1,0 +1,12 @@
+LEVEL 5 - Interview Simulation,,,,
+,0%,,,
+,🔹 Interview Preparation         						,,,
+,Task,,,Resource
+,FALSE,Interview Preparation,,https://www.youtube.com/watch?v=Ru54dxzCyD0
+🔹 Mock Interviews           ,,,,
+,Task,,Description,
+,FALSE,Mock Interview 1,"45 minutes. Clarify requirements, design a Level‑1 system (URL Shortener or Rate Limiter). Explain API design, data model, scaling strategy, and basic failure handling. Focus on clarity and correctness.",
+,FALSE,Mock Interview 2,"45 minutes. Design a Level‑2 user‑facing system (News Feed or Real‑Time Messaging). Discuss read vs write tradeoffs, caching strategy, data consistency, and scalability bottlenecks.",
+,FALSE,Mock Interview 3,"60 minutes. Design a Level‑3 infra system (Distributed Queue or Logging & Metrics). Focus on delivery guarantees, failure modes, backpressure, and operational concerns.",
+,FALSE,Mock Interview 4,"60 minutes. Design a Level‑4 system (Payments, Real‑Time Collaboration, or Recommendation System). Drive the discussion, justify tradeoffs, and reason about global scale, consistency, and risk.",
+,FALSE,Weak Spot Review     ,"Re‑design the weakest system from prior mocks. Address feedback, correct design flaws, and explain improvements clearly.",

@@ -169,9 +169,9 @@ node --check app/assets/excalidraw-loader.js
 
 
 
-## SaaS Transformation (Planned)
+## SaaS Transformation (In Progress)
 
-A complete architecture and story-by-story implementation plan exists for turning JInterview Lab into a commercial multitenant SaaS: Next.js + NestJS + MongoDB + Redis + Remotion + Stripe + Resend behind a security-hardened Caddy/NGINX edge chain on a Hostinger VPS. See [docs/saas/](docs/saas/README.md), [ADR-009](context/decisions/009-saas-platform-transformation.md), and the interactive [target architecture diagram](diagrams/saas-target-architecture.html).
+JInterview Lab is being transformed into a commercial multitenant SaaS: Next.js + NestJS + MongoDB + Redis + Remotion + Stripe + Resend behind a security-hardened Caddy/NGINX edge chain on a Hostinger VPS. The development compose stack, NGINX edge chain, content API, auth foundation, billing/email/AI/video slices, and the server-backed practice/recall loop are implemented; remaining frontend parity work is tracked story by story. See [docs/saas/](docs/saas/README.md), [ADR-009](context/decisions/009-saas-platform-transformation.md), and the interactive [target architecture diagram](diagrams/saas-target-architecture.html).
 
 ## Optional Remotion Video Pilot
 
