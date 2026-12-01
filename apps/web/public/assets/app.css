@@ -28,3 +28,8 @@
   .node-halo{animation:none;opacity:.18}
   .edge-packet{display:none}
 }
+
+/* P7 — scenario recap video panel */
+.media-panel{margin:12px 0}
+.media-toggle{width:100%;padding:11px 16px;font-size:14px;font-weight:650}
+.scenario-recap{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:10px;display:block;background:#000}

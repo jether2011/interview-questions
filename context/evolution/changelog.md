@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — P7: Remotion scenario recap pilot + replace-vs-complement decision
+
+- `video/src/ScenarioRecap.jsx`: data-driven recap composition — a pure function of the scenario JSON (nodes/edges/steps/checklist imported from the canonical `data/system-design-scenes.json`), so video and canvas can never diverge. Branded intro → per-step scenes with progressive architecture reveal in the canvas's own viewBox geometry → close with the checklist. 1280×720 30fps h264, ~21s per 5-step scenario, ~1.2MB.
+- Pilot rendered for scaling-path (`video/output/scaling-path.mp4` → `apps/web/public/media/scenarios/`), wired into the catalog through the admin lane (`media.mp4` + `compositionId`). `MediaPanel` in the design lab renders a collapsed "Watch the motion recap" toggle when `scenario.media.mp4` exists; scenarios without media render nothing.
+- Data-path bug fixed: `loadScenarios` mapped fields explicitly and dropped `media` — the mapper now passes it through.
+- Decision documented in `video/README.md` with the evidence table: **video complements, never replaces** — canvas is active exploration, Archify is static reference, video is passive priming/recap; all three share one canonical data source so maintaining them costs no synchronization. Render runbook included (5 steps from geometry to wired catalog entry).
+- Headless verification: toggle renders on scaling-path, video element loads the mp4 (readyState 4, 20.8s duration, frames decode on seek), absent on scenarios without media, zero page errors.
+
 ## 2026-12-01 — P6: animated canvas — designed-to-scale technique, zero dependencies
 
 - `DesignCanvas` gains motion faithful to the designed-to-scale reference analysis, implemented with zero new dependencies: SMIL `animateMotion` for edge packets (exact edge-path following, no rAF bookkeeping), CSS keyframes for node/edge step entrances and the active-node halo pulse.

@@ -202,6 +202,7 @@ export function DesignLab() {
               </div>
             )}
             {!isOutline && <DesignCanvas scenario={cur} step={step} />}
+            <MediaPanel scenario={cur} />
             <ArchifyPanel scenario={cur} step={step} />
             <WhiteboardPanel scenario={cur} />
           </article>
@@ -334,6 +335,25 @@ function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: numb
           );
         })}
     </svg>
+  );
+}
+
+/* ---------- scenario recap video (P7) ---------- */
+
+function MediaPanel({ scenario }: { scenario: DesignScenario }) {
+  const [open, setOpen] = useState(false);
+  const mp4 = scenario.media?.mp4;
+  if (!mp4) return null;
+  const src = '/' + mp4.replace(/^\//, '');
+  return (
+    <div className="media-panel">
+      <button className="ghost-btn media-toggle" onClick={() => setOpen((o) => !o)}>
+        {open ? 'Hide recap video' : '▶ Watch the motion recap'}
+      </button>
+      {open && (
+        <video className="scenario-recap" controls preload="metadata" poster={scenario.media?.poster ? '/' + scenario.media.poster.replace(/^\//, '') : undefined} src={src} />
+      )}
+    </div>
   );
 }
 

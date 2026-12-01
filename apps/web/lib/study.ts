@@ -115,6 +115,7 @@ export interface DesignScenario {
   keyConcepts?: string[];
   references?: Array<{ label: string; url: string }>;
   maturity?: 'outline' | 'interactive';
+  media?: { mp4?: string; poster?: string; compositionId?: string };
 }
 
 /* ---------- path normalization (static repo layout → public/) ---------- */
@@ -559,7 +560,8 @@ export async function loadScenarios(): Promise<DesignScenario[]> {
     levelLabel: d.levelLabel,
     keyConcepts: d.keyConcepts || [],
     references: d.references || [],
-    maturity: d.maturity || 'interactive'
+    maturity: d.maturity || 'interactive',
+    media: d.media
   }));
 }
 

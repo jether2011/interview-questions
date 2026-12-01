@@ -5,7 +5,8 @@
   "description": "Isolated Remotion authoring pilot for JInterview Lab static video assets.",
   "scripts": {
     "studio": "remotion studio src/index.js",
-    "render:food-delivery": "remotion render src/index.js FoodDeliveryVisualLesson output/food-delivery-visual-lesson.mp4"
+    "render:food-delivery": "remotion render src/index.js FoodDeliveryVisualLesson output/food-delivery-visual-lesson.mp4",
+    "render:scaling-path": "remotion render src/index.js ScenarioRecap-scaling-path output/scaling-path.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.545",
