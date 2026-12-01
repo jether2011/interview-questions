@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "seed": "node dist/seed/run-seed.js",
     "seed:build": "npm run build && npm run seed",
-    "import:sdpath": "node dist/seed/import-system-design-path.js"
+    "import:sdpath": "node dist/seed/import-system-design-path.js",
+    "import:platform": "node dist/seed/import-platform-topics.js"
   },
   "dependencies": {
     "@nestjs/common": "12.6.0",

@@ -136,17 +136,20 @@ export function groupName(t: { category?: string }): string {
       ? 'System design'
       : t.category === 'company'
         ? 'Company interview prep'
-        : 'Backend engineering';
+        : t.category === 'platform'
+          ? 'The platform'
+          : 'Backend engineering';
 }
 
-export const TRACK_ORDER = ['Backend engineering', 'AI engineering', 'System design', 'Company interview prep'];
+export const TRACK_ORDER = ['Backend engineering', 'AI engineering', 'System design', 'Company interview prep', 'The platform'];
 
 export const TRACK_INFO: Record<string, string> = {
   'Backend engineering': 'Java, Kotlin, Spring, microservices, distributed systems, data, messaging, Kubernetes, and blockchain.',
   'AI engineering': 'LLM systems, production AI, cost control, agentic engineering, and AI product architecture.',
   'System design': 'A dedicated visual lab for progressive architecture scenarios and interview delivery.',
   'Company interview prep':
-    'Food-delivery marketplace technical concepts and system design patterns reported or inferred from public iFood, Uber Eats, and DoorDash evidence.'
+    'Food-delivery marketplace technical concepts and system design patterns reported or inferred from public iFood, Uber Eats, and DoorDash evidence.',
+  'The platform': 'JInterview Lab taught as a case study of itself: edge chain, content lanes, recall scheduling, visual pipeline, and auth shape.'
 };
 
 export interface RoadmapNode {
@@ -277,6 +280,32 @@ export const ROADMAPS: Record<string, RoadmapStage[]> = {
       nodes: [
         { label: 'Guided food-delivery design', desc: 'Draw and defend the progressive marketplace architecture.', href: '/system-design#/food-delivery-platform/1' },
         { label: 'Mixed recall rehearsal', desc: 'Return to both question banks and answer without notes.', topic: 'food-delivery-system-design', mode: 'review' }
+      ]
+    }
+  ],
+  'The platform': [
+    {
+      title: 'Read the architecture',
+      outcome: 'Explain the edge chain and the trust boundaries as one coherent diagram.',
+      nodes: [
+        { label: 'Edge chain', desc: 'Gateway, SSR web, backend-proxy, api, stores — and why each hop exists.', topic: 'platform-architecture' },
+        { label: 'Auth shape', desc: 'Rotation with theft detection, double-submit CSRF, scoped keys, role promotion.', topic: 'platform-auth-shape' }
+      ]
+    },
+    {
+      title: 'Understand the content system',
+      outcome: 'Reason about scopes, lanes, and tenancy as structural enforcement rather than validation.',
+      nodes: [
+        { label: 'Content lanes', desc: 'GLOBAL curated vs PRIVATE tenant content, three write lanes, one contract.', topic: 'platform-content-lanes' },
+        { label: 'Visual pipeline', desc: 'Convention-based artifacts, graceful absence, geometry as data, media lane.', topic: 'platform-visual-pipeline' }
+      ]
+    },
+    {
+      title: 'Feel the loop as a user',
+      outcome: 'Connect the recall design decisions to the daily study experience.',
+      nodes: [
+        { label: 'Recall loop', desc: 'Server-authoritative scheduling, content-hashed keys, the four ratings.', topic: 'platform-recall-loop', mode: 'learn' },
+        { label: 'Review the platform itself', desc: 'Rate the meta series like any other topic.', topic: 'platform-architecture', mode: 'review' }
       ]
     }
   ]

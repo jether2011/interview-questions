@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 — P3: /platform meta series — the platform taught as a case study
+
+- Five GLOBAL topics seeded with `category: 'platform'` via the new idempotent importer `apps/api/src/seed/import-platform-topics.ts` (`npm run import:platform`): platform-architecture (edge chain), platform-content-lanes (scopes/tenancy/lanes), platform-recall-loop (server-authoritative scheduling, sha256 keys), platform-visual-pipeline (artifact convention, graceful absence), platform-auth-shape (rotation/CSRF/scopes/promotion). 5 questions + 3 sections each, grounded in repo evidence.
+- Web: `groupName` maps `platform` → "The platform"; track added to TRACK_ORDER/TRACK_INFO with a three-stage ROADMAPS entry; "Platform" nav entry in the study-app topbar routing to `#/track/the-platform`.
+- Sensitivity gate held by construction: no env values, credentials, internal IPs, rate-limit parameters, or docker-internal hostnames in student-facing text; compose service names and ADR titles only. Post-render scan of the topic surface confirmed clean.
+- Headless docker verification: nav entry present; "The platform roadmap" renders 3 stages / 5 node labels; platform topics render through the existing learn view; rail shows the group with 5 items; home shows the track card; zero page errors.
+
 ## 2026-12-01 — P2: scenario write surface (integration API + studio UI)
 
 ### API

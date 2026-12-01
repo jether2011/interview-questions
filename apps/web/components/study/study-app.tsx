@@ -277,6 +277,16 @@ export function StudyApp() {
         <nav className="lx-nav">
           <a className="active" href="/">Roadmap</a>
           <a href="/system-design">System Design Lab</a>
+          <a
+            href="#/track/the-platform"
+            className={state.view === 'roadmap' && state.track === 'The platform' ? 'active' : ''}
+            onClick={(e) => {
+              e.preventDefault();
+              update({ view: 'roadmap', track: 'The platform' });
+            }}
+          >
+            Platform
+          </a>
         </nav>
         <label className="lx-global-search"><span>⌕</span>
           <input ref={searchRef} type="search" placeholder="Search topics, questions, concepts…" value={state.search} onChange={(e) => update({ search: e.target.value.trim() })} />
