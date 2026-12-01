@@ -4,11 +4,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   DesignScenario, StudyQuestion,
   DESIGN_PROGRESS_KEY, DESIGN_RAIL_KEY, THEME_KEY,
-  esc, readJson, writeJson, loadCatalog, loadScenarios, diagramUrl, renderMarkdown
+  esc, readJson, writeJson, loadCatalog, loadScenarios, diagramUrl
 } from '../../lib/study';
 import { SignOutButton } from '../sign-out-button';
 import { useDiagramAvailable } from '../../lib/use-diagram';
 import { StudioLink } from '../studio/studio-link';
+import { Markdown } from '../markdown';
+import { loadServerProgress, progressByKind, putProgress, deleteProgress, putProgressDebounced } from '../../lib/progress';
+
+const DESIGN_CHECKLIST_KEY = 'interview-lab-design-checklist-v1';
 
 type QWithTopic = StudyQuestion & { topic: string };
 
@@ -16,6 +20,7 @@ export function DesignLab() {
   const [scenarios, setScenarios] = useState<Array<DesignScenario & { question: QWithTopic }> | null>(null);
   const [state, setState] = useState({ scenario: 0, step: 0, search: '' });
   const [progress, setProgress] = useState<Record<string, boolean>>({});
+  const [checkState, setCheckState] = useState<Record<string, number[]>>({});
   const [revealAnswer, setRevealAnswer] = useState(false);
   const [railCollapsed, setRailCollapsed] = useState(false);
   const stateRef = useRef(state);
@@ -23,7 +28,28 @@ export function DesignLab() {
 
   /* ----- load ----- */
   useEffect(() => {
-    setProgress(readJson(DESIGN_PROGRESS_KEY, {}));
+    const localProgress = readJson(DESIGN_PROGRESS_KEY, {} as Record<string, boolean>);
+    setProgress(localProgress);
+    const localChecks = readJson(DESIGN_CHECKLIST_KEY, {} as Record<string, number[]>);
+    setCheckState(localChecks);
+    loadServerProgress().then((entries) => {
+      const sc = progressByKind(entries, 'scenario-complete');
+      const cl = progressByKind(entries, 'scenario-checklist');
+      const mergedProgress: Record<string, boolean> = { ...localProgress };
+      for (const k of sc.keys()) mergedProgress[k] = true;
+      for (const k of Object.keys(localProgress)) {
+        if (localProgress[k] && !sc.has(k)) putProgress('scenario-complete', k, { done: true });
+      }
+      const mergedChecks: Record<string, number[]> = { ...localChecks };
+      for (const [k, v] of cl) mergedChecks[k] = ((v as { checked?: number[] }).checked || []) as number[];
+      for (const [k, v] of Object.entries(localChecks)) {
+        if (!cl.has(k) && v.length) putProgress('scenario-checklist', k, { checked: v });
+      }
+      setProgress(mergedProgress);
+      writeJson(DESIGN_PROGRESS_KEY, mergedProgress);
+      setCheckState(mergedChecks);
+      writeJson(DESIGN_CHECKLIST_KEY, mergedChecks);
+    }).catch(() => undefined);
     const storedRail = typeof window !== 'undefined' ? localStorage.getItem(DESIGN_RAIL_KEY) : null;
     setRailCollapsed(storedRail === null ? window.matchMedia('(max-width: 760px)').matches : storedRail === '1');
     Promise.all([loadCatalog(), loadScenarios()]).then(([catalog, raw]) => {
@@ -95,11 +121,26 @@ export function DesignLab() {
     localStorage.setItem(THEME_KEY, h.dataset.theme);
   }
 
+  function toggleCheck(i: number) {
+    if (!cur) return;
+    setCheckState((cs) => {
+      const cur0 = new Set(cs[cur.id] || []);
+      if (cur0.has(i)) cur0.delete(i); else cur0.add(i);
+      const arr = [...cur0].sort((a, b) => a - b);
+      const next = { ...cs, [cur.id]: arr };
+      writeJson(DESIGN_CHECKLIST_KEY, next);
+      if (arr.length) putProgress('scenario-checklist', cur.id, { checked: arr });
+      else deleteProgress('scenario-checklist', cur.id);
+      return next;
+    });
+  }
+
   function toggleComplete() {
     if (!cur) return;
     setProgress((p) => {
       const next = { ...p };
-      if (next[cur.id]) delete next[cur.id]; else next[cur.id] = true;
+      if (next[cur.id]) { delete next[cur.id]; deleteProgress('scenario-complete', cur.id); }
+      else { next[cur.id] = true; putProgress('scenario-complete', cur.id, { done: true }); }
       writeJson(DESIGN_PROGRESS_KEY, next);
       return next;
     });
@@ -235,10 +276,18 @@ export function DesignLab() {
                   ))}
                 </div>
                 <h3 style={{ marginTop: 20 }}>Execution checklist</h3>
-                <ul className="checklist">
-                  {cur.checklist.map((x, i) => (
-                    <li key={i} className={step >= Math.min(cur.steps.length - 1, Math.floor(i / 2)) ? 'done' : ''}>{x}</li>
-                  ))}
+                <ul className="checklist interactive">
+                  {cur.checklist.map((x, i) => {
+                    const checked = (checkState[cur.id] || []).includes(i);
+                    return (
+                      <li key={i} className={checked ? 'done' : ''}>
+                        <label className="check-item">
+                          <input type="checkbox" checked={checked} onChange={() => toggleCheck(i)} />
+                          <span>{x}</span>
+                        </label>
+                      </li>
+                    );
+                  })}
                 </ul>
               </>
             )}
@@ -344,7 +393,6 @@ function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: numb
 function ProblemContextPanel({ scenario }: { scenario: DesignScenario }) {
   const [open, setOpen] = useState(false);
   const md = scenario.problemContext;
-  const html = useMemo(() => (open && md ? renderMarkdown(md) : ''), [open, md]);
   if (!md) return null;
   return (
     <div className="problem-context">
@@ -355,7 +403,7 @@ function ProblemContextPanel({ scenario }: { scenario: DesignScenario }) {
           <span className="pc-sub"> — what it really is, the scale that shapes it, why it is hard, what the interview tests</span>
         </span>
       </button>
-      {open && <div className="problem-context-body md" dangerouslySetInnerHTML={{ __html: html }} />}
+      {open && <Markdown className="problem-context-body">{md}</Markdown>}
     </div>
   );
 }
@@ -426,10 +474,55 @@ function WhiteboardPanel({ scenario }: { scenario: DesignScenario }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const storageKey = 'interview-lab-excalidraw-system-design-' + scenario.id;
   const src = '/excalidraw-host.html?key=' + encodeURIComponent(storageKey);
+  // gate the iframe until server state has been mirrored into localStorage,
+  // so the excalidraw host picks up cross-device scenes on first read
+  const [synced, setSynced] = useState(false);
+
+  useEffect(() => {
+    setSynced(false);
+    let cancelled = false;
+    loadServerProgress().then((entries) => {
+      if (cancelled) return;
+      const wb = progressByKind(entries, 'whiteboard');
+      const serverScene = wb.get(scenario.id) as { elements?: unknown[] } | undefined;
+      const localRaw = localStorage.getItem(storageKey);
+      if (serverScene && Array.isArray(serverScene.elements)) {
+        // server wins — it is the cross-device source of truth
+        localStorage.setItem(storageKey, JSON.stringify(serverScene));
+      } else if (localRaw) {
+        // migration: local-only scene uploads once instead of being lost
+        try {
+          const scene = JSON.parse(localRaw);
+          if (Array.isArray(scene?.elements) && scene.elements.length) {
+            putProgress('whiteboard', scenario.id, scene);
+          }
+        } catch { /* corrupt local state — ignore */ }
+      }
+      if (!cancelled) setSynced(true);
+    }).catch(() => { if (!cancelled) setSynced(true); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scenario.id]);
+
+  // server upload: the excalidraw host postMessages every debounced save
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== location.origin) return;
+      const d = e.data;
+      if (!d || d.type !== 'lx-excalidraw-save' || d.key !== storageKey) return;
+      const scene = d.scene;
+      if (!scene || !Array.isArray(scene.elements)) return;
+      putProgressDebounced('whiteboard', scenario.id, scene);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scenario.id]);
 
   function clearBoard() {
-    if (!confirm('Clear the local whiteboard for ' + scenario.title + '?')) return;
+    if (!confirm('Clear the whiteboard for ' + scenario.title + '? This clears it on every device.')) return;
     localStorage.removeItem(storageKey);
+    deleteProgress('whiteboard', scenario.id);
     const frame = frameRef.current;
     if (frame) {
       const cur = frame.src.split('#')[0].split('?')[0];
@@ -446,7 +539,7 @@ function WhiteboardPanel({ scenario }: { scenario: DesignScenario }) {
           <a className="source-link" target="_blank" rel="noreferrer" href="https://excalidraw.com">Open Excalidraw ↗</a>
         </div>
       </div>
-      <iframe ref={frameRef} key={scenario.id} src={src} className="lx-excalidraw sd-whiteboard" title="Excalidraw whiteboard" style={{ border: 'none', width: '100%' }} />
+      {synced && <iframe ref={frameRef} key={scenario.id} src={src} className="lx-excalidraw sd-whiteboard" title="Excalidraw whiteboard" style={{ border: 'none', width: '100%' }} />}
     </div>
   );
 }

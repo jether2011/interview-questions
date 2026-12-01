@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   StudyTopic, StudyQuestion, VisualLesson, LessonStep, RecallRating,
-  esc, renderMarkdown, qkey, formatDue, visualFor, focusLabel, lessonForTopic, findCanonicalSections,
+  esc, qkey, formatDue, visualFor, focusLabel, lessonForTopic, findCanonicalSections,
   diagramUrl, sourceUrl, mediaUrl, rateRecall, groupName
 } from '../../lib/study';
 import { nuanceCue, productionCue, relatedSections } from '../../lib/depth';
 import { useDiagramAvailable } from '../../lib/use-diagram';
 import { RecallState } from '../../lib/api';
+import { Markdown } from '../markdown';
 
 export type StudyMode = 'learn' | 'practice' | 'visual' | 'review';
 
@@ -74,8 +75,6 @@ function LearnMode({ topic: t, section, onSection }: TopicViewProps) {
   const enr = t.enrichment;
   const enrichmentActive = Boolean(enr) && section === t.sections.length;
   const s = enrichmentActive ? undefined : t.sections[section];
-  const html = useMemo(() => (s ? renderMarkdown(s.body) : ''), [s]);
-  const enrHtml = useMemo(() => (enrichmentActive && enr?.marketNotes ? renderMarkdown(enr.marketNotes) : ''), [enrichmentActive, enr]);
   return (
     <section className="lx-mode">
       <div className="lx-learn-layout">
@@ -100,7 +99,7 @@ function LearnMode({ topic: t, section, onSection }: TopicViewProps) {
                   <span className={'lx-provenance ' + enr.source}>{enr.source === 'agent' ? 'agent-researched' : 'manual curation'}{enr.modelVersion ? ' · ' + enr.modelVersion : ''}</span>
                   <span className="lx-enrichment-date">last updated {String(enr.enrichedAt).slice(0, 10)}</span>
                 </p>
-                <div dangerouslySetInnerHTML={{ __html: enrHtml }} />
+                <Markdown>{enr.marketNotes || ""}</Markdown>
                 {enr.references?.length > 0 && (
                   <div className="lx-enrichment-refs">
                     <h3>Sources</h3>
@@ -115,7 +114,7 @@ function LearnMode({ topic: t, section, onSection }: TopicViewProps) {
             ) : s ? (
               <>
                 <h2>{s.title}</h2>
-                <div dangerouslySetInnerHTML={{ __html: html }} />
+                <Markdown>{s.body}</Markdown>
               </>
             ) : (
               <p>No detailed sections found.</p>

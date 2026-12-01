@@ -10,6 +10,7 @@ import {
 import { VisualLesson } from '../../lib/study';
 import { RecallState } from '../../lib/api';
 import { TopicView, StudyMode } from './topic-view';
+import { loadServerProgress, progressByKind, putProgress, deleteProgress } from '../../lib/progress';
 import { SignOutButton } from '../sign-out-button';
 import { StudioLink } from '../studio/studio-link';
 
@@ -43,8 +44,30 @@ export function StudyApp() {
 
   /* ----- initial load ----- */
   useEffect(() => {
-    setProgress(readJson(PROGRESS_KEY, {}));
-    setTopicStatus(readJson(STATUS_KEY, {}));
+    const localProgress = readJson(PROGRESS_KEY, {} as Record<string, boolean>);
+    const localStatus = readJson(STATUS_KEY, {} as Record<string, string>);
+    setProgress(localProgress);
+    setTopicStatus(localStatus);
+    // server is the cross-device source of truth: merge over local, upload
+    // local-only keys once so pre-sync progress migrates instead of vanishing
+    loadServerProgress().then((entries) => {
+      const qd = progressByKind(entries, 'question-done');
+      const ts = progressByKind(entries, 'topic-status');
+      const mergedProgress: Record<string, boolean> = { ...localProgress };
+      for (const k of qd.keys()) mergedProgress[k] = true;
+      for (const k of Object.keys(localProgress)) {
+        if (localProgress[k] && !qd.has(k)) putProgress('question-done', k, { done: true });
+      }
+      const mergedStatus: Record<string, string> = { ...localStatus };
+      for (const [k, v] of ts) mergedStatus[k] = String((v as { status?: string }).status || 'done');
+      for (const [k, v] of Object.entries(localStatus)) {
+        if (!ts.has(k)) putProgress('topic-status', k, { status: v });
+      }
+      setProgress(mergedProgress);
+      writeJson(PROGRESS_KEY, mergedProgress);
+      setTopicStatus(mergedStatus);
+      writeJson(STATUS_KEY, mergedStatus);
+    }).catch(() => undefined);
     const storedRail = typeof window !== 'undefined' ? localStorage.getItem(RAIL_KEY) : null;
     setRailCollapsed(storedRail === null ? window.matchMedia('(max-width: 760px)').matches : storedRail === '1');
     loadCatalog()
@@ -170,7 +193,8 @@ export function StudyApp() {
     const k = qkey(t, q);
     setProgress((p) => {
       const next = { ...p };
-      if (next[k]) delete next[k]; else next[k] = true;
+      if (next[k]) { delete next[k]; deleteProgress('question-done', k); }
+      else { next[k] = true; putProgress('question-done', k, { done: true }); }
       writeJson(PROGRESS_KEY, next);
       return next;
     });
@@ -224,6 +248,7 @@ export function StudyApp() {
           if (p[qkey(t, q)]) return p;
           const next = { ...p, [qkey(t, q)]: true };
           writeJson(PROGRESS_KEY, next);
+          putProgress('question-done', qkey(t, q), { done: true });
           return next;
         });
       }
@@ -239,7 +264,8 @@ export function StudyApp() {
       const st = ts[t.id] || '';
       const next = { ...ts };
       const nv = st === 'learning' ? 'done' : st === 'done' ? '' : 'learning';
-      if (!nv) delete next[t.id]; else next[t.id] = nv;
+      if (!nv) { delete next[t.id]; deleteProgress('topic-status', t.id); }
+      else { next[t.id] = nv; putProgress('topic-status', t.id, { status: nv }); }
       writeJson(STATUS_KEY, next);
       return next;
     });

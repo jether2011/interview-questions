@@ -47,3 +47,35 @@
 .problem-context-body li{margin:4px 0}
 .problem-context-body p{margin:8px 0}
 .problem-context-body code{font-size:12.5px;padding:1px 5px;border-radius:5px;background:var(--panel,rgba(127,127,127,.12))}
+
+/* youtube inline viewer — click-to-load facade */
+.yt-inline{display:block}
+.yt-facade{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px 14px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:10px;background:var(--panel,rgba(127,127,127,.07));cursor:pointer;font:inherit;color:inherit;width:fit-content;max-width:100%}
+.yt-facade:hover{border-color:var(--accent,#7aa2ff)}
+.yt-play{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c00;color:#fff;font-size:12px;flex:none}
+.yt-facade-label{font-size:13px;font-weight:600}
+.yt-facade-sub{opacity:.6;font-weight:400;font-size:12px}
+.yt-frame-wrap{display:block;margin:10px 0}
+.yt-frame{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0;border-radius:12px}
+.yt-open{display:inline-block;margin-top:6px;font-size:12px;opacity:.75}
+
+/* mermaid diagrams */
+.mermaid-diagram{margin:14px 0;padding:12px;border:1px solid var(--line,rgba(127,127,127,.22));border-radius:12px;overflow-x:auto;background:var(--panel,rgba(127,127,127,.04))}
+.mermaid-diagram svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.mermaid-error{margin:12px 0;padding:10px 14px;border:1px dashed var(--line,rgba(127,127,127,.35));border-radius:10px}
+.mermaid-error p{margin:0 0 8px;font-size:12px;opacity:.7}
+.mermaid-error pre{margin:0;overflow-x:auto;font-size:12px}
+
+/* react-markdown baseline inside .md */
+.md table{border-collapse:collapse;margin:12px 0;width:100%;font-size:13.5px}
+.md th,.md td{border:1px solid var(--line,rgba(127,127,127,.25));padding:7px 10px;text-align:left;vertical-align:top}
+.md th{background:var(--panel,rgba(127,127,127,.08))}
+.md pre{overflow-x:auto;padding:12px 14px;border-radius:10px;background:var(--panel,rgba(127,127,127,.1));font-size:12.5px;line-height:1.55}
+.md img{max-width:100%}
+
+/* interactive checklist */
+.checklist.interactive{list-style:none;padding-left:0}
+.checklist.interactive li{margin:7px 0}
+.checklist.interactive li.done span{opacity:.55;text-decoration:line-through}
+.check-item{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:13.5px;line-height:1.5}
+.check-item input[type="checkbox"]{margin-top:3px;accent-color:var(--accent,#7aa2ff);cursor:pointer;width:15px;height:15px;flex:none}

@@ -31,7 +31,10 @@ try {
     clearTimeout(timer);
     timer = setTimeout(() => {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ elements, appState: { viewBackgroundColor: appState?.viewBackgroundColor }, files }));
+        const scene = { elements, appState: { viewBackgroundColor: appState?.viewBackgroundColor }, files };
+        localStorage.setItem(storageKey, JSON.stringify(scene));
+        // notify the host page so server-side cross-device sync can persist it
+        try { parent.postMessage({ type: 'lx-excalidraw-save', key: storageKey, scene }, location.origin); } catch (_) {}
       } catch (_) {}
     }, 500);
   };
