@@ -18,7 +18,8 @@ class SeedRunnerModule {}
 async function main() {
   const app = await NestFactory.createApplicationContext(SeedRunnerModule, { logger: ['error', 'log'] });
   const seed = app.get(SeedService);
-  const webRoot = resolve(__dirname, '../../..');
+  // explicit env wins; compiled dist layout falls back correctly
+  const webRoot = process.env.SEED_WEB_ROOT ?? resolve(__dirname, '../../..');
   const result = await seed.run(webRoot);
   console.log(`seed complete: ${result.topics} topics, ${result.questions} questions, ` +
     `${result.sections} sections, ${result.scenarios} scenarios, ${result.visualLessons} visual lessons`);
