@@ -16,56 +16,88 @@
       "type": "external",
       "label": "Client",
       "sublabel": "API calls",
-      "explanation": "Define whether limits apply per user, API key, IP, tenant, endpoint, cost unit, or combinations. Clarify burst and punishment semantics."
+      "explanation": "Define whether limits apply per user, API key, IP, tenant, endpoint, cost unit, or combinations. Clarify burst and punishment semantics.",
+      "pos": [
+        102,
+        362
+      ]
     },
     {
       "id": "gw",
       "type": "backend",
       "label": "API Gateway",
       "sublabel": "limit decision",
-      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."
+      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
+      "pos": [
+        420,
+        362
+      ]
     },
     {
       "id": "algo",
       "type": "backend",
       "label": "Limiter Logic",
       "sublabel": "bucket / window",
-      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."
+      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
+      "pos": [
+        725,
+        362
+      ]
     },
     {
       "id": "redis",
       "type": "database",
       "label": "Redis",
       "sublabel": "atomic counters",
-      "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances."
+      "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances.",
+      "pos": [
+        1030,
+        362
+      ]
     },
     {
       "id": "config",
       "type": "database",
       "label": "Policy Store",
       "sublabel": "tenant limits",
-      "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances."
+      "explanation": "Use Redis atomic operations or Lua scripts to update counters/tokens consistently across distributed limiter instances.",
+      "pos": [
+        725,
+        624
+      ]
     },
     {
       "id": "app",
       "type": "backend",
       "label": "Backend APIs",
       "sublabel": "protected service",
-      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers."
+      "explanation": "The gateway synchronously evaluates a request before proxying it. The decision must be extremely fast and should return standard rate-limit headers.",
+      "pos": [
+        1276,
+        362
+      ]
     },
     {
       "id": "obs",
       "type": "cloud",
       "label": "Telemetry",
       "sublabel": "deny/allow metrics",
-      "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior."
+      "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior.",
+      "pos": [
+        392,
+        652
+      ]
     },
     {
       "id": "backup",
       "type": "database",
       "label": "Fallback Policy",
       "sublabel": "fail open/closed",
-      "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior."
+      "explanation": "Decide fail-open versus fail-closed, handle clock skew, avoid unbounded memory, expose metrics, and test thundering-herd behavior.",
+      "pos": [
+        1030,
+        624
+      ]
     }
   ],
   "connections": [

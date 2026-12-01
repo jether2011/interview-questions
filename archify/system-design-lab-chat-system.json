@@ -16,77 +16,121 @@
       "type": "backend",
       "label": "Sender",
       "sublabel": "mobile/web",
-      "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior."
+      "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior.",
+      "pos": [
+        87,
+        261
+      ]
     },
     {
       "id": "ws",
       "type": "backend",
       "label": "WebSocket Gateway",
       "sublabel": "persistent connections",
-      "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history."
+      "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history.",
+      "pos": [
+        362,
+        261
+      ]
     },
     {
       "id": "auth",
       "type": "security",
       "label": "Auth Service",
       "sublabel": "session identity",
-      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths."
+      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths.",
+      "pos": [
+        362,
+        508
+      ]
     },
     {
       "id": "msg",
       "type": "backend",
       "label": "Message Service",
       "sublabel": "validate + order",
-      "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history."
+      "explanation": "Persistent WebSocket or similar connections carry low-latency events. Gateways are stateful for connections but should not own canonical message history.",
+      "pos": [
+        638,
+        261
+      ]
     },
     {
       "id": "store",
       "type": "database",
       "label": "Message Store",
       "sublabel": "partitioned history",
-      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths."
+      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths.",
+      "pos": [
+        899,
+        145
+      ]
     },
     {
       "id": "fanout",
       "type": "backend",
       "label": "Fanout Service",
       "sublabel": "recipient routing",
-      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths."
+      "explanation": "Message writes are validated and appended durably. Fan-out routes messages to online connections and offline notification paths.",
+      "pos": [
+        899,
+        392
+      ]
     },
     {
       "id": "presence",
       "type": "backend",
       "label": "Presence Service",
       "sublabel": "online state",
-      "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting."
+      "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting.",
+      "pos": [
+        638,
+        551
+      ]
     },
     {
       "id": "push",
       "type": "external",
       "label": "Push Notifications",
       "sublabel": "offline users",
-      "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting."
+      "explanation": "Presence is ephemeral and approximate. Offline users receive pushes and synchronize history when reconnecting.",
+      "pos": [
+        1146,
+        551
+      ]
     },
     {
       "id": "receiver",
       "type": "backend",
       "label": "Receiver",
       "sublabel": "multi-device",
-      "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior."
+      "explanation": "One-to-one or group chat, ordering guarantees, read receipts, typing indicators, media, encryption expectations, and multi-device behavior.",
+      "pos": [
+        1262,
+        261
+      ]
     },
     {
       "id": "media",
       "type": "backend",
       "label": "Media Pipeline",
       "sublabel": "objects + scanning",
-      "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry."
+      "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry.",
+      "pos": [
+        1146,
+        87
+      ]
     },
     {
       "id": "obs",
       "type": "cloud",
       "label": "Observability",
       "sublabel": "lag + delivery",
-      "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry."
+      "explanation": "Partition by conversation or user, handle hot groups, media scanning, retries, duplicates, clock assumptions, multi-device ordering, and delivery telemetry.",
+      "pos": [
+        145,
+        624
+      ]
     }
   ],
   "connections": [

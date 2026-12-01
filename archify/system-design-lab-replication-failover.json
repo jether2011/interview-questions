@@ -16,63 +16,99 @@
       "type": "external",
       "label": "Clients",
       "sublabel": "reads + writes",
-      "explanation": "Define durability, read freshness, recovery time, recovery point, and whether replicas are synchronous or asynchronous."
+      "explanation": "Define durability, read freshness, recovery time, recovery point, and whether replicas are synchronous or asynchronous.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "proxy",
       "type": "backend",
       "label": "DB Proxy",
       "sublabel": "routing",
-      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+      "pos": [
+        334,
+        334
+      ]
     },
     {
       "id": "primary",
       "type": "external",
       "label": "Primary DB",
       "sublabel": "write authority",
-      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+      "pos": [
+        624,
+        261
+      ]
     },
     {
       "id": "r1",
       "type": "database",
       "label": "Replica A",
       "sublabel": "read copy",
-      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+      "pos": [
+        942,
+        130
+      ]
     },
     {
       "id": "r2",
       "type": "database",
       "label": "Replica B",
       "sublabel": "read copy",
-      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+      "pos": [
+        942,
+        406
+      ]
     },
     {
       "id": "wal",
       "type": "database",
       "label": "Replication Log",
       "sublabel": "ordered changes",
-      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag."
+      "explanation": "The primary records ordered mutations and replicas apply them. Replication improves availability and read capacity but introduces lag.",
+      "pos": [
+        783,
+        624
+      ]
     },
     {
       "id": "monitor",
       "type": "backend",
       "label": "Failure Detector",
       "sublabel": "health + consensus",
-      "explanation": "Failover needs health detection, fencing, promotion, client reconfiguration, and protection against two primaries accepting writes."
+      "explanation": "Failover needs health detection, fencing, promotion, client reconfiguration, and protection against two primaries accepting writes.",
+      "pos": [
+        334,
+        609
+      ]
     },
     {
       "id": "backup",
       "type": "database",
       "label": "Backups / PITR",
       "sublabel": "disaster recovery",
-      "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback."
+      "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback.",
+      "pos": [
+        1131,
+        624
+      ]
     },
     {
       "id": "runbook",
       "type": "backend",
       "label": "Failover Runbook",
       "sublabel": "promotion + rollback",
-      "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback."
+      "explanation": "Backups and point-in-time recovery are still required. Test failover, lag, replication slots, restoration time, and rollback.",
+      "pos": [
+        116,
+        725
+      ]
     }
   ],
   "connections": [

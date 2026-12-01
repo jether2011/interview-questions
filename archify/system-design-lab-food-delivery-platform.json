@@ -16,126 +16,198 @@
       "type": "external",
       "label": "Customer",
       "sublabel": "browses + orders",
-      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+      "pos": [
+        65,
+        167
+      ]
     },
     {
       "id": "restaurant",
       "type": "external",
       "label": "Restaurant",
       "sublabel": "accepts + prepares",
-      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+      "pos": [
+        65,
+        413
+      ]
     },
     {
       "id": "courier",
       "type": "external",
       "label": "Courier",
       "sublabel": "moves + delivers",
-      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements."
+      "explanation": "Clarify actors, geography, peak orders, active couriers, latency targets, and which workflow is in scope. Establish that customer demand, restaurant supply, and courier logistics create different consistency and availability requirements.",
+      "pos": [
+        65,
+        660
+      ]
     },
     {
       "id": "gateway",
       "type": "backend",
       "label": "API Gateway",
       "sublabel": "auth + routing",
-      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+      "pos": [
+        312,
+        413
+      ]
     },
     {
       "id": "catalog",
       "type": "backend",
       "label": "Catalog Service",
       "sublabel": "menus + availability",
-      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+      "pos": [
+        558,
+        109
+      ]
     },
     {
       "id": "searchidx",
       "type": "database",
       "label": "Search Index",
       "sublabel": "geo + lexical + vector",
-      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+      "pos": [
+        812,
+        80
+      ]
     },
     {
       "id": "geoindex",
       "type": "database",
       "label": "Geo Index",
       "sublabel": "H3/cells + distance",
-      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes."
+      "explanation": "Use catalog data for menus and availability, geospatial indexing for nearby supply, and search indexes for lexical or semantic retrieval. Keep availability fresh and separate discovery reads from order writes.",
+      "pos": [
+        812,
+        225
+      ]
     },
     {
       "id": "orderapi",
       "type": "backend",
       "label": "Order Service",
       "sublabel": "state machine owner",
-      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+      "pos": [
+        558,
+        413
+      ]
     },
     {
       "id": "orderdb",
       "type": "database",
       "label": "Order DB",
       "sublabel": "canonical order state",
-      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+      "pos": [
+        812,
+        413
+      ]
     },
     {
       "id": "payment",
       "type": "external",
       "label": "Payment Service",
       "sublabel": "authorize/capture/refund",
-      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+      "pos": [
+        558,
+        631
+      ]
     },
     {
       "id": "ledger",
       "type": "cloud",
       "label": "Payment Ledger",
       "sublabel": "auditable money facts",
-      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records."
+      "explanation": "Create orders through one authoritative state-machine service. Use idempotency keys for retries, transactional state transitions, and a payment service with auditable authorization, capture, refund, and ledger records.",
+      "pos": [
+        812,
+        631
+      ]
     },
     {
       "id": "bus",
       "type": "messagebus",
       "label": "Event Bus",
       "sublabel": "order/payment events",
-      "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly."
+      "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+      "pos": [
+        1058,
+        413
+      ]
     },
     {
       "id": "cache",
       "type": "database",
       "label": "Read Projections",
       "sublabel": "status + history + cache",
-      "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly."
+      "explanation": "Publish facts only after committed state changes. Event consumers build restaurant tickets, read projections, history, analytics, and downstream workflows. Handle duplicates, ordering, lag, replay, and poison messages explicitly.",
+      "pos": [
+        1058,
+        239
+      ]
     },
     {
       "id": "dispatch",
       "type": "backend",
       "label": "Dispatch Engine",
       "sublabel": "match + batch + optimize",
-      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+      "pos": [
+        1298,
+        413
+      ]
     },
     {
       "id": "eta",
       "type": "backend",
       "label": "ETA Service",
       "sublabel": "prep + travel prediction",
-      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+      "pos": [
+        1298,
+        660
+      ]
     },
     {
       "id": "tracking",
       "type": "backend",
       "label": "Tracking Service",
       "sublabel": "live courier positions",
-      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations."
+      "explanation": "Generate courier candidates by geography, predict preparation and travel timing, optimize assignment or batching, and continuously update ETA from observed events and courier locations.",
+      "pos": [
+        1058,
+        660
+      ]
     },
     {
       "id": "notify",
       "type": "backend",
       "label": "Notification Service",
       "sublabel": "push/SMS/email updates",
-      "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures."
+      "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+      "pos": [
+        1058,
+        94
+      ]
     },
     {
       "id": "observability",
       "type": "cloud",
       "label": "Observability",
       "sublabel": "SLOs + funnel + lag",
-      "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures."
+      "explanation": "Scale stateless reads, protect write correctness, degrade personalization before checkout, observe business funnel metrics and consumer lag, and define fallbacks for restaurant, payment, dispatch, and notification failures.",
+      "pos": [
+        1305,
+        94
+      ]
     }
   ],
   "connections": [

@@ -16,70 +16,110 @@
       "type": "external",
       "label": "Clients",
       "sublabel": "keyed requests",
-      "explanation": "Sharding adds operational complexity. Establish storage, throughput, or isolation requirements that a single replicated node cannot satisfy."
+      "explanation": "Sharding adds operational complexity. Establish storage, throughput, or isolation requirements that a single replicated node cannot satisfy.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "router",
       "type": "database",
       "label": "Shard Router",
       "sublabel": "key → shard",
-      "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries."
+      "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries.",
+      "pos": [
+        334,
+        334
+      ]
     },
     {
       "id": "hash",
       "type": "backend",
       "label": "Hash Ring",
       "sublabel": "stable mapping",
-      "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries."
+      "explanation": "The key should match dominant access patterns, distribute load evenly, and minimize cross-shard transactions or queries.",
+      "pos": [
+        594,
+        130
+      ]
     },
     {
       "id": "s1",
       "type": "database",
       "label": "Shard 1",
       "sublabel": "key range/vnodes",
-      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes."
+      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes.",
+      "pos": [
+        899,
+        130
+      ]
     },
     {
       "id": "s2",
       "type": "database",
       "label": "Shard 2",
       "sublabel": "key range/vnodes",
-      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes."
+      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes.",
+      "pos": [
+        899,
+        334
+      ]
     },
     {
       "id": "s3",
       "type": "database",
       "label": "Shard 3",
       "sublabel": "key range/vnodes",
-      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes."
+      "explanation": "Consistent hashing maps keys and nodes onto a ring. Virtual nodes improve balance and reduce how much data moves when membership changes.",
+      "pos": [
+        899,
+        536
+      ]
     },
     {
       "id": "meta",
       "type": "database",
       "label": "Shard Metadata",
       "sublabel": "ownership/version",
-      "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed."
+      "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed.",
+      "pos": [
+        594,
+        566
+      ]
     },
     {
       "id": "mig",
       "type": "backend",
       "label": "Rebalancer",
       "sublabel": "move ranges",
-      "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed."
+      "explanation": "Range ownership, dual writes or copy-then-cutover, metadata versioning, and backfill must be designed before nodes are added or removed.",
+      "pos": [
+        1102,
+        609
+      ]
     },
     {
       "id": "hot",
       "type": "backend",
       "label": "Hot Key",
       "sublabel": "celebrity traffic",
-      "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model."
+      "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model.",
+      "pos": [
+        145,
+        624
+      ]
     },
     {
       "id": "agg",
       "type": "database",
       "label": "Cross-shard Query",
       "sublabel": "scatter/gather",
-      "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model."
+      "explanation": "Celebrity keys may need splitting, caching, or special isolation. Cross-shard queries require scatter/gather or a separate indexing model.",
+      "pos": [
+        1189,
+        130
+      ]
     }
   ],
   "connections": [

@@ -16,70 +16,110 @@
       "type": "external",
       "label": "Users",
       "sublabel": "symptoms",
-      "explanation": "Observability should answer whether users are hurt, where the failure boundary is, and whether a change made things better or worse."
+      "explanation": "Observability should answer whether users are hurt, where the failure boundary is, and whether a change made things better or worse.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "edge",
       "type": "cloud",
       "label": "Edge / APIs",
       "sublabel": "entrypoints",
-      "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context."
+      "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context.",
+      "pos": [
+        326,
+        334
+      ]
     },
     {
       "id": "svc",
       "type": "backend",
       "label": "Services",
       "sublabel": "spans + logs",
-      "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context."
+      "explanation": "Metrics show aggregate shape, logs preserve discrete events, and traces connect causality across service boundaries through propagated context.",
+      "pos": [
+        587,
+        334
+      ]
     },
     {
       "id": "db",
       "type": "database",
       "label": "Data Stores",
       "sublabel": "query signals",
-      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+      "pos": [
+        848,
+        334
+      ]
     },
     {
       "id": "metrics",
       "type": "cloud",
       "label": "Metrics",
       "sublabel": "aggregated SLIs",
-      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+      "pos": [
+        1080,
+        145
+      ]
     },
     {
       "id": "logs",
       "type": "backend",
       "label": "Logs",
       "sublabel": "structured events",
-      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+      "pos": [
+        1080,
+        362
+      ]
     },
     {
       "id": "traces",
       "type": "backend",
       "label": "Traces",
       "sublabel": "causal path",
-      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+      "pos": [
+        1080,
+        580
+      ]
     },
     {
       "id": "slo",
       "type": "backend",
       "label": "SLO / Error Budget",
       "sublabel": "target + burn",
-      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise."
+      "explanation": "Latency, correctness, availability, freshness, durability, and saturation should map to user experience rather than implementation noise.",
+      "pos": [
+        566,
+        624
+      ]
     },
     {
       "id": "alert",
       "type": "backend",
       "label": "Alerting",
       "sublabel": "actionable symptoms",
-      "explanation": "SLO burn-rate alerts page when user experience is at risk. Dashboards support diagnosis but are not themselves alerting strategy."
+      "explanation": "SLO burn-rate alerts page when user experience is at risk. Dashboards support diagnosis but are not themselves alerting strategy.",
+      "pos": [
+        848,
+        667
+      ]
     },
     {
       "id": "incident",
       "type": "backend",
       "label": "Incident Review",
       "sublabel": "root cause + fixes",
-      "explanation": "Use incidents, deploy markers, rollback evidence, and post-incident actions to improve both the system and its instrumentation."
+      "explanation": "Use incidents, deploy markers, rollback evidence, and post-incident actions to improve both the system and its instrumentation.",
+      "pos": [
+        261,
+        624
+      ]
     }
   ],
   "connections": [

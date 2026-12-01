@@ -16,77 +16,121 @@
       "type": "external",
       "label": "Client",
       "sublabel": "short link click",
-      "explanation": "Define custom aliases, expiration, analytics, expected read/write ratio, redirect latency, and whether keys must be unpredictable."
+      "explanation": "Define custom aliases, expiration, analytics, expected read/write ratio, redirect latency, and whether keys must be unpredictable.",
+      "pos": [
+        87,
+        362
+      ]
     },
     {
       "id": "cdn",
       "type": "cloud",
       "label": "CDN / Edge",
       "sublabel": "static assets",
-      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."
+      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
+      "pos": [
+        304,
+        145
+      ]
     },
     {
       "id": "lb",
       "type": "backend",
       "label": "Load Balancer",
       "sublabel": "redirect traffic",
-      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."
+      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
+      "pos": [
+        508,
+        362
+      ]
     },
     {
       "id": "api",
       "type": "backend",
       "label": "Redirect API",
       "sublabel": "stateless",
-      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss."
+      "explanation": "The read path should be simple and fast: load balancer, stateless redirect service, cache lookup, then durable mapping store on miss.",
+      "pos": [
+        754,
+        362
+      ]
     },
     {
       "id": "cache",
       "type": "database",
       "label": "Cache",
       "sublabel": "hot mappings",
-      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata."
+      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata.",
+      "pos": [
+        986,
+        160
+      ]
     },
     {
       "id": "db",
       "type": "database",
       "label": "Mapping Store",
       "sublabel": "key → long URL",
-      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata."
+      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata.",
+      "pos": [
+        1000,
+        420
+      ]
     },
     {
       "id": "ids",
       "type": "backend",
       "label": "Key Generator",
       "sublabel": "base62 / range",
-      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata."
+      "explanation": "Choose base62 encoding, counter/range allocation, random keys with collision checks, or a dedicated ID service. Persist canonical mappings and expiration metadata.",
+      "pos": [
+        754,
+        624
+      ]
     },
     {
       "id": "queue",
       "type": "messagebus",
       "label": "Event Stream",
       "sublabel": "click events",
-      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path."
+      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path.",
+      "pos": [
+        1000,
+        652
+      ]
     },
     {
       "id": "analytics",
       "type": "backend",
       "label": "Analytics",
       "sublabel": "click aggregation",
-      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path."
+      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path.",
+      "pos": [
+        1262,
+        652
+      ]
     },
     {
       "id": "admin",
       "type": "backend",
       "label": "Admin API",
       "sublabel": "create + expire",
-      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path."
+      "explanation": "Emit click events asynchronously. Aggregate in a stream/analytics pipeline instead of writing analytical data synchronously in the redirect path.",
+      "pos": [
+        508,
+        624
+      ]
     },
     {
       "id": "abuse",
       "type": "security",
       "label": "Abuse Controls",
       "sublabel": "rate + malware checks",
-      "explanation": "Discuss rate limits, malware scanning, cache hot keys, database partitioning, replica lag, multi-region behavior, and safe expiration."
+      "explanation": "Discuss rate limits, malware scanning, cache hot keys, database partitioning, replica lag, multi-region behavior, and safe expiration.",
+      "pos": [
+        276,
+        624
+      ]
     }
   ],
   "connections": [

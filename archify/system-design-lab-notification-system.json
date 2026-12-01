@@ -16,77 +16,121 @@
       "type": "messagebus",
       "label": "Business Services",
       "sublabel": "events",
-      "explanation": "Define channels, priority classes, user preferences, delivery guarantees, volume spikes, provider constraints, and compliance requirements."
+      "explanation": "Define channels, priority classes, user preferences, delivery guarantees, volume spikes, provider constraints, and compliance requirements.",
+      "pos": [
+        102,
+        276
+      ]
     },
     {
       "id": "api",
       "type": "backend",
       "label": "Notification API",
       "sublabel": "validate + accept",
-      "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously."
+      "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously.",
+      "pos": [
+        377,
+        276
+      ]
     },
     {
       "id": "pref",
       "type": "external",
       "label": "Preference Store",
       "sublabel": "user channels",
-      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently."
+      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently.",
+      "pos": [
+        377,
+        522
+      ]
     },
     {
       "id": "queue",
       "type": "messagebus",
       "label": "Priority Queues",
       "sublabel": "buffer + retry",
-      "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously."
+      "explanation": "A notification API validates requests, assigns IDs, checks basic preferences, and writes work to queues instead of calling providers synchronously.",
+      "pos": [
+        652,
+        276
+      ]
     },
     {
       "id": "router",
       "type": "backend",
       "label": "Channel Router",
       "sublabel": "email/SMS/push",
-      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently."
+      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently.",
+      "pos": [
+        899,
+        276
+      ]
     },
     {
       "id": "template",
       "type": "backend",
       "label": "Template Service",
       "sublabel": "render content",
-      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently."
+      "explanation": "A router chooses channels based on preferences, priority, tenant policy, and provider health. Templates render localized content consistently.",
+      "pos": [
+        899,
+        522
+      ]
     },
     {
       "id": "workers",
       "type": "backend",
       "label": "Delivery Workers",
       "sublabel": "provider calls",
-      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits."
+      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits.",
+      "pos": [
+        1146,
+        160
+      ]
     },
     {
       "id": "providers",
       "type": "backend",
       "label": "Providers",
       "sublabel": "SES/SMS/APNs/FCM",
-      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits."
+      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits.",
+      "pos": [
+        1320,
+        377
+      ]
     },
     {
       "id": "status",
       "type": "database",
       "label": "Status Store",
       "sublabel": "delivery state",
-      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits."
+      "explanation": "Workers isolate provider integrations, implement bounded retries with jitter, record delivery status, deduplicate, and respect provider rate limits.",
+      "pos": [
+        1146,
+        624
+      ]
     },
     {
       "id": "dlq",
       "type": "messagebus",
       "label": "DLQ",
       "sublabel": "poison messages",
-      "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate."
+      "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate.",
+      "pos": [
+        652,
+        652
+      ]
     },
     {
       "id": "obs",
       "type": "cloud",
       "label": "Observability",
       "sublabel": "delivery metrics",
-      "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate."
+      "explanation": "Use DLQs, replay tooling, audit trails, per-provider failover, delivery metrics, and user-visible status where appropriate.",
+      "pos": [
+        145,
+        652
+      ]
     }
   ],
   "connections": [

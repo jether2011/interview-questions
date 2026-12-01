@@ -16,70 +16,110 @@
       "type": "external",
       "label": "Clients",
       "sublabel": "web/mobile",
-      "explanation": "WebSockets are bidirectional; SSE is simple server-to-client streaming; polling is a fallback. Product latency and infrastructure constraints decide."
+      "explanation": "WebSockets are bidirectional; SSE is simple server-to-client streaming; polling is a fallback. Product latency and infrastructure constraints decide.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "lb",
       "type": "cloud",
       "label": "Edge / LB",
       "sublabel": "terminate connections",
-      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+      "pos": [
+        312,
+        334
+      ]
     },
     {
       "id": "gw1",
       "type": "backend",
       "label": "Gateway A",
       "sublabel": "connections",
-      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+      "pos": [
+        566,
+        218
+      ]
     },
     {
       "id": "gw2",
       "type": "backend",
       "label": "Gateway B",
       "sublabel": "connections",
-      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+      "pos": [
+        566,
+        478
+      ]
     },
     {
       "id": "svc",
       "type": "backend",
       "label": "App Service",
       "sublabel": "state changes",
-      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+      "pos": [
+        812,
+        334
+      ]
     },
     {
       "id": "bus",
       "type": "messagebus",
       "label": "Pub/Sub Bus",
       "sublabel": "fan-out events",
-      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately."
+      "explanation": "Gateways own ephemeral sockets, not canonical state. Application services commit durable changes separately.",
+      "pos": [
+        1030,
+        334
+      ]
     },
     {
       "id": "store",
       "type": "database",
       "label": "Durable Store",
       "sublabel": "canonical state",
-      "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling."
+      "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling.",
+      "pos": [
+        1030,
+        609
+      ]
     },
     {
       "id": "presence",
       "type": "backend",
       "label": "Presence",
       "sublabel": "ephemeral online state",
-      "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling."
+      "explanation": "Presence is approximate. Clients need resume tokens, backoff, replay or resync behavior, and multi-device duplicate handling.",
+      "pos": [
+        696,
+        652
+      ]
     },
     {
       "id": "push",
       "type": "backend",
       "label": "Push Fallback",
       "sublabel": "offline notification",
-      "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback."
+      "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback.",
+      "pos": [
+        1218,
+        710
+      ]
     },
     {
       "id": "metrics",
       "type": "cloud",
       "label": "Connection Metrics",
       "sublabel": "lag + drops",
-      "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback."
+      "explanation": "Track concurrent connections, event lag, dropped sockets, reconnect storms, memory per connection, and offline push fallback.",
+      "pos": [
+        174,
+        624
+      ]
     }
   ],
   "connections": [

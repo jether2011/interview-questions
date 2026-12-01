@@ -16,84 +16,132 @@
       "type": "external",
       "label": "Users",
       "sublabel": "global traffic",
-      "explanation": "Start with traffic, latency, availability, consistency, geography, and data-growth requirements. A single client-to-service path is the baseline, not the final answer."
+      "explanation": "Start with traffic, latency, availability, consistency, geography, and data-growth requirements. A single client-to-service path is the baseline, not the final answer.",
+      "pos": [
+        102,
+        362
+      ]
     },
     {
       "id": "edge",
       "type": "cloud",
       "label": "DNS + CDN",
       "sublabel": "edge cache",
-      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+      "pos": [
+        334,
+        160
+      ]
     },
     {
       "id": "lb",
       "type": "backend",
       "label": "Load Balancer",
       "sublabel": "health-aware",
-      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+      "pos": [
+        580,
+        362
+      ]
     },
     {
       "id": "api1",
       "type": "backend",
       "label": "API A",
       "sublabel": "stateless",
-      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+      "pos": [
+        856,
+        232
+      ]
     },
     {
       "id": "api2",
       "type": "backend",
       "label": "API B",
       "sublabel": "stateless",
-      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances."
+      "explanation": "Terminate at DNS/CDN, route through a health-aware load balancer, and scale stateless API replicas horizontally. Move mutable state out of instances.",
+      "pos": [
+        856,
+        493
+      ]
     },
     {
       "id": "cache",
       "type": "database",
       "label": "Redis Cache",
       "sublabel": "hot reads",
-      "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior."
+      "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior.",
+      "pos": [
+        1088,
+        116
+      ]
     },
     {
       "id": "db",
       "type": "database",
       "label": "Primary DB",
       "sublabel": "writes",
-      "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior."
+      "explanation": "Use cache-aside or write-through caching for hot reads. Keep the primary as the write authority and discuss invalidation, staleness, hot keys, and failure behavior.",
+      "pos": [
+        1102,
+        362
+      ]
     },
     {
       "id": "replica",
       "type": "database",
       "label": "Read Replica",
       "sublabel": "read scaling",
-      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure."
+      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure.",
+      "pos": [
+        1305,
+        566
+      ]
     },
     {
       "id": "queue",
       "type": "messagebus",
       "label": "Queue / Stream",
       "sublabel": "backpressure",
-      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure."
+      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure.",
+      "pos": [
+        1058,
+        682
+      ]
     },
     {
       "id": "workers",
       "type": "backend",
       "label": "Workers",
       "sublabel": "async jobs",
-      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure."
+      "explanation": "Use replicas for read scaling when lag is acceptable. Offload expensive or non-interactive work through queues and workers with backpressure.",
+      "pos": [
+        1320,
+        725
+      ]
     },
     {
       "id": "obs",
       "type": "cloud",
       "label": "Observability",
       "sublabel": "SLIs + traces",
-      "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis."
+      "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis.",
+      "pos": [
+        334,
+        652
+      ]
     },
     {
       "id": "deploy",
       "type": "backend",
       "label": "Progressive Delivery",
       "sublabel": "canary + rollback",
-      "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis."
+      "explanation": "Add SLIs, tracing, alerting, capacity metrics, progressive delivery, rollback, and load testing. Senior designs end with evidence and failure analysis.",
+      "pos": [
+        652,
+        710
+      ]
     }
   ],
   "connections": [

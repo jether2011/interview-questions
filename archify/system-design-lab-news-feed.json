@@ -16,77 +16,121 @@
       "type": "external",
       "label": "Author",
       "sublabel": "creates post",
-      "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio."
+      "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio.",
+      "pos": [
+        80,
+        188
+      ]
     },
     {
       "id": "postapi",
       "type": "backend",
       "label": "Post API",
       "sublabel": "validate + persist",
-      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+      "pos": [
+        326,
+        188
+      ]
     },
     {
       "id": "postdb",
       "type": "database",
       "label": "Post Store",
       "sublabel": "canonical posts",
-      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+      "pos": [
+        580,
+        116
+      ]
     },
     {
       "id": "fanout",
       "type": "backend",
       "label": "Fanout Workers",
       "sublabel": "write/read fan-out",
-      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+      "pos": [
+        580,
+        348
+      ]
     },
     {
       "id": "feedcache",
       "type": "external",
       "label": "Feed Cache",
       "sublabel": "per-user timelines",
-      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+      "pos": [
+        841,
+        348
+      ]
     },
     {
       "id": "rank",
       "type": "backend",
       "label": "Ranking Service",
       "sublabel": "score + filter",
-      "explanation": "The feed API reads cached candidates, applies ranking, filtering, pagination cursors, and privacy checks before returning a page."
+      "explanation": "The feed API reads cached candidates, applies ranking, filtering, pagination cursors, and privacy checks before returning a page.",
+      "pos": [
+        841,
+        566
+      ]
     },
     {
       "id": "reader",
       "type": "external",
       "label": "Reader",
       "sublabel": "opens feed",
-      "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio."
+      "explanation": "Define follow graph scale, ranking requirements, media types, freshness target, pagination, ads/moderation, and read/write ratio.",
+      "pos": [
+        80,
+        566
+      ]
     },
     {
       "id": "feedapi",
       "type": "backend",
       "label": "Feed API",
       "sublabel": "paginated read",
-      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened."
+      "explanation": "Posts are persisted canonically. Fan-out-on-write pushes items to follower timelines; fan-out-on-read computes timelines when opened.",
+      "pos": [
+        326,
+        566
+      ]
     },
     {
       "id": "media",
       "type": "backend",
       "label": "Media Pipeline",
       "sublabel": "objects + processing",
-      "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines."
+      "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines.",
+      "pos": [
+        1088,
+        116
+      ]
     },
     {
       "id": "celebrity",
       "type": "backend",
       "label": "Celebrity Path",
       "sublabel": "pull on read",
-      "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines."
+      "explanation": "Very high-fan-out authors are expensive to push. A hybrid model pulls celebrity posts at read time and merges them with precomputed timelines.",
+      "pos": [
+        1088,
+        478
+      ]
     },
     {
       "id": "metrics",
       "type": "cloud",
       "label": "Feed Metrics",
       "sublabel": "latency + freshness",
-      "explanation": "Media moves through object storage and asynchronous processing. Measure freshness, feed latency, cache hit ratio, ranking failures, and fan-out lag."
+      "explanation": "Media moves through object storage and asynchronous processing. Measure freshness, feed latency, cache hit ratio, ranking failures, and fan-out lag.",
+      "pos": [
+        1102,
+        682
+      ]
     }
   ],
   "connections": [

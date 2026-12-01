@@ -16,70 +16,110 @@
       "type": "external",
       "label": "User",
       "sublabel": "browser/client",
-      "explanation": "Define the user action, protocol, expected latency, payload size, geography, and whether the request is read or write heavy."
+      "explanation": "Define the user action, protocol, expected latency, payload size, geography, and whether the request is read or write heavy.",
+      "pos": [
+        80,
+        348
+      ]
     },
     {
       "id": "dns",
       "type": "cloud",
       "label": "DNS Resolver",
       "sublabel": "name → IP",
-      "explanation": "DNS translates the name to an address; TCP/TLS or QUIC setup adds network round trips before application bytes move."
+      "explanation": "DNS translates the name to an address; TCP/TLS or QUIC setup adds network round trips before application bytes move.",
+      "pos": [
+        312,
+        138
+      ]
     },
     {
       "id": "edge",
       "type": "cloud",
       "label": "CDN / Edge",
       "sublabel": "TLS + cache",
-      "explanation": "DNS translates the name to an address; TCP/TLS or QUIC setup adds network round trips before application bytes move."
+      "explanation": "DNS translates the name to an address; TCP/TLS or QUIC setup adds network round trips before application bytes move.",
+      "pos": [
+        312,
+        435
+      ]
     },
     {
       "id": "lb",
       "type": "backend",
       "label": "Load Balancer",
       "sublabel": "entrypoint",
-      "explanation": "The edge and load balancer terminate or forward traffic, then the application performs authentication, validation, and business logic."
+      "explanation": "The edge and load balancer terminate or forward traffic, then the application performs authentication, validation, and business logic.",
+      "pos": [
+        566,
+        348
+      ]
     },
     {
       "id": "app",
       "type": "messagebus",
       "label": "Application",
       "sublabel": "business logic",
-      "explanation": "The edge and load balancer terminate or forward traffic, then the application performs authentication, validation, and business logic."
+      "explanation": "The edge and load balancer terminate or forward traffic, then the application performs authentication, validation, and business logic.",
+      "pos": [
+        826,
+        348
+      ]
     },
     {
       "id": "cache",
       "type": "database",
       "label": "Cache",
       "sublabel": "fast reads",
-      "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone."
+      "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone.",
+      "pos": [
+        1066,
+        152
+      ]
     },
     {
       "id": "db",
       "type": "database",
       "label": "Database",
       "sublabel": "durable state",
-      "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone."
+      "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone.",
+      "pos": [
+        1080,
+        464
+      ]
     },
     {
       "id": "deps",
       "type": "messagebus",
       "label": "Dependencies",
       "sublabel": "downstream APIs",
-      "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone."
+      "explanation": "Most latency often comes from databases, caches, downstream APIs, serialization, queueing, and retries rather than application CPU alone.",
+      "pos": [
+        826,
+        624
+      ]
     },
     {
       "id": "trace",
       "type": "cloud",
       "label": "Tracing",
       "sublabel": "request timeline",
-      "explanation": "Use distributed traces and SLIs to decompose total latency into network, application, cache, database, and downstream time."
+      "explanation": "Use distributed traces and SLIs to decompose total latency into network, application, cache, database, and downstream time.",
+      "pos": [
+        319,
+        652
+      ]
     },
     {
       "id": "slo",
       "type": "backend",
       "label": "SLI / SLO",
       "sublabel": "latency budget",
-      "explanation": "Use distributed traces and SLIs to decompose total latency into network, application, cache, database, and downstream time."
+      "explanation": "Use distributed traces and SLIs to decompose total latency into network, application, cache, database, and downstream time.",
+      "pos": [
+        624,
+        725
+      ]
     }
   ],
   "connections": [

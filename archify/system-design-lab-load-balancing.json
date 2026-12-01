@@ -16,70 +16,110 @@
       "type": "external",
       "label": "Users",
       "sublabel": "many clients",
-      "explanation": "One instance has finite capacity and is a single point of failure. A balancer presents one stable endpoint while spreading work."
+      "explanation": "One instance has finite capacity and is a single point of failure. A balancer presents one stable endpoint while spreading work.",
+      "pos": [
+        80,
+        362
+      ]
     },
     {
       "id": "dns",
       "type": "cloud",
       "label": "DNS",
       "sublabel": "geo/simple routing",
-      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+      "pos": [
+        304,
+        138
+      ]
     },
     {
       "id": "lb",
       "type": "backend",
       "label": "Load Balancer",
       "sublabel": "L4 / L7",
-      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+      "pos": [
+        544,
+        362
+      ]
     },
     {
       "id": "pool",
       "type": "backend",
       "label": "Instance Pool",
       "sublabel": "stateless services",
-      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+      "pos": [
+        826,
+        362
+      ]
     },
     {
       "id": "a",
       "type": "backend",
       "label": "Instance A",
       "sublabel": "healthy",
-      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+      "pos": [
+        1066,
+        188
+      ]
     },
     {
       "id": "b",
       "type": "backend",
       "label": "Instance B",
       "sublabel": "healthy",
-      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions."
+      "explanation": "L4 balancing routes connections by network tuple; L7 understands HTTP paths, headers, cookies, and can make application-aware routing decisions.",
+      "pos": [
+        1066,
+        362
+      ]
     },
     {
       "id": "c",
       "type": "backend",
       "label": "Instance C",
       "sublabel": "unhealthy",
-      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context."
+      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context.",
+      "pos": [
+        1066,
+        536
+      ]
     },
     {
       "id": "hc",
       "type": "backend",
       "label": "Health Checks",
       "sublabel": "liveness/readiness",
-      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context."
+      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context.",
+      "pos": [
+        740,
+        652
+      ]
     },
     {
       "id": "session",
       "type": "database",
       "label": "Session Store",
       "sublabel": "external state",
-      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context."
+      "explanation": "Only ready instances receive traffic. Shared sessions belong in external state, otherwise one instance failure or rebalance loses user context.",
+      "pos": [
+        304,
+        624
+      ]
     },
     {
       "id": "asg",
       "type": "backend",
       "label": "Autoscaling",
       "sublabel": "capacity control",
-      "explanation": "Combine health checks, connection draining, autoscaling, and failure metrics. The balancer itself must also be redundant."
+      "explanation": "Combine health checks, connection draining, autoscaling, and failure metrics. The balancer itself must also be redundant.",
+      "pos": [
+        1211,
+        682
+      ]
     }
   ],
   "connections": [

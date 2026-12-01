@@ -16,63 +16,99 @@
       "type": "external",
       "label": "Distributed Writers",
       "sublabel": "many nodes",
-      "explanation": "Decide whether IDs must be sortable, opaque, human-visible, collision-resistant, compact, or generated offline."
+      "explanation": "Decide whether IDs must be sortable, opaque, human-visible, collision-resistant, compact, or generated offline.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "ids",
       "type": "backend",
       "label": "ID Generator",
       "sublabel": "allocation service",
-      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+      "pos": [
+        377,
+        334
+      ]
     },
     {
       "id": "uuid",
       "type": "backend",
       "label": "UUID / Random",
       "sublabel": "decentralized",
-      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+      "pos": [
+        652,
+        145
+      ]
     },
     {
       "id": "range",
       "type": "backend",
       "label": "Range Allocator",
       "sublabel": "DB sequences",
-      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+      "pos": [
+        652,
+        362
+      ]
     },
     {
       "id": "snow",
       "type": "backend",
       "label": "Time-based ID",
       "sublabel": "timestamp+node+seq",
-      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+      "pos": [
+        652,
+        580
+      ]
     },
     {
       "id": "db",
       "type": "database",
       "label": "Database",
       "sublabel": "uniqueness constraint",
-      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated."
+      "explanation": "UUIDs are simple and decentralized. Database sequences are ordered but can centralize allocation unless ranges are preallocated.",
+      "pos": [
+        986,
+        362
+      ]
     },
     {
       "id": "clock",
       "type": "backend",
       "label": "Clock Skew",
       "sublabel": "time instability",
-      "explanation": "Snowflake-style IDs combine timestamp, node identity, and sequence for rough ordering without a central allocator."
+      "explanation": "Snowflake-style IDs combine timestamp, node identity, and sequence for rough ordering without a central allocator.",
+      "pos": [
+        986,
+        609
+      ]
     },
     {
       "id": "secret",
       "type": "security",
       "label": "Unpredictability",
       "sublabel": "public exposure",
-      "explanation": "Clock rollback, node ID reuse, sequence exhaustion, collisions, and public predictability must be explicit."
+      "explanation": "Clock rollback, node ID reuse, sequence exhaustion, collisions, and public predictability must be explicit.",
+      "pos": [
+        334,
+        609
+      ]
     },
     {
       "id": "index",
       "type": "database",
       "label": "Index Locality",
       "sublabel": "write amplification",
-      "explanation": "Random IDs can fragment B-tree indexes. Sortable or locality-aware IDs may reduce write amplification but can expose ordering."
+      "explanation": "Random IDs can fragment B-tree indexes. Sortable or locality-aware IDs may reduce write amplification but can expose ordering.",
+      "pos": [
+        1218,
+        145
+      ]
     }
   ],
   "connections": [

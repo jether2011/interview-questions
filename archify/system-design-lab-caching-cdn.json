@@ -16,70 +16,110 @@
       "type": "external",
       "label": "Users",
       "sublabel": "global readers",
-      "explanation": "Measure read/write ratio, object size, freshness tolerance, personalization, and geographic distribution before choosing cache layers."
+      "explanation": "Measure read/write ratio, object size, freshness tolerance, personalization, and geographic distribution before choosing cache layers.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "cdn",
       "type": "cloud",
       "label": "CDN Edge",
       "sublabel": "static/cacheable",
-      "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers."
+      "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers.",
+      "pos": [
+        304,
+        160
+      ]
     },
     {
       "id": "lb",
       "type": "backend",
       "label": "Load Balancer",
       "sublabel": "origin entry",
-      "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers."
+      "explanation": "A CDN serves static or cacheable responses close to users and reduces origin bandwidth. Dynamic or private responses need careful cache keys and headers.",
+      "pos": [
+        529,
+        362
+      ]
     },
     {
       "id": "api",
       "type": "backend",
       "label": "API Service",
       "sublabel": "read path",
-      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data."
+      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data.",
+      "pos": [
+        776,
+        362
+      ]
     },
     {
       "id": "cache",
       "type": "database",
       "label": "Redis Cache",
       "sublabel": "hot objects",
-      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data."
+      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data.",
+      "pos": [
+        1022,
+        152
+      ]
     },
     {
       "id": "db",
       "type": "database",
       "label": "Primary DB",
       "sublabel": "source of truth",
-      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data."
+      "explanation": "The application checks cache first, reads the database on miss, then populates cache. This is simple and resilient but can serve stale data.",
+      "pos": [
+        1030,
+        457
+      ]
     },
     {
       "id": "writer",
       "type": "external",
       "label": "Write API",
       "sublabel": "mutation path",
-      "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs."
+      "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs.",
+      "pos": [
+        776,
+        609
+      ]
     },
     {
       "id": "inv",
       "type": "backend",
       "label": "Invalidation",
       "sublabel": "TTL / purge / versions",
-      "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs."
+      "explanation": "Write-through, write-behind, TTLs, explicit invalidation, and versioned keys offer different consistency, latency, and operational trade-offs.",
+      "pos": [
+        464,
+        624
+      ]
     },
     {
       "id": "hot",
       "type": "database",
       "label": "Hot-key Controls",
       "sublabel": "replication/sharding",
-      "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting."
+      "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting.",
+      "pos": [
+        1189,
+        652
+      ]
     },
     {
       "id": "obs",
       "type": "cloud",
       "label": "Cache Metrics",
       "sublabel": "hit ratio + lag",
-      "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting."
+      "explanation": "Plan for hot keys, stampeding herd, eviction, cache node failure, replication lag, and hit-ratio latency alerting.",
+      "pos": [
+        160,
+        652
+      ]
     }
   ],
   "connections": [

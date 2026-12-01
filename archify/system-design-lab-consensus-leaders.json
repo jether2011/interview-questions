@@ -16,70 +16,110 @@
       "type": "external",
       "label": "Clients",
       "sublabel": "writes/reads",
-      "explanation": "Replicas must agree on operation order and leadership even when machines fail or messages are delayed."
+      "explanation": "Replicas must agree on operation order and leadership even when machines fail or messages are delayed.",
+      "pos": [
+        80,
+        334
+      ]
     },
     {
       "id": "leader",
       "type": "backend",
       "label": "Leader",
       "sublabel": "orders operations",
-      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+      "pos": [
+        435,
+        261
+      ]
     },
     {
       "id": "f1",
       "type": "database",
       "label": "Follower A",
       "sublabel": "replica",
-      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+      "pos": [
+        754,
+        130
+      ]
     },
     {
       "id": "f2",
       "type": "database",
       "label": "Follower B",
       "sublabel": "replica",
-      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+      "pos": [
+        754,
+        392
+      ]
     },
     {
       "id": "log",
       "type": "database",
       "label": "Replicated Log",
       "sublabel": "same order",
-      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+      "pos": [
+        580,
+        580
+      ]
     },
     {
       "id": "quorum",
       "type": "backend",
       "label": "Quorum",
       "sublabel": "majority ack",
-      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state."
+      "explanation": "A common design elects one leader that orders writes and replicates them to followers. The same ordered input produces the same state.",
+      "pos": [
+        986,
+        261
+      ]
     },
     {
       "id": "elect",
       "type": "backend",
       "label": "Election",
       "sublabel": "term + votes",
-      "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes."
+      "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes.",
+      "pos": [
+        362,
+        624
+      ]
     },
     {
       "id": "new",
       "type": "backend",
       "label": "New Leader",
       "sublabel": "after failure",
-      "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes."
+      "explanation": "When the leader fails, a new election in a newer term chooses a replacement. Fencing prevents an old leader from continuing to accept writes.",
+      "pos": [
+        1030,
+        580
+      ]
     },
     {
       "id": "lin",
       "type": "backend",
       "label": "Consistency Boundary",
       "sublabel": "linearizable ops",
-      "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker."
+      "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker.",
+      "pos": [
+        130,
+        725
+      ]
     },
     {
       "id": "part",
       "type": "backend",
       "label": "Partition",
       "sublabel": "network split",
-      "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker."
+      "explanation": "Consensus does not eliminate CAP trade-offs. Linearizable operations require careful read paths; stale follower reads are cheaper but weaker.",
+      "pos": [
+        1189,
+        130
+      ]
     }
   ],
   "connections": [
