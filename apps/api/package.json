@@ -23,7 +23,7 @@
     "mongoose": "^9.12.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.1",
-    "zod": "^4.6.7"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@nestjs/testing": "^12.6.0",
@@ -37,6 +37,6 @@
     "ts-node-dev": "2.0.0",
     "typescript": "5.9.3",
     "unplugin-swc": "^1.5.1",
-    "vitest": "^3.2.4"
+    "vitest": "3.2.4"
   }
 }
