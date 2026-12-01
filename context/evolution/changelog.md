@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-30 — SaaS epics E4–E12 implemented (PRs #12–#15)
+
+- E4 content API: Redis cache-aside reads, admin studio CRUD with idempotency keys + audit log, private CRUD with plan limits, scoped API keys (hashed at rest), hand-written OpenAPI spec
+- E5 frontend slice: auth pages + middleware protection, server-rendered catalog — proven end-to-end with in-memory Mongo (19 topics rendered)
+- E6 Stripe billing: checkout, portal, webhook signature verification with idempotent processing, grace period, entitlement guard
+- E7 Resend email: templates with MAIL_ENABLED log fallback, payment lifecycle emails
+- E8 AI: resilient provider (OpenAI + deterministic local fallback), token metering, budget enforcement, evaluation coach / generation / narration
+- E9 video: render job lifecycle with RendererPort abstraction, plan quotas, admin regeneration
+- E10 OTP: zero-dependency RFC 6238 TOTP (AES-256-GCM at rest, backup codes single-use), email OTP with brute-force cap
+- E11/E12: structured JSON access logs with request-id, runbooks.md, launch-checklist.md
+- Security: vitest 5.1.2 + zod patched — npm audit zero vulnerabilities; dependabot PRs #9/#11 closed as superseded
+- Known pending: docker live verification (Docker Desktop unresponsive on host), E9-S1 remotion player embed + real headless render worker, E5-S3..S6 frontend parity slices
+
 ## [2026-11-30] - SaaS Platform Transformation Plan (Multitenant Commercial Product)
 
 ### Summary
