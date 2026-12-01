@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ContentModule } from '../content/content.module';
+import { BillingModule } from '../billing/billing.module';
+import { BillingService } from '../billing/billing.service';
 import { AuthModule } from '../auth/auth.module';
 import { CatalogReadController } from './read.controller';
 import { AdminContentController, PrivateContentController } from './write-controllers';
@@ -15,6 +17,7 @@ import { EntitlementService } from './entitlement.service';
 @Module({
   imports: [
     ContentModule,
+    BillingModule,
     AuthModule,
     MongooseModule.forFeature([
       { name: ApiKey.name, schema: ApiKeySchema },
@@ -29,7 +32,11 @@ import { EntitlementService } from './entitlement.service';
     IntegrationController,
     ApiKeyManagementController
   ],
-  providers: [CacheService, EntitlementService, ApiKeyGuard],
+  providers: [
+    CacheService, EntitlementService, ApiKeyGuard,
+    // alias so EntitlementService resolves the real billing implementation
+    { provide: 'BillingService', useExisting: BillingService }
+  ],
   exports: [CacheService, EntitlementService]
 })
 export class ContentApiModule {}
