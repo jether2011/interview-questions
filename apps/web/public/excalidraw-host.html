@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiteboard</title>
+<link rel="stylesheet" href="https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/dev/index.css">
+<script type="importmap">{"imports":{"react":"https://esm.sh/react@19.0.0","react/jsx-runtime":"https://esm.sh/react@19.0.0/jsx-runtime","react-dom":"https://esm.sh/react-dom@19.0.0","react-dom/client":"https://esm.sh/react-dom@19.0.0/client"}}</script>
+<style>html,body{margin:0;height:100%;background:#0c0f13}#host{height:100vh}.lx-loading{color:#9aa4ae;font:13px ui-monospace,monospace;display:grid;place-items:center;height:100%}</style>
+</head>
+<body>
+<div id="host"><div class="lx-loading">Loading Excalidraw…</div></div>
+<script type="module">
+const host = document.getElementById('host');
+const params = new URLSearchParams(location.search);
+const storageKey = params.get('key') || 'interview-lab-excalidraw-default';
+try {
+  const [React, ReactDOMClient, ExcalidrawModule] = await Promise.all([
+    import('react'),
+    import('react-dom/client'),
+    import('https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/dev/index.js?external=react,react-dom')
+  ]);
+  const Excalidraw = ExcalidrawModule.Excalidraw;
+  if (!Excalidraw) throw new Error('Excalidraw export not found');
+  host.innerHTML = '';
+  const root = ReactDOMClient.createRoot(host);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (_) {}
+  let timer = null;
+  const save = (elements, appState, files) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ elements, appState: { viewBackgroundColor: appState?.viewBackgroundColor }, files }));
+      } catch (_) {}
+    }, 500);
+  };
+  const theme = localStorage.getItem('jinterview-theme-v1') === 'light' ? 'light' : 'dark';
+  const initialData = saved && Array.isArray(saved.elements) ? saved : undefined;
+  root.render(React.createElement(Excalidraw, { initialData, onChange: save, theme }));
+} catch (error) {
+  console.error('Excalidraw failed to load', error);
+  host.innerHTML = '<div class="lx-loading">Excalidraw could not be loaded. Check your network connection or open Excalidraw in a new tab.</div>';
+}
+</script>
+</body>
+</html>

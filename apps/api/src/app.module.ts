@@ -12,6 +12,7 @@ import { EmailModule } from './email/email.module';
 import { AiModule } from './ai/ai.module';
 import { TotpModule } from './totp/totp.module';
 import { VideoModule } from './video/video.module';
+import { PracticeModule } from './practice/practice.module';
 import { CsrfGuard } from './auth/guards';
 import { loadConfig } from './config';
 
@@ -26,7 +27,8 @@ import { loadConfig } from './config';
     EmailModule,
     AiModule,
     TotpModule,
-    VideoModule
+    VideoModule,
+    PracticeModule
   ],
   controllers: [HealthController],
   providers: [

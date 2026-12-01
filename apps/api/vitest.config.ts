@@ -11,6 +11,8 @@ export default defineConfig({
     testTimeout: 90000,
     hookTimeout: 90000,
     pool: 'forks',
-    poolOptions: { forks: { singleFork: true } }
+    // mongodb-memory-server uses a shared binary cache lock; parallel test files
+    // race that lock. Vitest 4+ replaced poolOptions with this top-level switch.
+    fileParallelism: false
   }
 });

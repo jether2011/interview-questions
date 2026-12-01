@@ -8,7 +8,7 @@ import { NextRequest, NextResponse } from 'next/server';
 const PROTECTED_PREFIXES = ['/me', '/topics', '/practice', '/scenarios', '/lessons'];
 const AUTH_PAGES = ['/login', '/register'];
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const hasSession = req.cookies.has('jt_access') || req.cookies.has('jt_refresh');
 

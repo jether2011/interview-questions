@@ -40,6 +40,21 @@ export const OPENAPI_SPEC = {
           questions: { type: 'array', items: { type: 'object' } },
           sections: { type: 'array', items: { type: 'object' } }
         }
+      },
+      RecallState: {
+        type: 'object',
+        properties: {
+          topicSlug: { type: 'string' },
+          questionIndex: { type: 'integer' },
+          questionKey: { type: 'string', description: 'sha256 of normalized question text' },
+          question: { type: 'string' },
+          lastRating: { type: 'string', enum: ['again', 'hard', 'good', 'easy'] },
+          intervalMs: { type: 'integer' },
+          dueAt: { type: 'string', format: 'date-time' },
+          reps: { type: 'integer' },
+          lapses: { type: 'integer' },
+          updatedAt: { type: 'string', format: 'date-time' }
+        }
       }
     }
   },
@@ -80,6 +95,29 @@ export const OPENAPI_SPEC = {
     '/me/content/topics/{slug}': {
       patch: { tags: ['private'], security: [{ cookieAuth: [] }, { csrfToken: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'updated' }, '404': { description: 'not found or not owned' } } },
       delete: { tags: ['private'], security: [{ cookieAuth: [] }, { csrfToken: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'deleted' } } }
+    },
+    '/me/practice/due': {
+      get: {
+        tags: ['practice'], security: [{ cookieAuth: [] }],
+        summary: 'Due recall queue across visible topics',
+        responses: { '200': { description: 'due recall states', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/RecallState' } } } } }, '401': { description: 'unauthenticated' } }
+      }
+    },
+    '/me/practice/topics/{slug}/recall': {
+      get: {
+        tags: ['practice'], security: [{ cookieAuth: [] }],
+        parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: { '200': { description: 'per-question recall states for this account', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/RecallState' } } } } }, '404': { description: 'topic not found or invisible' } }
+      }
+    },
+    '/me/practice/topics/{slug}/rate': {
+      post: {
+        tags: ['practice'], security: [{ cookieAuth: [] }, { csrfToken: [] }],
+        summary: 'Server-authoritatively schedule the next recall for a question',
+        parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
+        requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['questionIndex', 'rating'], properties: { questionIndex: { type: 'integer', minimum: 0 }, rating: { type: 'string', enum: ['again', 'hard', 'good', 'easy'] } } } } } },
+        responses: { '201': { description: 'recall state persisted', content: { 'application/json': { schema: { $ref: '#/components/schemas/RecallState' } } } }, '403': { description: 'CSRF token missing/mismatch' }, '422': { description: 'invalid rating or question index' } }
+      }
     },
     '/me/api-keys': {
       post: { tags: ['integration'], security: [{ cookieAuth: [] }, { csrfToken: [] }], summary: 'Mint a scoped integration key — raw value shown once', responses: { '201': { description: 'raw key + prefix' } } },

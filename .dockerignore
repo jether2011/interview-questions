@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+**/node_modules
+apps/web/.next
+apps/api/dist
+**/*.tsbuildinfo
+**/* 2
+**/* 3
+coverage
+.env
+.env.*
+!.env.example
+video/node_modules
+video/out

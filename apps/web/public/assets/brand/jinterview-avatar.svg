@@ -1,0 +1,56 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="badge"><circle cx="256" cy="256" r="248"/></clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="#f5a43e"/>
+  <g clip-path="url(#badge)">
+    <!-- neck -->
+    <path d="M 234 296 L 234 356 L 278 356 L 278 296 Q 256 312 234 296 Z" fill="#d9a276"/>
+    <!-- suit jacket -->
+    <path d="M 122 512 L 132 432 Q 144 382 194 360 L 228 344 Q 256 334 284 344 L 318 360 Q 368 382 380 432 L 390 512 Z" fill="#2e343d" stroke="#261d17" stroke-width="10" stroke-linejoin="round"/>
+    <!-- shirt v -->
+    <path d="M 228 344 L 256 386 L 284 344 L 292 420 L 220 420 Z" fill="#181c23"/>
+    <!-- lapels -->
+    <path d="M 228 344 L 256 386 L 224 428 L 196 366 Z" fill="#3a414b" stroke="#261d17" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 284 344 L 256 386 L 288 428 L 316 366 Z" fill="#3a414b" stroke="#261d17" stroke-width="7" stroke-linejoin="round"/>
+    <!-- tie -->
+    <path d="M 244 372 L 268 372 L 274 388 L 256 402 L 238 388 Z" fill="#20242c" stroke="#261d17" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 256 402 L 238 388 L 232 470 L 256 512 L 280 470 L 274 388 Z" fill="#20242c" stroke="#261d17" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 240 420 L 272 432" stroke="#e8e2d4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 238 448 L 274 462" stroke="#e8e2d4" stroke-width="7" stroke-linecap="round"/>
+    <!-- ears -->
+    <ellipse cx="172" cy="216" rx="15" ry="24" fill="#f0c39c" stroke="#261d17" stroke-width="8"/>
+    <ellipse cx="340" cy="216" rx="15" ry="24" fill="#f0c39c" stroke="#261d17" stroke-width="8"/>
+    <!-- face -->
+    <path d="M 176 150
+             C 168 190 170 232 186 268
+             C 200 300 226 318 256 318
+             C 286 318 312 300 326 268
+             C 342 232 344 190 336 150
+             Q 256 122 176 150 Z" fill="#f0c39c" stroke="#261d17" stroke-width="10" stroke-linejoin="round"/>
+    <!-- hair: short flat-top crop -->
+    <path d="M 172 168
+             C 168 118 190 88 256 88
+             C 322 88 344 118 340 168
+             L 330 172
+             C 332 142 322 128 308 124
+             L 204 124
+             C 190 128 180 142 182 172 Z" fill="#2b211d" stroke="#261d17" stroke-width="9" stroke-linejoin="round"/>
+    <!-- eyebrows -->
+    <path d="M 198 166 L 238 162" stroke="#2b211d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 274 162 L 314 166" stroke="#2b211d" stroke-width="8" stroke-linecap="round"/>
+    <!-- eyes -->
+    <ellipse cx="218" cy="200" rx="8" ry="9" fill="#241a14"/>
+    <ellipse cx="294" cy="200" rx="8" ry="9" fill="#241a14"/>
+    <!-- nose -->
+    <path d="M 254 210 L 250 240 Q 256 247 263 242" fill="none" stroke="#261d17" stroke-width="6" stroke-linecap="round"/>
+    <!-- smile -->
+    <path d="M 232 276 Q 256 292 280 276" fill="none" stroke="#261d17" stroke-width="7" stroke-linecap="round"/>
+    <!-- glasses: rectangular dark frames -->
+    <rect x="186" y="176" width="62" height="48" rx="9" fill="#ffffff" fill-opacity="0.18" stroke="#1e1712" stroke-width="11"/>
+    <rect x="264" y="176" width="62" height="48" rx="9" fill="#ffffff" fill-opacity="0.18" stroke="#1e1712" stroke-width="11"/>
+    <path d="M 248 186 Q 256 180 264 186" fill="none" stroke="#1e1712" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 186 186 L 168 192" stroke="#1e1712" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 326 186 L 344 192" stroke="#1e1712" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

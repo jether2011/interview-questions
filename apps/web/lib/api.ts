@@ -11,8 +11,29 @@ export interface TopicSummary {
 }
 
 export interface TopicDetail extends TopicSummary {
-  questions: Array<{ question: string; answer: string; category?: string; focus?: string }>;
+  questions: Array<{
+    question: string;
+    answer: string;
+    category?: string;
+    focus?: string;
+    references?: Array<{ label: string; url: string }>;
+  }>;
   sections: Array<{ title: string; body: string }>;
+}
+
+export type RecallRating = 'again' | 'hard' | 'good' | 'easy';
+
+export interface RecallState {
+  topicSlug: string;
+  questionIndex: number;
+  questionKey: string;
+  question: string;
+  lastRating: RecallRating;
+  intervalMs: number;
+  dueAt: string;
+  reps: number;
+  lapses: number;
+  updatedAt: string;
 }
 
 /** Browser-side calls — cookies ride along automatically (same-origin). */
