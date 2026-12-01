@@ -71,8 +71,11 @@ export function TopicView(props: TopicViewProps) {
 /* ================= 01 · Content ================= */
 
 function LearnMode({ topic: t, section, onSection }: TopicViewProps) {
-  const s = t.sections[section];
+  const enr = t.enrichment;
+  const enrichmentActive = Boolean(enr) && section === t.sections.length;
+  const s = enrichmentActive ? undefined : t.sections[section];
   const html = useMemo(() => (s ? renderMarkdown(s.body) : ''), [s]);
+  const enrHtml = useMemo(() => (enrichmentActive && enr?.marketNotes ? renderMarkdown(enr.marketNotes) : ''), [enrichmentActive, enr]);
   return (
     <section className="lx-mode">
       <div className="lx-learn-layout">
@@ -82,10 +85,34 @@ function LearnMode({ topic: t, section, onSection }: TopicViewProps) {
               {String(i + 1).padStart(2, '0')} · {sec.title}
             </button>
           ))}
+          {enr && (
+            <button className={enrichmentActive ? 'active' : ''} onClick={() => onSection(t.sections.length)}>
+              ◈ · Market context
+            </button>
+          )}
         </aside>
         <article className="lx-article">
           <div>
-            {s ? (
+            {enrichmentActive && enr ? (
+              <>
+                <h2>Market context</h2>
+                <p className="lx-enrichment-meta">
+                  <span className={'lx-provenance ' + enr.source}>{enr.source === 'agent' ? 'agent-researched' : 'manual curation'}{enr.modelVersion ? ' · ' + enr.modelVersion : ''}</span>
+                  <span className="lx-enrichment-date">last updated {String(enr.enrichedAt).slice(0, 10)}</span>
+                </p>
+                <div dangerouslySetInnerHTML={{ __html: enrHtml }} />
+                {enr.references?.length > 0 && (
+                  <div className="lx-enrichment-refs">
+                    <h3>Sources</h3>
+                    <ul>
+                      {enr.references.map((r, i) => (
+                        <li key={i}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a>{r.accessedAt ? <span className="lx-ref-accessed"> · accessed {r.accessedAt.slice(0, 10)}</span> : null}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            ) : s ? (
               <>
                 <h2>{s.title}</h2>
                 <div dangerouslySetInnerHTML={{ __html: html }} />

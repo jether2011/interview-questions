@@ -15,6 +15,23 @@ export const sectionInputSchema = z.object({
   body: z.string().max(100000)
 });
 
+export const enrichmentReferenceSchema = referenceSchema.extend({
+  accessedAt: z.string().max(40).optional()
+});
+
+/**
+ * P5 — per-topic market enrichment. Quality bar enforced structurally: references
+ * are required (min 1) so an unsourced payload is a 422, and every marketNotes
+ * payload must declare provenance (manual vs agent + model version).
+ */
+export const enrichmentSchema = z.object({
+  marketNotes: z.string().max(50000).optional(),
+  references: z.array(enrichmentReferenceSchema).min(1).max(30),
+  enrichedAt: z.string().min(4).max(40),
+  source: z.enum(['manual', 'agent']),
+  modelVersion: z.string().max(120).optional()
+});
+
 export const topicInputSchema = z.object({
   slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,120}$/, 'slug must be lowercase-kebab'),
   title: z.string().min(2).max(200),
@@ -26,7 +43,8 @@ export const topicInputSchema = z.object({
   sections: z.array(sectionInputSchema).max(200).default([]),
   references: z.array(referenceSchema).max(50).default([]),
   visuals: z.array(z.record(z.string(), z.unknown())).max(50).default([]),
-  diagramNodes: z.array(z.record(z.string(), z.unknown())).max(300).default([])
+  diagramNodes: z.array(z.record(z.string(), z.unknown())).max(300).default([]),
+  enrichment: enrichmentSchema.optional()
 });
 
 export const topicPatchSchema = topicInputSchema.partial().omit({ slug: true });

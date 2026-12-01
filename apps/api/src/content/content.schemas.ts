@@ -60,6 +60,15 @@ export class Topic {
 
   @Prop({ type: [Object], default: [] })
   diagramNodes!: unknown[];
+
+  @Prop({ type: Object })
+  enrichment?: {
+    marketNotes?: string;
+    references: Array<{ label: string; url: string; accessedAt?: string }>;
+    enrichedAt: string;
+    source: 'manual' | 'agent';
+    modelVersion?: string;
+  };
 }
 
 export type TopicDocument = HydratedDocument<Topic>;

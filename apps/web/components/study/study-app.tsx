@@ -76,7 +76,7 @@ export function StudyApp() {
       }
       const t = list[ti];
       next.question = Math.max(0, Math.min(t.questions.length - 1, next.question));
-      next.section = Math.max(0, Math.min((t.sections.length || 1) - 1, next.section));
+      next.section = Math.max(0, Math.min((t.sections.length + (t.enrichment ? 1 : 0) || 1) - 1, next.section));
       return next;
     });
   }, []);
@@ -155,7 +155,7 @@ export function StudyApp() {
     const s = stateRef.current;
     const t = topics[s.topic];
     if (!t) return;
-    setState((st) => ({ ...st, section: (st.section + d + t.sections.length) % t.sections.length }));
+    setState((st) => { const n = t.sections.length + (t.enrichment ? 1 : 0); return { ...st, section: (st.section + d + n) % n }; });
   }, [topics]);
 
   const toggleReveal = useCallback(() => setState((s) => ({ ...s, revealed: !s.revealed })), []);
@@ -347,7 +347,7 @@ export function StudyApp() {
               topic={topic}
               mode={state.mode}
               question={Math.max(0, Math.min(topic.questions.length - 1, state.question))}
-              section={Math.max(0, Math.min((topic.sections.length || 1) - 1, state.section))}
+              section={Math.max(0, Math.min((topic.sections.length + (topic.enrichment ? 1 : 0) || 1) - 1, state.section))}
               revealed={state.revealed}
               progress={progress}
               recall={recall}

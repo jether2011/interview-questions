@@ -100,6 +100,53 @@ describe('E4 content API acceptance', () => {
     expect(denied.status).toBe(403);
   });
 
+  it('P5: topic enrichment — zod rejects unsourced payloads, valid enrichment roundtrips', async () => {
+    const topic = {
+      slug: 'enrichment-probe', title: 'Enrichment Probe', category: 'test',
+      questions: [{ question: 'What is the probe?', answer: 'A probe topic.' }], sections: []
+    };
+    const created = await asAdmin().post('/api/admin/content/topics').send(topic);
+    expect(created.status).toBe(201);
+
+    // unsourced: references missing entirely
+    const noRefs = await asAdmin().patch('/api/admin/content/topics/enrichment-probe').send({
+      enrichment: { enrichedAt: '2026-12-01', source: 'agent', marketNotes: 'claims without sources' }
+    });
+    expect(noRefs.status).toBe(422);
+
+    // malformed: empty references array also fails the min-1 sourcing bar
+    const emptyRefs = await asAdmin().patch('/api/admin/content/topics/enrichment-probe').send({
+      enrichment: { enrichedAt: '2026-12-01', source: 'manual', references: [] }
+    });
+    expect(emptyRefs.status).toBe(422);
+
+    // malformed: bad provenance enum
+    const badSource = await asAdmin().patch('/api/admin/content/topics/enrichment-probe').send({
+      enrichment: { enrichedAt: '2026-12-01', source: 'robot', references: [{ label: 'x', url: 'https://example.com' }] }
+    });
+    expect(badSource.status).toBe(422);
+
+    // valid payload roundtrips through the catalog
+    const good = await asAdmin().patch('/api/admin/content/topics/enrichment-probe').send({
+      enrichment: {
+        marketNotes: '## Demand\nSourced claim.',
+        references: [{ label: 'Example source', url: 'https://example.com/report', accessedAt: '2026-12-01' }],
+        enrichedAt: '2026-12-01T00:00:00Z', source: 'agent', modelVersion: 'test-model'
+      }
+    });
+    expect(good.status).toBe(200);
+
+    // the detail endpoint carries the full document; the list endpoint is intentionally lightweight
+    const detail = await asUser().get('/api/catalog/topics/enrichment-probe');
+    expect(detail.status).toBe(200);
+    const doc = detail.body as any;
+    expect(doc?.enrichment?.source).toBe('agent');
+    expect(doc?.enrichment?.references).toHaveLength(1);
+    expect(doc?.enrichment?.marketNotes).toContain('Sourced claim');
+
+    await asAdmin().delete('/api/admin/content/topics/enrichment-probe');
+  });
+
   it('E4-S1: cached catalog — hit measurable, invalidation after write', async () => {
     await asAdmin().post('/api/admin/content/topics').send({
       slug: 'cache-probe-topic', title: 'Cache Probe', questions: [], sections: []

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01 — P5: topic enrichment — sourced market context
+
+- Schema: optional `enrichment` on topics (marketNotes markdown, references min-1/max-30 with optional accessedAt, enrichedAt, source manual|agent, modelVersion) — mongoose prop + zod contract on both write lanes. The sourcing bar is structural: references requires at least one entry, unsourced payloads are 422 in any lane.
+- Write paths: enrichment flows through the existing admin/integration/personal PATCH lanes unchanged — absent keys are never wiped (P2 strip fix), reseeds are safe because seed data never carries the key.
+- UI: `◈ · Market context` virtual section appended to the Content-mode section nav when enrichment exists — renders marketNotes markdown, provenance badge (agent-researched/manual + model version), last-updated date, and sources list with accessed dates. Section index clamping (hash parse, keyboard nav, prop clamp) extended for the virtual section.
+- Production recipe documented in `docs/saas/content-integration.md` ("Topic enrichment recipe"): agent researches with live sources → strict zod JSON → developer reviews per-claim referencing → lane PATCH → UI verification.
+- Pilot applied to `system-design` through the real admin lane: 6 primary sources (HackerRank platform statistics, Google/Netflix interviewer interviews, Monzo and CZI employer guides, market sizing). Headless-verified rendering: nav entry, badge, date, claims, source links, zero page errors.
+- Tests: content-api e2e gains the P5 block (unsourced/empty/malformed 422s + valid roundtrip through the catalog detail endpoint) — suite 39/39.
+
 ## 2026-12-01 — P4: deterministic Archify generator for scenario artifacts
 
 - Rewrote `tools/build_design_archify.py` from a candidate emitter into the full deterministic pipeline: canonical scenes (`data/system-design-scenes.json`) → archify architecture candidates → `finalize` gate chain (validate → deliver → strict check → browser-check) per scenario → sync into `apps/web/public/diagrams/`. Batch mode skips geometry-less scenarios with a report line (ready for P8 outlines); `--scenario <id>` and `--candidates-only` modes; archify CLI resolved via `ARCHIFY_BIN` or the user-level skill install.

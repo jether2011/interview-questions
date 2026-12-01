@@ -52,6 +52,13 @@ export interface StudyTopic {
   references?: Array<{ label: string; url: string }>;
   visuals?: TopicVisual[];
   diagramNodes?: VisualNode[];
+  enrichment?: {
+    marketNotes?: string;
+    references: Array<{ label: string; url: string; accessedAt?: string }>;
+    enrichedAt: string;
+    source: 'manual' | 'agent';
+    modelVersion?: string;
+  };
 }
 
 export interface LessonStep {

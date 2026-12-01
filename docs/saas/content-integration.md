@@ -184,3 +184,29 @@ Key contract rules:
 - PATCH applies **replace semantics per key** — keys absent from the request body are left untouched. The controllers strip zod-defaulted keys not present in the raw body (zod `.partial()` materializes `.default()` values, which would otherwise wipe arrays on a trivial PATCH).
 
 The studio UI at `/studio/scenarios` (admin-only, linked from both topbars) edits the global catalog through the admin lane — metadata, key concepts, nodes/edges/steps JSON editors with per-panel validation errors.
+
+## Topic enrichment recipe (P5)
+
+Topics carry an optional `enrichment` block — sourced market context rendered as a "Market context" section in the topic's Content mode, with a provenance badge and last-updated date.
+
+```
+enrichment: {
+  marketNotes?: markdown string (..50000 chars),
+  references: { label, url, accessedAt? }[] — min 1, max 30,
+  enrichedAt: ISO date, source: 'manual' | 'agent', modelVersion?: string
+}
+```
+
+**The sourcing bar is structural**: `references` requires at least one entry, so an unsourced payload is a 422 regardless of lane. Every claim in `marketNotes` must trace to a listed reference — no hallucinated statistics (project rule).
+
+Production pipeline (agent-assisted, developer-reviewed):
+
+1. Agent (Devin, ChatGPT, …) researches the topic with live web sources. Prefer primary sources: employer engineering blogs, official interview guides, platform statistics. Market-size aggregators are acceptable for sizing claims only.
+2. Agent emits strict JSON matching the zod contract — `enrichedAt` now, `source: 'agent'`, `modelVersion` naming the model and research method.
+3. Developer reviews the diff: every quantitative claim must carry its reference URL in the text; references must be reachable; tone must match the content style rules (direct, no filler).
+4. Apply through the lane that matches the scope: admin lane (`PATCH /api/admin/content/topics/:slug`) for GLOBAL curation, integration lane for private enrichment. Payload shape: `{ "enrichment": { ... } }` — the rest of the topic is untouched (absent keys are not wiped).
+5. Verify in the topic view: Content mode shows a `◈ · Market context` nav entry after the numbered sections.
+
+Reseeding is safe: seed data never carries the enrichment key, and `upsertGlobal` assigns only keys present — enrichment survives reseeds.
+
+Pilot applied: `system-design` (6 references, agent-researched 2026-12-01). Batch graduation requires the same review discipline per topic — do not batch-enrich without per-topic source verification.
