@@ -37,6 +37,14 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api', { exclude: ['health'] });
 
+  // OpenAPI — dev/staging only, hard-disabled in production (E4-S5).
+  // Hand-maintained spec: @nestjs/swagger v12 is alpha-only; see openapi.ts.
+  if (config.apiDocsEnabled && config.nodeEnv !== 'production') {
+    const { OPENAPI_SPEC } = await import('./openapi');
+    app.getHttpAdapter().get('/api/openapi.json', (_req: any, res: any) => res.json(OPENAPI_SPEC));
+    console.log('openapi spec enabled at /api/openapi.json');
+  }
+
   await app.listen(config.port, '0.0.0.0');
   console.log(`jinterview-api listening on :${config.port} (${config.nodeEnv})`);
 }
