@@ -10,10 +10,12 @@ import { RefreshToken, RefreshTokenSchema } from './refresh-token.schema';
 import { PasswordResetToken, PasswordResetTokenSchema } from './password-reset.schema';
 import { MailerService } from '../mailer/mailer.service';
 import { RateLimitService } from '../common/rate-limit.service';
+import { EmailModule } from '../email/email.module';
 
 @Module({
   imports: [
     UsersModule,
+    EmailModule,
     MongooseModule.forFeature([
       { name: RefreshToken.name, schema: RefreshTokenSchema },
       { name: PasswordResetToken.name, schema: PasswordResetTokenSchema }

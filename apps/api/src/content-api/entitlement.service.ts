@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 
 export interface PlanLimits {
   maxPrivateTopics: number;
@@ -19,13 +19,25 @@ export const PLANS: Record<string, PlanLimits> = {
 };
 
 /**
- * Entitlement resolution. Until E6 wires subscription state, every user is
- * on the free plan — the hook is final, only the source changes.
+ * Entitlement resolution — reads effective plan from billing state (E6).
+ * Falls back to free when billing is unreachable: fail closed on paid
+ * features, never fail open.
  */
 @Injectable()
 export class EntitlementService {
-  async limitsFor(_tenantId: string): Promise<{ plan: string; limits: PlanLimits }> {
-    // E6: look up subscription plan by tenantId. Until then everyone is free.
-    return { plan: 'free', limits: PLANS['free']! };
+  constructor(
+    @Optional() @Inject('BillingService') private readonly billing?: {
+      effectivePlanKey: (tenantId: string) => Promise<string>;
+    }
+  ) {}
+
+  async limitsFor(tenantId: string): Promise<{ plan: string; limits: PlanLimits }> {
+    let plan = 'free';
+    try {
+      if (this.billing) plan = await this.billing.effectivePlanKey(tenantId);
+    } catch {
+      plan = 'free';
+    }
+    return { plan, limits: PLANS[plan] ?? PLANS['free']! };
   }
 }

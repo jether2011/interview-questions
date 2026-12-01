@@ -10,7 +10,8 @@ async function bootstrap() {
   const config = loadConfig();
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    logger: ['error', 'warn', 'log']
+    logger: ['error', 'warn', 'log'],
+    rawBody: true // stripe webhook signature verification requires the raw payload
   });
 
   // Trust only the backend-proxy exact IPs for X-Forwarded-For resolution.

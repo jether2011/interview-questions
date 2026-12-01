@@ -7,6 +7,8 @@ import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
 import { SeedModule } from './seed/seed.module';
 import { ContentApiModule } from './content-api/content-api.module';
+import { BillingModule } from './billing/billing.module';
+import { EmailModule } from './email/email.module';
 import { CsrfGuard } from './auth/guards';
 import { loadConfig } from './config';
 
@@ -16,7 +18,9 @@ import { loadConfig } from './config';
     AuthModule,
     ContentModule,
     SeedModule,
-    ContentApiModule
+    ContentApiModule,
+    BillingModule,
+    EmailModule
   ],
   controllers: [HealthController],
   providers: [

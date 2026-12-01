@@ -9,6 +9,7 @@ import { UserDocument, UserRole } from '../users/user.schema';
 import { RefreshToken, RefreshTokenDocument } from './refresh-token.schema';
 import { PasswordResetToken, PasswordResetTokenDocument } from './password-reset.schema';
 import { MailerService } from '../mailer/mailer.service';
+import { EmailEventsService } from '../email/email-events.service';
 import { generateOpaqueToken, hashToken } from './token-crypto';
 
 const ACCESS_TTL_SECONDS = 15 * 60;
@@ -26,6 +27,7 @@ export class AuthService {
     @Inject(UsersService) private readonly users: UsersService,
     @Inject(JwtService) private readonly jwt: JwtService,
     @Inject(MailerService) private readonly mailer: MailerService,
+    @Inject(EmailEventsService) private readonly emailEvents: EmailEventsService,
     @InjectModel(RefreshToken.name) private readonly refreshModel: Model<RefreshTokenDocument>,
     @InjectModel(PasswordResetToken.name) private readonly resetModel: Model<PasswordResetTokenDocument>
   ) {}
@@ -64,6 +66,7 @@ export class AuthService {
       emailVerificationExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
     });
     await this.mailer.send(email, 'Verify your JInterview Lab account', `verification token: ${verifyToken}`);
+    await this.emailEvents.onUserRegistered(email).catch(() => undefined);
     return user;
   }
 
