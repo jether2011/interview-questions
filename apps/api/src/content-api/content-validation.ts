@@ -101,7 +101,8 @@ export const scenarioInputSchema = z.object({
   steps: z.array(scenarioStepSchema).max(30).default([]),
   checklist: z.array(z.string().min(1).max(500)).max(40).default([]),
   maturity: z.enum(['outline', 'interactive']).optional(),
-  media: scenarioMediaSchema.optional()
+  media: scenarioMediaSchema.optional(),
+  problemContext: z.string().max(8000).optional()
 });
 
 export const scenarioPatchSchema = scenarioInputSchema.partial().omit({ slug: true });

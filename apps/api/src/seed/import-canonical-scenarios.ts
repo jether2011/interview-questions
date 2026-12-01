@@ -56,7 +56,8 @@ async function main() {
       ...(scenario.level != null ? { level: scenario.level } : {}),
       ...(scenario.levelLabel ? { levelLabel: scenario.levelLabel } : {}),
       ...(scenario.keyConcepts?.length ? { keyConcepts: scenario.keyConcepts } : {}),
-      ...(scenario.references?.length ? { references: scenario.references } : {})
+      ...(scenario.references?.length ? { references: scenario.references } : {}),
+      ...(scenario.problemContext ? { problemContext: scenario.problemContext } : {})
     } as any);
     graduated += 1;
     console.log(`graduated ${scenario.id}: ${scenario.nodes.length} nodes, ${scenario.steps.length} steps -> interactive`);

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   DesignScenario, StudyQuestion,
   DESIGN_PROGRESS_KEY, DESIGN_RAIL_KEY, THEME_KEY,
-  esc, readJson, writeJson, loadCatalog, loadScenarios, diagramUrl
+  esc, readJson, writeJson, loadCatalog, loadScenarios, diagramUrl, renderMarkdown
 } from '../../lib/study';
 import { SignOutButton } from '../sign-out-button';
 import { useDiagramAvailable } from '../../lib/use-diagram';
@@ -174,6 +174,7 @@ export function DesignLab() {
           </div>
           <a className="source-link" target="_blank" rel="noreferrer" href={cur.question.topic === 'food-delivery-system-design' ? '/canon/food-delivery-system-design.md' : '/canon/system-design.md'}>Open canonical Markdown ↗</a>
         </section>
+        <ProblemContextPanel scenario={cur} />
         <section className="design-layout">
           <article className="panel canvas-panel">
             {!isOutline && (
@@ -335,6 +336,27 @@ function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: numb
           );
         })}
     </svg>
+  );
+}
+
+/* ---------- deep problem context (retractable) ---------- */
+
+function ProblemContextPanel({ scenario }: { scenario: DesignScenario }) {
+  const [open, setOpen] = useState(false);
+  const md = scenario.problemContext;
+  const html = useMemo(() => (open && md ? renderMarkdown(md) : ''), [open, md]);
+  if (!md) return null;
+  return (
+    <div className="problem-context">
+      <button className="problem-context-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className={'pc-chevron' + (open ? ' open' : '')}>▸</span>
+        <span>
+          <strong>Understand the problem deeply</strong>
+          <span className="pc-sub"> — what it really is, the scale that shapes it, why it is hard, what the interview tests</span>
+        </span>
+      </button>
+      {open && <div className="problem-context-body md" dangerouslySetInnerHTML={{ __html: html }} />}
+    </div>
   );
 }
 

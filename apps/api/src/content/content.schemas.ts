@@ -138,6 +138,14 @@ export class Scenario {
   /** per-scenario motion recap video (Remotion render), same shape as VisualLesson.media */
   @Prop({ type: Object })
   media?: { mp4?: string; poster?: string; compositionId?: string };
+
+  /**
+   * Deep problem context (markdown): what the system really is, the scale numbers
+   * that shape it, why it is genuinely hard, what the interview tests, and where
+   * weak answers fail. Rendered in the design lab's retractable context panel.
+   */
+  @Prop({ type: String })
+  problemContext?: string;
 }
 
 export type ScenarioDocument = HydratedDocument<Scenario>;

@@ -54,7 +54,9 @@ export function StudyApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const topics = useMemo(() => (catalog?.topics || []).filter((t) => t.questions && t.questions.length), [catalog]);
+  // content-bearing topics: questions drive recall, but section-only topics (foundations,
+  // interview simulation) are valid study content and must not be filtered invisible
+  const topics = useMemo(() => (catalog?.topics || []).filter((t) => (t.questions?.length || 0) + (t.sections?.length || 0) > 0), [catalog]);
 
   /* ----- hash routing (verbatim semantics) ----- */
   const parseHashInto = useCallback((list: StudyTopic[]) => {

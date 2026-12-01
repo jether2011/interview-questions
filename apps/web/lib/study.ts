@@ -116,6 +116,7 @@ export interface DesignScenario {
   references?: Array<{ label: string; url: string }>;
   maturity?: 'outline' | 'interactive';
   media?: { mp4?: string; poster?: string; compositionId?: string };
+  problemContext?: string;
 }
 
 /* ---------- path normalization (static repo layout → public/) ---------- */
@@ -243,9 +244,12 @@ export const ROADMAPS: Record<string, RoadmapStage[]> = {
   ],
   'System design': [
     {
-      title: 'Interview framework',
-      outcome: 'Clarify requirements, estimate scale, and communicate before drawing.',
-      nodes: [{ label: 'Design fundamentals', desc: 'CAP/PACELC, scaling, caching, sharding, API design, and estimation.', topic: 'system-design' }]
+      title: 'Level 0 — Foundations',
+      outcome: 'The non-negotiable concept bar: scalability, latency vs throughput, SQL vs NoSQL, CAP, sharding, queues, CDN, WebSockets, estimation.',
+      nodes: [
+        { label: 'Foundations Tier 0-2', desc: 'Seventeen mandatory concepts in three tiers — the absolute minimum bar before any design problem.', topic: 'system-design-foundations' },
+        { label: 'Design fundamentals Q&A', desc: 'CAP/PACELC, scaling, caching, sharding, API design, and estimation in interview answer form.', topic: 'system-design' }
+      ]
     },
     {
       title: 'Scaling primitives',
@@ -257,18 +261,56 @@ export const ROADMAPS: Record<string, RoadmapStage[]> = {
       ]
     },
     {
-      title: 'End-to-end designs',
-      outcome: 'Compose primitives under latency, consistency, and operational constraints.',
+      title: 'Level 1 — Core interview systems',
+      outcome: 'The must-know designs: small surface, deep trade-offs, correct fundamentals.',
       nodes: [
         { label: 'URL shortener', desc: 'Write/read paths, keys, cache, analytics, and abuse controls.', href: '/system-design#/url-shortener/1' },
+        { label: 'Rate limiter', desc: 'Token bucket vs sliding window, distributed enforcement, and precision.', href: '/system-design#/rate-limiter/1' },
+        { label: 'Cache system', desc: 'Cache-aside, invalidation discipline, hot keys, and failure behavior.', href: '/system-design#/cache-system/1' },
         { label: 'Notification system', desc: 'Priority queues, providers, retries, templates, and delivery status.', href: '/system-design#/notification-system/1' },
-        { label: 'News feed', desc: 'Fan-out, ranking, pagination, celebrities, freshness, and metrics.', href: '/system-design#/news-feed/1' }
+        { label: 'API gateway', desc: 'Auth, routing, throttling, and the edge of every large system.', href: '/system-design#/api-gateway/1' }
       ]
     },
     {
-      title: 'Marketplace application',
-      outcome: 'Apply the framework to geo, real-time operations, payments, and optimization.',
-      nodes: [{ label: 'Food delivery marketplace', desc: 'Ordering, discovery, dispatch, ETA, tracking, payments, and reliability.', href: '/system-design#/food-delivery-platform/1' }]
+      title: 'Level 2 — User-facing systems',
+      outcome: 'Read/write asymmetry, fan-out, freshness, and the latency users actually feel.',
+      nodes: [
+        { label: 'News feed', desc: 'Fan-out on write vs read, ranking, pagination, and celebrity edge cases.', href: '/system-design#/news-feed/1' },
+        { label: 'Real-time messaging', desc: 'WebSocket fan-out, ordering, delivery state, and offline catch-up.', href: '/system-design#/chat-system/1' },
+        { label: 'File storage', desc: 'Chunked resumable upload, dedup, metadata/blob separation, and sync.', href: '/system-design#/file-storage-system/1' },
+        { label: 'Search system', desc: 'Inverted index, document partitioning, ranking stages, and freshness.', href: '/system-design#/search-system/1' },
+        { label: 'Video streaming', desc: 'Transcode pipeline, adaptive bitrate, CDN delivery, and QoE metrics.', href: '/system-design#/video-streaming-platform/1' }
+      ]
+    },
+    {
+      title: 'Level 3 — Infrastructure and scalability',
+      outcome: 'High-signal infrastructure: correctness primitives and operational truth.',
+      nodes: [
+        { label: 'Distributed queue', desc: 'Partitioned log, delivery semantics, consumer groups, and replay.', href: '/system-design#/distributed-queue/1' },
+        { label: 'Distributed locking', desc: 'Mutual exclusion, leases, fencing tokens, and herd avoidance.', href: '/system-design#/distributed-locking-system/1' },
+        { label: 'Feature flags', desc: 'Local evaluation, deterministic bucketing, propagation, and kill switches.', href: '/system-design#/feature-flag-system/1' },
+        { label: 'Logging and metrics', desc: 'Ingest firehose, hot/cold tiers, cardinality discipline, and cost control.', href: '/system-design#/logging-metrics-system/1' }
+      ]
+    },
+    {
+      title: 'Level 4 — Staff-level systems',
+      outcome: 'Drive the discussion: global scale, consistency reasoning, risk, and justification.',
+      nodes: [
+        { label: 'Payment system', desc: 'Double-entry ledger, idempotency, FSM, and reconciliation.', href: '/system-design#/payment-system/1' },
+        { label: 'Real-time collaboration', desc: 'OT vs CRDT, operation ordering, snapshots, and presence.', href: '/system-design#/google-docs-real-time-collaboration/1' },
+        { label: 'Ride hailing', desc: 'Geo indexing, matching cascades, surge control loops, and marketplace health.', href: '/system-design#/uber/1' },
+        { label: 'Object storage', desc: 'Erasure coding, placement, durability math, and multipart semantics.', href: '/system-design#/cloud-object-store-s3/1' },
+        { label: 'Recommendation system', desc: 'Candidate generation vs ranking, feature stores, and feedback loops.', href: '/system-design#/recommendation-system/1' },
+        { label: 'Global analytics', desc: 'Event firehose, effectively-once, columnar scans, and privacy erasure.', href: '/system-design#/global-analytics-platform/1' }
+      ]
+    },
+    {
+      title: 'Level 5 — Interview simulation',
+      outcome: 'Deliver under time pressure: four mocks of escalating difficulty plus weak-spot review.',
+      nodes: [
+        { label: 'Mock interview path', desc: 'Timed 45-60 minute simulations from Level-1 clarity to Level-4 staff driving.', topic: 'system-design-interview-simulation' },
+        { label: 'Food delivery marketplace', desc: 'The capstone: geo, real-time operations, payments, and optimization composed.', href: '/system-design#/food-delivery-platform/1' }
+      ]
     }
   ],
   'Company interview prep': [
@@ -561,7 +603,8 @@ export async function loadScenarios(): Promise<DesignScenario[]> {
     keyConcepts: d.keyConcepts || [],
     references: d.references || [],
     maturity: d.maturity || 'interactive',
-    media: d.media
+    media: d.media,
+    problemContext: d.problemContext
   }));
 }
 

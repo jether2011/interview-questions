@@ -138,7 +138,7 @@ async function main() {
     flush();
     await content.topics.upsertGlobal('system-design-foundations', {
       title: 'System Design Foundations',
-      category: 'System Design',
+      category: 'design',
       summary: 'Non-negotiable foundation concepts for system design interviews — scalability, latency vs throughput, load balancing, databases, caching, CAP, sharding, queues, CDN, WebSockets, estimation.',
       sections,
       references,
@@ -166,7 +166,7 @@ async function main() {
     }
     await content.topics.upsertGlobal('system-design-interview-simulation', {
       title: 'System Design Interview Simulation',
-      category: 'System Design',
+      category: 'design',
       summary: 'Timed mock interview briefs — practice the full interview arc from Level-1 systems up to staff-level design with increasing depth and operational rigor.',
       sections,
       references,
