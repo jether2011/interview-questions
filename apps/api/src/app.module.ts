@@ -1,9 +1,21 @@
 import { Module, MiddlewareConsumer } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { MongooseModule } from '@nestjs/mongoose';
 import { HealthController } from './health.controller';
 import { RequestIdMiddleware } from './request-id.middleware';
+import { AuthModule } from './auth/auth.module';
+import { CsrfGuard } from './auth/guards';
+import { loadConfig } from './config';
 
 @Module({
-  controllers: [HealthController]
+  imports: [
+    MongooseModule.forRootAsync({ useFactory: () => ({ uri: loadConfig().mongoUrl }) }),
+    AuthModule
+  ],
+  controllers: [HealthController],
+  providers: [
+    { provide: APP_GUARD, useClass: CsrfGuard }
+  ]
 })
 export class AppModule {
   configure(consumer: MiddlewareConsumer) {
