@@ -6,6 +6,7 @@ import { RequestIdMiddleware } from './request-id.middleware';
 import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
 import { SeedModule } from './seed/seed.module';
+import { ContentApiModule } from './content-api/content-api.module';
 import { CsrfGuard } from './auth/guards';
 import { loadConfig } from './config';
 
@@ -14,7 +15,8 @@ import { loadConfig } from './config';
     MongooseModule.forRootAsync({ useFactory: () => ({ uri: loadConfig().mongoUrl }) }),
     AuthModule,
     ContentModule,
-    SeedModule
+    SeedModule,
+    ContentApiModule
   ],
   controllers: [HealthController],
   providers: [

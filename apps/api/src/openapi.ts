@@ -1,0 +1,93 @@
+/**
+ * Hand-maintained OpenAPI spec (E4-S5). @nestjs/swagger v11 is incompatible
+ * with NestJS 12 and v12 is alpha-only — a curated spec is dependency-free,
+ * and the API surface is small enough to keep accurate. Dev-only exposure.
+ */
+export const OPENAPI_SPEC = {
+  openapi: '3.0.3',
+  info: {
+    title: 'JInterview Lab API',
+    version: '0.1.0',
+    description: 'Multitenant interview-preparation content platform. Cookie session auth for the web app; x-api-key for external integrations.'
+  },
+  servers: [{ url: '/api' }],
+  components: {
+    securitySchemes: {
+      cookieAuth: { type: 'apiKey', in: 'cookie', name: 'jt_access' },
+      csrfToken: { type: 'apiKey', in: 'header', name: 'x-csrf-token' },
+      integrationKey: { type: 'apiKey', in: 'header', name: 'x-api-key' }
+    },
+    schemas: {
+      Error: {
+        type: 'object',
+        properties: { statusCode: { type: 'integer' }, message: {} }
+      },
+      TopicSummary: {
+        type: 'object',
+        properties: {
+          slug: { type: 'string' }, title: { type: 'string' }, category: { type: 'string' },
+          summary: { type: 'string' }, scope: { type: 'string', enum: ['GLOBAL', 'PRIVATE'] },
+          questionCount: { type: 'integer' }, sectionCount: { type: 'integer' }
+        }
+      },
+      TopicInput: {
+        type: 'object',
+        required: ['slug', 'title'],
+        properties: {
+          slug: { type: 'string', pattern: '^[a-z0-9][a-z0-9-]{1,120}$' },
+          title: { type: 'string' },
+          category: { type: 'string' }, summary: { type: 'string' },
+          questions: { type: 'array', items: { type: 'object' } },
+          sections: { type: 'array', items: { type: 'object' } }
+        }
+      }
+    }
+  },
+  paths: {
+    '/auth/register': {
+      post: {
+        tags: ['auth'], summary: 'Register a new account',
+        requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password'], properties: { email: { type: 'string', format: 'email' }, password: { type: 'string', minLength: 10 } } } } } },
+        responses: { '201': { description: 'registered, session cookies set' }, '409': { description: 'email already registered' }, '422': { description: 'validation failed' } }
+      }
+    },
+    '/auth/login': {
+      post: {
+        tags: ['auth'], summary: 'Login — strict rate limit 5/min per IP',
+        responses: { '200': { description: 'session cookies set' }, '401': { description: 'invalid credentials' }, '429': { description: 'too many attempts' } }
+      }
+    },
+    '/auth/refresh': { post: { tags: ['auth'], summary: 'Rotate the refresh token pair — reuse kills the session family', responses: { '200': { description: 'rotated' }, '401': { description: 'invalid/reused/expired' } } } },
+    '/auth/logout': { post: { tags: ['auth'], security: [{ cookieAuth: [] }, { csrfToken: [] }], responses: { '200': { description: 'logged out' }, '403': { description: 'CSRF token missing' } } } },
+    '/auth/me': { get: { tags: ['auth'], security: [{ cookieAuth: [] }], responses: { '200': { description: 'current identity' }, '401': { description: 'unauthenticated' } } } },
+    '/auth/password-reset/request': { post: { tags: ['auth'], summary: 'Always 202 — never reveals account existence', responses: { '202': { description: 'accepted' } } } },
+    '/auth/password-reset/confirm': { post: { tags: ['auth'], responses: { '200': { description: 'password reset; all sessions revoked' }, '401': { description: 'invalid/expired/single-use token' } } } },
+    '/catalog/topics': { get: { tags: ['catalog'], security: [{ cookieAuth: [] }], summary: 'Cached catalog list (global + own private)', responses: { '200': { description: 'topic summaries', content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/TopicSummary' } } } } } } } },
+    '/catalog/topics/{slug}': { get: { tags: ['catalog'], security: [{ cookieAuth: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'topic detail' }, '404': { description: 'not found (or invisible cross-tenant)' } } } },
+    '/catalog/scenarios': { get: { tags: ['catalog'], security: [{ cookieAuth: [] }], responses: { '200': { description: 'system design scenarios' } } } },
+    '/catalog/visual-lessons/{slug}': { get: { tags: ['catalog'], security: [{ cookieAuth: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'guided visual lesson with steps' }, '404': { description: 'not found' } } } },
+    '/admin/content/topics': {
+      post: { tags: ['admin'], security: [{ cookieAuth: [] }, { csrfToken: [] }], summary: 'Create global content (ADMIN, idempotency-key supported)', requestBody: { content: { 'application/json': { schema: { $ref: '#/components/schemas/TopicInput' } } } }, responses: { '201': { description: 'created' }, '403': { description: 'not admin' }, '422': { description: 'validation failed' } } }
+    },
+    '/admin/content/topics/{slug}': {
+      patch: { tags: ['admin'], security: [{ cookieAuth: [] }, { csrfToken: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'updated' }, '404': { description: 'not found' } } },
+      delete: { tags: ['admin'], security: [{ cookieAuth: [] }, { csrfToken: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'deleted' } } }
+    },
+    '/me/content/topics': {
+      get: { tags: ['private'], security: [{ cookieAuth: [] }], responses: { '200': { description: 'own private topics' } } },
+      post: { tags: ['private'], security: [{ cookieAuth: [] }, { csrfToken: [] }], summary: 'Create private content — plan-limited', responses: { '201': { description: 'created' }, '403': { description: 'PLAN_LIMIT_REACHED' } } }
+    },
+    '/me/content/topics/{slug}': {
+      patch: { tags: ['private'], security: [{ cookieAuth: [] }, { csrfToken: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'updated' }, '404': { description: 'not found or not owned' } } },
+      delete: { tags: ['private'], security: [{ cookieAuth: [] }, { csrfToken: [] }], parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'deleted' } } }
+    },
+    '/me/api-keys': {
+      post: { tags: ['integration'], security: [{ cookieAuth: [] }, { csrfToken: [] }], summary: 'Mint a scoped integration key — raw value shown once', responses: { '201': { description: 'raw key + prefix' } } },
+      get: { tags: ['integration'], security: [{ cookieAuth: [] }], responses: { '200': { description: 'key inventory with usage counts' } } }
+    },
+    '/integration/content/topics': {
+      get: { tags: ['integration'], security: [{ integrationKey: [] }], summary: 'External read — private content only', responses: { '200': { description: 'topics' }, '401': { description: 'invalid/revoked key' } } },
+      post: { tags: ['integration'], security: [{ integrationKey: [] }], summary: 'External write — structurally impossible to write global', responses: { '201': { description: 'created' }, '403': { description: 'key lacks write scope' } } }
+    }
+  }
+} as const;
