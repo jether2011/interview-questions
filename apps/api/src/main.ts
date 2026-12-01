@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { loadConfig } from './config';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   // Fail fast before opening any port: the service never boots half-configured.
@@ -31,6 +32,8 @@ async function bootstrap() {
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
   });
+
+  app.use(cookieParser());
 
   app.setGlobalPrefix('api', { exclude: ['health'] });
 
