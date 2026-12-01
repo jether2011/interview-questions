@@ -131,7 +131,18 @@ export class AuthService {
       userId: user._id,
       expiresAt: new Date(Date.now() + RESET_TTL_MS)
     });
-    await this.mailer.send(user.email, 'Reset your JInterview Lab password', `reset token: ${token}`);
+    const baseUrl = (process.env.APP_BASE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+    const resetUrl = `${baseUrl}/reset-password?token=${token}`;
+    await this.mailer.sendHtml(
+      user.email,
+      'Reset your JInterview Lab password',
+      `<div style="font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;padding:24px">
+        <h2 style="margin:0 0 12px">Reset your password</h2>
+        <p>Someone requested a password reset for this JInterview Lab account. The link expires in 1 hour and works once.</p>
+        <p style="margin:24px 0"><a href="${resetUrl}" style="background:#7ef0c4;color:#0b0f0e;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">Choose a new password</a></p>
+        <p style="color:#666;font-size:13px">If you did not request this, ignore this email — your password stays unchanged. Or paste this link in your browser: ${resetUrl}</p>
+      </div>`
+    );
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<void> {

@@ -10,8 +10,10 @@ function LoginForm() {
   const params = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const resetOk = params.get('reset') === 'ok';
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -22,44 +24,56 @@ function LoginForm() {
       router.push(params.get('next') ?? '/');
       router.refresh();
     } catch (err: any) {
-      setError(err.status === 401 ? 'invalid credentials' : err.message);
+      setError(err.status === 401 ? 'invalid email or password' : err.message);
       setLoading(false);
     }
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6">
-      <div className="flex items-center gap-3">
-        <img src="/brand/jinterview-avatar.svg" alt="" width={44} height={44} className="rounded-full" />
-        <h1 className="text-2xl font-bold text-lx-text">Sign in</h1>
+    <main className="auth-shell">
+      <div className="auth-card">
+        <Link href="/" className="auth-brand">
+          <img src="/assets/brand/jinterview-avatar.svg" alt="" width={40} height={40} />
+          <span><b>J</b>Interview Lab</span>
+        </Link>
+        <h1>Welcome back</h1>
+        <p className="auth-sub">Your progress is synced across devices — pick up where you left off.</p>
+        {resetOk && <p className="auth-success">password reset — sign in with your new password</p>}
+        <form onSubmit={submit} className="auth-form">
+          <label>
+            email
+            <input type="email" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com" autoComplete="email" />
+          </label>
+          <label>
+            password
+            <span className="auth-password">
+              <input type={showPassword ? 'text' : 'password'} required value={password}
+                onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+              <button type="button" className="auth-eye" onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'hide password' : 'show password'}>
+                {showPassword ? 'hide' : 'show'}
+              </button>
+            </span>
+          </label>
+          {error && <p className="auth-error">{error}</p>}
+          <button type="submit" disabled={loading} className="auth-submit">
+            {loading ? 'signing in…' : 'sign in'}
+          </button>
+        </form>
+        <div className="auth-links">
+          <Link href="/forgot-password">forgot password?</Link>
+          <span>no account? <Link href="/register">create one</Link></span>
+        </div>
       </div>
-      <form onSubmit={submit} className="flex flex-col gap-4 rounded-2xl border border-lx-line bg-lx-panel p-6">
-        <label className="flex flex-col gap-1 text-sm text-lx-muted">
-          email
-          <input
-            type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
-            className="rounded-lg border border-lx-line bg-lx-soft px-3 py-2 text-lx-text"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-lx-muted">
-          password
-          <input
-            type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
-            className="rounded-lg border border-lx-line bg-lx-soft px-3 py-2 text-lx-text"
-          />
-        </label>
-        {error && <p className="text-sm text-lx-danger">{error}</p>}
-        <button
-          type="submit" disabled={loading}
-          className="rounded-lg bg-lx-accent px-4 py-2 font-bold text-black disabled:opacity-50"
-        >
-          {loading ? 'signing in…' : 'sign in'}
-        </button>
-        <p className="text-sm text-lx-muted">
-          no account?{' '}
-          <Link href="/register" className="text-lx-accent2 underline">register</Link>
-        </p>
-      </form>
+      <aside className="auth-aside">
+        <h2>Rehearse the interview before the interview.</h2>
+        <ul>
+          <li><b>281+ questions</b> with spaced repetition that remembers what you forgot</li>
+          <li><b>32 system design scenarios</b> you step through node by node</li>
+          <li><b>Progress in the cloud</b> — continue on any device</li>
+        </ul>
+      </aside>
     </main>
   );
 }
