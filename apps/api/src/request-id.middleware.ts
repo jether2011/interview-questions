@@ -15,6 +15,16 @@ export class RequestIdMiddleware implements NestMiddleware {
       : randomUUID();
     req.headers['x-request-id'] = id;
     res.setHeader('x-request-id', id);
+    const started = Date.now();
+    res.on('finish', () => {
+      // structured JSON access log — one request traceable across the proxy chain by id
+      console.log(JSON.stringify({
+        ts: new Date().toISOString(), level: 'info', msg: 'http_request',
+        requestId: id, method: req.method, path: req.originalUrl ?? req.url,
+        status: res.statusCode, durationMs: Date.now() - started,
+        ip: req.ip, ua: (req.headers['user-agent'] ?? '').slice(0, 80)
+      }));
+    });
     next();
   }
 }
