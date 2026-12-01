@@ -110,23 +110,23 @@ Archify HTML files, videos, posters moved to a servable media volume (or object-
 
 Depends on: E3.
 
-### E4-S1 — Read API: catalog, topics, lessons [M]
+### E4-S1 ✅ — Read API: catalog, topics, lessons [M]
 Cached catalog endpoint (Redis cache-aside, invalidation on write), topic detail, visual lesson detail.
 **Acceptance:** cache hit measurable; invalidation correct after admin edit; response matches zod contract.
 
-### E4-S2 — Admin content studio API [L]
+### E4-S2 ✅ — Admin content studio API [L]
 Full CRUD for global content with RBAC, zod validation, idempotency keys on mutations, audit log entries.
 **Acceptance:** admin CRUD cycle works; duplicate idempotency key returns original response; audit log records who/what/when.
 
-### E4-S3 — Private content CRUD for users [M]
+### E4-S3 ✅ — Private content CRUD for users [M]
 Same CRUD scoped to `ownerId=requester`, plan-limited counts.
 **Acceptance:** user creates private topic/question; other users cannot see it; lite plan limit enforced with clear 402/403.
 
-### E4-S4 — Integration API keys [M]
+### E4-S4 ✅ — Integration API keys [M]
 Scoped API keys (read/write content) for external apps; key hashing at rest, per-key rate limits, usage log.
 **Acceptance:** external CRUD with valid key; revoked key rejected; scope escalation impossible (key cannot write global).
 
-### E4-S5 — OpenAPI spec + docs [S]
+### E4-S5 ✅ — OpenAPI spec + docs [S]
 Generated OpenAPI exposed in dev, disabled in prod (`API_DOCS_ENABLED=false`).
 **Acceptance:** spec valid; prod returns 404 for docs.
 

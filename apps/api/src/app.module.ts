@@ -9,6 +9,9 @@ import { SeedModule } from './seed/seed.module';
 import { ContentApiModule } from './content-api/content-api.module';
 import { BillingModule } from './billing/billing.module';
 import { EmailModule } from './email/email.module';
+import { AiModule } from './ai/ai.module';
+import { TotpModule } from './totp/totp.module';
+import { VideoModule } from './video/video.module';
 import { CsrfGuard } from './auth/guards';
 import { loadConfig } from './config';
 
@@ -20,7 +23,10 @@ import { loadConfig } from './config';
     SeedModule,
     ContentApiModule,
     BillingModule,
-    EmailModule
+    EmailModule,
+    AiModule,
+    TotpModule,
+    VideoModule
   ],
   controllers: [HealthController],
   providers: [
