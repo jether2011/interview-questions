@@ -133,6 +133,30 @@ Scenarios and pilot visual lessons currently exist **only** in this lane — the
 
 ---
 
+## Diagram artifact convention
+
+Interactive diagram panels resolve **by convention**, not by explicit wiring:
+
+- System Design Lab scenarios: `/diagrams/system-design-lab-<scenario-slug>.html`
+- Topic visual lessons: the topic/visual `diagram` field normalized to `/diagrams/<artifact>.html`
+
+Resolution is **404-graceful**. The web app probes each candidate URL once per
+session (`apps/web/lib/use-diagram.ts`); a missing artifact hides the panel
+entirely — no broken iframe embedding the platform 404 page. Consequences for
+content production:
+
+- Shipping a scenario/topic without its diagram is valid: learners simply see no
+  diagram panel until the artifact exists.
+- Dropping a correctly named artifact into `apps/web/public/diagrams/` (and the
+  canonical `diagrams/` for the static app) is sufficient — no schema flag or
+  code change needed. This is what the deterministic generator (implementation
+  plan P4) relies on.
+- Focus deep links (`#focus=<node-id>`) only apply to interactive scenarios;
+  outline scenarios carry key-concept strings in `focus`, which never match
+  diagram node ids and are therefore rendered unfocused.
+
+---
+
 ## Reference architecture
 
 Validated interactive artifacts in `diagrams/`:

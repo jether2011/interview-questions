@@ -7,6 +7,7 @@ import {
   diagramUrl, sourceUrl, mediaUrl, rateRecall, groupName
 } from '../../lib/study';
 import { nuanceCue, productionCue, relatedSections } from '../../lib/depth';
+import { useDiagramAvailable } from '../../lib/use-diagram';
 import { RecallState } from '../../lib/api';
 
 export type StudyMode = 'learn' | 'practice' | 'visual' | 'review';
@@ -355,9 +356,12 @@ function VisualMode(props: TopicViewProps) {
 
   // diagram focus sync (mirrors setDiagramFocus)
   const diagram = diagramUrl(visual.diagram || t.diagram);
+  // convention-based resolution: probe the artifact once per session; a missing
+  // diagram (404) hides the stage instead of embedding the platform 404 page.
+  const available = useDiagramAvailable(diagram);
   useEffect(() => {
     const frame = frameRef.current;
-    if (!frame || !diagram) return;
+    if (!frame || !diagram || available !== true) return;
     const meta = frameMeta.current;
     const hash = focus ? 'focus=' + encodeURIComponent(focus) : '';
     const url = diagram + '?embed=1' + (hash ? '#' + hash : '');
@@ -370,7 +374,7 @@ function VisualMode(props: TopicViewProps) {
     frameMeta.current.focus = focus || '';
     if (!hash) return;
     try { frame.contentWindow?.location.replace(diagram + '?embed=1#' + hash); } catch { frame.src = url; }
-  }, [diagram, focus]);
+  }, [diagram, focus, available]);
 
   // keyboard within visual mode handled globally by study-app; expose step move through custom event
   useEffect(() => {
@@ -422,28 +426,30 @@ function VisualMode(props: TopicViewProps) {
             </div>
           </div>
         </aside>
-        <div className="lx-visual-stage">
-          <div className="lx-visual-toolbar">
-            <button className="lx-secondary" onClick={() => moveStep(-1)}>← Step</button>
-            <button className={'lx-primary' + (playing ? ' active' : '')} onClick={() => setPlaying((p) => !p)}>{playing ? 'Pause lesson' : 'Play lesson'}</button>
-            <button className="lx-secondary" onClick={() => moveStep(1)}>Next step →</button>
-            <span className="lx-toolbar-separator"></span>
-            <button className={'lx-secondary' + (panMode ? ' active' : '')} title="Drag the diagram with the mouse" onClick={() => setPanMode((p) => !p)}>
-              ✋ Pan mode {panMode ? 'on' : 'off'}
-            </button>
-            <button className="lx-icon" title="Zoom out" onClick={() => setZoom((z) => Math.max(0.85, z - 0.15))}>−</button>
-            <span className="lx-zoom-label">{Math.round(zoom * 100)}%</span>
-            <button className="lx-icon" title="Zoom in" onClick={() => setZoom((z) => Math.min(2.4, z + 0.15))}>+</button>
-            <button className="lx-secondary" onClick={() => setZoom(1.2)}>Reset</button>
-            <span className="lx-visual-hint">Use ←/→ for steps; drag the canvas or turn pan off to inspect details.</span>
-          </div>
-          <div ref={viewportRef} className={'lx-visual-viewport' + (panMode ? ' panning' : '')}>
-            <div ref={canvasRef} className="lx-visual-canvas">
-              <iframe ref={frameRef} className="lx-diagram" title="Interactive architecture diagram" loading="lazy" />
-              <div ref={overlayRef} className="lx-pan-overlay" aria-hidden="true" hidden={!panMode}></div>
+        {available !== false && (
+          <div className="lx-visual-stage">
+            <div className="lx-visual-toolbar">
+              <button className="lx-secondary" onClick={() => moveStep(-1)}>← Step</button>
+              <button className={'lx-primary' + (playing ? ' active' : '')} onClick={() => setPlaying((p) => !p)}>{playing ? 'Pause lesson' : 'Play lesson'}</button>
+              <button className="lx-secondary" onClick={() => moveStep(1)}>Next step →</button>
+              <span className="lx-toolbar-separator"></span>
+              <button className={'lx-secondary' + (panMode ? ' active' : '')} title="Drag the diagram with the mouse" onClick={() => setPanMode((p) => !p)}>
+                ✋ Pan mode {panMode ? 'on' : 'off'}
+              </button>
+              <button className="lx-icon" title="Zoom out" onClick={() => setZoom((z) => Math.max(0.85, z - 0.15))}>−</button>
+              <span className="lx-zoom-label">{Math.round(zoom * 100)}%</span>
+              <button className="lx-icon" title="Zoom in" onClick={() => setZoom((z) => Math.min(2.4, z + 0.15))}>+</button>
+              <button className="lx-secondary" onClick={() => setZoom(1.2)}>Reset</button>
+              <span className="lx-visual-hint">Use ←/→ for steps; drag the canvas or turn pan off to inspect details.</span>
+            </div>
+            <div ref={viewportRef} className={'lx-visual-viewport' + (panMode ? ' panning' : '')}>
+              <div ref={canvasRef} className="lx-visual-canvas">
+                <iframe ref={frameRef} className="lx-diagram" title="Interactive architecture diagram" loading="lazy" />
+                <div ref={overlayRef} className="lx-pan-overlay" aria-hidden="true" hidden={!panMode}></div>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
       <div className="lx-visual-detail-grid">
         <article>

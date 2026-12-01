@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-01 — P0+P1: baseline commits + convention-based 404-graceful diagram panels
+
+### P0 — baseline
+
+- Committed the previously uncommitted working tree as two baseline commits: (a) UX parity port + practice/recall loop + edge chain fixes; (b) scenario schema extension + system-design-path import + automation docs. Validation green before commit: `validate_study_platform.py`, api vitest 31/31, web+api typecheck.
+
+### P1 — archify 404-graceful + convention-based resolution
+
+- Added `apps/web/lib/use-diagram.ts`: session-cached probe of candidate diagram URLs (`fetch` → `r.ok`; Next.js serves the 404 page for missing public files, which an iframe would otherwise embed as visual noise).
+- `ArchifyPanel` (design-lab) and the visual-lesson iframe (topic view) now gate `iframe.src` assignment on a positive probe and hide the panel/stage entirely when the artifact is missing.
+- Removed the `!isOutline` gate on `ArchifyPanel`: panels resolve purely by convention `/diagrams/system-design-lab-<slug>.html`. Effect: outline scenarios that already have artifacts on disk (rate-limiter, notification-system) now render their Archify reference automatically; the other 15 outlines show nothing.
+- Outline scenarios no longer leak key-concept strings into `#focus=` hashes (they never match diagram node ids).
+- Documented the convention in `docs/saas/content-integration.md` ("Diagram artifact convention").
+- Known data issue found during verification (not introduced here): the sdpath import clobbered interactive geometry for `rate-limiter`/`notification-system` (nodes/edges/steps zeroed by the outline upsert). Restore from seed sources during P8 graduation.
+- Headless verification (docker, chromium): interactive scenario renders frame as before; rate-limiter outline resolves `/diagrams/system-design-lab-rate-limiter.html`; payment-system/api-gateway outlines render no archify frame at all; topic visual lesson renders stage + correct iframe; zero page errors.
+
 ## 2026-12-01 — Implementation plan for content automation + SD production
 
 - Created `docs/saas/implementation-plan.md`: 9 sequenced phases (P0 baseline commit, P1 archify-404-graceful, P2 scenario write surface with zod contracts + studio UI, P3 /platform meta tab, P4 deterministic Archify generator with layered-by-step layout + curated-override, P5 topic market-research enrichment, P6 animated canvas upgrade replicating the designed-to-scale technique, P7 Remotion per-scenario pilot + replace-vs-complement evaluation, P8 outline-to-interactive graduation of 17 scenarios).

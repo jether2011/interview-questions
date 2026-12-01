@@ -7,6 +7,7 @@ import {
   esc, readJson, writeJson, loadCatalog, loadScenarios, diagramUrl
 } from '../../lib/study';
 import { SignOutButton } from '../sign-out-button';
+import { useDiagramAvailable } from '../../lib/use-diagram';
 
 type QWithTopic = StudyQuestion & { topic: string };
 
@@ -199,7 +200,7 @@ export function DesignLab() {
               </div>
             )}
             {!isOutline && <DesignCanvas scenario={cur} step={step} />}
-            {!isOutline && <ArchifyPanel scenario={cur} step={step} />}
+            <ArchifyPanel scenario={cur} step={step} />
             <WhiteboardPanel scenario={cur} />
           </article>
           <aside className="panel brief-panel">
@@ -305,12 +306,16 @@ function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: numb
 function ArchifyPanel({ scenario, step }: { scenario: DesignScenario; step: number }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const meta = useRef<{ scenario?: string; focus?: string }>({});
-  const focus = scenario.focus[step] || scenario.focus[0] || scenario.nodes[0]?.id || '';
+  // focus hashes are per-step canvas node ids; outline scenarios carry key-concept
+  // strings in `focus` instead, which never match diagram nodes — leave unfocused.
+  const interactive = scenario.steps.length > 0;
+  const focus = interactive ? scenario.focus[step] || scenario.focus[0] || scenario.nodes[0]?.id || '' : '';
   const base = diagramUrl('../diagrams/system-design-lab-' + scenario.id + '.html');
+  const available = useDiagramAvailable(base);
 
   useEffect(() => {
     const frame = frameRef.current;
-    if (!frame) return;
+    if (!frame || available !== true) return;
     const hash = 'focus=' + encodeURIComponent(focus);
     if (meta.current.scenario !== scenario.id) {
       meta.current = { scenario: scenario.id, focus };
@@ -320,7 +325,11 @@ function ArchifyPanel({ scenario, step }: { scenario: DesignScenario; step: numb
     if (meta.current.focus === focus) return;
     meta.current.focus = focus;
     try { frame.contentWindow?.location.replace(base + '?embed=1#' + hash); } catch { frame.src = base + '?embed=1#' + hash; }
-  }, [scenario.id, focus, base]);
+  }, [scenario.id, focus, base, available]);
+
+  // convention-based resolution: a missing diagram artifact (404 probe) hides
+  // the panel entirely rather than embedding the platform 404 page in the frame.
+  if (available === false) return null;
 
   return (
     <div className="diagram-drawer">
