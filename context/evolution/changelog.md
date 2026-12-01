@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — P6: animated canvas — designed-to-scale technique, zero dependencies
+
+- `DesignCanvas` gains motion faithful to the designed-to-scale reference analysis, implemented with zero new dependencies: SMIL `animateMotion` for edge packets (exact edge-path following, no rAF bookkeeping), CSS keyframes for node/edge step entrances and the active-node halo pulse.
+- Packet density/speed is data-driven: active-step edges run denser and faster (3-4 packets, 2.6s), inactive visible edges keep a slow ambient flow (1-2 packets, 7s) so the canvas feels alive at rest. Optional `edges[].traffic` ('low'|'med'|'high') adjusts per-edge density — backward compatible, zod-extended on the write lanes.
+- Step transitions: nodes entering at the current step mount with a scale/fade keyframe entrance (`transform-box: fill-box`), edges fade in — re-navigating backward/forward replays entrances naturally through React mount semantics.
+- Accessibility gate: `prefers-reduced-motion` is enforced in both layers — packets and halos are not rendered at all (SMIL is not CSS-controllable) via a `useReducedMotion` matchMedia hook, and keyframe effects are additionally neutralized in CSS.
+- Headless verification: scaling-path packets move end-to-end (position deltas confirmed); entrance classes follow step navigation; **61 fps with 18 nodes / 25 edges / 35 concurrent packets** on food-delivery-platform (no jank); reduced-motion emulation renders zero packets with content intact; zero page errors.
+
 ## 2026-12-01 — P5: topic enrichment — sourced market context
 
 - Schema: optional `enrichment` on topics (marketNotes markdown, references min-1/max-30 with optional accessedAt, enrichedAt, source manual|agent, modelVersion) — mongoose prop + zod contract on both write lanes. The sourcing bar is structural: references requires at least one entry, unsourced payloads are 422 in any lane.

@@ -71,7 +71,8 @@ export const scenarioEdgeSchema = z.object({
   from: z.string().min(1).max(80),
   to: z.string().min(1).max(80),
   step: z.number().int().min(0).max(200),
-  label: z.string().max(160).optional()
+  label: z.string().max(160).optional(),
+  traffic: z.enum(['low', 'med', 'high']).optional()
 });
 
 export const scenarioStepSchema = z.object({

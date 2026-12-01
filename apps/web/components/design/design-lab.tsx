@@ -260,11 +260,34 @@ export function DesignLab() {
   );
 }
 
-/* ---------- progressive SVG canvas (verbatim geometry) ---------- */
+/* ---------- progressive SVG canvas (verbatim geometry) + P6 motion ---------- */
+
+/** P6 — accessibility gate: packet/entrance/pulse motion is disabled when the
+ *  user prefers reduced motion. SMIL packets are not CSS-controllable, so the
+ *  hook gates rendering; keyframe effects are additionally gated in CSS. */
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
+}
+
+/** packet count/duration per traffic level; active-step edges run denser + faster */
+function trafficProfile(traffic: string | undefined, active: boolean): { count: number; dur: number } {
+  const base = traffic === 'low' ? 1 : traffic === 'high' ? 3 : 2;
+  if (active) return { count: Math.min(base + 1, 4), dur: 2.6 };
+  return { count: Math.max(base - 1, 1), dur: 7 };
+}
 
 function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: number }) {
   const point = useCallback((id: string) => scenario.nodes.find((n) => n.id === id), [scenario]);
   const stepFocus = scenario.focus[step] || '';
+  const reducedMotion = useReducedMotion();
   return (
     <svg className="design-canvas" viewBox="0 0 1000 560" role="img" aria-label="System design architecture diagram">
       <defs>
@@ -280,10 +303,19 @@ function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: numb
           const active = e.step === step;
           const x1 = a.x + 70, y1 = a.y + 30, x2 = b.x + 70, y2 = b.y + 30;
           const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          const d = `M${x1} ${y1} Q${mx} ${my - 35} ${x2} ${y2}`;
+          const entering = e.step === step;
+          const profile = trafficProfile((e as { traffic?: string }).traffic, active);
           return (
-            <g key={'e' + i}>
-              <path className={'edge' + (active ? ' active' : '')} markerEnd="url(#arrow)" d={`M${x1} ${y1} Q${mx} ${my - 35} ${x2} ${y2}`} />
+            <g key={'e' + i} className={entering ? 'edge-enter' : ''}>
+              <path className={'edge' + (active ? ' active' : '')} markerEnd="url(#arrow)" d={d} />
               <text className="edge-label" x={mx} y={my - 18} textAnchor="middle">{e.label}</text>
+              {!reducedMotion &&
+                Array.from({ length: profile.count }).map((_, pi) => (
+                  <circle key={'p' + pi} className={'edge-packet' + (active ? ' active' : '')} r="3.2">
+                    <animateMotion dur={profile.dur + 's'} begin={((profile.dur / profile.count) * pi).toFixed(2) + 's'} repeatCount="indefinite" path={d} />
+                  </circle>
+                ))}
             </g>
           );
         })}
@@ -291,8 +323,10 @@ function DesignCanvas({ scenario, step }: { scenario: DesignScenario; step: numb
         .filter((n) => n.step <= step)
         .map((n) => {
           const active = n.step === step || n.id === stepFocus;
+          const entering = n.step === step;
           return (
-            <g key={n.id} className={'node' + (active ? ' active' : '')}>
+            <g key={n.id} className={'node' + (active ? ' active' : '') + (entering ? ' node-enter' : '')}>
+              {active && !reducedMotion && <rect className="node-halo" x={n.x - 4} y={n.y - 4} width="148" height="68" rx="17"></rect>}
               <rect x={n.x} y={n.y} width="140" height="60" rx="14"></rect>
               <text x={n.x + 70} y={n.y + 25} textAnchor="middle">{n.label}</text>
               <text className="sub" x={n.x + 70} y={n.y + 44} textAnchor="middle">{n.sub}</text>

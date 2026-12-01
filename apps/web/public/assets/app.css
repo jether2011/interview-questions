@@ -12,3 +12,19 @@
 .design-app{height:100%;display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr)}.scenario-list{overflow:auto;padding:12px}.scenario{width:100%;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--text);padding:14px;text-align:left;margin-bottom:6px}.scenario.active{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.4)}.scenario h3{margin:0 0 6px;font-size:15px}.scenario p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}.design-main{overflow:auto;padding:24px}.design-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px}.canvas-panel{padding:18px}.stage-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.stage-head h2{margin:0;font-size:20px}.step-controls{display:flex;gap:8px;align-items:center}.step-count{font-family:var(--mono);font-size:12px;color:var(--muted)}.design-canvas{width:100%;height:560px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 20%,rgba(103,232,249,.07),transparent 30rem),#080c13}.node rect{fill:#121b2b;stroke:#293b57;stroke-width:1.5;rx:14}.node.active rect{fill:#12394a;stroke:#6ee7f9;filter:drop-shadow(0 0 12px rgba(103,232,249,.35))}.node text{fill:#edf6ff;font:700 13px var(--sans)}.node .sub{fill:#8fa5bd;font:11px var(--mono)}.edge{stroke:#334966;stroke-width:2;fill:none}.edge.active{stroke:#6ee7f9;stroke-width:3;filter:drop-shadow(0 0 7px rgba(103,232,249,.5))}.edge-label{fill:#91a6c1;font:11px var(--mono)}.edge.active+.edge-label{fill:#6ee7f9}.brief-panel{padding:18px}.brief-panel h3{margin:0 0 10px}.brief-step{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px;margin:12px 0}.brief-step.active{border-color:var(--accent);background:rgba(103,232,249,.09)}.brief-step h4{margin:0 0 6px;font-size:14px}.brief-step p{margin:0;color:var(--muted);line-height:1.5;font-size:13px}.checklist{margin:14px 0 0;padding:0;list-style:none}.checklist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}.checklist li.done{color:var(--text)}.checklist li.done:before{content:'✓ ';color:var(--good)}
 @media(max-width:1050px){.app,.design-app{grid-template-columns:250px minmax(0,1fr)}.design-layout{grid-template-columns:1fr}.brief-panel{order:-1}}@media(max-width:760px){body{overflow:auto}.app,.design-app{display:block;height:auto}.topbar{position:sticky;top:0}.sidebar{border-right:0;border-bottom:1px solid var(--line)}.main,.design-main{overflow:visible;padding:14px}.study-grid{grid-template-columns:1fr}.lesson-list{position:static}.lesson-scroll{max-height:300px}.hero{grid-template-columns:1fr}.question-panel{padding:18px}}
 .detail-body blockquote{border-left:3px solid var(--accent2);margin:14px 0;padding:8px 14px;background:var(--panel2);color:var(--muted);border-radius:0 10px 10px 0}
+
+/* P6 — animated canvas: packet flow, step entrances, state pulses, ambient motion.
+   Zero animation libraries: SMIL animateMotion for packets, CSS keyframes for the rest. */
+@keyframes node-enter{0%{opacity:0;transform:scale(.82)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes edge-enter{0%{opacity:0}100%{opacity:1}}
+@keyframes node-halo-pulse{0%,100%{opacity:.14}50%{opacity:.42}}
+.node-enter{animation:node-enter .55s cubic-bezier(.2,.9,.3,1.2) both;transform-box:fill-box;transform-origin:center}
+.edge-enter{animation:edge-enter .7s ease-out both}
+.node-halo{fill:none;stroke:#6ee7f9;stroke-width:2.5;animation:node-halo-pulse 2.6s ease-in-out infinite}
+.edge-packet{fill:#8fa5bd;opacity:.7}
+.edge-packet.active{fill:#6ee7f9;opacity:.95;filter:drop-shadow(0 0 4px rgba(103,232,249,.7))}
+@media (prefers-reduced-motion: reduce){
+  .node-enter,.edge-enter{animation:none}
+  .node-halo{animation:none;opacity:.18}
+  .edge-packet{display:none}
+}
