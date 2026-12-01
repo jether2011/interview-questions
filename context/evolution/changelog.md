@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 — Deploy documentation
+
+- **`docs/deploy.md`**: consolidated production deploy guide — the two deployment targets disambiguated (GitHub Pages static app from `main` vs SaaS platform from `saas-platform`), edge-chain architecture map with fixed-IP trust model, VPS prerequisites, first-deploy walkthrough (secrets, build/boot, host-based seeding with mongo temporarily exposed, verification), content pipeline (markdown → build scripts → committed catalogs → seed; archify/remotion assets baked into the web image), standard update workflow vs dev-only hot-patch (the 3-layer copy + restart rule), operations quick reference pointing at runbooks/launch-checklist, post-deploy content regression verification, and current-state caveats (branch strategy, expected seed counts, optional integrations). Facts validated against the live compose files, nginx templates, Dockerfiles, and seed script env contracts — including the `/api/health` edge mapping and the correct Stripe webhook path `/api/webhooks/stripe`.
+
+
 ## 2026-12-01 — Server-side progress persistence + markdown/mermaid rendering + YouTube viewer
 
 - **All progress now persists server-side in MongoDB** — cross-device progress for every interaction. New `progress` module in the API: `UserProgress` schema (userId+tenantId+kind+key compound-unique), `GET /me/progress` + `PUT /me/progress/:kind/:key` endpoints. Kinds: `question-done`/`question-status` (topic Q&A status, previously localStorage-only PROGRESS_KEY/STATUS_KEY), `scenario-done` (design scenario completion), `scenario-checklist` (checklist ticks — previously never persisted), `whiteboard` (Excalidraw scenes per scenario). Client sync layer in the web app: localStorage remains a fast local mirror, writes go up on mutation and server state downsyncs on load — fresh devices restore full progress. The scenario checklist is now user-toggleable (previously auto-derived from step position) and the excalidraw host posts saves to the parent frame, which syncs them server-side with a 500ms debounce.
