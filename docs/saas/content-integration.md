@@ -165,3 +165,22 @@ Validated interactive artifacts in `diagrams/`:
 - `content-collections.erd.html` — the content-domain MongoDB collections, fields, key roles, and relationships.
 
 Error surface for operators: `401` key missing/unknown/revoked · `403` scope insufficient (`read` key attempting writes) · `404` slug not owned · `422` zod validation with per-field `issues`.
+
+## Scenario write surface (P2)
+
+Design scenarios are writable through three lanes — same zod contract everywhere (`ScenarioInput` in the OpenAPI spec):
+
+| Lane | Path | Auth | Scope |
+|---|---|---|---|
+| Integration | `POST/PATCH /api/integration/content/scenarios[/:slug]` | `x-api-key` (needs `write`) | always `PRIVATE` |
+| Admin | `POST/PATCH /api/admin/content/scenarios[/:slug]` | session cookie + CSRF | always `GLOBAL` |
+| Personal | `POST/PATCH /api/me/content/scenarios[/:slug]` | session cookie + CSRF | always `PRIVATE` |
+
+Key contract rules:
+
+- Slug is kebab-case; title 2..200 chars; keyConcepts max 30; level 0..5.
+- Geometry is cross-validated: every edge endpoint must reference an existing node id, and node/edge `step` indices must stay within `steps` bounds — violations are rejected with `422` naming the offending edge/node.
+- `steps`/`nodes`/`edges` are immutable by id on PATCH: you replace whole arrays, not individual entries.
+- PATCH applies **replace semantics per key** — keys absent from the request body are left untouched. The controllers strip zod-defaulted keys not present in the raw body (zod `.partial()` materializes `.default()` values, which would otherwise wipe arrays on a trivial PATCH).
+
+The studio UI at `/studio/scenarios` (admin-only, linked from both topbars) edits the global catalog through the admin lane — metadata, key concepts, nodes/edges/steps JSON editors with per-panel validation errors.

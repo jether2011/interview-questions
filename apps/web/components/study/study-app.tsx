@@ -11,6 +11,7 @@ import { VisualLesson } from '../../lib/study';
 import { RecallState } from '../../lib/api';
 import { TopicView, StudyMode } from './topic-view';
 import { SignOutButton } from '../sign-out-button';
+import { StudioLink } from '../studio/studio-link';
 
 type View = 'home' | 'roadmap' | 'topic';
 
@@ -282,6 +283,7 @@ export function StudyApp() {
         </label>
         <div className="lx-actions">
           <button className="lx-primary" onClick={() => openTopic(continueTopic(), 'learn')}>Continue</button>
+          <StudioLink />
           <button className="lx-icon" title="Toggle theme" onClick={toggleTheme}>◐</button>
           <SignOutButton />
         </div>

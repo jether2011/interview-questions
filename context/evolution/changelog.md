@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-01 — P2: scenario write surface (integration API + studio UI)
+
+### API
+
+- Added zod contracts `scenarioInputSchema` / `scenarioPatchSchema` (`content-validation.ts`): kebab slugs, title 2..200, keyConcepts max 30, level 0..5, references/maturity/media, and cross-field geometry validation (edge endpoints must reference existing nodes; node/edge `step` indices within `steps` bounds, rejected as 422 "out of bounds").
+- New routes: `/api/integration/content/scenarios` (x-api-key, `write` scope, forced PRIVATE), `/api/admin/content/scenarios` (cookie+CSRF, forced GLOBAL), `/api/me/content/scenarios` (cookie+CSRF, PRIVATE). OpenAPI spec updated with `ScenarioInput` schema + paths.
+- **Latent zod v4 bug fixed**: `.partial()` materializes `.default()` values for absent keys — a PATCH `{}` parsed to `{steps: [], nodes: [], ...}` and would wipe arrays. All PATCH lanes (scenarios + pre-existing topics) now strip parsed keys absent from the raw body via `parsePatchOr422`. Regression tests cover array survival on trivial PATCH.
+
+### Studio UI
+
+- `/studio/scenarios` — admin-only index of all scenarios (maturity, counts, edit links) + "New scenario" creation flow.
+- `/studio/scenarios/[slug]` — editor: metadata form, key concepts, references, and JSON editors for nodes/edges/steps with per-panel 422 error surfacing.
+- `StudioLink` in both topbars (study app + design lab), rendered only for ADMIN role; `/studio` already covered by the proxy auth gate.
+
+### Verification
+
+- `apps/api` vitest 38/38 (7 new scenario-write e2e: create/PATCH-replace/geometry revalidation, scope forcing, read-only key 403, revoke 401, admin GLOBAL write, non-admin 403, catalog serving).
+- Headless docker verification: studio index renders 32 rows for admin; editor loads rate-limiter (outline) correctly; edit→save roundtrips through the admin lane and lands in `/api/catalog/scenarios` as GLOBAL; Studio link visible in the design lab topbar; zero page errors. Probe edit reverted afterwards.
+- Documented the write surface in `docs/saas/content-integration.md` ("Scenario write surface (P2)").
+
 ## 2026-12-01 — P0+P1: baseline commits + convention-based 404-graceful diagram panels
 
 ### P0 — baseline

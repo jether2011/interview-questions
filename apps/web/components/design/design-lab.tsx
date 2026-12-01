@@ -8,6 +8,7 @@ import {
 } from '../../lib/study';
 import { SignOutButton } from '../sign-out-button';
 import { useDiagramAvailable } from '../../lib/use-diagram';
+import { StudioLink } from '../studio/studio-link';
 
 type QWithTopic = StudyQuestion & { topic: string };
 
@@ -128,6 +129,7 @@ export function DesignLab() {
         </nav>
         <div className="top-actions">
           <button className="ghost-btn" onClick={() => { if (confirm('Reset system-design progress?')) { setProgress({}); writeJson(DESIGN_PROGRESS_KEY, {}); } }}>Reset progress</button>
+          <StudioLink />
           <button className="icon-btn" title="Toggle theme" onClick={toggleTheme}>◐</button>
           <SignOutButton />
         </div>

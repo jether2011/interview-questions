@@ -5,7 +5,7 @@ import { BillingModule } from '../billing/billing.module';
 import { BillingService } from '../billing/billing.service';
 import { AuthModule } from '../auth/auth.module';
 import { CatalogReadController } from './read.controller';
-import { AdminContentController, PrivateContentController } from './write-controllers';
+import { AdminContentController, AdminScenarioController, PrivateContentController } from './write-controllers';
 import { IntegrationController, ApiKeyManagementController } from './integration.controller';
 import { ApiKeyGuard } from './api-key.guard';
 import { ApiKey, ApiKeySchema } from './api-key.schema';
@@ -28,6 +28,7 @@ import { EntitlementService } from './entitlement.service';
   controllers: [
     CatalogReadController,
     AdminContentController,
+    AdminScenarioController,
     PrivateContentController,
     IntegrationController,
     ApiKeyManagementController

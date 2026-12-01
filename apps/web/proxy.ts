@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * remains the real authority (cookie might be expired; the app then
  * refreshes or redirects to login). Server components make the final call.
  */
-const PROTECTED_PREFIXES = ['/me', '/topics', '/practice', '/scenarios', '/lessons'];
+const PROTECTED_PREFIXES = ['/me', '/topics', '/practice', '/scenarios', '/lessons', '/studio'];
 const AUTH_PAGES = ['/login', '/register'];
 
 export function proxy(req: NextRequest) {
@@ -26,5 +26,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/me/:path*', '/topics/:path*', '/practice/:path*', '/scenarios/:path*', '/lessons/:path*', '/login', '/register']
+  matcher: ['/me/:path*', '/topics/:path*', '/practice/:path*', '/scenarios/:path*', '/lessons/:path*', '/studio/:path*', '/login', '/register']
 };

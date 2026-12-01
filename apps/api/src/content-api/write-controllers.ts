@@ -12,7 +12,7 @@ import { UserRole } from '../users/user.schema';
 import { ContentService } from '../content/content.service';
 import { CacheService } from '../common/cache.service';
 import { EntitlementService } from './entitlement.service';
-import { topicInputSchema, topicPatchSchema } from './content-validation';
+import { topicInputSchema, topicPatchSchema, scenarioInputSchema, scenarioPatchSchema, scenarioGeometryIssues } from './content-validation';
 import { ContentScope } from '../content/content.schemas';
 import { AuditLog, AuditLogDocument } from '../content/audit.schema';
 import { IdempotencyKey, IdempotencyKeyDocument } from '../content/idempotency.schema';
@@ -26,6 +26,20 @@ function parseOr422<T>(schema: { parse: (v: unknown) => T }, body: unknown): T {
     }
     throw err;
   }
+}
+
+/**
+ * PATCH semantics: absent keys mean untouched. zod `.default()` materializes
+ * absent keys even inside `.partial()` schemas (v4), which would silently wipe
+ * arrays on every partial patch — strip anything the caller did not send.
+ */
+function parsePatchOr422<T>(schema: { parse: (v: unknown) => T }, body: unknown): T {
+  const parsed = parseOr422(schema, body) as Record<string, unknown>;
+  const raw = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+  for (const key of Object.keys(parsed)) {
+    if (!(key in raw)) delete parsed[key];
+  }
+  return parsed as T;
 }
 
 abstract class BaseWriteController {
@@ -121,7 +135,7 @@ export class AdminContentController extends BaseWriteController {
     @Headers('idempotency-key') key: string | undefined,
     @Res({ passthrough: true }) res: Response
   ) {
-    const input = parseOr422(topicPatchSchema, body);
+    const input = parsePatchOr422(topicPatchSchema, body);
     return this.idempotent(key, user.sub, res, async () => {
       const doc = await this.content.topics.findOne({ tenantId: 'admin', isAdmin: true }, { slug, scope: ContentScope.GLOBAL } as any);
       if (!doc) throw new NotFoundException('topic not found');
@@ -141,6 +155,84 @@ export class AdminContentController extends BaseWriteController {
     const model = (this.content.topics as any).model as Model<any>;
     await model.deleteOne({ slug, scope: ContentScope.GLOBAL }).exec();
     await this.audit(user.sub, 'delete', 'topic', slug);
+    await this.invalidateCatalog();
+    return { deleted: true };
+  }
+}
+
+/**
+ * P2 — admin scenario studio write path: CRUD on GLOBAL scenarios.
+ * System design scenarios are developer-produced only (product governance) —
+ * this session-authenticated admin lane is the curated write surface; the
+ * integration lane can only write PRIVATE scenarios.
+ */
+@Controller('admin/content/scenarios')
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(UserRole.ADMIN)
+export class AdminScenarioController extends BaseWriteController {
+  constructor(
+    content: ContentService,
+    cache: CacheService,
+    @InjectModel(AuditLog.name) auditModel: Model<AuditLogDocument>,
+    @InjectModel(IdempotencyKey.name) idemModel: Model<IdempotencyKeyDocument>
+  ) {
+    super(content, cache, auditModel, idemModel);
+  }
+
+  @Post()
+  async create(
+    @CurrentUser() user: AuthUser,
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Response
+  ) {
+    const input = parseOr422(scenarioInputSchema, body);
+    const issues = scenarioGeometryIssues(input);
+    if (issues.length) throw new UnprocessableEntityException({ message: 'invalid scenario geometry', issues });
+    return this.idempotent(key, user.sub, res, async () => {
+      const existing = await this.content.scenarios.findOne(
+        { tenantId: 'admin', isAdmin: true },
+        { slug: input.slug, scope: ContentScope.GLOBAL } as any
+      );
+      if (existing) throw new BadRequestException('slug already exists in global scope');
+      const doc = await this.content.scenarios.upsertGlobal(input.slug, input as any);
+      await this.audit(user.sub, 'create', 'scenario', input.slug, { scope: 'GLOBAL' });
+      await this.invalidateCatalog();
+      return { status: 201, body: { slug: input.slug, id: (doc as any)._id } };
+    });
+  }
+
+  @Patch(':slug')
+  async update(
+    @CurrentUser() user: AuthUser,
+    @Param('slug') slug: string,
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Response
+  ) {
+    const input = parsePatchOr422(scenarioPatchSchema, body);
+    return this.idempotent(key, user.sub, res, async () => {
+      const doc = await this.content.scenarios.findOne({ tenantId: 'admin', isAdmin: true }, { slug, scope: ContentScope.GLOBAL } as any);
+      if (!doc) throw new NotFoundException('scenario not found');
+      // PATCH replaces arrays wholesale; geometry is validated on the effective document
+      const merged = { ...(doc as any), ...input };
+      const issues = scenarioGeometryIssues(merged);
+      if (issues.length) throw new UnprocessableEntityException({ message: 'invalid scenario geometry', issues });
+      await this.content.scenarios.upsertGlobal(slug, { ...input, slug } as any);
+      await this.audit(user.sub, 'update', 'scenario', slug, { fields: Object.keys(input) });
+      await this.invalidateCatalog();
+      return { status: 200, body: { slug, updated: true } };
+    });
+  }
+
+  @Delete(':slug')
+  @HttpCode(200)
+  async remove(@CurrentUser() user: AuthUser, @Param('slug') slug: string) {
+    const doc = await this.content.scenarios.findOne({ tenantId: 'admin', isAdmin: true }, { slug, scope: ContentScope.GLOBAL } as any);
+    if (!doc) throw new NotFoundException('scenario not found');
+    const model = (this.content.scenarios as any).model as Model<any>;
+    await model.deleteOne({ slug, scope: ContentScope.GLOBAL }).exec();
+    await this.audit(user.sub, 'delete', 'scenario', slug);
     await this.invalidateCatalog();
     return { deleted: true };
   }
@@ -208,7 +300,7 @@ export class PrivateContentController extends BaseWriteController {
     @Param('slug') slug: string,
     @Body() body: unknown
   ) {
-    const input = parseOr422(topicPatchSchema, body);
+    const input = parsePatchOr422(topicPatchSchema, body);
     const doc = await this.content.topics.updateOwned(this.ctx(user), { slug } as any, input as any);
     if (!doc) throw new NotFoundException('private topic not found');
     await this.audit(user.sub, 'update', 'private-topic', slug);
